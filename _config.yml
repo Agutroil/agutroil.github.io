@@ -20,3 +20,5 @@ exclude:
   - Nythara/database/data
   - Nythara/database/database.css
   - Nythara/database/database.js
+
+  - Mitternacht/assets
