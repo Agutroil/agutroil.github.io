@@ -43,13 +43,13 @@ class StaticPageTests(unittest.TestCase):
         self.assertIn('content="noindex, follow"', html)
         self.assertIn('content="0;url=/Mitternacht/database/"', html)
         self.assertIn('/Mitternacht/database/', doc.refs)
-        self.assertIn('Der Welt-Codex ist umgezogen.', html)
+        self.assertIn('Diese Seite wurde verschoben.', html)
         self.assertEqual(doc.headings.count(1), 1)
         self.assertEqual(doc.canonicals, ['https://agutroil.github.io/Nythara/database/'])
         sitemap = self.outputs[ROOT / 'sitemap.xml']
         self.assertNotIn('https://agutroil.github.io/Nythara/', sitemap)
         self.assertNotIn('https://agutroil.github.io/Mitternacht/', sitemap)
-        self.assertNotIn('https://agutroil.github.io/', sitemap)
+        self.assertIn('https://agutroil.github.io/', sitemap)
 
 
     def test_build_preserves_public_source_json_and_slugs_use_stable_ids(self):
