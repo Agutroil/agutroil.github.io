@@ -7,7 +7,7 @@ Diese Website präsentiert **Anton Deister · Agutroil** als Entwickler.
 
 ## Ziel der Website
 
-Die Website ist eine persönliche Vorstellungsseite mit Informationen zum Entwickler, ausgewählten Technologien, Arbeitsweise und öffentlichen Projektbereichen.
+Die Website ist eine persönliche Vorstellungsseite mit Informationen zum Entwickler, den Technologien und der Arbeitsweise.
 
 Nicht veröffentlichte Projektinhalte, interne Entwicklungsstände und private technische Details gehören ausdrücklich nicht in diese öffentliche Dokumentation.
 
