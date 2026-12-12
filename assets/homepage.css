@@ -509,3 +509,74 @@
     justify-self: start;
   }
 }
+
+
+/* Brand banners: keep the wordmarks inside the existing hero and project cards. */
+.homepage .hero-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  align-items: center;
+}
+.homepage .hero-wordmark {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  width: 100%;
+  margin: 0 0 8px;
+  overflow: hidden;
+  border: 1px solid rgba(110, 169, 245, 0.30);
+  border-radius: var(--radius-md);
+  background: #081426;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+}
+.homepage .hero-wordmark img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 132px;
+  object-fit: cover;
+}
+.homepage .hero-content { grid-column: 1; grid-row: 2; max-width: none; }
+.homepage .hero-profile { grid-column: 2; grid-row: 2; align-self: center; justify-self: end; }
+.homepage .mn-banner,
+.homepage .database-banner {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #081426;
+}
+.homepage .mn-banner img,
+.homepage .database-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: filter 180ms ease, transform 180ms ease;
+}
+.homepage .mn-banner img { aspect-ratio: 1600 / 420; }
+.homepage .database-banner img { aspect-ratio: 1400 / 360; }
+.homepage .mn-banner:hover img,
+.homepage .database-banner:hover img { filter: brightness(1.12); transform: scale(1.012); }
+.homepage .mn-banner:focus-visible,
+.homepage .database-banner:focus-visible {
+  outline: 3px solid var(--agt-accent);
+  outline-offset: -3px;
+}
+@media (max-width: 640px) {
+  .homepage .hero-shell { grid-template-columns: minmax(0, 1fr); }
+  .homepage .hero-wordmark { grid-column: 1; grid-row: 1; }
+  .homepage .hero-content { grid-column: 1; grid-row: 2; }
+  .homepage .hero-profile {
+    grid-column: 1;
+    grid-row: 3;
+    width: 132px;
+    justify-self: start;
+  }
+  .homepage .hero-wordmark img { max-height: 90px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .homepage .mn-banner img,
+  .homepage .database-banner img { transition: none; }
+}
