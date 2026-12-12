@@ -221,10 +221,13 @@ def main() -> None:
     if any(not path.is_relative_to(DATABASE) or path.suffix != '.html' for path in previous_paths):
         raise ValueError('Generated-page manifest contains an invalid output path')
     stale = [path for path in previous_paths if path not in outputs]
-    different = [str(p.relative_to(ROOT)) for p, content in outputs.items() if not p.is_file() or p.read_text() != content]
+    missing_outputs = [str(p.relative_to(ROOT)) for p in outputs if not p.is_file()]
+    different = [str(p.relative_to(ROOT)) for p, content in outputs.items() if p.is_file() and p.read_text() != content]
     if args.check:
-        if different or stale:
-            print(f'Generated pages: {len(outputs)}; manifest entries: {len(previous_paths)}; content differences: {len(different)}; stale manifest paths: {len(stale)}')
+        if different or stale or missing_outputs:
+            print(f'Generated outputs: {len(outputs)}; manifest entries: {len(previous_paths)}; missing outputs: {len(missing_outputs)}; content differences: {len(different)}; stale manifest paths: {len(stale)}')
+            if missing_outputs:
+                print('Missing outputs: ' + ', '.join(missing_outputs))
             if different:
                 print('Content differences: ' + ', '.join(different))
             if stale:
