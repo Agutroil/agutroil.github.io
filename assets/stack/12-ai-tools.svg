@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="210" viewBox="0 0 720 210" role="img" aria-label="Illustration zum Technologie-Bereich 12">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08172c"/><stop offset=".55" stop-color="#102747"/><stop offset="1" stop-color="#10152e"/></linearGradient>
+ <radialGradient id="orb"><stop stop-color="#6cc9ed" stop-opacity=".24"/><stop offset="1" stop-color="#6cc9ed" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#8abfff" stroke-opacity=".07" stroke-width="1"/></pattern>
+</defs>
+<rect width="720" height="210" rx="18" fill="url(#bg)"/>
+<rect width="720" height="210" rx="18" fill="url(#grid)"/>
+<ellipse cx="230" cy="105" rx="260" ry="160" fill="url(#orb)"/>
+<path d="M0 175C140 135 205 225 350 164S575 125 720 165" fill="none" stroke="#6cc9ed" stroke-opacity=".18" stroke-width="2"/>
+
+<g fill="none" stroke="#8bcaff" stroke-width="5" stroke-linejoin="round">
+ <rect x="122" y="35" width="155" height="145" rx="22" fill="#143b66" fill-opacity=".45"/>
+ <path d="M161 22v13m38-13v13m38-13v13M161 180v14m38-14v14m38-14v14M109 73h13m-13 37h13m-13 37h13M277 73h13m-13 37h13m-13 37h13"/>
+ <circle cx="199" cy="108" r="42" stroke="#a88cff"/><path d="M177 110c13-23 32-23 45 0-13 23-32 23-45 0z"/><circle cx="199" cy="110" r="8" fill="#8bcaff"/>
+ <circle cx="400" cy="65" r="12" fill="#8bcaff" stroke="none"/><circle cx="466" cy="113" r="12" fill="#a88cff" stroke="none"/><circle cx="400" cy="160" r="12" fill="#8bcaff" stroke="none"/>
+ <path d="m277 73 111-8m-111 72 177-24m-177 35 111 12" stroke-opacity=".6"/>
+</g>
+<g fill="#b9ddff" opacity=".6"><circle cx="660" cy="34" r="2"/><circle cx="625" cy="172" r="2"/><circle cx="38" cy="32" r="1.7"/></g>
+<rect x="1" y="1" width="718" height="208" rx="17" fill="none" stroke="#6cc9ed" stroke-opacity=".32" stroke-width="2"/>
+</svg>

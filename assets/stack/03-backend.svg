@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="210" viewBox="0 0 720 210" role="img" aria-label="Illustration zum Technologie-Bereich 3">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08172c"/><stop offset=".55" stop-color="#102747"/><stop offset="1" stop-color="#10152e"/></linearGradient>
+ <radialGradient id="orb"><stop stop-color="#6cc9ed" stop-opacity=".24"/><stop offset="1" stop-color="#6cc9ed" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#8abfff" stroke-opacity=".07" stroke-width="1"/></pattern>
+</defs>
+<rect width="720" height="210" rx="18" fill="url(#bg)"/>
+<rect width="720" height="210" rx="18" fill="url(#grid)"/>
+<ellipse cx="230" cy="105" rx="260" ry="160" fill="url(#orb)"/>
+<path d="M0 175C140 135 205 225 350 164S575 125 720 165" fill="none" stroke="#6cc9ed" stroke-opacity=".18" stroke-width="2"/>
+
+<g fill="none" stroke="#8bcaff" stroke-width="5" stroke-linejoin="round">
+ <rect x="85" y="38" width="160" height="43" rx="8"/><rect x="85" y="92" width="160" height="43" rx="8"/><rect x="85" y="146" width="160" height="28" rx="7"/>
+ <path d="M112 59h60M112 113h60M112 160h60" stroke-width="4"/><circle cx="219" cy="59" r="6" fill="#8bcaff"/><circle cx="219" cy="113" r="6" fill="#a88cff"/>
+ <path d="M245 59h70l38 40h45M245 113h70l38-14h45M245 160h90l40-61h23" stroke="#a88cff"/>
+ <circle cx="416" cy="99" r="12" fill="#1e5da5"/><circle cx="455" cy="99" r="12" fill="#1e5da5"/><circle cx="494" cy="99" r="12" fill="#1e5da5"/>
+ <path d="M416 99h78" stroke-width="3"/>
+</g>
+<g fill="#b9ddff" opacity=".6"><circle cx="660" cy="34" r="2"/><circle cx="625" cy="172" r="2"/><circle cx="38" cy="32" r="1.7"/></g>
+<rect x="1" y="1" width="718" height="208" rx="17" fill="none" stroke="#6cc9ed" stroke-opacity=".32" stroke-width="2"/>
+</svg>
