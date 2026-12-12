@@ -106,7 +106,7 @@ def audit() -> tuple[dict, list[str]]:
                 f'<link rel="canonical" href="{canonical}">',
                 '<a class="button" href="/">Zur persönlichen Website</a>',
             ]
-            if any(value not in archived_html for value in required_redirect) or re.search(r'\\bMITTERNACHT\\b|\\bMitternacht\\b', archived_html, re.I):
+            if any(value not in archived_html for value in required_redirect) or re.search(r'\bMITTERNACHT\b|\bMitternacht\b', archived_html, re.I):
                 errors.append(f'Invalid archived-route redirect: {generated.relative_to(ROOT)}')
             continue
         if not generated.is_file() or generated.read_text() != expected:
