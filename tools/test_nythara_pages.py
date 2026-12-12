@@ -26,23 +26,25 @@ class StaticPageTests(unittest.TestCase):
         self.assertTrue(all(len(paths) == 1 for paths in keys.values()))
         self.assertEqual(len({path for paths in keys.values() for path in paths}), len(keys))
 
-    def test_legacy_entity_pages_redirect_to_mitternacht_codex(self):
+    def test_legacy_entity_pages_redirect_to_personal_website(self):
         for path in set(self.aliases.values()):
             html = self.outputs[ROOT / path.lstrip('/') / 'index.html']
             doc = Document(html)
             self.assertIn('content="noindex, follow"', html, path)
-            self.assertIn('content="0;url=/Mitternacht/database/"', html, path)
-            self.assertIn('/Mitternacht/database/', doc.refs, path)
+            self.assertIn('content="0;url=/"', html, path)
+            self.assertIn('/', doc.refs, path)
+            self.assertNotIn('Mitternacht', html, path)
             self.assertEqual(doc.headings.count(1), 1, path)
             self.assertEqual(doc.canonicals, [f'https://agutroil.github.io{path}'], path)
             self.assertNotIn('Nythara Codex</p>', html, path)
 
-    def test_legacy_database_landing_redirects_to_mitternacht_codex(self):
+    def test_legacy_database_landing_redirects_to_personal_website(self):
         html = self.outputs[ROOT / 'Nythara/database/index.html']
         doc = Document(html)
         self.assertIn('content="noindex, follow"', html)
-        self.assertIn('content="0;url=/Mitternacht/database/"', html)
-        self.assertIn('/Mitternacht/database/', doc.refs)
+        self.assertIn('content="0;url=/"', html)
+        self.assertIn('/', doc.refs)
+        self.assertNotIn('Mitternacht', html)
         self.assertIn('Diese Seite wurde verschoben.', html)
         self.assertEqual(doc.headings.count(1), 1)
         self.assertEqual(doc.canonicals, ['https://agutroil.github.io/Nythara/database/'])
