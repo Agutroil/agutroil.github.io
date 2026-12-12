@@ -241,3 +241,92 @@
   .homepage .database-button { gap: 8px; padding-inline: 10px; }
   .homepage .database-button-icon { width: 24px; height: 24px; flex-basis: 24px; }
 }
+
+
+/* Public developer portfolio: responsive profile, skills, workflow and project areas. */
+.homepage { min-height: 100vh; }
+.homepage .hero { padding-top: clamp(32px, 6vw, 76px); }
+.homepage .hero-shell {
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(120, 221, 255, 0.10), transparent 34%),
+    linear-gradient(135deg, rgba(13, 31, 52, 0.97), rgba(9, 18, 31, 0.98));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+}
+.homepage .hero-profile img {
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--agt-border);
+  border-radius: 50%;
+  box-shadow: 0 0 0 8px rgba(120, 221, 255, 0.035), 0 18px 48px rgba(0, 0, 0, 0.28);
+}
+.homepage .hero-profile { justify-self: center; }
+.homepage .portfolio-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.homepage .portfolio-project-grid > * { min-width: 0; }
+.homepage .portfolio-project-body {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+}
+.homepage .portfolio-project-body .project-title { margin-bottom: 8px; }
+.homepage .portfolio-project-body .project-title h3 { font-size: clamp(1.25rem, 2.4vw, 1.8rem); }
+.homepage .portfolio-project-body .project-description { margin: 0; }
+.homepage .project-actions { align-self: center; }
+.homepage .mn-banner,
+.homepage .database-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 180px;
+  padding: 28px;
+  border-bottom: 1px solid var(--agt-border);
+  text-align: center;
+  text-decoration: none;
+}
+.homepage .mn-banner {
+  color: #f2efff;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(180, 154, 255, 0.14), transparent 58%),
+    linear-gradient(135deg, #151321, #090b12 72%);
+}
+.homepage .mn-banner span {
+  font-size: clamp(1.5rem, 4vw, 2.8rem);
+  font-weight: 850;
+  letter-spacing: 0.18em;
+  text-shadow: 0 0 34px rgba(185, 167, 239, 0.18);
+}
+.homepage .mn-banner:hover { box-shadow: inset 0 0 0 2px rgba(185, 167, 239, 0.5); }
+.homepage .database-banner {
+  flex-direction: column;
+  color: var(--agt-gold);
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(232, 194, 122, 0.10), transparent 60%),
+    linear-gradient(135deg, #171714, #0b1018 72%);
+  font: 750 1rem/1.5 var(--mono);
+  letter-spacing: 0.12em;
+}
+.homepage .database-banner .database-button-icon { width: 38px; height: 38px; }
+.homepage .project-card { transition: transform 160ms ease, border-color 160ms ease; }
+.homepage .project-card:hover { transform: translateY(-3px); border-color: #53647b; }
+.homepage .portfolio-project-body .button { white-space: nowrap; }
+.homepage .site-footer { margin-top: 20px; }
+@media (max-width: 900px) {
+  .homepage .portfolio-project-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .homepage .hero-profile img { width: 84px; height: 84px; max-width: none; }
+  .homepage .portfolio-project-body { grid-template-columns: 1fr; }
+  .homepage .project-actions .button { width: 100%; }
+  .homepage .mn-banner, .homepage .database-banner { min-height: 140px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .homepage .project-card { transition: none; }
+  .homepage .project-card:hover { transform: none; }
+}
