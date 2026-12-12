@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">MITTERNACHT – Mondzeichen</title>
+  <defs>
+    <linearGradient id="moon" x1="8" y1="8" x2="53" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#f4e7c2"/><stop offset="1" stop-color="#9d8bd8"/></linearGradient>
+  </defs>
+  <path d="M43.8 7.5a24.8 24.8 0 1 0 12.7 43.9A27.2 27.2 0 0 1 43.8 7.5Z" fill="url(#moon)"/>
+  <path d="m8 50 14-18 8 10 8-14 18 22H8Z" fill="#19243d" stroke="#91a4d5" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="m29.5 42 5-7 5 7" fill="none" stroke="#d7c79f" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="17" cy="15" r="1.7" fill="#f3e7c7"/><path d="M23 7v5m-2.5-2.5h5" stroke="#f3e7c7" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
