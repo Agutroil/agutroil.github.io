@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the portfolio and shared footer; never reads another repository."""
 import argparse
+import difflib
 from hashlib import sha256
 import json
 import re
@@ -50,6 +51,12 @@ def main():
     outputs = build_outputs()
     changed = [p for p, content in outputs.items() if not p.exists() or p.read_text() != content]
     if args.check and changed:
+        for path in changed:
+            current = path.read_text().splitlines() if path.exists() else []
+            expected = outputs[path].splitlines()
+            print(f'Generated output differs: {path.relative_to(ROOT)}')
+            for line in difflib.unified_diff(current, expected, fromfile='current', tofile='expected', lineterm=''):
+                print(line)
         raise SystemExit('Regenerate shared layout: ' + ', '.join(str(p.relative_to(ROOT)) for p in changed))
     if not args.check:
         for path in changed:
