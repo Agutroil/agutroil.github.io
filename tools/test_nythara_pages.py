@@ -45,7 +45,8 @@ class StaticPageTests(unittest.TestCase):
         self.assertIn('content="0;url=/"', html)
         self.assertIn('/', doc.refs)
         self.assertNotIn('Mitternacht', html)
-        self.assertIn('Diese Seite wurde verschoben.', html)
+        self.assertIn('Dieser Bereich ist nicht mehr verfügbar.', html)
+        self.assertIn('Zur persönlichen Entwickler-Website', html)
         self.assertEqual(doc.headings.count(1), 1)
         self.assertEqual(doc.canonicals, ['https://agutroil.github.io/Nythara/database/'])
         sitemap = self.outputs[ROOT / 'sitemap.xml']
