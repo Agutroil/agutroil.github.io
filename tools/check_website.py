@@ -89,7 +89,26 @@ def audit() -> tuple[dict, list[str]]:
                 errors.append(f'Retired project route must redirect to the personal homepage: {retired_page.relative_to(ROOT)}')
     from build_nythara_pages import build_outputs
     from build_site import build_outputs as build_portfolio
-    for generated, expected in {**build_outputs(), **build_portfolio()}.items():
+    generated_outputs = {**build_outputs(), **build_portfolio()}
+    legacy_database = ROOT / 'Nythara/database'
+    for generated, expected in generated_outputs.items():
+        if generated.is_relative_to(legacy_database) and generated.suffix == '.html':
+            relative = generated.relative_to(ROOT).as_posix()
+            route = '/Nythara/database/' if generated == legacy_database / 'index.html' else '/' + relative[:-len('index.html')]
+            canonical = 'https://agutroil.github.io' + route
+            if not generated.is_file():
+                errors.append(f'Missing archived-route redirect: {generated.relative_to(ROOT)}')
+                continue
+            archived_html = generated.read_text()
+            required_redirect = [
+                '<meta name="robots" content="noindex, follow">',
+                '<meta http-equiv="refresh" content="0;url=/">',
+                f'<link rel="canonical" href="{canonical}">',
+                '<a class="button" href="/">Zur persönlichen Website</a>',
+            ]
+            if any(value not in archived_html for value in required_redirect) or re.search(r'\\bMITTERNACHT\\b|\\bMitternacht\\b', archived_html, re.I):
+                errors.append(f'Invalid archived-route redirect: {generated.relative_to(ROOT)}')
+            continue
         if not generated.is_file() or generated.read_text() != expected:
             errors.append(f'Stale generated output: {generated.relative_to(ROOT)}')
     file_set = set(files)
