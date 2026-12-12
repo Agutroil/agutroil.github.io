@@ -37,15 +37,19 @@ class StaticPageTests(unittest.TestCase):
             self.assertEqual([c['position'] for c in crumbs], [1, 2, 3, 4])
             self.assertEqual(crumbs[-1]['item'], doc.canonicals[0])
 
-    def test_landing_has_usable_catalogue_content_before_javascript(self):
+    def test_legacy_database_landing_redirects_to_mitternacht_codex(self):
         html = self.outputs[ROOT / 'Nythara/database/index.html']
         doc = Document(html)
-        self.assertIn('Prepare for the next adventure.', html)
-        self.assertIn('./entries/', doc.refs)
-        metadata = json.loads((DATA / 'metadata.json').read_text())
-        self.assertIn(f'<strong id="snapshot-count">{metadata["total_primary_entries"]}</strong>', html)
-        for category in metadata['categories']:
-            self.assertIn('#' + category['key'], doc.refs)
+        self.assertIn('content="noindex, follow"', html)
+        self.assertIn('content="0;url=/Mitternacht/database/"', html)
+        self.assertIn('/Mitternacht/database/', doc.refs)
+        self.assertIn('Der Welt-Codex ist umgezogen.', html)
+        self.assertEqual(doc.headings.count(1), 1)
+        self.assertEqual(doc.canonicals, ['https://agutroil.github.io/Nythara/database/'])
+        sitemap = self.outputs[ROOT / 'sitemap.xml']
+        self.assertNotIn('https://agutroil.github.io/Nythara/', sitemap)
+        self.assertIn('https://agutroil.github.io/Mitternacht/', sitemap)
+
 
     def test_build_preserves_public_source_json_and_slugs_use_stable_ids(self):
         self.assertEqual(self.before, {p: sha256(p.read_bytes()).hexdigest() for p in DATA.glob('*.json')})
