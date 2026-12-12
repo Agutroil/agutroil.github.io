@@ -1,45 +1,5 @@
 {
   "schema_version": 1,
-  "project": "MITTERNACHT",
-  "catalogue_kind": "design_codex",
-  "visibility": "public_concept_reference",
-  "notice": "This file records the current project concept. It is not exported from a playable game build.",
-  "level_cap": 60,
-  "attributes": [
-    {"id":"strength","name":"Stärke","state":"planned"},
-    {"id":"agility","name":"Beweglichkeit","state":"planned"},
-    {"id":"intelligence","name":"Intelligenz","state":"planned"},
-    {"id":"stamina","name":"Ausdauer","state":"planned"},
-    {"id":"willpower","name":"Willenskraft","state":"planned"}
-  ],
-  "factions": [
-    {"id":"morgenbund","name":"Morgenbund","race":"Mensch","starting_region":"silberquell","theme":"Helle Fantasy","state":"defined"},
-    {"id":"aschenklan","name":"Aschenklan","race":"Orc","starting_region":"aschenmark","theme":"Dunkle Fantasy","state":"defined"}
-  ],
-  "classes": [
-    {"id":"arkanweber","name":"Arkanweber","archetype":"Magier","factions":["morgenbund","aschenklan"],"state":"defined"},
-    {"id":"stahlstuermer","name":"Stahlstürmer","archetype":"Krieger","factions":["morgenbund","aschenklan"],"state":"defined"},
-    {"id":"lichtwahrer","name":"Lichtwahrer","archetype":"Paladin","factions":["morgenbund","aschenklan"],"state":"defined"},
-    {"id":"schleierklinge","name":"Schleierklinge","archetype":"Schurke","factions":["morgenbund","aschenklan"],"state":"defined"},
-    {"id":"seelenhueter","name":"Seelenhüter","archetype":"Priester","factions":["morgenbund","aschenklan"],"state":"defined"},
-    {"id":"runenrufer","name":"Runenrufer","archetype":"Schamane","factions":["morgenbund","aschenklan"],"state":"defined"},
-    {"id":"fluchwirker","name":"Fluchwirker","archetype":"Hexenmeister","factions":["morgenbund","aschenklan"],"state":"defined"},
-    {"id":"wildpirscher","name":"Wildpirscher","archetype":"Jäger","factions":["morgenbund","aschenklan"],"state":"defined"}
-  ],
-  "regions": [
-    {"id":"silberquell","name":"Silberquell","faction":"morgenbund","kind":"Startgebiet","state":"planned"},
-    {"id":"aschenmark","name":"Aschenmark","faction":"aschenklan","kind":"Startgebiet","state":"planned"}
-  ],
-  "dungeons": [
-    {"id":"gruft-der-daemmerung","name":"Gruft der Dämmerung","faction":"morgenbund","recommended_level":13,"state":"planned"},
-    {"id":"glutklamm","name":"Glutklamm","faction":"aschenklan","recommended_level":13,"state":"planned"}
-  ],
-  "systems": [
-    {"id":"character-creation","name":"Charaktereditor","state":"planned"},
-    {"id":"combat","name":"Kampf und Fähigkeiten","state":"planned"},
-    {"id":"quests","name":"Quests und Dialoge","state":"planned"},
-    {"id":"inventory","name":"Inventar und Ausrüstung","state":"planned"},
-    {"id":"multiplayer","name":"Serverbasierter Multiplayer","state":"planned"},
-    {"id":"persistence","name":"Account- und Charakterpersistenz","state":"planned"}
-  ]
+  "catalogue_kind": "empty",
+  "entries": []
 }
