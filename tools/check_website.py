@@ -85,7 +85,7 @@ def audit() -> tuple[dict, list[str]]:
             errors.append(f'Missing compatibility redirect for removed project route: {retired_page.relative_to(ROOT)}')
         else:
             retired_text = retired_page.read_text()
-            body_match = re.search(r'<body\\b[^>]*>(.*?)</body>', retired_text, re.I | re.S)
+            body_match = re.search(r'<body\b[^>]*>(.*?)</body>', retired_text, re.I | re.S)
             visible_body = body_match.group(1) if body_match else retired_text
             if 'content="0;url=/"' not in retired_text or re.search(r'MITTERNACHT|Mitternacht', visible_body, re.I):
                 errors.append(f'Retired project route must redirect to the personal homepage: {retired_page.relative_to(ROOT)}')
