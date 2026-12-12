@@ -93,7 +93,7 @@ def build_outputs() -> dict[Path, str]:
     aliases = {f'{e["type"]}/{e["id"]}': paths[entity_key(e['type'], e['id'])] for e in all_entries}
     template = Template((ROOT / 'tools/templates/codex.html').read_text())
     outputs = {}
-    urls = []
+    urls = ['/']  # The public developer profile is the only indexable landing page.
 
     def links_markup(entries: list[dict]) -> str:
         links = ''.join(f'<li><a href="{escape(paths[entity_key(e["type"], e["id"])])}"><strong>{escape(e["name"])}</strong><span>{escape(TYPES[e["type"]])}</span></a></li>' for e in entries)
