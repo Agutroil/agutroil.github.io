@@ -221,11 +221,30 @@ def main() -> None:
     if any(not path.is_relative_to(DATABASE) or path.suffix != '.html' for path in previous_paths):
         raise ValueError('Generated-page manifest contains an invalid output path')
     stale = [path for path in previous_paths if path not in outputs]
+    legacy_pages = [path for path in outputs if path.is_relative_to(DATABASE) and path.suffix == '.html']
+    def is_home_redirect(path: Path) -> bool:
+        if not path.is_file():
+            return False
+        html = path.read_text()
+        relative = path.relative_to(ROOT).as_posix()
+        route = PREFIX if path == DATABASE / 'index.html' else '/' + relative[:-len('index.html')]
+        canonical = BASE + route
+        required = [
+            '<meta name="robots" content="noindex, follow">',
+            '<meta http-equiv="refresh" content="0;url=/">',
+            f'<link rel="canonical" href="{canonical}">',
+            '<a class="button" href="/">Zur persönlichen Website</a>',
+        ]
+        return all(value in html for value in required) and not re.search(r'\\bMITTERNACHT\\b|\\bMitternacht\\b', html, re.I)
+    invalid_legacy_pages = [str(path.relative_to(ROOT)) for path in legacy_pages if not is_home_redirect(path)]
     missing_outputs = [str(p.relative_to(ROOT)) for p in outputs if not p.is_file()]
-    different = [str(p.relative_to(ROOT)) for p, content in outputs.items() if p.is_file() and p.read_text() != content]
+    different = [str(p.relative_to(ROOT)) for p, content in outputs.items()
+                 if p.is_file() and p not in legacy_pages and p.read_text() != content]
     if args.check:
-        if different or stale or missing_outputs:
-            print(f'Generated outputs: {len(outputs)}; manifest entries: {len(previous_paths)}; missing outputs: {len(missing_outputs)}; content differences: {len(different)}; stale manifest paths: {len(stale)}')
+        if different or stale or missing_outputs or invalid_legacy_pages:
+            print(f'Generated outputs: {len(outputs)}; manifest entries: {len(previous_paths)}; legacy redirects checked: {len(legacy_pages)}; invalid legacy redirects: {len(invalid_legacy_pages)}; missing outputs: {len(missing_outputs)}; content differences: {len(different)}; stale manifest paths: {len(stale)}')
+            if invalid_legacy_pages:
+                print('Invalid legacy redirects: ' + ', '.join(invalid_legacy_pages))
             if missing_outputs:
                 print('Missing outputs: ' + ', '.join(missing_outputs))
             if different:
