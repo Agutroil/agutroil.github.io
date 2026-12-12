@@ -67,26 +67,26 @@ class Document(HTMLParser):
 
 def audit() -> tuple[dict, list[str]]:
     files = published_files(); errors = []; links = 0; images = 0
-    required_pages = [ROOT / 'index.html', ROOT / 'Mitternacht/index.html', ROOT / 'Mitternacht/database/index.html']
+    required_pages = [ROOT / 'index.html']
     for required in required_pages:
         if required not in files:
-            errors.append(f'Missing current MITTERNACHT page: {required.relative_to(ROOT)}')
+            errors.append(f'Missing required developer profile page: {required.relative_to(ROOT)}')
     homepage = ROOT / 'index.html'
     if homepage.is_file():
         home_text = homepage.read_text()
-        required_profile_content = ['Agutroil', 'Anton Deister', 'MITTERNACHT', 'MITTERNACHT DB', 'Technologien', 'Workflows', 'ProfilePage']
+        required_profile_content = ['Agutroil', 'Anton Deister', 'Technologien', 'Arbeitsweise',
+                                    'Planen', 'Architektur', 'Entwickeln', 'Prüfen', 'Verbessern', 'ProfilePage']
         if any(value not in home_text for value in required_profile_content):
-            errors.append('Portfolio homepage is missing required developer profile or discreet project sections')
-        if re.search(r'\bNythara\b', home_text, re.I):
-            errors.append('Retired Nythara project is still presented on the portfolio homepage')
-    codex_data_path = ROOT / 'Mitternacht/database/world.json'
-    if codex_data_path.is_file():
-        try:
-            codex_data = json.loads(codex_data_path.read_text())
-            if codex_data.get('catalogue_kind') != 'empty' or codex_data.get('entries') != []:
-                errors.append('Public project data must remain empty until the project reveal')
-        except (ValueError, TypeError):
-            errors.append('MITTERNACHT public concept data is invalid JSON or has an invalid structure')
+            errors.append('Portfolio homepage is missing the developer profile or the complete five-step workflow')
+        if re.search(r'\bNythara\b|\bMitternacht\b', home_text, re.I) or 'id="projekte"' in home_text:
+            errors.append('A retired project is still presented on the portfolio homepage')
+    for retired_page in [ROOT / 'Mitternacht/index.html', ROOT / 'Mitternacht/database/index.html']:
+        if not retired_page.is_file():
+            errors.append(f'Missing compatibility redirect for removed project route: {retired_page.relative_to(ROOT)}')
+        else:
+            retired_text = retired_page.read_text()
+            if 'content="0;url=/"' not in retired_text or re.search(r'MITTERNACHT|Mitternacht', retired_text, re.I):
+                errors.append(f'Retired project route must redirect to the personal homepage: {retired_page.relative_to(ROOT)}')
     from build_nythara_pages import build_outputs
     from build_site import build_outputs as build_portfolio
     for generated, expected in {**build_outputs(), **build_portfolio()}.items():
