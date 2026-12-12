@@ -74,7 +74,7 @@ def audit() -> tuple[dict, list[str]]:
     homepage = ROOT / 'index.html'
     if homepage.is_file():
         home_text = homepage.read_text()
-        required_profile_content = ['AGUTROIL', 'Anton Deister', 'MITTERNACHT', 'MITTERNACHT DB', 'Technologien', 'Workflows', 'ProfilePage']
+        required_profile_content = ['Agutroil', 'Anton Deister', 'MITTERNACHT', 'MITTERNACHT DB', 'Technologien', 'Workflows', 'ProfilePage']
         if any(value not in home_text for value in required_profile_content):
             errors.append('Portfolio homepage is missing required developer profile or discreet project sections')
         if re.search(r'\bNythara\b', home_text, re.I):
