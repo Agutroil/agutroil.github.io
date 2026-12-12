@@ -224,7 +224,12 @@ def main() -> None:
     different = [str(p.relative_to(ROOT)) for p, content in outputs.items() if not p.is_file() or p.read_text() != content]
     if args.check:
         if different or stale:
-            raise SystemExit('Regenerate static pages: ' + ', '.join(different + [str(p.relative_to(ROOT)) for p in stale]))
+            print(f'Generated pages: {len(outputs)}; manifest entries: {len(previous_paths)}; content differences: {len(different)}; stale manifest paths: {len(stale)}')
+            if different:
+                print('Content differences: ' + ', '.join(different))
+            if stale:
+                print('Stale manifest paths: ' + ', '.join(str(p.relative_to(ROOT)) for p in stale))
+            raise SystemExit('Regenerate static pages')
     else:
         for path in stale:
             if path.is_file() and MARKER in path.read_text():
