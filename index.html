@@ -3,30 +3,192 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agutroil</title>
-  <meta name="description" content="Agutroil – persönliche Website.">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#090b12">
+  <title>Anton Deister | Agutroil – Entwickler</title>
+  <meta name="description" content="Anton Deister – bekannt als Agutroil. Entwickler mit Fokus auf Linux, Softwareentwicklung, Webtechnologien und Game Development.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#081428">
   <link rel="canonical" href="https://agutroil.github.io/">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/design.css">
-  <style>
-    :root{color-scheme:dark}body{margin:0;min-height:100vh;background:#090b12;color:#e8e7ef;font-family:Inter,system-ui,sans-serif}
-    .minimal-shell{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto}
-    .minimal-header,.minimal-footer{padding:1.5rem clamp(1.25rem,5vw,5rem);border-bottom:1px solid #252735}
-    .minimal-footer{border-top:1px solid #252735;border-bottom:0;color:#85899a;font-size:.85rem}
-    .wordmark{display:inline-flex;align-items:center;gap:.8rem;color:#f4f0ff;text-decoration:none;font-size:clamp(1.35rem,3vw,2rem);font-weight:800;letter-spacing:.18em}
-    .wordmark-mark{width:.65rem;height:1.8rem;background:linear-gradient(180deg,#c8b7ff,#7061a8);border-radius:2px}
-    .minimal-main{display:grid;place-items:center;padding:4rem 1.5rem;text-align:center}
-    .minimal-main h1{margin:0;font-size:clamp(2.5rem,9vw,6.5rem);letter-spacing:.16em;font-weight:800}
-    .minimal-main p{margin:1rem 0 0;color:#8f93a5;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
-    @media(prefers-reduced-motion:no-preference){.wordmark-mark{animation:soft-glow 4s ease-in-out infinite alternate}@keyframes soft-glow{to{opacity:.55}}}
-  </style>
+  <link rel="stylesheet" href="/assets/portfolio.css">
+  <link rel="stylesheet" href="/assets/homepage.css">
+  <script src="/assets/portfolio.js" defer></script>
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Agutroil">
+  <meta property="og:title" content="Anton Deister | Agutroil – Entwickler">
+  <meta property="og:description" content="Die persönliche Entwickler-Präsenz von Anton Deister – Agutroil.">
+  <meta property="og:url" content="https://agutroil.github.io/">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/206203452?v=4">
+  <meta property="og:image:width" content="460">
+  <meta property="og:image:height" content="460">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Anton Deister | Agutroil">
+  <meta name="twitter:description" content="Entwickler, Linux-Enthusiast und Open-Source-Creator.">
+  <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/206203452?v=4">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "name": "Anton Deister | Agutroil",
+    "url": "https://agutroil.github.io/",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Anton Deister",
+      "alternateName": "Agutroil",
+      "url": "https://agutroil.github.io/",
+      "image": "https://avatars.githubusercontent.com/u/206203452?v=4",
+      "jobTitle": "Softwareentwickler",
+      "sameAs": ["https://github.com/Agutroil"],
+      "knowsAbout": ["Linux", "Debian", "Godot", "GDScript", "Python", "JavaScript", "HTML", "CSS", "Git", "GitHub", "Softwareentwicklung", "Webentwicklung", "Game Development"]
+    }
+  }
+  </script>
 </head>
-<body>
-  <div class="minimal-shell">
-    <header class="minimal-header"><a class="wordmark" href="/" aria-label="Agutroil Startseite"><span class="wordmark-mark" aria-hidden="true"></span>AGUTROIL</a></header>
-    <main class="minimal-main" id="main"><div><h1>AGUTROIL</h1><p>Persönliche Website</p></div></main>
-    <footer class="minimal-footer">© <span id="year">2026</span> Agutroil</footer>
-  </div>
+<body class="homepage" id="top">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="/" aria-label="Agutroil Startseite">
+        <img src="/assets/Profil.webp" alt="" width="120" height="120" decoding="async">
+        <span>Agutroil</span>
+        <svg class="brand-magic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 19 15.5 8.5m-2-2 4 4m0-7v3M16 5h3m1 4v2m-1-1h2M8 5v2M7 6h2"/></svg>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" hidden>Menü</button>
+      <nav class="nav-links" id="nav-links" aria-label="Hauptnavigation">
+        <a href="#profil">Profil</a>
+        <a href="#technologien">Technologien</a>
+        <a href="#arbeitsweise">Workflows</a>
+        <a href="#projekte">Projekte</a>
+        <a href="https://github.com/Agutroil" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="profil">
+      <div class="container">
+        <div class="hero-shell">
+          <div>
+            <p class="eyebrow">Developer · Linux Enthusiast · Open-Source Creator</p>
+            <h1>Anton Deister<span class="hero-name">Agutroil</span></h1>
+            <p class="hero-motto">Code · Create · Improve</p>
+            <p class="hero-role">Entwickler mit Leidenschaft für durchdachte Software, kreative Ideen und zuverlässige digitale Lösungen.</p>
+            <p class="hero-description">Ich verbinde technische Neugier mit strukturiertem Arbeiten. Mein Schwerpunkt liegt auf Software- und Webentwicklung, Linux sowie interaktiven Projekten – mit Blick auf sauberen Code, gute Bedienbarkeit und langfristige Wartbarkeit.</p>
+            <div class="actions">
+              <a class="button" href="https://github.com/Agutroil" target="_blank" rel="noopener noreferrer">GitHub-Profil ansehen ↗</a>
+              <a class="button button-secondary" href="#projekte">Projektbereiche entdecken</a>
+            </div>
+          </div>
+          <figure class="hero-profile">
+            <img src="/assets/Profil.webp" alt="Profilbild von Anton Deister, bekannt als Agutroil" width="120" height="120" decoding="async">
+            <figcaption><strong>Anton Deister</strong><span>Entwickler · Agutroil</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="section-heading">
+          <p class="eyebrow">Über mich</p>
+          <h2 id="about-title">Ideen werden zu Projekten.</h2>
+        </div>
+        <div class="about-copy">
+          <p>Ich arbeite gerne an vielseitigen digitalen Vorhaben – von der ersten Konzeption bis zur sauberen Umsetzung. Dabei zählen für mich eine klare Architektur, nachvollziehbare Entscheidungen und Ergebnisse, die nicht nur funktionieren, sondern auch langfristig gepflegt werden können.</p>
+          <p>Ich schätze offene Technologien, lerne kontinuierlich dazu und setze auf einen pragmatischen Entwicklungsprozess: planen, bauen, prüfen, verbessern.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="technologien" aria-labelledby="tech-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Werkzeugkasten</p>
+          <h2 id="tech-title">Technologien</h2>
+          <p>Technologien und Werkzeuge, die meine Entwicklungsarbeit prägen.</p>
+        </div>
+        <div class="stack-grid">
+          <article class="card stack-card">
+            <h3>Systeme & Plattformen</h3>
+            <p>Entwicklungsumgebungen und Betriebssysteme für den täglichen Einsatz.</p>
+            <ul class="tags"><li class="tag">Debian Linux</li><li class="tag">Linux</li><li class="tag">Windows</li></ul>
+          </article>
+          <article class="card stack-card">
+            <h3>Entwicklung</h3>
+            <p>Sprachen und Engines für Web-, Software- und interaktive Anwendungen.</p>
+            <ul class="tags"><li class="tag">Godot</li><li class="tag">GDScript</li><li class="tag">Python</li><li class="tag">JavaScript</li><li class="tag">HTML</li><li class="tag">CSS</li></ul>
+          </article>
+          <article class="card stack-card">
+            <h3>Tools & Qualität</h3>
+            <p>Werkzeuge für nachvollziehbare Änderungen und stabile Ergebnisse.</p>
+            <ul class="tags"><li class="tag">Git</li><li class="tag">GitHub</li><li class="tag">GitHub Actions</li><li class="tag">Automatisierte Tests</li><li class="tag">CI</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="arbeitsweise" aria-labelledby="workflow-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Arbeitsweise</p>
+          <h2 id="workflow-title">Strukturiert. Prüfbar. Wartbar.</h2>
+          <p>Ein klarer Ablauf hilft, Ideen zuverlässig in hochwertige Ergebnisse zu verwandeln.</p>
+        </div>
+        <div class="focus-grid">
+          <article class="card focus-card"><h3>01 · Planen</h3><p>Anforderungen klären, Aufgaben sinnvoll aufteilen und eine nachvollziehbare technische Grundlage schaffen.</p></article>
+          <article class="card focus-card"><h3>02 · Entwickeln</h3><p>Modular arbeiten, verständlichen Code schreiben und Oberflächen mit Blick auf Nutzerfreundlichkeit gestalten.</p></article>
+          <article class="card focus-card"><h3>03 · Prüfen & verbessern</h3><p>Änderungen testen, Builds kontrollieren, Fehler beheben und Ergebnisse dokumentiert versionieren.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projekte" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Ausgewählte Bereiche</p>
+          <h2 id="projects-title">Projekte</h2>
+          <p>Einblicke in meine Arbeit und ausgewählte Projektbereiche.</p>
+        </div>
+        <div class="portfolio-project-grid">
+          <article class="project-card">
+            <a class="mn-banner" href="/Mitternacht/" aria-label="Projektbereich Mitternacht öffnen"><span>MITTERNACHT</span></a>
+            <div class="project-body portfolio-project-body">
+              <div><div class="project-title"><h3>MITTERNACHT</h3></div><p class="project-description">Projektbereich</p></div>
+              <div class="project-actions"><a class="button button-secondary" href="/Mitternacht/">Bereich öffnen <span aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="database-banner"><svg class="database-button-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg><span>MITTERNACHT DB</span></div>
+            <div class="project-body portfolio-project-body">
+              <div><div class="project-title"><h3>MITTERNACHT DB</h3></div><p class="project-description">Datenbankbereich</p></div>
+              <div class="project-actions"><a class="button button-secondary" href="/Mitternacht/database/">Bereich öffnen <span aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container github-panel">
+        <div><p class="eyebrow">Open Source & Entwicklung</p><h2>Mehr von Agutroil</h2><p>Quellcode, Projekte und technische Arbeit findest du auf meinem GitHub-Profil.</p></div>
+        <a class="button" href="https://github.com/Agutroil" target="_blank" rel="noopener noreferrer">github.com/Agutroil ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-row">
+        <div class="site-footer-brand"><strong>Agutroil</strong><p>Anton Deister · Developer · Linux Enthusiast · Open-Source Creator</p></div>
+        <nav class="site-footer-links" aria-label="Fußnavigation">
+          <a href="#top">Nach oben</a>
+          <a href="https://github.com/Agutroil" target="_blank" rel="noopener noreferrer">GitHub @Agutroil</a>
+        </nav>
+      </div>
+      <div class="site-footer-meta"><span>© 2026 Anton Deister · Agutroil</span><span>Powered by Linux · Crafted by Agutroil</span></div>
+    </div>
+  </footer>
 </body>
 </html>
