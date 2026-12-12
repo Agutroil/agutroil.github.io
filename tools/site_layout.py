@@ -6,27 +6,13 @@ from site_assets import ROOT
 
 
 def database_book() -> str:
-    """Reuse the existing Nythara navigation drawing as the single icon source."""
-    source = (ROOT / 'Nythara/index.html').read_text()
-    match = re.search(r'<svg class="nav-database-mark".*?</svg>', source, re.S)
-    if not match:
-        raise ValueError('Existing Nythara database book icon was not found')
-    return re.sub(r'\s+', ' ', match[0]).replace('nav-database-mark', 'database-button-icon').replace('width="16"', 'width="26"').replace('height="16"', 'height="26"')
+    """Return a self-contained, project-neutral database icon."""
+    return '<svg class="database-button-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>'
 
 
 def screenshot_dialog(language: str = 'en') -> str:
-    """Reuse the existing game screenshot dialog, localizing its two UI labels."""
-    source = (ROOT / 'Nythara/index.html').read_text()
-    match = re.search(r'  <dialog class="lightbox".*?</dialog>', source, re.S)
-    if not match:
-        raise ValueError('Existing Nythara screenshot dialog was not found')
-    markup = match[0]
-    if language == 'de':
-        markup = markup.replace('Nythara · in-game image', 'Nythara · Spielaufnahme').replace('aria-label="Close image"', 'aria-label="Bild schließen"')
-        for english, german in [('Screenshot navigation', 'Bildnavigation'), ('Previous image', 'Vorheriges Bild'), ('Next image', 'Nächstes Bild')]:
-            markup = markup.replace(f'aria-label="{english}"', f'aria-label="{german}"')
-    return markup
-
+    """The portfolio no longer contains an old-game screenshot gallery."""
+    return ''
 
 def footer(language: str = 'en', revision: str = '') -> str:
     german = language == 'de'
