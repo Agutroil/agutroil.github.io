@@ -19,8 +19,10 @@ def build_outputs():
               'name': 'Anton Deister', 'alternateName': 'Agutroil', 'url': 'https://agutroil.github.io/',
               'image': 'https://agutroil.github.io/assets/anton-deister-profile.webp',
               'sameAs': ['https://github.com/Agutroil'],
-              'knowsAbout': ['Linux', 'Debian', 'Software Development', 'Game Development',
-                             'Web Development', 'Godot', 'Programming']}
+              'knowsAbout': ['C++', 'Python', 'PHP', 'JavaScript', 'GDScript', 'HTML5', 'CSS3',
+                             'WordPress', 'Godot Engine', 'Debian GNU/Linux', 'Linux', 'Windows',
+                             'Git', 'GitHub', 'GitHub Actions', 'Node.js', 'Web Development',
+                             'Game Development', 'Software Development']}
     schema = {'@context': 'https://schema.org', '@graph': [person,
               {'@type': 'WebSite', '@id': 'https://agutroil.github.io/#website',
                'name': 'Agutroil', 'url': 'https://agutroil.github.io/',
