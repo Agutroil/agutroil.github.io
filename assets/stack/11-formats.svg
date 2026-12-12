@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="210" viewBox="0 0 720 210" role="img" aria-label="Illustration zum Technologie-Bereich 11">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08172c"/><stop offset=".55" stop-color="#102747"/><stop offset="1" stop-color="#10152e"/></linearGradient>
+ <radialGradient id="orb"><stop stop-color="#a88cff" stop-opacity=".24"/><stop offset="1" stop-color="#a88cff" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#8abfff" stroke-opacity=".07" stroke-width="1"/></pattern>
+</defs>
+<rect width="720" height="210" rx="18" fill="url(#bg)"/>
+<rect width="720" height="210" rx="18" fill="url(#grid)"/>
+<ellipse cx="230" cy="105" rx="260" ry="160" fill="url(#orb)"/>
+<path d="M0 175C140 135 205 225 350 164S575 125 720 165" fill="none" stroke="#a88cff" stroke-opacity=".18" stroke-width="2"/>
+
+<g fill="none" stroke="#8bcaff" stroke-width="5" stroke-linejoin="round">
+ <path d="M95 35h110l40 40v110H95z" fill="#143b66" fill-opacity=".4"/><path d="M205 35v42h40"/>
+ <path d="M132 100 113 120l19 20m74-40 19 20-19 20m-20-45-18 50" stroke="#a88cff" stroke-width="6" stroke-linecap="round"/>
+ <path d="M305 58h95l28 28v91H305z"/><path d="M400 58v30h28" />
+ <path d="M330 112h72m-72 26h54" stroke-opacity=".55" stroke-linecap="round"/>
+</g><path d="M500 73h100M500 108h80M500 143h115" stroke="#8bcaff" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/>
+<g fill="#b9ddff" opacity=".6"><circle cx="660" cy="34" r="2"/><circle cx="625" cy="172" r="2"/><circle cx="38" cy="32" r="1.7"/></g>
+<rect x="1" y="1" width="718" height="208" rx="17" fill="none" stroke="#a88cff" stroke-opacity=".32" stroke-width="2"/>
+</svg>
