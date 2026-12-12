@@ -11,4 +11,12 @@ exclude:
   - assets/background.png
   - assets/banner.png
   - assets/aura-banner.svg
-  - Nythara/assets/nythara-banner.png
+  - Nythara/assets
+  - Nythara/codex-preview.js
+  - Nythara/navigation-fallback.css
+  - Nythara/nythara.css
+  - Nythara/site.js
+  - Nythara/database/assets
+  - Nythara/database/data
+  - Nythara/database/database.css
+  - Nythara/database/database.js

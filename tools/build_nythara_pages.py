@@ -93,7 +93,7 @@ def build_outputs() -> dict[Path, str]:
     aliases = {f'{e["type"]}/{e["id"]}': paths[entity_key(e['type'], e['id'])] for e in all_entries}
     template = Template((ROOT / 'tools/templates/codex.html').read_text())
     outputs = {}
-    urls = ['/', '/Nythara/', PREFIX]
+    urls = ['/', '/Mitternacht/', '/Mitternacht/database/']
 
     def links_markup(entries: list[dict]) -> str:
         links = ''.join(f'<li><a href="{escape(paths[entity_key(e["type"], e["id"])])}"><strong>{escape(e["name"])}</strong><span>{escape(TYPES[e["type"]])}</span></a></li>' for e in entries)
@@ -115,7 +115,8 @@ def build_outputs() -> dict[Path, str]:
             structured_data=json.dumps(structured, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c'),
             breadcrumbs=f'<nav class="static-crumbs" aria-label="Breadcrumb"><ol>{visual_crumbs}</ol></nav>', content=content, revision=escape(metadata['source_short_commit']), footer=footer())
         outputs[ROOT / path.lstrip('/') / 'index.html'] = '\n'.join(line.rstrip() for line in html.splitlines()) + '\n'
-        urls.append(path)
+        if not path.startswith('/Nythara/'):
+            urls.append(path)
 
     index_path = PREFIX + 'entries/'
     category_links = ''.join(f'<li><a href="{PREFIX}{c["type"]}/"><strong>{escape(c["label"])}</strong><span>{c["count"]} entries</span></a></li>' for c in metadata['categories'])
