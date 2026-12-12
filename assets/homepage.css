@@ -330,3 +330,12 @@
   .homepage .project-card { transition: none; }
   .homepage .project-card:hover { transform: none; }
 }
+
+
+/* About section portrait: keeps the personal introduction balanced on desktop. */
+.homepage .about-grid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr) 190px; align-items: center; }
+.homepage .about-photo { justify-self: end; width: min(100%, 190px); margin: 0; text-align: center; }
+.homepage .about-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--agt-border); border-radius: 50%; box-shadow: 0 0 0 7px rgba(120, 221, 255, .045), 0 16px 38px rgba(0,0,0,.28); }
+.homepage .about-photo figcaption { margin-top: 12px; color: var(--agt-muted); font-size: .82rem; }
+@media (max-width: 900px) { .homepage .about-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) 150px; gap: 20px; } .homepage .about-photo { width: 150px; } }
+@media (max-width: 640px) { .homepage .about-grid { grid-template-columns: 1fr; } .homepage .about-photo { justify-self: start; width: 112px; } }
