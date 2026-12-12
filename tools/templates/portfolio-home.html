@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Anton Deister | Agutroil – Entwickler</title>
-  <meta name="description" content="Anton Deister – bekannt als Agutroil. Entwickler mit Fokus auf Linux, Softwareentwicklung, Webtechnologien und Game Development.">
+  <title>Anton Deister (Agutroil) | Softwareentwickler</title>
+  <meta name="description" content="Anton Deister, bekannt als Agutroil: Softwareentwickler mit Projekterfahrung in C++, Python, PHP, JavaScript, Godot, WordPress, Webentwicklung und Linux.">
+  <meta name="author" content="Anton Deister">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#081428">
   <link rel="canonical" href="https://agutroil.github.io/">
@@ -17,32 +18,56 @@
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="Agutroil">
-  <meta property="og:title" content="Anton Deister | Agutroil – Entwickler">
-  <meta property="og:description" content="Die persönliche Entwickler-Präsenz von Anton Deister – Agutroil.">
+  <meta property="og:title" content="Anton Deister (Agutroil) | Softwareentwickler">
+  <meta property="og:description" content="Die persönliche Entwickler-Präsenz von Anton Deister – Agutroil. Software, Web, Game Development und Linux.">
   <meta property="og:url" content="https://agutroil.github.io/">
-  <meta property="og:image" content="https://avatars.githubusercontent.com/u/206203452?v=4">
-  <meta property="og:image:width" content="460">
-  <meta property="og:image:height" content="460">
+  <meta property="og:image" content="https://agutroil.github.io/assets/anton-deister-profile.webp">
+  <meta property="og:image:alt" content="Porträtfoto von Anton Deister">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="560">
+  <meta property="og:image:height" content="700">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Anton Deister | Agutroil">
-  <meta name="twitter:description" content="Entwickler, Linux-Enthusiast und Open-Source-Creator.">
-  <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/206203452?v=4">
+  <meta name="twitter:title" content="Anton Deister (Agutroil)">
+  <meta name="twitter:description" content="Softwareentwickler mit Erfahrung in C++, Python, PHP, Webentwicklung, Godot, WordPress und Linux.">
+  <meta name="twitter:image" content="https://agutroil.github.io/assets/anton-deister-profile.webp">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "name": "Anton Deister | Agutroil",
-    "url": "https://agutroil.github.io/",
-    "mainEntity": {
-      "@type": "Person",
-      "name": "Anton Deister",
-      "alternateName": "Agutroil",
-      "url": "https://agutroil.github.io/",
-      "image": "https://avatars.githubusercontent.com/u/206203452?v=4",
-      "jobTitle": "Softwareentwickler",
-      "sameAs": ["https://github.com/Agutroil"],
-      "knowsAbout": ["Linux", "Debian", "Godot", "GDScript", "Python", "JavaScript", "HTML", "CSS", "Git", "GitHub", "Softwareentwicklung", "Webentwicklung", "Game Development"]
-    }
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://agutroil.github.io/#website",
+        "name": "Agutroil",
+        "url": "https://agutroil.github.io/",
+        "inLanguage": "de",
+        "author": { "@id": "https://agutroil.github.io/#person" }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://agutroil.github.io/#profile",
+        "name": "Anton Deister (Agutroil) | Softwareentwickler",
+        "url": "https://agutroil.github.io/",
+        "mainEntity": { "@id": "https://agutroil.github.io/#person" },
+        "isPartOf": { "@id": "https://agutroil.github.io/#website" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://agutroil.github.io/#person",
+        "name": "Anton Deister",
+        "alternateName": "Agutroil",
+        "url": "https://agutroil.github.io/",
+        "image": "https://agutroil.github.io/assets/anton-deister-profile.webp",
+        "jobTitle": "Softwareentwickler",
+        "sameAs": ["https://github.com/Agutroil"],
+        "knowsAbout": [
+          "C++", "Python", "PHP", "JavaScript", "GDScript",
+          "HTML5", "CSS3", "WordPress", "Godot Engine",
+          "Debian GNU/Linux", "Linux", "Windows",
+          "Git", "GitHub", "GitHub Actions", "Node.js",
+          "Webentwicklung", "Game Development", "Softwareentwicklung"
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -58,6 +83,7 @@
       <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" hidden>Menü</button>
       <nav class="nav-links" id="nav-links" aria-label="Hauptnavigation">
         <a href="#profil">Profil</a>
+        <a href="#ueber-mich">Über mich</a>
         <a href="#technologien">Technologien</a>
         <a href="#arbeitsweise">Workflows</a>
         <a href="#projekte">Projekte</a>
@@ -70,60 +96,80 @@
     <section class="hero" id="profil">
       <div class="container">
         <div class="hero-shell">
-          <div>
-            <p class="eyebrow">Developer · Linux Enthusiast · Open-Source Creator</p>
+          <div class="hero-content">
+            <p class="eyebrow">Softwareentwicklung · Linux · Web & Game Development</p>
             <h1>Anton Deister<span class="hero-name">Agutroil</span></h1>
             <p class="hero-motto">Code · Create · Improve</p>
-            <p class="hero-role">Entwickler mit Leidenschaft für durchdachte Software, kreative Ideen und zuverlässige digitale Lösungen.</p>
-            <p class="hero-description">Ich verbinde technische Neugier mit strukturiertem Arbeiten. Mein Schwerpunkt liegt auf Software- und Webentwicklung, Linux sowie interaktiven Projekten – mit Blick auf sauberen Code, gute Bedienbarkeit und langfristige Wartbarkeit.</p>
+            <p class="hero-role">Ich entwickle digitale Ideen zu durchdachten, zuverlässigen und langfristig wartbaren Lösungen.</p>
+            <p class="hero-description">Mich begeistern Softwareentwicklung, Webtechnologien, Game Development und Linux. Ich verbinde kreatives Denken mit einer strukturierten Arbeitsweise – vom ersten Konzept bis zu Tests, Qualitätssicherung und Weiterentwicklung.</p>
             <div class="actions">
               <a class="button" href="https://github.com/Agutroil" target="_blank" rel="noopener noreferrer">GitHub-Profil ansehen ↗</a>
-              <a class="button button-secondary" href="#projekte">Projektbereiche entdecken</a>
+              <a class="button button-secondary" href="#ueber-mich">Mehr über mich</a>
+            </div>
+            <div class="hero-facts" aria-label="Entwicklungsschwerpunkte">
+              <span>Software & C++</span>
+              <span>Web & WordPress</span>
+              <span>Godot & Game Development</span>
+              <span>Linux & Systemtechnik</span>
             </div>
           </div>
-          <figure class="hero-profile">
-            <img src="/assets/Profil.webp" alt="Profilbild von Anton Deister, bekannt als Agutroil" width="120" height="120" decoding="async">
-            <figcaption><strong>Anton Deister</strong><span>Entwickler · Agutroil</span></figcaption>
-          </figure>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="about-title">
+    <section class="section" id="ueber-mich" aria-labelledby="about-title">
       <div class="container about-grid">
-        <div class="section-heading">
-          <p class="eyebrow">Über mich</p>
-          <h2 id="about-title">Ideen werden zu Projekten.</h2>
-        </div>
         <div class="about-copy">
-          <p>Ich arbeite gerne an vielseitigen digitalen Vorhaben – von der ersten Konzeption bis zur sauberen Umsetzung. Dabei zählen für mich eine klare Architektur, nachvollziehbare Entscheidungen und Ergebnisse, die nicht nur funktionieren, sondern auch langfristig gepflegt werden können.</p>
-          <p>Ich schätze offene Technologien, lerne kontinuierlich dazu und setze auf einen pragmatischen Entwicklungsprozess: planen, bauen, prüfen, verbessern.</p>
+          <p class="eyebrow">Über mich</p>
+          <h2 id="about-title">Technik verstehen. Ideen gestalten. Lösungen entwickeln.</h2>
+          <p>Hallo, ich bin <strong>Anton Deister</strong>, online bekannt als <strong>Agutroil</strong>. Ich arbeite an vielseitigen digitalen Projekten und interessiere mich dafür, wie aus einer Idee eine gut strukturierte und funktionierende Anwendung wird.</p>
+          <p>Meine Erfahrungen reichen von <strong>C++</strong> und Python über Webentwicklung mit JavaScript, HTML, CSS und PHP bis hin zu WordPress und der Godot Engine. Auch Linux, Systemarbeit, Automatisierung und technische Qualitätssicherung gehören zu meinen Entwicklungsfeldern.</p>
+          <p>Wichtig sind mir verständlicher Code, eine klare Architektur, sinnvolle Tests und Lösungen, die auch auf weniger leistungsstarker Hardware zuverlässig funktionieren. Ich arbeite gerne Schritt für Schritt, lerne kontinuierlich dazu und verbessere bestehende Projekte nachhaltig.</p>
         </div>
+        <figure class="about-profile">
+          <img src="/assets/anton-deister-profile.webp" alt="Porträtfoto von Anton Deister, bekannt als Agutroil" width="560" height="700" decoding="async" fetchpriority="high">
+          <figcaption><strong>Anton Deister</strong><span>Softwareentwickler · Agutroil</span></figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="section" id="technologien" aria-labelledby="tech-title">
       <div class="container">
         <div class="section-heading">
-          <p class="eyebrow">Werkzeugkasten</p>
-          <h2 id="tech-title">Technologien</h2>
-          <p>Technologien und Werkzeuge, die meine Entwicklungsarbeit prägen.</p>
+          <p class="eyebrow">Technologie-Stack</p>
+          <h2 id="tech-title">Technologien & Werkzeuge</h2>
+          <p>Eine Übersicht der Technologien, Sprachen und Werkzeuge, mit denen ich aktuell arbeite oder bereits praktische Projekterfahrung gesammelt habe.</p>
         </div>
         <div class="stack-grid">
           <article class="card stack-card">
             <h3>Systeme & Plattformen</h3>
-            <p>Entwicklungsumgebungen und Betriebssysteme für den täglichen Einsatz.</p>
-            <ul class="tags"><li class="tag">Debian Linux</li><li class="tag">Linux</li><li class="tag">Windows</li></ul>
+            <p>Betriebssysteme und Umgebungen für Entwicklung, Tests und den täglichen Einsatz.</p>
+            <ul class="tags"><li class="tag">Debian GNU/Linux</li><li class="tag">Linux</li><li class="tag">Windows 11</li><li class="tag">Bash</li><li class="tag">PowerShell</li></ul>
           </article>
           <article class="card stack-card">
-            <h3>Entwicklung</h3>
-            <p>Sprachen und Engines für Web-, Software- und interaktive Anwendungen.</p>
-            <ul class="tags"><li class="tag">Godot</li><li class="tag">GDScript</li><li class="tag">Python</li><li class="tag">JavaScript</li><li class="tag">HTML</li><li class="tag">CSS</li></ul>
+            <h3>Programmiersprachen</h3>
+            <p>Von systemnaher Entwicklung bis zu Skripting und dynamischen Anwendungen.</p>
+            <ul class="tags"><li class="tag">C++</li><li class="tag">Python</li><li class="tag">GDScript</li><li class="tag">JavaScript</li><li class="tag">PHP</li></ul>
           </article>
           <article class="card stack-card">
-            <h3>Tools & Qualität</h3>
-            <p>Werkzeuge für nachvollziehbare Änderungen und stabile Ergebnisse.</p>
-            <ul class="tags"><li class="tag">Git</li><li class="tag">GitHub</li><li class="tag">GitHub Actions</li><li class="tag">Automatisierte Tests</li><li class="tag">CI</li></ul>
+            <h3>Web & Content Management</h3>
+            <p>Moderne Websites, Benutzeroberflächen und individuelle CMS-Anpassungen.</p>
+            <ul class="tags"><li class="tag">HTML5</li><li class="tag">CSS3</li><li class="tag">JavaScript</li><li class="tag">PHP</li><li class="tag">WordPress</li><li class="tag">Responsive Design</li></ul>
+          </article>
+          <article class="card stack-card">
+            <h3>Game & App Development</h3>
+            <p>Interaktive Anwendungen und Spiele für Desktop, Web und mobile Plattformen.</p>
+            <ul class="tags"><li class="tag">Godot Engine 4</li><li class="tag">GDScript</li><li class="tag">Android</li><li class="tag">Browser-Anwendungen</li></ul>
+          </article>
+          <article class="card stack-card">
+            <h3>Entwicklungswerkzeuge</h3>
+            <p>Versionsverwaltung, Automatisierung und reproduzierbare Qualitätssicherung.</p>
+            <ul class="tags"><li class="tag">Git</li><li class="tag">GitHub</li><li class="tag">GitHub Actions</li><li class="tag">Node.js</li><li class="tag">npm</li><li class="tag">Playwright</li><li class="tag">CI & Tests</li></ul>
+          </article>
+          <article class="card stack-card">
+            <h3>Daten & Dokumentation</h3>
+            <p>Strukturierte Daten, Konfigurationen und nachvollziehbare Projektdokumentation.</p>
+            <ul class="tags"><li class="tag">JSON</li><li class="tag">YAML</li><li class="tag">Markdown</li><li class="tag">Schema.org</li></ul>
           </article>
         </div>
       </div>
@@ -134,12 +180,12 @@
         <div class="section-heading">
           <p class="eyebrow">Arbeitsweise</p>
           <h2 id="workflow-title">Strukturiert. Prüfbar. Wartbar.</h2>
-          <p>Ein klarer Ablauf hilft, Ideen zuverlässig in hochwertige Ergebnisse zu verwandeln.</p>
+          <p>Ein klarer Entwicklungsprozess hilft, Ideen zuverlässig in hochwertige Ergebnisse zu verwandeln.</p>
         </div>
         <div class="focus-grid">
-          <article class="card focus-card"><h3>01 · Planen</h3><p>Anforderungen klären, Aufgaben sinnvoll aufteilen und eine nachvollziehbare technische Grundlage schaffen.</p></article>
-          <article class="card focus-card"><h3>02 · Entwickeln</h3><p>Modular arbeiten, verständlichen Code schreiben und Oberflächen mit Blick auf Nutzerfreundlichkeit gestalten.</p></article>
-          <article class="card focus-card"><h3>03 · Prüfen & verbessern</h3><p>Änderungen testen, Builds kontrollieren, Fehler beheben und Ergebnisse dokumentiert versionieren.</p></article>
+          <article class="card focus-card"><h3>01 · Planen</h3><p>Anforderungen verstehen, Ziele definieren und Aufgaben sinnvoll strukturieren.</p></article>
+          <article class="card focus-card"><h3>02 · Entwickeln</h3><p>Modular arbeiten, lesbaren Code schreiben und auf eine klare Architektur achten.</p></article>
+          <article class="card focus-card"><h3>03 · Prüfen</h3><p>Tests und Builds ausführen, Fehler beheben und Änderungen nachvollziehbar dokumentieren.</p></article>
         </div>
       </div>
     </section>
@@ -147,23 +193,27 @@
     <section class="section" id="projekte" aria-labelledby="projects-title">
       <div class="container">
         <div class="section-heading">
-          <p class="eyebrow">Ausgewählte Bereiche</p>
+          <p class="eyebrow">Ausgewählte Projektbereiche</p>
           <h2 id="projects-title">Projekte</h2>
-          <p>Einblicke in meine Arbeit und ausgewählte Projektbereiche.</p>
+          <p>Einblicke in ausgewählte Projektbereiche und meine technische Arbeit.</p>
         </div>
         <div class="portfolio-project-grid">
           <article class="project-card">
             <a class="mn-banner" href="/Mitternacht/" aria-label="Projektbereich Mitternacht öffnen"><span>MITTERNACHT</span></a>
             <div class="project-body portfolio-project-body">
-              <div><div class="project-title"><h3>MITTERNACHT</h3></div><p class="project-description">Projektbereich</p></div>
-              <div class="project-actions"><a class="button button-secondary" href="/Mitternacht/">Bereich öffnen <span aria-hidden="true">↗</span></a></div>
+              <div>
+                <div class="project-title"><h3>MITTERNACHT</h3></div>
+                <p class="project-description">Ein eigener Projektbereich mit einer bewusst zurückhaltenden öffentlichen Präsentation.</p>
+                <p class="project-meta">Projektstart: <time datetime="2026-12-12T00:00:00+01:00">12. Dezember 2026 · 00:00 Uhr</time></p>
+              </div>
+              <div class="project-actions"><a class="button button-secondary" href="/Mitternacht/">Projektbereich öffnen ↗</a></div>
             </div>
           </article>
           <article class="project-card">
             <div class="database-banner"><svg class="database-button-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg><span>MITTERNACHT DB</span></div>
             <div class="project-body portfolio-project-body">
-              <div><div class="project-title"><h3>MITTERNACHT DB</h3></div><p class="project-description">Datenbankbereich</p></div>
-              <div class="project-actions"><a class="button button-secondary" href="/Mitternacht/database/">Bereich öffnen <span aria-hidden="true">↗</span></a></div>
+              <div><div class="project-title"><h3>MITTERNACHT DB</h3></div><p class="project-description">Der Datenbankbereich des Projekts – derzeit bewusst ohne veröffentlichte Einträge.</p></div>
+              <div class="project-actions"><a class="button button-secondary" href="/Mitternacht/database/">Datenbank öffnen ↗</a></div>
             </div>
           </article>
         </div>
@@ -172,7 +222,7 @@
 
     <section class="section">
       <div class="container github-panel">
-        <div><p class="eyebrow">Open Source & Entwicklung</p><h2>Mehr von Agutroil</h2><p>Quellcode, Projekte und technische Arbeit findest du auf meinem GitHub-Profil.</p></div>
+        <div><p class="eyebrow">GitHub & Entwicklung</p><h2>Weitere Arbeiten von Agutroil</h2><p>Auf GitHub findest du meine Repositories, Entwicklungsarbeit und ausgewählte technische Projekte.</p></div>
         <a class="button" href="https://github.com/Agutroil" target="_blank" rel="noopener noreferrer">github.com/Agutroil ↗</a>
       </div>
     </section>
@@ -181,13 +231,13 @@
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="site-footer-row">
-        <div class="site-footer-brand"><strong>Agutroil</strong><p>Anton Deister · Developer · Linux Enthusiast · Open-Source Creator</p></div>
+        <div class="site-footer-brand"><strong>Anton Deister · Agutroil</strong><p>Softwareentwicklung · Linux · Web & Game Development</p></div>
         <nav class="site-footer-links" aria-label="Fußnavigation">
           <a href="#top">Nach oben</a>
           <a href="https://github.com/Agutroil" target="_blank" rel="noopener noreferrer">GitHub @Agutroil</a>
         </nav>
       </div>
-      <div class="site-footer-meta"><span>© 2026 Anton Deister · Agutroil</span><span>Powered by Linux · Crafted by Agutroil</span></div>
+      <div class="site-footer-meta"><span>© 2026 Anton Deister · Agutroil</span><span>Code · Create · Improve</span></div>
     </div>
   </footer>
 </body>
