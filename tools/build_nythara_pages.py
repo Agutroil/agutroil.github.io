@@ -213,7 +213,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='Fail if generated output differs; write nothing.')
     args = parser.parse_args()
-    outputs = build_outputs()
+    # Normalize generated output keys exactly like manifest paths below.
+    outputs = {path.resolve(): content for path, content in build_outputs().items()}
     manifest = DATA / 'static-pages.json'
     previous = json.loads(manifest.read_text()) if manifest.is_file() else []
     previous_paths = [(ROOT / path).resolve() for path in previous]
