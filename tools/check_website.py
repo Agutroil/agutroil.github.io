@@ -74,24 +74,16 @@ def audit() -> tuple[dict, list[str]]:
     homepage = ROOT / 'index.html'
     if homepage.is_file():
         home_text = homepage.read_text()
-        if 'MITTERNACHT' not in home_text or '/Mitternacht/' not in home_text:
-            errors.append('Portfolio homepage does not feature MITTERNACHT')
+        if 'AGUTROIL' not in home_text or 'MITTERNACHT' in home_text:
+            errors.append('Portfolio homepage must remain a neutral text-only placeholder')
         if re.search(r'\bNythara\b', home_text, re.I):
             errors.append('Retired Nythara project is still presented on the portfolio homepage')
     codex_data_path = ROOT / 'Mitternacht/database/world.json'
     if codex_data_path.is_file():
         try:
             codex_data = json.loads(codex_data_path.read_text())
-            if codex_data.get('project') != 'MITTERNACHT' or codex_data.get('catalogue_kind') != 'design_codex':
-                errors.append('MITTERNACHT public data is not marked as a concept codex')
-            if len(codex_data.get('factions', [])) != 2 or len(codex_data.get('classes', [])) != 8:
-                errors.append('MITTERNACHT faction/class catalogue is incomplete')
-            if len(codex_data.get('attributes', [])) != 5 or len(codex_data.get('dungeons', [])) != 2:
-                errors.append('MITTERNACHT attribute/dungeon catalogue is incomplete')
-            class_factions = {tuple(sorted(entry.get('factions', []))) for entry in codex_data.get('classes', [])}
-            expected_factions = tuple(sorted(entry.get('id') for entry in codex_data.get('factions', [])))
-            if class_factions != {expected_factions}:
-                errors.append('Every MITTERNACHT class must be available to both factions')
+            if codex_data.get('catalogue_kind') != 'empty' or codex_data.get('entries') != []:
+                errors.append('Public project data must remain empty until the project reveal')
         except (ValueError, TypeError):
             errors.append('MITTERNACHT public concept data is invalid JSON or has an invalid structure')
     from build_nythara_pages import build_outputs
