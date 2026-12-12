@@ -487,3 +487,25 @@
   .homepage .hero-profile img { width: 100%; height: auto; }
   .homepage .stack-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Explicit desktop placement: the portrait is part of the hero panel, on its right. */
+.homepage .hero-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  align-items: center;
+}
+.homepage .hero-profile {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  justify-self: end;
+}
+@media (max-width: 640px) {
+  .homepage .hero-shell { grid-template-columns: minmax(0, 1fr); }
+  .homepage .hero-profile {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+}
