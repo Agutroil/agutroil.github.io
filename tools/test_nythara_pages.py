@@ -48,7 +48,8 @@ class StaticPageTests(unittest.TestCase):
         self.assertEqual(doc.canonicals, ['https://agutroil.github.io/Nythara/database/'])
         sitemap = self.outputs[ROOT / 'sitemap.xml']
         self.assertNotIn('https://agutroil.github.io/Nythara/', sitemap)
-        self.assertIn('https://agutroil.github.io/Mitternacht/', sitemap)
+        self.assertNotIn('https://agutroil.github.io/Mitternacht/', sitemap)
+        self.assertNotIn('https://agutroil.github.io/', sitemap)
 
 
     def test_build_preserves_public_source_json_and_slugs_use_stable_ids(self):
