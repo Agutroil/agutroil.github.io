@@ -1,28 +1,149 @@
-# Agutroil – persönliche Entwickler-Website
+<div align="center">
 
-Diese Website präsentiert **Anton Deister · Agutroil** als Entwickler.
+# Anton Deister
 
-**Live-Website:** https://agutroil.github.io/
-**GitHub-Profil:** https://github.com/Agutroil
+### AGUTROIL
 
-## Ziel der Website
+**Softwareentwicklung · Web & Apps · Game Development**
 
-Die Website ist eine persönliche Vorstellungsseite mit Informationen zum Entwickler, den Technologien und der Arbeitsweise.
+*Code. Linux. Magic.*
 
-Nicht veröffentlichte Projektinhalte, interne Entwicklungsstände und private technische Details gehören ausdrücklich nicht in diese öffentliche Dokumentation.
+[![Persönliche Website](https://img.shields.io/badge/Website-agutroil.github.io-172b45?style=for-the-badge&logo=googlechrome&logoColor=white)](https://agutroil.github.io/)
+[![GitHub](https://img.shields.io/badge/GitHub-Agutroil-181717?style=for-the-badge&logo=github)](https://github.com/Agutroil)
 
-## Website-Technik
+</div>
 
-Die Website basiert auf statischem HTML, CSS, JavaScript und SVG und wird über GitHub Pages veröffentlicht. Es werden keine externen Tracking-Skripte benötigt.
+---
 
-## Lokale Prüfungen
+## Über mich
 
-Voraussetzungen: Python 3.12 und Node.js 22.
+<table>
+<tr>
+<td width="72%" valign="top">
 
-    python3 tools/build_site.py
-    python3 tools/build_site.py --check
-    python3 -m unittest discover -s tools -p 'test_*.py'
-    python3 tools/check_website.py
-    git diff --check
+Hallo! Ich bin **Anton Deister**, online bekannt als **Agutroil**.
 
-GitHub Actions führt die vorgesehenen Prüfungen bei Änderungen und Pull Requests aus. Die Veröffentlichung erfolgt nach Freigabe über den Standardbranch main.
+Ich entwickle vielseitige digitale Projekte – von Webanwendungen und individuellen Websites über mobile Apps bis hin zu 2D-/3D-Spielen und vernetzten Multiplayer-Systemen. Mein Schwerpunkt liegt auf sauberer Architektur, wartbarem Code, strukturierten Entwicklungsprozessen und zuverlässigen Ergebnissen.
+
+Ich begleite Projekte vom Konzept über die Implementierung bis zu Tests, Qualitätssicherung, Deployment und kontinuierlicher Verbesserung. Dabei verbinde ich kreative Ideen mit technischer Sorgfalt und berücksichtige auch die Performance auf weniger leistungsstarker Hardware.
+
+</td>
+<td width="28%" align="center" valign="middle">
+
+<img width="190" src="https://agutroil.github.io/assets/anton-deister-profile.webp" alt="Porträtfoto von Anton Deister">
+
+**Anton Deister**  
+*Agutroil*
+
+</td>
+</tr>
+</table>
+
+---
+
+## Technologien & Tech Stack
+
+Hier findest du die Technologien und Werkzeuge, mit denen ich arbeite – übersichtlich nach Entwicklungsbereichen gegliedert. Die Logos zeigen ausgewählte Tools; die Beschreibungen ergänzen den vollständigen Stack.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+<h3>Programmiersprachen & Webstandards</h3>
+<p align="left"><img src="https://skillicons.dev/icons?i=cpp,ts,js,html,css,sass,php,py,bash&perline=6&theme=dark" alt="C++, TypeScript, JavaScript, HTML, CSS, Sass, PHP, Python und Bash"></p>
+<p>C++, TypeScript, JavaScript, HTML5, CSS3, SCSS / Sass, PHP, SQL, Python, GDScript, Bash / Shell.</p>
+
+<hr>
+
+<h3>Frontend & Webentwicklung</h3>
+<p align="left"><img src="https://skillicons.dev/icons?i=react,nextjs,angular,tailwind,vite,wordpress&perline=6&theme=dark" alt="React, Next.js, Angular, Tailwind CSS, Vite und WordPress"></p>
+<p>React, Next.js 16, Angular, Tailwind CSS, Vite, Responsive Web Design, WordPress FSE, HTML5, CSS3, SCSS.</p>
+
+<hr>
+
+<h3>Backend & Echtzeitkommunikation</h3>
+<p align="left"><img src="https://skillicons.dev/icons?i=nodejs,django,redis,ts,js&perline=6&theme=dark" alt="Node.js, Django, Redis, TypeScript und JavaScript"></p>
+<p>Node.js, Django, Django Channels, Redis, Auth.js v5, WebSockets, Push-Notifications, REST-Architekturen, Echtzeit-Multiplayer, Client-Server, serverseitige Verarbeitung.</p>
+
+<hr>
+
+<h3>Mobile Entwicklung</h3>
+<p align="left"><img src="https://skillicons.dev/icons?i=androidstudio&perline=6&theme=dark" alt="Android Studio"></p>
+<p>Android, Android Studio, Capacitor, Progressive Web Apps, PWA, Cross-Platform Apps.</p>
+
+<hr>
+
+<h3>Game Development & 3D</h3>
+<p align="left"><img src="https://skillicons.dev/icons?i=godot,cpp&perline=6&theme=dark" alt="Godot Engine und C++"></p>
+<p>Godot Engine 4.x, GDScript, C++, GL Compatibility Renderer, 2D- & 3D-Spiele, MMORPG-Architekturen, Multiplayer-Netzwerke, Dedicated Server, Savegames & Persistenz, NPC- & Gegner-KI, Quests & Inventare, Game-Asset-Pipelines.</p>
+
+<hr>
+
+<h3>Datenbanken & ORM</h3>
+<p align="left"><img src="https://skillicons.dev/icons?i=mysql,prisma,redis&perline=6&theme=dark" alt="MySQL, Prisma ORM und Redis"></p>
+<p>MySQL 8.0, Prisma ORM 7, PGlite, Redis (In-Memory-Datastore & Cache), SQL, relationale Datenbanken, Datenbankmigrationen, Datenmodellierung, Server-Persistenz.</p>
+
+</td>
+<td width="50%" valign="top">
+
+<h3>Testing, Qualitätssicherung & CI/CD</h3>
+<p align="left"><img src="https://skillicons.dev/icons?i=vitest,githubactions&perline=6&theme=dark" alt="Vitest und GitHub Actions"></p>
+<p>TypeScript Compiler (tsc), ESLint, Vitest, Playwright, Automatisierte Tests, Godot Smoke Tests, Regressionstests, Performance-Tests, CI/CD, GitHub Actions, Build- & Validierungsprozesse.</p>
+
+<hr>
+
+<h3>Server, Betriebssysteme & Infrastruktur</h3>
+<p align="left"><img src="https://skillicons.dev/icons?i=debian,ubuntu,linux,windows&perline=6&theme=dark" alt="Debian, Ubuntu, Linux und Windows"></p>
+<p>Debian 13, Ubuntu Server, Linux, Linux VPS, Dedicated Server, Windows 11, SSH, Ed25519 SSH, Serveradministration, Linux CLI, GitHub Pages, Deployment.</p>
+
+<hr>
+
+<h3>Sicherheit & Authentifizierung</h3>
+<p align="left"><img src="https://skillicons.dev/icons?i=linux,github&perline=6&theme=dark" alt="Linux und GitHub als Plattform- und Sicherheitsumfeld"></p>
+<p>Ed25519, SSH Public-Key Auth, HMAC, HMAC/Ed25519 WORM-Audit-Chains, Auth.js v5, Sichere Authentifizierung, Audit-Logging, Integritätsprüfung, Kryptografische Signaturen.</p>
+
+<hr>
+
+<h3>Versionsverwaltung & Entwicklungsplattformen</h3>
+<p align="left"><img src="https://skillicons.dev/icons?i=git,github,githubactions&perline=6&theme=dark" alt="Git, GitHub und GitHub Actions"></p>
+<p>Git, GitHub, GitHub Actions, GitHub Pages, Pull Requests, Branching-Strategien, Code Reviews, Release-Management, Build-Management.</p>
+
+<hr>
+
+<h3>Datenformate & Konfiguration</h3>
+<p align="left"><img src="https://skillicons.dev/icons?i=md&perline=6&theme=dark" alt="Markdown"></p>
+<p>JSON, YAML, Markdown, XML, Umgebungsvariablen, Konfigurationsdateien, Spieldaten, Datenbank-Exporte.</p>
+
+<hr>
+
+<h3>Entwicklungswerkzeuge & lokale KI</h3>
+<p align="left"><img src="https://skillicons.dev/icons?i=vscode,py&perline=6&theme=dark" alt="Visual Studio Code und Python"></p>
+<p>Freebuff Code Agent, Codex CLI, LM Studio, Ollama, Visual Studio Code, Code-Editoren, AppImage, Flatpak.</p>
+
+</td>
+</tr>
+</table>
+
+---
+
+## Arbeitsweise
+
+| Phase | Schwerpunkt |
+| --- | --- |
+| 🧭 **01 · Planen** | Anforderungen verstehen, Ziele definieren und Aufgaben strukturieren. |
+| 🧩 **02 · Architektur** | Systeme modular, nachvollziehbar und wartbar aufbauen. |
+| 💻 **03 · Entwickeln** | Funktionen implementieren und auf klare Codequalität achten. |
+| ✓ **04 · Prüfen** | Tests, Builds, Regressionen und Performance kontrollieren. |
+| ↗ **05 · Verbessern** | Feedback einarbeiten, dokumentieren und sauber versionieren. |
+
+---
+
+<div align="center">
+
+### Anton Deister
+
+**AGUTROIL**
+
+*Code. Linux. Magic.*
+
+</div>
