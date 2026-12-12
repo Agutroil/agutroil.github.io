@@ -235,7 +235,7 @@ def main() -> None:
             f'<link rel="canonical" href="{canonical}">',
             '<a class="button" href="/">Zur persönlichen Website</a>',
         ]
-        return all(value in html for value in required) and not re.search(r'\\bMITTERNACHT\\b|\\bMitternacht\\b', html, re.I)
+        return all(value in html for value in required) and not re.search(r'\bMITTERNACHT\b|\bMitternacht\b', html, re.I)
     invalid_legacy_pages = [str(path.relative_to(ROOT)) for path in legacy_pages if not is_home_redirect(path)]
     missing_outputs = [str(p.relative_to(ROOT)) for p in outputs if not p.is_file()]
     different = [str(p.relative_to(ROOT)) for p, content in outputs.items()
