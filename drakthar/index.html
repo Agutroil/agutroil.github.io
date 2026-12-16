@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DrakThar – Entwicklung und Technik | Agutroil</title>
+  <meta name="description" content="Wie wir DrakThar entwickeln und testen. Ein Blick auf Phaser 3, TypeScript und unsere Arbeit in Sprints.">
+  <meta name="theme-color" content="#10101b">
+  <link rel="canonical" href="https://agutroil.github.io/drakthar/">
+  <link rel="icon" href="/assets/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DrakThar · Agutroil">
+  <meta property="og:url" content="https://agutroil.github.io/drakthar/">
+  <meta property="og:image" content="https://agutroil.github.io/drakthar/banner.webp">
+  <meta property="og:image:alt" content="DrakThar">
+  <link rel="stylesheet" href="/assets/aurora.css">
+  <link rel="stylesheet" href="/drakthar/style.css">
+  <script src="/assets/portfolio.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="/" aria-label="Agutroil Startseite">
+        <img src="/assets/Profil.webp" alt="" width="120" height="120" decoding="async">
+        <span>Agutroil</span>
+        <svg class="brand-magic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 19 15.5 8.5m-2-2 4 4m0-7v3M16 5h3m1 4v2m-1-1h2M8 5v2M7 6h2"/></svg>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" hidden>Menü</button>
+      <nav class="nav-links" id="nav-links" aria-label="Hauptnavigation">
+        <a href="/#profil">Profil</a>
+        <a href="/#ueber-mich">Über mich</a>
+        <a href="/drakthar/" aria-current="page">DrakThar</a>
+        <a href="/#technologien">Technologien</a>
+        <a href="/#arbeitsweise">Arbeitsweise</a>
+        <a href="https://github.com/Agutroil" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="dt dt-page">
+    <div class="container">
+      <h1><img class="dt-art" src="/drakthar/banner.webp" width="2172" height="724" alt="DrakThar"></h1>
+      <p class="dt-date">Entwicklungsbeginn <span>·</span> <time datetime="12-15">15. Dezember</time></p>
+      <section aria-labelledby="tools">
+        <h2 id="tools">Technik hinter DrakThar</h2>
+        <dl class="dt-tools">
+          <div><dt>Phaser 3</dt><dd>Mit Phaser 3 zeichnen wir die Spielansicht im Browser. Die Engine verarbeitet Eingaben und aktualisiert die Darstellung von Bild zu Bild.</dd></div>
+          <div><dt>TypeScript</dt><dd>Wir legen im Code fest, welche Daten eine Funktion erwartet und was sie zurückgibt. So erkennen wir viele Fehler schon vor dem ersten Testlauf.</dd></div>
+          <div><dt>npm</dt><dd>Wir verwalten die benötigten Pakete und starten über gemeinsame Skripte die Tests und den Build. So lassen sich die Prüfungen nach jeder Änderung wiederholen.</dd></div>
+          <div><dt>Git</dt><dd>Wir speichern zusammengehörige Änderungen in einzelnen Commits. Dadurch können wir zwei Versionen vergleichen und zu einem geprüften Stand zurückkehren.</dd></div>
+        </dl>
+      </section>
+      <section aria-labelledby="process">
+        <h2 id="process">So läuft ein Sprint ab</h2>
+        <ol class="dt-steps">
+          <li><h3>Ziel festlegen</h3><p>Zu Beginn beschreiben wir, was sich am Ende im Browser ausprobieren lässt und woran wir erkennen, dass die Änderung funktioniert.</p></li>
+          <li><h3>Umsetzen und vergleichen</h3><p>Wir entwickeln in kleinen Schritten. Screenshots vor und nach einer Änderung zeigen uns, ob das Ergebnis zur Idee passt und ob an anderer Stelle etwas verrutscht ist.</p></li>
+          <li><h3>Testen und sichern</h3><p>Wir prüfen den Code, führen automatisierte Tests aus und erstellen einen Build. Dann messen wir die Bildrate in vergleichbaren Situationen. Wenn alle Prüfungen bestanden sind, markieren wir die stabile Version in Git.</p></li>
+        </ol>
+      </section>
+      <div class="dt-end">
+        <p>Mehr über DrakThar erfährst du später auf dieser Seite.</p>
+        <a href="/#drakthar" class="button button-secondary">Zurück zum Portfolio</a>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-row">
+        <div class="site-footer-brand"><strong>Anton Deister · Agutroil</strong><p>Softwareentwicklung · Linux · Web & Game Development</p></div>
+        <nav class="site-footer-links" aria-label="Fußnavigation">
+          <a href="#top">Nach oben</a>
+          <a href="https://github.com/Agutroil" target="_blank" rel="noopener noreferrer">GitHub @Agutroil</a>
+        </nav>
+      </div>
+      <div class="site-footer-meta"><span>© 2026 Anton Deister · Agutroil</span><span>Code · Create · Improve</span></div>
+    </div>
+  </footer>
+</body>
+</html>

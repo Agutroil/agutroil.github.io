@@ -4,7 +4,7 @@
 
 **Softwareentwicklung · Web & Apps · Game Development**
 
-[Über mich](#über-mich)　·　[Technologien](#technologien--tech-stack)　·　[Arbeitsweise](#arbeitsweise)
+[Über mich](#über-mich)　·　[DrakThar](#drakthar)　·　[Technologien](#technologien--tech-stack)　·　[Arbeitsweise](#arbeitsweise)
 
 [![Persönliche Website](https://img.shields.io/badge/Website-agutroil.github.io-62479B?style=for-the-badge&logo=googlechrome&logoColor=white)](https://agutroil.github.io/)
 [![GitHub](https://img.shields.io/badge/GitHub-Agutroil-181717?style=for-the-badge&logo=github)](https://github.com/Agutroil)
@@ -34,6 +34,16 @@ Ich begleite Projekte vom Konzept über die Implementierung bis zu Tests, Qualit
 </td>
 </tr>
 </table>
+
+## DrakThar
+
+[![DrakThar – zur Projektseite](https://agutroil.github.io/drakthar/banner.webp)](https://agutroil.github.io/drakthar/)
+
+**Entwicklungsbeginn · 15. Dezember**
+
+Wir entwickeln DrakThar mit **Phaser 3** und **TypeScript**. Mit **npm** starten wir Builds und Tests, mit **Git** halten wir Änderungen fest. In jedem Sprint entsteht ein spielbarer Fortschritt. Wir prüfen ihn im Browser und vergleichen Bildschirmaufnahmen und Messwerte mit dem vorherigen Stand.
+
+[Mehr über die Entwicklung von DrakThar](https://agutroil.github.io/drakthar/)
 
 ## Technologien & Tech Stack
 
