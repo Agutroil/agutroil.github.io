@@ -7,13 +7,12 @@
   <meta name="description" content="Anton Deister, bekannt als Agutroil: Softwareentwickler mit Projekterfahrung in C++, Python, PHP, JavaScript, Django, Django Channels, Redis, Godot, WordPress, Webentwicklung und Linux.">
   <meta name="author" content="Anton Deister">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#081428">
+  <meta name="theme-color" content="#10101b">
   <link rel="canonical" href="https://agutroil.github.io/">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/design.css">
-  <link rel="stylesheet" href="/assets/portfolio.css">
-  <link rel="stylesheet" href="/assets/homepage.css">
+  <link rel="stylesheet" href="/assets/aurora.css">
+  <script src="/assets/stack-search.js" defer></script>
   <script src="/assets/portfolio.js" defer></script>
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="de_DE">
@@ -92,7 +91,7 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="profil">
+    <section class="hero" id="profil" tabindex="-1">
       <div class="container">
         <div class="hero-shell">
           <div class="hero-content">
@@ -105,22 +104,23 @@
               <a class="button" href="https://github.com/Agutroil" target="_blank" rel="noopener noreferrer">GitHub-Profil ansehen ↗</a>
               <a class="button button-secondary" href="#ueber-mich">Mehr über mich</a>
             </div>
-            <div class="hero-facts" aria-label="Entwicklungsschwerpunkte">
-              <span>Software & C++</span>
-              <span>Web & WordPress</span>
-              <span>Godot & Game Development</span>
-              <span>Linux & Systemtechnik</span>
-            </div>
+
           </div>
           <figure class="hero-profile">
             <img src="/assets/anton-deister-profile.webp" alt="Porträtfoto von Anton Deister, bekannt als Agutroil" width="560" height="700" decoding="async" fetchpriority="high">
             <figcaption><strong>Anton Deister</strong><span>Softwareentwickler · Agutroil</span></figcaption>
           </figure>
         </div>
+            <div class="hero-facts" aria-label="Entwicklungsschwerpunkte">
+              <span>Software & C++</span>
+              <span>Web & WordPress</span>
+              <span>Godot & Game Development</span>
+              <span>Linux & Systemtechnik</span>
+            </div>
       </div>
     </section>
 
-    <section class="section" id="ueber-mich" aria-labelledby="about-title">
+    <section class="section" tabindex="-1" id="ueber-mich" aria-labelledby="about-title">
       <div class="container about-grid">
         <div class="about-copy">
           <p class="eyebrow">Über mich</p>
@@ -132,95 +132,87 @@
       </div>
     </section>
 
-    <section class="section" id="technologien" aria-labelledby="tech-title">
+    <section class="section" tabindex="-1" id="technologien" aria-labelledby="tech-title">
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow">Technologie-Stack</p>
           <h2 id="tech-title">Technologien & Werkzeuge</h2>
           <p>Eine Übersicht der Technologien, Sprachen und Werkzeuge, mit denen ich aktuell arbeite oder bereits praktische Projekterfahrung gesammelt habe.</p>
         </div>
-        <div class="stack-grid">
+        <div class="search" hidden>
+          <input type="search" aria-label="Technologien durchsuchen" placeholder="Technologie suchen …" aria-controls="stack">
+          <output aria-live="polite"></output>
+        </div>
+        <div class="stack-grid" id="stack">
           <article class="card stack-card stack-card-01">
-  <img class="stack-illustration" src="/assets/stack/01-languages.svg" alt="Codefenster mit Programmierklammern und Syntaxzeilen" width="720" height="210" loading="lazy">
   <h3>Programmiersprachen & Webstandards</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=cpp,ts,js,html,css,sass,php,py,bash&perline=6&theme=dark" alt="C++, TypeScript, JavaScript, HTML, CSS, Sass, PHP, Python und Bash" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="315" height="30" src="https://skillicons.dev/icons?i=cpp,ts,js,html,css,sass,php,py,bash&perline=9&theme=dark" alt="C++, TypeScript, JavaScript, HTML, CSS, Sass, PHP, Python und Bash" loading="lazy"></div>
   <p>Sprachen für systemnahe Entwicklung, Webanwendungen, Automatisierung und strukturierte Datenverarbeitung.</p>
   <ul class="tags"><li class="tag">C++</li><li class="tag">TypeScript</li><li class="tag">JavaScript</li><li class="tag">HTML5</li><li class="tag">CSS3</li><li class="tag">SCSS / Sass</li><li class="tag">PHP</li><li class="tag">SQL</li><li class="tag">Python</li><li class="tag">GDScript</li><li class="tag">Bash / Shell</li></ul>
 </article>
           <article class="card stack-card stack-card-02">
-  <img class="stack-illustration" src="/assets/stack/02-frontend.svg" alt="Browserfenster mit modularer Weboberfläche und UI-Komponenten" width="720" height="210" loading="lazy">
   <h3>Frontend & Webentwicklung</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=react,nextjs,angular,tailwind,vite,wordpress&perline=6&theme=dark" alt="React, Next.js, Angular, Tailwind CSS, Vite und WordPress" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="210" height="30" src="https://skillicons.dev/icons?i=react,nextjs,angular,tailwind,vite,wordpress&perline=9&theme=dark" alt="React, Next.js, Angular, Tailwind CSS, Vite und WordPress" loading="lazy"></div>
   <p>Moderne Oberflächen, responsive Websites und individuelle Content-Management-Lösungen.</p>
   <ul class="tags"><li class="tag">React</li><li class="tag">Next.js 16</li><li class="tag">Angular</li><li class="tag">Tailwind CSS</li><li class="tag">Vite</li><li class="tag">Responsive Web Design</li><li class="tag">WordPress FSE</li><li class="tag">HTML5</li><li class="tag">CSS3</li><li class="tag">SCSS</li></ul>
 </article>
           <article class="card stack-card stack-card-03">
-  <img class="stack-illustration" src="/assets/stack/03-backend.svg" alt="Serverknoten und verbundene Echtzeit-Datenverbindungen" width="720" height="210" loading="lazy">
   <h3>Backend & Echtzeitkommunikation</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=nodejs,django,redis,ts,js&perline=6&theme=dark" alt="Node.js, Django, Redis, TypeScript und JavaScript" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="175" height="30" src="https://skillicons.dev/icons?i=nodejs,django,redis,ts,js&perline=9&theme=dark" alt="Node.js, Django, Redis, TypeScript und JavaScript" loading="lazy"></div>
   <p>Serverseitige Anwendungen, API-Strukturen und vernetzte Echtzeitsysteme.</p>
   <ul class="tags"><li class="tag">Node.js</li><li class="tag">Django</li><li class="tag">Django Channels</li><li class="tag">Redis</li><li class="tag">Auth.js v5</li><li class="tag">WebSockets</li><li class="tag">Push-Notifications</li><li class="tag">REST-Architekturen</li><li class="tag">Echtzeit-Multiplayer</li><li class="tag">Client-Server</li><li class="tag">Serverseitige Verarbeitung</li></ul>
 </article>
           <article class="card stack-card stack-card-04">
-  <img class="stack-illustration" src="/assets/stack/04-mobile.svg" alt="Smartphone mit App-Kacheln und mobiler Oberfläche" width="720" height="210" loading="lazy">
   <h3>Mobile Entwicklung</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=androidstudio&perline=6&theme=dark" alt="Android Studio" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="35" height="30" src="https://skillicons.dev/icons?i=androidstudio&perline=9&theme=dark" alt="Android Studio" loading="lazy"></div>
   <p>Plattformübergreifende Anwendungen und mobile Entwicklungsworkflows.</p>
   <ul class="tags"><li class="tag">Android</li><li class="tag">Android Studio</li><li class="tag">Capacitor</li><li class="tag">Progressive Web Apps</li><li class="tag">PWA</li><li class="tag">Cross-Platform Apps</li></ul>
 </article>
           <article class="card stack-card stack-card-05">
-  <img class="stack-illustration" src="/assets/stack/05-gamedev.svg" alt="Drahtgitter-Würfel und Gamepad als Symbole für 2D- und 3D-Spiele" width="720" height="210" loading="lazy">
   <h3>Game Development & 3D</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=godot,cpp&perline=6&theme=dark" alt="Godot Engine und C++" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="70" height="30" src="https://skillicons.dev/icons?i=godot,cpp&perline=9&theme=dark" alt="Godot Engine und C++" loading="lazy"></div>
   <p>Spielsysteme, Multiplayer-Architekturen, persistente Welten und performante Rendering-Pipelines.</p>
   <ul class="tags"><li class="tag">Godot Engine 4.x</li><li class="tag">GDScript</li><li class="tag">C++</li><li class="tag">GL Compatibility Renderer</li><li class="tag">2D- & 3D-Spiele</li><li class="tag">MMORPG-Architekturen</li><li class="tag">Multiplayer-Netzwerke</li><li class="tag">Dedicated Server</li><li class="tag">Savegames & Persistenz</li><li class="tag">NPC- & Gegner-KI</li><li class="tag">Quests & Inventare</li><li class="tag">Game-Asset-Pipelines</li></ul>
 </article>
           <article class="card stack-card stack-card-06">
-  <img class="stack-illustration" src="/assets/stack/06-databases.svg" alt="Relationale Datenbankspeicher mit verbundenen Datenebenen" width="720" height="210" loading="lazy">
   <h3>Datenbanken & ORM</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=mysql,prisma,redis&perline=6&theme=dark" alt="MySQL, Prisma ORM und Redis" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="105" height="30" src="https://skillicons.dev/icons?i=mysql,prisma,redis&perline=9&theme=dark" alt="MySQL, Prisma ORM und Redis" loading="lazy"></div>
   <p>Relationale Datenmodelle, Migrationen und serverseitige Datenpersistenz.</p>
   <ul class="tags"><li class="tag">MySQL 8.0</li><li class="tag">Prisma ORM 7</li><li class="tag">PGlite</li><li class="tag">Redis (In-Memory-Datastore & Cache)</li><li class="tag">SQL</li><li class="tag">Relationale Datenbanken</li><li class="tag">Datenbankmigrationen</li><li class="tag">Datenmodellierung</li><li class="tag">Server-Persistenz</li></ul>
 </article>
           <article class="card stack-card stack-card-07">
-  <img class="stack-illustration" src="/assets/stack/07-testing.svg" alt="Testcheckliste mit Häkchen und Prüflupe" width="720" height="210" loading="lazy">
   <h3>Testing, Qualitätssicherung & CI/CD</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=vitest,githubactions&perline=6&theme=dark" alt="Vitest und GitHub Actions" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="70" height="30" src="https://skillicons.dev/icons?i=vitest,githubactions&perline=9&theme=dark" alt="Vitest und GitHub Actions" loading="lazy"></div>
   <p>Automatisierte Qualitätssicherung, Regressionen und reproduzierbare Builds.</p>
   <ul class="tags"><li class="tag">TypeScript Compiler (tsc)</li><li class="tag">ESLint</li><li class="tag">Vitest</li><li class="tag">Playwright</li><li class="tag">Automatisierte Tests</li><li class="tag">Godot Smoke Tests</li><li class="tag">Regressionstests</li><li class="tag">Performance-Tests</li><li class="tag">CI/CD</li><li class="tag">GitHub Actions</li><li class="tag">Build- & Validierungsprozesse</li></ul>
 </article>
           <article class="card stack-card stack-card-08">
-  <img class="stack-illustration" src="/assets/stack/08-infrastructure.svg" alt="Serverracks und Linux-Terminal als Infrastrukturmotiv" width="720" height="210" loading="lazy">
   <h3>Server, Betriebssysteme & Infrastruktur</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=debian,ubuntu,linux,windows&perline=6&theme=dark" alt="Debian, Ubuntu, Linux und Windows" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="140" height="30" src="https://skillicons.dev/icons?i=debian,ubuntu,linux,windows&perline=9&theme=dark" alt="Debian, Ubuntu, Linux und Windows" loading="lazy"></div>
   <p>Linux-Systeme, Serverbetrieb, sichere Administration und Deployment.</p>
   <ul class="tags"><li class="tag">Debian 13</li><li class="tag">Ubuntu Server</li><li class="tag">Linux</li><li class="tag">Linux VPS</li><li class="tag">Dedicated Server</li><li class="tag">Windows 11</li><li class="tag">SSH</li><li class="tag">Ed25519 SSH</li><li class="tag">Serveradministration</li><li class="tag">Linux CLI</li><li class="tag">GitHub Pages</li><li class="tag">Deployment</li></ul>
 </article>
           <article class="card stack-card stack-card-09">
-  <img class="stack-illustration" src="/assets/stack/09-security.svg" alt="Schutzschild mit Schloss als Symbol für Kryptografie und Zugriffsschutz" width="720" height="210" loading="lazy">
   <h3>Sicherheit & Authentifizierung</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=linux,github&perline=6&theme=dark" alt="Linux und GitHub als Plattform- und Sicherheitsumfeld" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="70" height="30" src="https://skillicons.dev/icons?i=linux,github&perline=9&theme=dark" alt="Linux und GitHub als Plattform- und Sicherheitsumfeld" loading="lazy"></div>
   <p>Kryptografische Verfahren, Integritätsschutz und nachvollziehbare Audit-Protokolle.</p>
   <ul class="tags"><li class="tag">Ed25519</li><li class="tag">SSH Public-Key Auth</li><li class="tag">HMAC</li><li class="tag">HMAC/Ed25519 WORM-Audit-Chains</li><li class="tag">Auth.js v5</li><li class="tag">Sichere Authentifizierung</li><li class="tag">Audit-Logging</li><li class="tag">Integritätsprüfung</li><li class="tag">Kryptografische Signaturen</li></ul>
 </article>
           <article class="card stack-card stack-card-10">
-  <img class="stack-illustration" src="/assets/stack/10-version-control.svg" alt="Verzweigter Git-Commit-Verlauf mit zusammenlaufenden Branches" width="720" height="210" loading="lazy">
   <h3>Versionsverwaltung & Entwicklungsplattformen</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=git,github,githubactions&perline=6&theme=dark" alt="Git, GitHub und GitHub Actions" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="105" height="30" src="https://skillicons.dev/icons?i=git,github,githubactions&perline=9&theme=dark" alt="Git, GitHub und GitHub Actions" loading="lazy"></div>
   <p>Team- und Repository-Workflows von der Änderung bis zum nachvollziehbaren Release.</p>
   <ul class="tags"><li class="tag">Git</li><li class="tag">GitHub</li><li class="tag">GitHub Actions</li><li class="tag">GitHub Pages</li><li class="tag">Pull Requests</li><li class="tag">Branching-Strategien</li><li class="tag">Code Reviews</li><li class="tag">Release-Management</li><li class="tag">Build-Management</li></ul>
 </article>
           <article class="card stack-card stack-card-11">
-  <img class="stack-illustration" src="/assets/stack/11-formats.svg" alt="Strukturierte Dateien und Code-Symbole für Datenformate" width="720" height="210" loading="lazy">
   <h3>Datenformate & Konfiguration</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=md&perline=6&theme=dark" alt="Markdown" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="35" height="30" src="https://skillicons.dev/icons?i=md&perline=9&theme=dark" alt="Markdown" loading="lazy"></div>
   <p>Strukturierte Inhalte, Konfigurationen und maschinenlesbare Projektdaten.</p>
   <ul class="tags"><li class="tag">JSON</li><li class="tag">YAML</li><li class="tag">Markdown</li><li class="tag">XML</li><li class="tag">Umgebungsvariablen</li><li class="tag">Konfigurationsdateien</li><li class="tag">Spieldaten</li><li class="tag">Datenbank-Exporte</li></ul>
 </article>
           <article class="card stack-card stack-card-12">
-  <img class="stack-illustration" src="/assets/stack/12-ai-tools.svg" alt="Mikrochip und vernetzte Knoten als Symbol für lokale KI-Werkzeuge" width="720" height="210" loading="lazy">
   <h3>Entwicklungswerkzeuge & lokale KI</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=vscode,py&perline=6&theme=dark" alt="Visual Studio Code und Python" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="70" height="30" src="https://skillicons.dev/icons?i=vscode,py&perline=9&theme=dark" alt="Visual Studio Code und Python" loading="lazy"></div>
   <p>KI-gestützte Entwicklungswerkzeuge und lokale Laufzeitumgebungen für produktive Workflows.</p>
   <ul class="tags"><li class="tag">Freebuff Code Agent</li><li class="tag">Codex CLI</li><li class="tag">LM Studio</li><li class="tag">Ollama</li><li class="tag">Visual Studio Code</li><li class="tag">Code-Editoren</li><li class="tag">AppImage</li><li class="tag">Flatpak</li></ul>
 </article>
@@ -228,7 +220,7 @@
       </div>
     </section>
 
-    <section class="section workflow-section" id="arbeitsweise" aria-labelledby="workflow-title">
+    <section class="section workflow-section" tabindex="-1" id="arbeitsweise" aria-labelledby="workflow-title">
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow">Arbeitsweise</p>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 330" role="img" aria-label="Anton Deister · Agutroil — Code. Linux. Magic.">
+  <defs>
+    <radialGradient id="sky" cx="80%" cy="50%" r="65%">
+      <stop stop-color="#473470"/><stop offset="1" stop-color="#10101b"/>
+    </radialGradient>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#dfceff" opacity=".17"/>
+    </pattern>
+  </defs>
+  <rect width="1080" height="330" fill="url(#sky)"/>
+  <rect width="1080" height="330" fill="url(#grid)"/>
+  <g fill="#cbb6ff">
+    <text x="58" y="85" font-family="monospace" font-size="24" letter-spacing="5">~/ AGUTROIL</text>
+    <text x="52" y="182" font-family="Arial, sans-serif" font-size="88" font-weight="bold" letter-spacing="-5" fill="#faf8ff">Anton Deister</text>
+    <text x="58" y="252" font-size="36" font-family="Georgia, serif" font-style="italic">Code. Linux. Magic.</text>
+  </g>
+<g transform="translate(840 165)">
+    <g fill="none" stroke="#ae96ff" stroke-width=".85" opacity=".58"><ellipse rx="255" ry="72" transform="rotate(-44)"/><ellipse rx="255" ry="75" transform="rotate(-42.35)"/><ellipse rx="255" ry="78" transform="rotate(-40.7)"/><ellipse rx="255" ry="81" transform="rotate(-39.05)"/><ellipse rx="255" ry="84" transform="rotate(-37.4)"/><ellipse rx="255" ry="87" transform="rotate(-35.75)"/><ellipse rx="255" ry="90" transform="rotate(-34.1)"/><ellipse rx="255" ry="93" transform="rotate(-32.45)"/><ellipse rx="255" ry="96" transform="rotate(-30.8)"/><ellipse rx="255" ry="99" transform="rotate(-29.15)"/><ellipse rx="255" ry="102" transform="rotate(-27.5)"/><ellipse rx="255" ry="105" transform="rotate(-25.85)"/><ellipse rx="255" ry="108" transform="rotate(-24.2)"/><ellipse rx="255" ry="111" transform="rotate(-22.55)"/><ellipse rx="255" ry="114" transform="rotate(-20.9)"/><ellipse rx="255" ry="117" transform="rotate(-19.25)"/><ellipse rx="255" ry="120" transform="rotate(-17.6)"/><ellipse rx="255" ry="123" transform="rotate(-15.95)"/><ellipse rx="255" ry="126" transform="rotate(-14.3)"/><ellipse rx="255" ry="129" transform="rotate(-12.65)"/><ellipse rx="255" ry="132" transform="rotate(-11)"/><ellipse rx="255" ry="135" transform="rotate(-9.35)"/><ellipse rx="255" ry="138" transform="rotate(-7.7)"/></g>
+    <defs><path id="spark" fill="#dfceff" d="M0-22Q1-1 20 0Q1 1 0 22Q-1 1-20 0Q-1-1 0-22"/></defs><use href="#spark" transform="translate(-172 -147) scale(1)"/><use href="#spark" transform="translate(182 -132) scale(0.45)"/><use href="#spark" transform="translate(-199 96) scale(0.4)"/><use href="#spark" transform="translate(155 155) scale(0.9)"/><use href="#spark" transform="translate(-149 -165) scale(0.32)"/><use href="#spark" transform="translate(184 133) scale(0.25)"/></g><circle cx="840" cy="165" r="69" fill="#161126" stroke="#c6afff"/>
+  <path d="M818 145l-22 20 22 20m44-40 22 20-22 20m-14-50-16 60" fill="none" stroke="#e0d1ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
