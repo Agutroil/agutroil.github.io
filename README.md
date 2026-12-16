@@ -41,7 +41,9 @@ Ich begleite Projekte vom Konzept über die Implementierung bis zu Tests, Qualit
 
 **Entwicklungsbeginn · 15. Dezember**
 
-Wir entwickeln DrakThar mit **Phaser 3** und **TypeScript**. Mit **npm** starten wir Builds und Tests, mit **Git** halten wir Änderungen fest. In jedem Sprint entsteht ein spielbarer Fortschritt. Wir prüfen ihn im Browser und vergleichen Bildschirmaufnahmen und Messwerte mit dem vorherigen Stand.
+Ich entwickle DrakThar mit **Phaser 3** und **TypeScript**. Mit **KI-Agenten** lasse ich Teile des Codes automatisch erstellen. Über **npm** starte ich Builds und Tests. Mit **Git** halte ich die Änderungen fest.
+
+Weitere Informationen zu DrakThar folgen.
 
 [Mehr über die Entwicklung von DrakThar](https://agutroil.github.io/drakthar/)
 

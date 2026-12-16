@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DrakThar – Entwicklung und Technik | Agutroil</title>
-  <meta name="description" content="Wie wir DrakThar entwickeln und testen. Ein Blick auf Phaser 3, TypeScript und unsere Arbeit in Sprints.">
+  <meta name="description" content="Wie ich DrakThar mit Phaser 3 und TypeScript entwickle und Teile der Codeerstellung mit KI-Agenten automatisiere.">
   <meta name="theme-color" content="#10101b">
   <link rel="canonical" href="https://agutroil.github.io/drakthar/">
   <link rel="icon" href="/assets/favicon.png">
@@ -43,24 +43,17 @@
       <h1><img class="dt-art" src="/drakthar/banner.webp" width="2172" height="724" alt="DrakThar"></h1>
       <p class="dt-date">Entwicklungsbeginn <span>·</span> <time datetime="12-15">15. Dezember</time></p>
       <section aria-labelledby="tools">
-        <h2 id="tools">Technik hinter DrakThar</h2>
+        <h2 id="tools">Wie ich DrakThar entwickle</h2>
+        <p class="dt-automation">Ich lege fest, was DrakThar können soll. Anhand meiner Vorgaben erstellen KI-Agenten automatisch Teile des Codes und führen Tests aus.</p>
         <dl class="dt-tools">
-          <div><dt>Phaser 3</dt><dd>Mit Phaser 3 zeichnen wir die Spielansicht im Browser. Die Engine verarbeitet Eingaben und aktualisiert die Darstellung von Bild zu Bild.</dd></div>
-          <div><dt>TypeScript</dt><dd>Wir legen im Code fest, welche Daten eine Funktion erwartet und was sie zurückgibt. So erkennen wir viele Fehler schon vor dem ersten Testlauf.</dd></div>
-          <div><dt>npm</dt><dd>Wir verwalten die benötigten Pakete und starten über gemeinsame Skripte die Tests und den Build. So lassen sich die Prüfungen nach jeder Änderung wiederholen.</dd></div>
-          <div><dt>Git</dt><dd>Wir speichern zusammengehörige Änderungen in einzelnen Commits. Dadurch können wir zwei Versionen vergleichen und zu einem geprüften Stand zurückkehren.</dd></div>
+          <div><dt>Phaser 3</dt><dd>Mit dieser Engine stelle ich das Spiel im Browser dar und verarbeite Eingaben.</dd></div>
+          <div><dt>TypeScript</dt><dd>In TypeScript schreibe ich die Spiellogik. Die Typprüfung hilft mir, Fehler schon vor dem Start zu erkennen.</dd></div>
+          <div><dt>npm</dt><dd>Mit npm verwalte ich die benötigten Pakete. Über Skripte lasse ich automatisch eine lauffähige Version erstellen und testen.</dd></div>
+          <div><dt>Git</dt><dd>Mit Git dokumentiere ich Änderungen und kann jederzeit zu einer früheren Version zurückkehren.</dd></div>
         </dl>
       </section>
-      <section aria-labelledby="process">
-        <h2 id="process">So läuft ein Sprint ab</h2>
-        <ol class="dt-steps">
-          <li><h3>Ziel festlegen</h3><p>Zu Beginn beschreiben wir, was sich am Ende im Browser ausprobieren lässt und woran wir erkennen, dass die Änderung funktioniert.</p></li>
-          <li><h3>Umsetzen und vergleichen</h3><p>Wir entwickeln in kleinen Schritten. Screenshots vor und nach einer Änderung zeigen uns, ob das Ergebnis zur Idee passt und ob an anderer Stelle etwas verrutscht ist.</p></li>
-          <li><h3>Testen und sichern</h3><p>Wir prüfen den Code, führen automatisierte Tests aus und erstellen einen Build. Dann messen wir die Bildrate in vergleichbaren Situationen. Wenn alle Prüfungen bestanden sind, markieren wir die stabile Version in Git.</p></li>
-        </ol>
-      </section>
       <div class="dt-end">
-        <p>Mehr über DrakThar erfährst du später auf dieser Seite.</p>
+        <p>Weitere Informationen zu DrakThar folgen.</p>
         <a href="/#drakthar" class="button button-secondary">Zurück zum Portfolio</a>
       </div>
     </div>

@@ -19,9 +19,6 @@
 .dt-tools div { border-left: 2px solid #926c50; padding-left: 1.25rem }
 .dt-tools dt { color: var(--gold); font-size: 1.2rem; font-weight: 650 }
 .dt-tools dd { margin: .4rem 0 0 }
-.dt-steps { counter-reset: step; display: grid; gap: 1.8rem }
-.dt-steps li { counter-increment: step; display: grid; grid-template-columns: 3rem 30% 1fr; gap: 1rem }
-.dt-steps li::before { content: counter(step,decimal-leading-zero); font: 1.15rem/1.5 var(--mono); color: var(--gold) }
 .dt-end { border-top: 1px solid var(--line); padding-top: 2rem; margin: 0 }
 .nav-links [aria-current] { color: #f3cf96 }
 @media (max-width: 960px) {
@@ -31,9 +28,9 @@
 }
 @media (max-width: 720px) {
   .dt-tools { grid-template-columns: 1fr }
-  .dt-steps li { grid-template-columns: 2rem 1fr; gap: .5rem }
-  .dt-steps p { grid-column: 2 }
   .dt-art { border-radius: 9px }
   .dt-date { font-size: .79rem }
   .dt .button { white-space: normal }
 }
+.dt-automation { max-width: 70ch; margin-bottom: 2rem; font-size: 1.1rem }
+.dt-intro .dt-notice { margin-top: .8rem; color: var(--ink) }
