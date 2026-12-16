@@ -3,72 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DrakThar – Entwicklung und Technik | Agutroil</title>
-  <meta name="description" content="Wie ich DrakThar mit Phaser 3 und TypeScript entwickle und Teile der Codeerstellung mit KI-Agenten automatisiere.">
-  <meta name="theme-color" content="#10101b">
+  <title>DrakThar – Offizielle Spielseite | Anton Deister</title>
+  <meta name="description" content="DrakThar ist mein Fantasy-Spiel für den Browser. Hier zeige ich, wie ich es entwickle und welche Werkzeuge ich dafür nutze.">
+  <meta name="author" content="Anton Deister · Agutroil">
+  <meta name="theme-color" content="#0d0918">
   <link rel="canonical" href="https://agutroil.github.io/drakthar/">
-  <link rel="icon" href="/assets/favicon.png">
+  <link rel="icon" href="stern.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="DrakThar · Agutroil">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="DrakThar – Offizielle Spielseite">
+  <meta property="og:description" content="Ein Fantasy-Spiel von Anton Deister. Hier gebe ich Einblicke in die Entwicklung von DrakThar.">
   <meta property="og:url" content="https://agutroil.github.io/drakthar/">
-  <meta property="og:image" content="https://agutroil.github.io/drakthar/banner.webp">
-  <meta property="og:image:alt" content="DrakThar">
-  <link rel="stylesheet" href="/assets/aurora.css">
-  <link rel="stylesheet" href="/drakthar/style.css">
-  <script src="/assets/portfolio.js" defer></script>
+  <meta property="og:image" content="https://agutroil.github.io/drakthar/sternensee.webp">
+  <meta property="og:image:alt" content="DrakThar über einem Bergsee im Abendlicht">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="spiel.css">
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Zum Inhalt springen</a>
-  <header class="topbar">
-    <div class="container nav">
-      <a class="brand" href="/" aria-label="Agutroil Startseite">
-        <img src="/assets/Profil.webp" alt="" width="120" height="120" decoding="async">
-        <span>Agutroil</span>
-        <svg class="brand-magic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 19 15.5 8.5m-2-2 4 4m0-7v3M16 5h3m1 4v2m-1-1h2M8 5v2M7 6h2"/></svg>
-      </a>
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" hidden>Menü</button>
-      <nav class="nav-links" id="nav-links" aria-label="Hauptnavigation">
-        <a href="/#profil">Profil</a>
-        <a href="/#ueber-mich">Über mich</a>
-        <a href="/drakthar/" aria-current="page">DrakThar</a>
-        <a href="/#technologien">Technologien</a>
-        <a href="/#arbeitsweise">Arbeitsweise</a>
-        <a href="https://github.com/Agutroil" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></span></a>
-      </nav>
-    </div>
+  <a class="skip" href="#spiel">Zum Spielprojekt</a>
+  <header>
+    <nav aria-label="Hauptnavigation">
+      <a class="brand" href="#top"><img src="stern.svg" alt="" width="38" height="38">DrakThar</a>
+      <a href="#entwicklung">Entwicklung</a>
+      <a href="#technik">Technik</a>
+      <a class="portfolio" href="/#drakthar">Portfolio <svg viewBox="0 0 16 16" aria-hidden="true" width="14" height="14"><path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </nav>
   </header>
+  <main id="spiel">
+    <h1><img src="sternensee.webp" alt="DrakThar" width="1860" height="845" fetchpriority="high"></h1>
+    <div class="intro">
+      <p class="label ornament">Offizielle Spielseite</p>
+      <p class="byline">Ein Fantasy-Spiel von <a href="/#ueber-mich">Anton Deister</a></p>
+      <p>DrakThar ist in Entwicklung. Weitere Informationen zum Spiel folgen hier.</p>
+      <a class="action" href="#entwicklung">Einblick in die Entwicklung</a>
+    </div>
 
-  <main id="main" class="dt dt-page">
-    <div class="container">
-      <h1><img class="dt-art" src="/drakthar/banner.webp" width="2172" height="724" alt="DrakThar"></h1>
-      <p class="dt-date">Entwicklungsbeginn <span>·</span> <time datetime="12-15">15. Dezember</time></p>
-      <section aria-labelledby="tools">
-        <h2 id="tools">Wie ich DrakThar entwickle</h2>
-        <p class="dt-automation">Ich lege fest, was DrakThar können soll. Anhand meiner Vorgaben erstellen KI-Agenten automatisch Teile des Codes und führen Tests aus.</p>
-        <dl class="dt-tools">
-          <div><dt>Phaser 3</dt><dd>Mit dieser Engine stelle ich das Spiel im Browser dar und verarbeite Eingaben.</dd></div>
-          <div><dt>TypeScript</dt><dd>In TypeScript schreibe ich die Spiellogik. Die Typprüfung hilft mir, Fehler schon vor dem Start zu erkennen.</dd></div>
-          <div><dt>npm</dt><dd>Mit npm verwalte ich die benötigten Pakete. Über Skripte lasse ich automatisch eine lauffähige Version erstellen und testen.</dd></div>
-          <div><dt>Git</dt><dd>Mit Git dokumentiere ich Änderungen und kann jederzeit zu einer früheren Version zurückkehren.</dd></div>
-        </dl>
-      </section>
-      <div class="dt-end">
-        <p>Weitere Informationen zu DrakThar folgen.</p>
-        <a href="/#drakthar" class="button button-secondary">Zurück zum Portfolio</a>
+    <section id="entwicklung" aria-labelledby="process">
+      <figure><img src="werkstatt.webp" width="1000" height="1000" loading="lazy" alt="Über einem aufgeschlagenen Skizzenbuch schwebt ein goldener Stern aus Licht."></figure>
+      <div>
+        <p class="label">Entwicklungsbeginn · <time datetime="12-15">15. Dezember</time></p>
+        <h2 id="process">Wie ich DrakThar entwickle</h2>
+        <p>Ich bin Anton Deister, online bekannt als Agutroil. Am 15. Dezember habe ich mit der Entwicklung von DrakThar begonnen. Mein Ziel ist ein Fantasy-Spiel, das direkt im Browser läuft.</p>
+        <p>Ich entscheide, was ich als Nächstes umsetze und wie ich das Ergebnis prüfe. Nach meinen Vorgaben erstellen KI-Agenten automatisch Teile des Codes und führen Tests aus.</p>
+        <p>Im Browser schaue ich mir anschließend an, wie sich die Änderungen anfühlen. Dabei achte ich besonders darauf, dass das Spiel auch auf weniger leistungsstarken Rechnern flüssig läuft.</p>
       </div>
-    </div>
+    </section>
+
+    <section id="technik" aria-labelledby="tools">
+      <p class="label ornament">Technik</p>
+      <h2 id="tools">Meine Werkzeuge</h2>
+      <dl>
+        <div><dt>Phaser 3</dt><dd>Mit dieser Engine stelle ich die Spielwelt im Browser dar und verarbeite Eingaben.</dd></div>
+        <div><dt>TypeScript</dt><dd>In TypeScript schreibe ich die Spiellogik. Die Typprüfung hilft mir, Fehler schon vor dem Start zu erkennen.</dd></div>
+        <div><dt>npm</dt><dd>Mit npm verwalte ich die Pakete für DrakThar. Über Skripte lasse ich automatisch eine lauffähige Version erstellen und testen.</dd></div>
+        <div><dt>Git</dt><dd>Mit Git halte ich Änderungen fest. So kann ich Versionen vergleichen und zu einem geprüften Stand zurückkehren.</dd></div>
+      </dl>
+    </section>
   </main>
-  <footer class="site-footer">
-    <div class="site-footer-inner">
-      <div class="site-footer-row">
-        <div class="site-footer-brand"><strong>Anton Deister · Agutroil</strong><p>Softwareentwicklung · Linux · Web & Game Development</p></div>
-        <nav class="site-footer-links" aria-label="Fußnavigation">
-          <a href="#top">Nach oben</a>
-          <a href="https://github.com/Agutroil" target="_blank" rel="noopener noreferrer">GitHub @Agutroil</a>
-        </nav>
-      </div>
-      <div class="site-footer-meta"><span>© 2026 Anton Deister · Agutroil</span><span>Code · Create · Improve</span></div>
-    </div>
+  <footer>
+    <img src="stern.svg" alt="" width="42" height="42">
+    <p>© 2026 Anton Deister · Agutroil</p>
+    <p>Für diese Seite habe ich die Illustrationen mit KI erstellt. Sie zeigen keine Spielszenen.</p>
+    <nav aria-label="Fußnavigation">
+      <a href="/#drakthar">Mein Portfolio</a>
+      <a href="https://github.com/Agutroil">GitHub</a>
+      <a href="#top">Nach oben</a>
+    </nav>
   </footer>
 </body>
 </html>
