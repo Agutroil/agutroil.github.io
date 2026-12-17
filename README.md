@@ -26,7 +26,7 @@ Ich begleite meine Projekte von der ersten Skizze bis zum Release. Besonders ger
 </td>
 <td width="28%" align="center" valign="middle">
 
-<img width="190" src="https://agutroil.github.io/assets/anton-deister-profile.webp" alt="Porträtfoto von Anton Deister">
+<a><img width="190" src="https://agutroil.github.io/assets/anton-deister-profile.webp" alt="Porträtfoto von Anton Deister"></a>
 
 **Anton Deister**<br>
 *Agutroil*
