@@ -84,25 +84,35 @@ nav a,
   letter-spacing: -0.04em;
   gap: 10px;
 }
-header .brand-star {
+.languages {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #111a32;
+}
+.languages a {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  color: #ffd479;
-  font: 48px/1 sans-serif;
-  letter-spacing: normal;
+  width: 48px;
+  min-height: 44px;
+  border-radius: 8px;
+  color: var(--white);
+  font: 700 0.94rem/1 var(--mono);
+}
+.languages a:hover {
+  background: #342958;
+}
+.languages a[aria-current] {
+  background: var(--mint);
+  color: #071429;
 }
 .motto em {
   color: var(--violet);
 }
-.lang,
 code,
 pre {
   font-family: var(--mono);
-}
-.lang {
-  color: var(--mint);
 }
 header,
 footer,
