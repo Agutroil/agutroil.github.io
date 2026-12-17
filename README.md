@@ -8,8 +8,7 @@
 <p align="center">
   <a href="#über-mich"><strong>Über&nbsp;mich</strong></a> &nbsp;✦&nbsp;
   <a href="#ki-im-entwicklungsprozess"><strong>KI&nbsp;im&nbsp;Einsatz</strong></a> &nbsp;✦&nbsp;
-  <a href="#technologien"><strong>Technologien</strong></a> &nbsp;✦&nbsp;
-  <a href="#arbeitsweise"><strong>Arbeitsweise</strong></a>
+  <a href="#technologien"><strong>Technologien</strong></a>
 </p>
 
 ## Über mich
@@ -120,16 +119,6 @@ Meine Werkzeuge und Technologien in zwölf Bereichen. Auf meiner Website kannst 
 </td>
 </tr>
 </table>
-
-## Arbeitsweise
-
-| Phase | Schwerpunkt |
-| --- | --- |
-| `01` **Planen** | Ich beschreibe im Chat das Ziel und die Kriterien für die Abnahme. |
-| `02` **Architektur** | Ich lege fest, welche Aufgaben der Client und der Server übernehmen. |
-| `03` **Entwickeln** | Freebuff setzt die Aufgabe um und ergänzt die passenden Tests. |
-| `04` **Prüfen** | Automatische Tests prüfen die Funktion. Ich vergleiche Screenshots und Messwerte. |
-| `05` **Verbessern** | Bei Fehlern lasse ich nachbessern und erneut testen. Geprüfte Stände sichere ich mit Git. |
 
 ---
 
