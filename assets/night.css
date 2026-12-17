@@ -602,12 +602,6 @@ footer {
 .stack {
   margin-top: 10px;
 }
-#kontakt {
-  grid-template-columns: 2fr 1fr;
-}
-#kontakt > div:last-child {
-  justify-self: end;
-}
 @media (min-width: 741px) and (max-width: 1090px) {
   #profil.hero {
     background-position: 52% center;
@@ -634,12 +628,6 @@ footer {
   .bio img {
     justify-self: start;
     margin-left: 7px;
-  }
-  #kontakt {
-    grid-template-columns: 1fr;
-  }
-  #kontakt > div:last-child {
-    justify-self: start;
   }
   #profil .intro {
     gap: 0;
