@@ -88,7 +88,7 @@ nav a,
   border-radius: 50%;
   border: 1px solid #9777dc;
 }
-.brand span,
+.brand .wand,
 .motto em {
   color: var(--violet);
 }
