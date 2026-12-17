@@ -84,9 +84,14 @@ nav a,
   letter-spacing: -0.04em;
   gap: 10px;
 }
-header .brand img {
-  border-radius: 50%;
-  border: 1px solid #9777dc;
+header .brand-star {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #ffd479;
+  font: 48px/1 sans-serif;
+  letter-spacing: normal;
 }
 .brand .wand,
 .motto em {
