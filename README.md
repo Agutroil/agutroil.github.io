@@ -1,15 +1,16 @@
-<h1 align="center"><img width="1080" src="./agutroil.svg" alt="Anton Deister · AGUTROIL — Code. Linux. Magic."></h1>
+<a name="profil"></a>
+<p align="center">
+  <img src="./agutroil-banner.webp" width="100%" alt="Anton Deister · AGUTROIL — Code. Linux. Magic.">
+</p>
 
-<div align="center">
+<p align="center"><strong>Softwareentwicklung · Linux · Web &amp; Apps · Game Development</strong></p>
 
-**Softwareentwicklung · Web & Apps · Game Development**
-
-[Über mich](#über-mich)　·　[KI im Entwicklungsprozess](#ki-im-entwicklungsprozess)　·　[Technologien](#technologien--tech-stack)　·　[Arbeitsweise](#arbeitsweise)
-
-[![Persönliche Website](https://img.shields.io/badge/Website-agutroil.github.io-62479B?style=for-the-badge&logo=googlechrome&logoColor=white)](https://agutroil.github.io/)
-[![GitHub](https://img.shields.io/badge/GitHub-Agutroil-181717?style=for-the-badge&logo=github)](https://github.com/Agutroil)
-
-</div>
+<p align="center">
+  <a href="#über-mich"><strong>Über&nbsp;mich</strong></a> &nbsp;✦&nbsp;
+  <a href="#ki-im-entwicklungsprozess"><strong>KI&nbsp;im&nbsp;Einsatz</strong></a> &nbsp;✦&nbsp;
+  <a href="#technologien"><strong>Technologien</strong></a> &nbsp;✦&nbsp;
+  <a href="#arbeitsweise"><strong>Arbeitsweise</strong></a>
+</p>
 
 ## Über mich
 
@@ -19,16 +20,16 @@
 
 Hallo! Ich bin **Anton Deister**, online bekannt als **Agutroil**.
 
-Ich entwickle vielseitige digitale Projekte – von Webanwendungen und individuellen Websites über mobile Apps bis hin zu 2D-/3D-Spielen und vernetzten Multiplayer-Systemen. Mein Schwerpunkt liegt auf sauberer Architektur, wartbarem Code, strukturierten Entwicklungsprozessen und zuverlässigen Ergebnissen.
+Ich entwickle Webanwendungen, mobile Apps und Spiele. Unter Linux schreibe ich Werkzeuge, die Builds und Tests automatisieren. Bei Multiplayer-Spielen beschäftige ich mich besonders mit der Synchronisation zwischen Client und Server.
 
-Ich begleite Projekte vom Konzept über die Implementierung bis zu Tests, Qualitätssicherung, Deployment und kontinuierlicher Verbesserung. Dabei verbinde ich kreative Ideen mit technischer Sorgfalt und berücksichtige auch die Performance auf weniger leistungsstarker Hardware.
+Ich begleite meine Projekte von der ersten Skizze bis zum Release. Besonders gern tüftle ich daran, wie Spiele auch auf älterer Hardware flüssig laufen.
 
 </td>
 <td width="28%" align="center" valign="middle">
 
 <img width="190" src="https://agutroil.github.io/assets/anton-deister-profile.webp" alt="Porträtfoto von Anton Deister">
 
-**Anton Deister**  
+**Anton Deister**<br>
 *Agutroil*
 
 </td>
@@ -41,9 +42,9 @@ Im Chat lege ich fest, was sich ändern soll und woran ich das Ergebnis erkenne.
 
 Wenn ich zum Beispiel eine Spielwelt erweitere, lasse ich dieselbe Strecke vor und nach der Änderung testen. Anhand von Screenshots und FPS-Messungen prüfe ich, wie sich neue Details auf die Darstellung und die Bildrate auswirken.
 
-## Technologien & Tech Stack
+## Technologien
 
-Hier findest du die Technologien und Werkzeuge, mit denen ich arbeite – übersichtlich nach Entwicklungsbereichen gegliedert. Die Logos zeigen ausgewählte Tools; die Beschreibungen ergänzen den vollständigen Stack.
+Meine Werkzeuge und Technologien in zwölf Bereichen. Auf meiner Website kannst du [die Übersicht durchsuchen](https://agutroil.github.io/#technologien).
 
 <table>
 <tr>
@@ -73,7 +74,7 @@ Hier findest du die Technologien und Werkzeuge, mit denen ich arbeite – übers
 <tr>
 <td width="50%" valign="top">
 <h3><code>05</code>　Game Development in 2D & 3D</h3>
-<p align="left"><img src="https://skillicons.dev/icons?i=godot,cpp&perline=9&theme=dark" alt="Godot Engine und C++"></p>
+<p align="left"><img src="https://skillicons.dev/icons?i=godot,unreal,cpp&perline=9&theme=dark" alt="Godot Engine, Unreal Engine und C++"></p>
 <p>Phaser 3, Unreal Engine 5, Unreal Motion Graphics (UMG), Godot Engine 4.x, GDScript, C++, GL Compatibility Renderer, 2D- & 3D-Spiele, MMORPG-Architekturen, Multiplayer-Netzwerke, Dedicated Server, Savegames & Persistenz, NPC- & Gegner-KI, Quests & Inventare, Game-Asset-Pipelines.</p>
 </td>
 <td width="50%" valign="top">
@@ -86,7 +87,7 @@ Hier findest du die Technologien und Werkzeuge, mit denen ich arbeite – übers
 <td width="50%" valign="top">
 <h3><code>07</code>　Testing, Qualitätssicherung & CI/CD</h3>
 <p align="left"><img src="https://skillicons.dev/icons?i=vitest,githubactions&perline=9&theme=dark" alt="npm-Skripte, Lasttests, FPS-Messungen, Vitest und GitHub Actions"></p>
-<p>TypeScript Compiler (tsc), ESLint, Vitest, Playwright, Automatisierte Tests, Godot Smoke Tests, Regressionstests, Performance-Tests, CI/CD, GitHub Actions, Build- & Validierungsprozesse.</p>
+<p>TypeScript Compiler (tsc), ESLint, npm-Skripte, Lasttests, FPS-Messungen, Vitest, Playwright, Automatisierte Tests, Godot Smoke Tests, Regressionstests, Performance-Tests, CI/CD, GitHub Actions, Build- & Validierungsprozesse.</p>
 </td>
 <td width="50%" valign="top">
 <h3><code>08</code>　Server, Betriebssysteme & Infrastruktur</h3>
@@ -130,10 +131,15 @@ Hier findest du die Technologien und Werkzeuge, mit denen ich arbeite – übers
 | `04` **Prüfen** | Automatische Tests prüfen die Funktion. Ich vergleiche Screenshots und Messwerte. |
 | `05` **Verbessern** | Bei Fehlern lasse ich nachbessern und erneut testen. Geprüfte Stände sichere ich mit Git. |
 
-<div align="center">
+---
 
-**[Anton Deister](https://agutroil.github.io/)　·　[AGUTROIL](https://github.com/Agutroil)**
+<p align="center">
+  <strong>Anton Deister</strong> &nbsp;✦&nbsp; <strong>Agutroil</strong><br>
+  <code>Code. Linux. Magic.</code>
+</p>
 
-*Code. Linux. Magic.*
-
-</div>
+<p align="center">
+  <a href="https://agutroil.github.io/">Portfolio ↗</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Agutroil">GitHub ↗</a> &nbsp;·&nbsp;
+  <a href="#profil">↑ Nach oben</a>
+</p>

@@ -21,7 +21,7 @@ jobs:
       - run: |
           pip install playwright==1.51.0
           python -m playwright install --with-deps chromium
-      - name: Test internal links, breakpoints and interactive features
+      - name: Test links, layout and technology filters
         run: |
           python -m http.server 8112 --bind 127.0.0.1 &
           python tools/check_night.py

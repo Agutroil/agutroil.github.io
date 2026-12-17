@@ -152,9 +152,9 @@ button:hover,
 }
 .hero {
   background:
-    linear-gradient(0deg, #080c1c 0%, transparent 23%),
-    linear-gradient(90deg, #060a1dbc, transparent 76%),
-    url(nordlicht.webp) center/cover;
+    linear-gradient(0deg, #080c1c 0%, transparent 15%),
+    linear-gradient(90deg, #05091dd9 0%, #060a1d99 32%, transparent 58%),
+    url(sternensee.webp) center/cover;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -177,7 +177,8 @@ button:hover,
   align-items: center;
 }
 .intro {
-  padding: clamp(66px, 7vw, 118px) 0;
+  padding: clamp(64px, 6.7vw, 132px) 0;
+  min-height: min(39vw, 760px);
 }
 .label,
 .motto,
@@ -298,8 +299,6 @@ h2 {
   margin-top: 30px;
 }
 details,
-article,
-.console,
 #notes {
   background: linear-gradient(120deg, #151e37, #0d1327);
   border: 1px solid var(--line);
@@ -358,10 +357,7 @@ details:nth-child(even) svg,
 }
 .row,
 #notes,
-#all,
-#events,
-.arena,
-.track {
+#all {
   margin-top: 24px;
 }
 #notes {
@@ -405,118 +401,9 @@ input[type="search"] {
 select {
   text-overflow: ellipsis;
 }
-.console {
-  overflow: hidden;
-  background: #050918;
-  min-width: 0;
-  font: 0.94rem/1.6 var(--mono);
-}
-.title {
-  background: #191f39;
-  padding: 12px 20px;
-}
-pre {
-  height: 170px;
-  overflow: auto;
-  white-space: pre-wrap;
-  padding: 0 20px;
-  color: #dcdef7;
-}
-form {
-  padding: 10px 20px;
-  color: var(--mint);
-  flex-wrap: nowrap;
-}
-form input {
-  flex: 1;
-  min-width: 0;
-  background: transparent;
-  border: 0;
-  padding: 4px;
-  font: inherit;
-}
-form button,
-#commands button {
-  font: inherit;
-  padding: 5px 11px;
-}
-#log img {
-  display: block;
-  width: 108px;
-  border-radius: 50%;
-}
-#repos a {
-  overflow-wrap: anywhere;
-  display: block;
-}
-#days {
-  display: flex;
-  gap: 4px;
-  margin: 12px 0;
-}
-#days span {
-  width: 18px;
-  aspect-ratio: 1;
-  background: #293656;
-  border-radius: 3px;
-}
-#days .lit {
-  background: var(--mint);
-}
 footer {
   padding: 20px 0;
   font-size: 0.88rem;
-}
-article {
-  padding: clamp(18px, 4vw, 48px);
-  margin-bottom: 30px;
-  scroll-margin: 20px;
-}
-article p {
-  margin: 12px 0;
-}
-article input {
-  padding: 0;
-  width: 240px;
-  vertical-align: middle;
-  accent-color: var(--mint);
-}
-.track {
-  position: relative;
-  height: 160px;
-  background: var(--bg);
-  border-radius: 12px;
-  margin-right: 20px;
-}
-.track i {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--mint);
-}
-#sync .track {
-  height: 92px;
-}
-#sync i {
-  top: 16px;
-}
-#sync i + i {
-  top: 56px;
-  background: var(--violet);
-}
-.arena {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 5px;
-  max-width: 410px;
-}
-.arena button {
-  padding: 4px;
-  color: #ffe993;
-  font-size: 1.35rem;
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero:before {
@@ -586,10 +473,14 @@ article input {
   .lead {
     margin: 18px auto 24px;
   }
-  .hero {
+  #profil.hero {
     background:
-      linear-gradient(#080c1c 10%, #080c1ce8 39%, transparent 73%, #080c1c),
-      url(nordlicht.webp) 77% bottom/auto 74% no-repeat;
+      linear-gradient(to bottom, #080c1c 0%, transparent 24%) 0 bottom/100% 80vw
+        no-repeat,
+      url(sternensee.webp) 83% bottom/auto 80vw no-repeat;
+  }
+  #profil .intro {
+    padding-bottom: 79vw;
   }
   figure {
     width: min(63%, 252px);
@@ -634,23 +525,6 @@ article input {
     padding: 20px;
   }
 }
-#repos a {
-  max-width: 100%;
-  white-space: normal;
-  word-break: break-word;
-}
-#refresh:disabled {
-  opacity: 0.7;
-  cursor: progress;
-}
-@media (min-width: 741px) and (max-width: 1100px) {
-  .hero {
-    background-position: 55% center;
-  }
-  .intro .lead {
-    max-width: 94%;
-  }
-}
 @media (max-width: 420px) {
   .stack summary strong {
     font-size: 1.1rem;
@@ -658,5 +532,136 @@ article input {
 }
 /* Reserve the collapsed menu height even before deferred scripts run. */
 @media (max-width: 960px) and (scripting: enabled) {
-  #menu-toggle[aria-expanded="false"] + nav { display: none; }
+  #menu-toggle[aria-expanded="false"] + nav {
+    display: none;
+  }
+}
+
+.bio {
+  grid-template-columns: minmax(0, 680px) 1fr;
+  gap: 8%;
+}
+.bio img {
+  width: clamp(150px, 16vw, 206px);
+  height: auto;
+  justify-self: center;
+  border-radius: 26px;
+  box-shadow: 0 12px 48px #02041680;
+  outline: 1px solid #afa1ed70;
+  outline-offset: 6px;
+}
+.bio p:not(.label) {
+  font-size: 1.09rem;
+  max-width: 620px;
+}
+#ueber-mich {
+  border-bottom: 1px solid var(--line);
+}
+#ueber-mich .grid {
+  margin-top: 42px;
+}
+#technologien .label {
+  color: var(--violet);
+}
+.stack details {
+  border-radius: 14px;
+  background: linear-gradient(130deg, #141d35, #0f1629);
+}
+.stack summary {
+  min-height: 164px;
+}
+.stack small {
+  font:
+    0.91rem/1.5 system-ui,
+    sans-serif;
+  color: #c3d1eb;
+}
+.stack details[open] small {
+  display: none;
+}
+.stack details[open] summary {
+  min-height: 0;
+}
+.stack details[open] {
+  border-color: #65e8d1;
+}
+.stack summary:after {
+  font: 1.3rem/1.5 var(--mono);
+  color: var(--mint);
+}
+#all {
+  background: transparent;
+  border: none;
+  color: var(--mint);
+  padding: 4px 0;
+  margin-top: 8px;
+}
+#all:hover {
+  text-decoration: underline;
+}
+.stack {
+  margin-top: 10px;
+}
+#kontakt {
+  grid-template-columns: 2fr 1fr;
+}
+#kontakt > div:last-child {
+  justify-self: end;
+}
+@media (min-width: 741px) and (max-width: 1090px) {
+  #profil.hero {
+    background-position: 52% center;
+  }
+  #profil .intro {
+    grid-template-columns: 51% 1fr;
+  }
+  #profil .lead {
+    max-width: 94%;
+  }
+  #profil h1 {
+    font-size: 6.25vw;
+  }
+  #profil .row a {
+    font-size: 0.87rem;
+    padding: 10px 12px;
+  }
+}
+@media (max-width: 740px) {
+  .bio {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .bio img {
+    justify-self: start;
+    margin-left: 7px;
+  }
+  #kontakt {
+    grid-template-columns: 1fr;
+  }
+  #kontakt > div:last-child {
+    justify-self: start;
+  }
+  #profil .intro {
+    gap: 0;
+  }
+  #profil .label {
+    font-size: 0.73rem;
+  }
+}
+@media (max-width: 575px) {
+  .stack summary {
+    min-height: 0;
+  }
+}
+main.hero {
+  background: radial-gradient(ellipse at 75% 45%, #221946, transparent 58%);
+}
+@media (min-width: 741px) and (max-width: 920px) {
+  #profil.hero {
+    background-position: 61% center;
+    background-image:
+      linear-gradient(0deg, #080c1c, transparent 15%),
+      linear-gradient(90deg, #05091deb 0%, #060a1dbc 40%, transparent 60%),
+      url(sternensee.webp);
+  }
 }
