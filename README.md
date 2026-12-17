@@ -4,7 +4,7 @@
 
 **Softwareentwicklung · Web & Apps · Game Development**
 
-[Über mich](#über-mich)　·　[DrakThar](#drakthar)　·　[Technologien](#technologien--tech-stack)　·　[Arbeitsweise](#arbeitsweise)
+[Über mich](#über-mich)　·　[KI im Entwicklungsprozess](#ki-im-entwicklungsprozess)　·　[Technologien](#technologien--tech-stack)　·　[Arbeitsweise](#arbeitsweise)
 
 [![Persönliche Website](https://img.shields.io/badge/Website-agutroil.github.io-62479B?style=for-the-badge&logo=googlechrome&logoColor=white)](https://agutroil.github.io/)
 [![GitHub](https://img.shields.io/badge/GitHub-Agutroil-181717?style=for-the-badge&logo=github)](https://github.com/Agutroil)
@@ -35,17 +35,11 @@ Ich begleite Projekte vom Konzept über die Implementierung bis zu Tests, Qualit
 </tr>
 </table>
 
-## DrakThar
+## KI im Entwicklungsprozess
 
-[![DrakThar – zur Projektseite](https://agutroil.github.io/drakthar/banner.webp)](https://agutroil.github.io/drakthar/)
+Im Chat lege ich fest, was sich ändern soll und woran ich das Ergebnis erkenne. Buffy teilt die Arbeit in Sprints auf und übergibt die Aufgaben an den Coding-Agenten Freebuff. Er ändert den Code, startet Builds und Tests und meldet die Ergebnisse im Chat zurück.
 
-**Entwicklungsbeginn · 15. Dezember**
-
-Ich entwickle DrakThar mit **Phaser 3** und **TypeScript**. Mit **KI-Agenten** lasse ich Teile des Codes automatisch erstellen. Über **npm** starte ich Builds und Tests. Mit **Git** halte ich die Änderungen fest.
-
-Weitere Informationen zu DrakThar folgen.
-
-[Mehr über die Entwicklung von DrakThar](https://agutroil.github.io/drakthar/)
+Wenn ich zum Beispiel eine Spielwelt erweitere, lasse ich dieselbe Strecke vor und nach der Änderung testen. Anhand von Screenshots und FPS-Messungen prüfe ich, wie sich neue Details auf die Darstellung und die Bildrate auswirken.
 
 ## Technologien & Tech Stack
 
@@ -78,9 +72,9 @@ Hier findest du die Technologien und Werkzeuge, mit denen ich arbeite – übers
 </tr>
 <tr>
 <td width="50%" valign="top">
-<h3><code>05</code>　Game Development & 3D</h3>
+<h3><code>05</code>　Game Development in 2D & 3D</h3>
 <p align="left"><img src="https://skillicons.dev/icons?i=godot,cpp&perline=9&theme=dark" alt="Godot Engine und C++"></p>
-<p>Godot Engine 4.x, GDScript, C++, GL Compatibility Renderer, 2D- & 3D-Spiele, MMORPG-Architekturen, Multiplayer-Netzwerke, Dedicated Server, Savegames & Persistenz, NPC- & Gegner-KI, Quests & Inventare, Game-Asset-Pipelines.</p>
+<p>Phaser 3, Unreal Engine 5, Unreal Motion Graphics (UMG), Godot Engine 4.x, GDScript, C++, GL Compatibility Renderer, 2D- & 3D-Spiele, MMORPG-Architekturen, Multiplayer-Netzwerke, Dedicated Server, Savegames & Persistenz, NPC- & Gegner-KI, Quests & Inventare, Game-Asset-Pipelines.</p>
 </td>
 <td width="50%" valign="top">
 <h3><code>06</code>　Datenbanken & ORM</h3>
@@ -91,7 +85,7 @@ Hier findest du die Technologien und Werkzeuge, mit denen ich arbeite – übers
 <tr>
 <td width="50%" valign="top">
 <h3><code>07</code>　Testing, Qualitätssicherung & CI/CD</h3>
-<p align="left"><img src="https://skillicons.dev/icons?i=vitest,githubactions&perline=9&theme=dark" alt="Vitest und GitHub Actions"></p>
+<p align="left"><img src="https://skillicons.dev/icons?i=vitest,githubactions&perline=9&theme=dark" alt="npm-Skripte, Lasttests, FPS-Messungen, Vitest und GitHub Actions"></p>
 <p>TypeScript Compiler (tsc), ESLint, Vitest, Playwright, Automatisierte Tests, Godot Smoke Tests, Regressionstests, Performance-Tests, CI/CD, GitHub Actions, Build- & Validierungsprozesse.</p>
 </td>
 <td width="50%" valign="top">
@@ -119,9 +113,9 @@ Hier findest du die Technologien und Werkzeuge, mit denen ich arbeite – übers
 <p>JSON, YAML, Markdown, XML, Umgebungsvariablen, Konfigurationsdateien, Spieldaten, Datenbank-Exporte.</p>
 </td>
 <td width="50%" valign="top">
-<h3><code>12</code>　Entwicklungswerkzeuge & lokale KI</h3>
+<h3><code>12</code>　Entwicklungswerkzeuge & KI</h3>
 <p align="left"><img src="https://skillicons.dev/icons?i=vscode,py&perline=9&theme=dark" alt="Visual Studio Code und Python"></p>
-<p>Freebuff Code Agent, Codex CLI, LM Studio, Ollama, Visual Studio Code, Code-Editoren, AppImage, Flatpak.</p>
+<p>ChatGPT, Buffy, Chat-Integration, KI-Agenten, Freebuff Code Agent, Codex CLI, LM Studio, Ollama, Visual Studio Code, Code-Editoren, AppImage, Flatpak.</p>
 </td>
 </tr>
 </table>
@@ -130,11 +124,11 @@ Hier findest du die Technologien und Werkzeuge, mit denen ich arbeite – übers
 
 | Phase | Schwerpunkt |
 | --- | --- |
-| `01` **Planen** | Anforderungen verstehen, Ziele definieren und Aufgaben strukturieren. |
-| `02` **Architektur** | Systeme modular, nachvollziehbar und wartbar aufbauen. |
-| `03` **Entwickeln** | Funktionen implementieren und auf klare Codequalität achten. |
-| `04` **Prüfen** | Tests, Builds, Regressionen und Performance kontrollieren. |
-| `05` **Verbessern** | Feedback einarbeiten, dokumentieren und sauber versionieren. |
+| `01` **Planen** | Ich beschreibe im Chat das Ziel und die Kriterien für die Abnahme. |
+| `02` **Architektur** | Ich lege fest, welche Aufgaben der Client und der Server übernehmen. |
+| `03` **Entwickeln** | Freebuff setzt die Aufgabe um und ergänzt die passenden Tests. |
+| `04` **Prüfen** | Automatische Tests prüfen die Funktion. Ich vergleiche Screenshots und Messwerte. |
+| `05` **Verbessern** | Bei Fehlern lasse ich nachbessern und erneut testen. Geprüfte Stände sichere ich mit Git. |
 
 <div align="center">
 
