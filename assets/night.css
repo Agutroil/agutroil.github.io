@@ -156,9 +156,12 @@ button:hover,
 }
 .hero {
   background:
-    linear-gradient(0deg, #080c1c 0%, transparent 15%),
+    linear-gradient(0deg, #080c1c 0%, transparent 15%, transparent 94%, #080c1c),
     linear-gradient(90deg, #05091dd9 0%, #060a1d99 32%, transparent 58%),
-    url(sternenwarte.webp) 78% center/cover;
+    url(agutroil-tor.webp);
+  background-position: center;
+  background-size: 100% 40vw, cover, 100% auto;
+  background-repeat: no-repeat;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -182,7 +185,7 @@ button:hover,
 }
 .intro {
   padding: clamp(64px, 6.7vw, 132px) 0;
-  min-height: min(39vw, 760px);
+  min-height: 40vw;
 }
 .label,
 .motto,
@@ -490,12 +493,12 @@ footer {
   }
   #profil.hero {
     background:
-      linear-gradient(to bottom, #080c1c 0%, transparent 24%) 0 bottom/100% 80vw
+      linear-gradient(to bottom, #080c1c 0%, transparent 9%, transparent 85%, #080c1c) 0 bottom/100% 80vw
         no-repeat,
-      url(sternenwarte.webp) 100% bottom/auto 80vw no-repeat;
+      url(agutroil-tor.webp) 100% bottom/auto 80vw no-repeat;
   }
   #profil .intro {
-    padding-bottom: 79vw;
+    padding-bottom: calc(80vw + 20px);
   }
   figure {
     width: min(63%, 252px);
@@ -622,9 +625,6 @@ footer {
   margin-top: 10px;
 }
 @media (min-width: 741px) and (max-width: 1090px) {
-  #profil.hero {
-    background-position: 78% center;
-  }
   #profil .intro {
     grid-template-columns: 51% 1fr;
   }
@@ -665,10 +665,9 @@ main.hero {
 }
 @media (min-width: 741px) and (max-width: 920px) {
   #profil.hero {
-    background-position: 78% center;
     background-image:
-      linear-gradient(0deg, #080c1c, transparent 15%),
+      linear-gradient(0deg, #080c1c, transparent 15%, transparent 94%, #080c1c),
       linear-gradient(90deg, #05091deb 0%, #060a1dbc 40%, transparent 60%),
-      url(sternenwarte.webp);
+      url(agutroil-tor.webp);
   }
 }
