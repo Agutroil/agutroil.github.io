@@ -84,7 +84,28 @@ nav a,
   letter-spacing: -0.04em;
   gap: 10px;
 }
-.brand img {
+header .bar {
+  padding-block: 0;
+}
+header .brand {
+  min-height: 80px;
+  flex-wrap: nowrap;
+}
+header .brand img {
+  align-self: flex-end;
+  transform: translateY(2px);
+}
+@media (max-width: 360px) {
+  header .brand {
+    gap: 5px;
+    font-size: 1.15rem;
+  }
+  header .brand img {
+    width: 56px;
+    height: 56px;
+  }
+}
+footer .brand img {
   border-radius: 50%;
   border: 1px solid #9777dc;
 }
