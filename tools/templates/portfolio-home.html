@@ -4,16 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anton Deister (Agutroil) | Softwareentwickler</title>
-  <meta name="description" content="Anton Deister, bekannt als Agutroil: Softwareentwickler mit Projekterfahrung in C++, Python, PHP, JavaScript, Godot, WordPress, Webentwicklung und Linux.">
+  <meta name="description" content="Anton Deister, bekannt als Agutroil: Softwareentwickler mit Projekterfahrung in C++, Python, PHP, JavaScript, Django, Django Channels, Redis, Godot, WordPress, Webentwicklung und Linux.">
   <meta name="author" content="Anton Deister">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#081428">
+  <meta name="theme-color" content="#10101b">
   <link rel="canonical" href="https://agutroil.github.io/">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/design.css">
-  <link rel="stylesheet" href="/assets/portfolio.css">
-  <link rel="stylesheet" href="/assets/homepage.css">
+  <link rel="stylesheet" href="/assets/aurora.css">
+  <script src="/assets/stack-search.js" defer></script>
   <script src="/assets/portfolio.js" defer></script>
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="de_DE">
@@ -60,8 +59,8 @@
         "jobTitle": "Softwareentwickler",
         "sameAs": ["https://github.com/Agutroil"],
         "knowsAbout": [
-          "C++", "Python", "PHP", "JavaScript", "GDScript",
-          "HTML5", "CSS3", "WordPress", "Godot Engine",
+          "C++", "Python", "PHP", "JavaScript", "Django", "Django Channels", "Redis", "GDScript",
+          "HTML5", "CSS3", "WordPress", "Godot Engine", "Phaser 3", "Unreal Engine 5",
           "Debian GNU/Linux", "Linux", "Windows",
           "Git", "GitHub", "GitHub Actions", "Node.js",
           "Webentwicklung", "Game Development", "Softwareentwicklung"
@@ -86,13 +85,13 @@
         <a href="#ueber-mich">Über mich</a>
         <a href="#technologien">Technologien</a>
         <a href="#arbeitsweise">Arbeitsweise</a>
-        <a href="https://github.com/Agutroil" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/Agutroil" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></span></a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" id="profil">
+    <section class="hero" id="profil" tabindex="-1">
       <div class="container">
         <div class="hero-shell">
           <div class="hero-content">
@@ -102,25 +101,26 @@
             <p class="hero-role">Ich entwickle digitale Ideen zu durchdachten, zuverlässigen und langfristig wartbaren Lösungen.</p>
             <p class="hero-description">Mich begeistern Softwareentwicklung, Webtechnologien, Game Development und Linux. Ich verbinde kreatives Denken mit einer strukturierten Arbeitsweise – vom ersten Konzept bis zu Tests, Qualitätssicherung und Weiterentwicklung.</p>
             <div class="actions">
-              <a class="button" href="https://github.com/Agutroil" target="_blank" rel="noopener noreferrer">GitHub-Profil ansehen ↗</a>
+              <a class="button" href="https://github.com/Agutroil" target="_blank" rel="noopener noreferrer">GitHub-Profil ansehen <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
               <a class="button button-secondary" href="#ueber-mich">Mehr über mich</a>
             </div>
-            <div class="hero-facts" aria-label="Entwicklungsschwerpunkte">
-              <span>Software & C++</span>
-              <span>Web & WordPress</span>
-              <span>Godot & Game Development</span>
-              <span>Linux & Systemtechnik</span>
-            </div>
+
           </div>
           <figure class="hero-profile">
             <img src="/assets/anton-deister-profile.webp" alt="Porträtfoto von Anton Deister, bekannt als Agutroil" width="560" height="700" decoding="async" fetchpriority="high">
             <figcaption><strong>Anton Deister</strong><span>Softwareentwickler · Agutroil</span></figcaption>
           </figure>
         </div>
+            <div class="hero-facts" aria-label="Entwicklungsschwerpunkte">
+              <span>Software & C++</span>
+              <span>Web & WordPress</span>
+              <span>Godot · Phaser 3 · Unreal Engine 5</span>
+              <span>Linux & Systemtechnik</span>
+            </div>
       </div>
     </section>
 
-    <section class="section" id="ueber-mich" aria-labelledby="about-title">
+    <section class="section" tabindex="-1" id="ueber-mich" aria-labelledby="about-title">
       <div class="container about-grid">
         <div class="about-copy">
           <p class="eyebrow">Über mich</p>
@@ -132,129 +132,122 @@
       </div>
     </section>
 
-    <section class="section" id="technologien" aria-labelledby="tech-title">
+    <section class="section" tabindex="-1" id="technologien" aria-labelledby="tech-title">
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow">Technologie-Stack</p>
           <h2 id="tech-title">Technologien & Werkzeuge</h2>
           <p>Eine Übersicht der Technologien, Sprachen und Werkzeuge, mit denen ich aktuell arbeite oder bereits praktische Projekterfahrung gesammelt habe.</p>
         </div>
-        <div class="stack-grid">
+        <div class="search" hidden>
+          <input type="search" aria-label="Technologien durchsuchen" placeholder="Technologie suchen …" aria-controls="stack">
+          <output aria-live="polite"></output>
+        </div>
+        <div class="stack-grid" id="stack">
           <article class="card stack-card stack-card-01">
-  <img class="stack-illustration" src="/assets/stack/01-languages.svg" alt="Codefenster mit Programmierklammern und Syntaxzeilen" width="720" height="210" loading="lazy">
   <h3>Programmiersprachen & Webstandards</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=cpp,ts,js,html,css,sass,php,py,bash&perline=6&theme=dark" alt="C++, TypeScript, JavaScript, HTML, CSS, Sass, PHP, Python und Bash" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="315" height="30" src="https://skillicons.dev/icons?i=cpp,ts,js,html,css,sass,php,py,bash&perline=9&theme=dark" alt="C++, TypeScript, JavaScript, HTML, CSS, Sass, PHP, Python und Bash" loading="lazy"></div>
   <p>Sprachen für systemnahe Entwicklung, Webanwendungen, Automatisierung und strukturierte Datenverarbeitung.</p>
   <ul class="tags"><li class="tag">C++</li><li class="tag">TypeScript</li><li class="tag">JavaScript</li><li class="tag">HTML5</li><li class="tag">CSS3</li><li class="tag">SCSS / Sass</li><li class="tag">PHP</li><li class="tag">SQL</li><li class="tag">Python</li><li class="tag">GDScript</li><li class="tag">Bash / Shell</li></ul>
 </article>
           <article class="card stack-card stack-card-02">
-  <img class="stack-illustration" src="/assets/stack/02-frontend.svg" alt="Browserfenster mit modularer Weboberfläche und UI-Komponenten" width="720" height="210" loading="lazy">
   <h3>Frontend & Webentwicklung</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=react,nextjs,angular,tailwind,vite,wordpress&perline=6&theme=dark" alt="React, Next.js, Angular, Tailwind CSS, Vite und WordPress" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="210" height="30" src="https://skillicons.dev/icons?i=react,nextjs,angular,tailwind,vite,wordpress&perline=9&theme=dark" alt="React, Next.js, Angular, Tailwind CSS, Vite und WordPress" loading="lazy"></div>
   <p>Moderne Oberflächen, responsive Websites und individuelle Content-Management-Lösungen.</p>
   <ul class="tags"><li class="tag">React</li><li class="tag">Next.js 16</li><li class="tag">Angular</li><li class="tag">Tailwind CSS</li><li class="tag">Vite</li><li class="tag">Responsive Web Design</li><li class="tag">WordPress FSE</li><li class="tag">HTML5</li><li class="tag">CSS3</li><li class="tag">SCSS</li></ul>
 </article>
           <article class="card stack-card stack-card-03">
-  <img class="stack-illustration" src="/assets/stack/03-backend.svg" alt="Serverknoten und verbundene Echtzeit-Datenverbindungen" width="720" height="210" loading="lazy">
   <h3>Backend & Echtzeitkommunikation</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=nodejs,ts,js&perline=6&theme=dark" alt="Node.js, TypeScript und JavaScript" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="175" height="30" src="https://skillicons.dev/icons?i=nodejs,django,redis,ts,js&perline=9&theme=dark" alt="Node.js, Django, Redis, TypeScript und JavaScript" loading="lazy"></div>
   <p>Serverseitige Anwendungen, API-Strukturen und vernetzte Echtzeitsysteme.</p>
-  <ul class="tags"><li class="tag">Node.js</li><li class="tag">Auth.js v5</li><li class="tag">WebSockets</li><li class="tag">Push-Notifications</li><li class="tag">REST-Architekturen</li><li class="tag">Echtzeit-Multiplayer</li><li class="tag">Client-Server</li><li class="tag">Serverseitige Verarbeitung</li></ul>
+  <ul class="tags"><li class="tag">Node.js</li><li class="tag">Django</li><li class="tag">Django Channels</li><li class="tag">Redis</li><li class="tag">Auth.js v5</li><li class="tag">WebSockets</li><li class="tag">Push-Notifications</li><li class="tag">REST-Architekturen</li><li class="tag">Echtzeit-Multiplayer</li><li class="tag">Client-Server</li><li class="tag">Serverseitige Verarbeitung</li></ul>
 </article>
           <article class="card stack-card stack-card-04">
-  <img class="stack-illustration" src="/assets/stack/04-mobile.svg" alt="Smartphone mit App-Kacheln und mobiler Oberfläche" width="720" height="210" loading="lazy">
   <h3>Mobile Entwicklung</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=androidstudio&perline=6&theme=dark" alt="Android Studio" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="35" height="30" src="https://skillicons.dev/icons?i=androidstudio&perline=9&theme=dark" alt="Android Studio" loading="lazy"></div>
   <p>Plattformübergreifende Anwendungen und mobile Entwicklungsworkflows.</p>
   <ul class="tags"><li class="tag">Android</li><li class="tag">Android Studio</li><li class="tag">Capacitor</li><li class="tag">Progressive Web Apps</li><li class="tag">PWA</li><li class="tag">Cross-Platform Apps</li></ul>
 </article>
           <article class="card stack-card stack-card-05">
-  <img class="stack-illustration" src="/assets/stack/05-gamedev.svg" alt="Drahtgitter-Würfel und Gamepad als Symbole für 2D- und 3D-Spiele" width="720" height="210" loading="lazy">
-  <h3>Game Development & 3D</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=godot,cpp&perline=6&theme=dark" alt="Godot Engine und C++" loading="lazy"></div>
+  <h3>Game Development in 2D & 3D</h3>
+  <div class="stack-tech-icons"><img width="70" height="30" src="https://skillicons.dev/icons?i=godot,cpp&perline=9&theme=dark" alt="Godot Engine und C++" loading="lazy"></div>
   <p>Spielsysteme, Multiplayer-Architekturen, persistente Welten und performante Rendering-Pipelines.</p>
-  <ul class="tags"><li class="tag">Godot Engine 4.x</li><li class="tag">GDScript</li><li class="tag">C++</li><li class="tag">GL Compatibility Renderer</li><li class="tag">2D- & 3D-Spiele</li><li class="tag">MMORPG-Architekturen</li><li class="tag">Multiplayer-Netzwerke</li><li class="tag">Dedicated Server</li><li class="tag">Savegames & Persistenz</li><li class="tag">NPC- & Gegner-KI</li><li class="tag">Quests & Inventare</li><li class="tag">Game-Asset-Pipelines</li></ul>
+  <ul class="tags"><li class="tag">Phaser 3</li><li class="tag">Unreal Engine 5</li><li class="tag">Unreal Motion Graphics (UMG)</li><li class="tag">Godot Engine 4.x</li><li class="tag">GDScript</li><li class="tag">C++</li><li class="tag">GL Compatibility Renderer</li><li class="tag">2D- & 3D-Spiele</li><li class="tag">MMORPG-Architekturen</li><li class="tag">Multiplayer-Netzwerke</li><li class="tag">Dedicated Server</li><li class="tag">Savegames & Persistenz</li><li class="tag">NPC- & Gegner-KI</li><li class="tag">Quests & Inventare</li><li class="tag">Game-Asset-Pipelines</li></ul>
 </article>
           <article class="card stack-card stack-card-06">
-  <img class="stack-illustration" src="/assets/stack/06-databases.svg" alt="Relationale Datenbankspeicher mit verbundenen Datenebenen" width="720" height="210" loading="lazy">
   <h3>Datenbanken & ORM</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=mysql,prisma&perline=6&theme=dark" alt="MySQL und Prisma ORM" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="105" height="30" src="https://skillicons.dev/icons?i=mysql,prisma,redis&perline=9&theme=dark" alt="MySQL, Prisma ORM und Redis" loading="lazy"></div>
   <p>Relationale Datenmodelle, Migrationen und serverseitige Datenpersistenz.</p>
-  <ul class="tags"><li class="tag">MySQL 8.0</li><li class="tag">Prisma ORM 7</li><li class="tag">PGlite</li><li class="tag">SQL</li><li class="tag">Relationale Datenbanken</li><li class="tag">Datenbankmigrationen</li><li class="tag">Datenmodellierung</li><li class="tag">Server-Persistenz</li></ul>
+  <ul class="tags"><li class="tag">MySQL 8.0</li><li class="tag">Prisma ORM 7</li><li class="tag">PGlite</li><li class="tag">Redis (In-Memory-Datastore & Cache)</li><li class="tag">SQL</li><li class="tag">Relationale Datenbanken</li><li class="tag">Datenbankmigrationen</li><li class="tag">Datenmodellierung</li><li class="tag">Server-Persistenz</li></ul>
 </article>
           <article class="card stack-card stack-card-07">
-  <img class="stack-illustration" src="/assets/stack/07-testing.svg" alt="Testcheckliste mit Häkchen und Prüflupe" width="720" height="210" loading="lazy">
   <h3>Testing, Qualitätssicherung & CI/CD</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=vitest,githubactions&perline=6&theme=dark" alt="Vitest und GitHub Actions" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="70" height="30" src="https://skillicons.dev/icons?i=vitest,githubactions&perline=9&theme=dark" alt="Vitest und GitHub Actions" loading="lazy"></div>
   <p>Automatisierte Qualitätssicherung, Regressionen und reproduzierbare Builds.</p>
-  <ul class="tags"><li class="tag">TypeScript Compiler (tsc)</li><li class="tag">ESLint</li><li class="tag">Vitest</li><li class="tag">Playwright</li><li class="tag">Automatisierte Tests</li><li class="tag">Godot Smoke Tests</li><li class="tag">Regressionstests</li><li class="tag">Performance-Tests</li><li class="tag">CI/CD</li><li class="tag">GitHub Actions</li><li class="tag">Build- & Validierungsprozesse</li></ul>
+  <ul class="tags"><li class="tag">TypeScript Compiler (tsc)</li><li class="tag">ESLint</li><li class="tag">npm-Skripte</li><li class="tag">Lasttests</li><li class="tag">FPS-Messungen</li><li class="tag">Vitest</li><li class="tag">Playwright</li><li class="tag">Automatisierte Tests</li><li class="tag">Godot Smoke Tests</li><li class="tag">Regressionstests</li><li class="tag">Performance-Tests</li><li class="tag">CI/CD</li><li class="tag">GitHub Actions</li><li class="tag">Build- & Validierungsprozesse</li></ul>
 </article>
           <article class="card stack-card stack-card-08">
-  <img class="stack-illustration" src="/assets/stack/08-infrastructure.svg" alt="Serverracks und Linux-Terminal als Infrastrukturmotiv" width="720" height="210" loading="lazy">
   <h3>Server, Betriebssysteme & Infrastruktur</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=debian,ubuntu,linux,windows&perline=6&theme=dark" alt="Debian, Ubuntu, Linux und Windows" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="140" height="30" src="https://skillicons.dev/icons?i=debian,ubuntu,linux,windows&perline=9&theme=dark" alt="Debian, Ubuntu, Linux und Windows" loading="lazy"></div>
   <p>Linux-Systeme, Serverbetrieb, sichere Administration und Deployment.</p>
   <ul class="tags"><li class="tag">Debian 13</li><li class="tag">Ubuntu Server</li><li class="tag">Linux</li><li class="tag">Linux VPS</li><li class="tag">Dedicated Server</li><li class="tag">Windows 11</li><li class="tag">SSH</li><li class="tag">Ed25519 SSH</li><li class="tag">Serveradministration</li><li class="tag">Linux CLI</li><li class="tag">GitHub Pages</li><li class="tag">Deployment</li></ul>
 </article>
           <article class="card stack-card stack-card-09">
-  <img class="stack-illustration" src="/assets/stack/09-security.svg" alt="Schutzschild mit Schloss als Symbol für Kryptografie und Zugriffsschutz" width="720" height="210" loading="lazy">
   <h3>Sicherheit & Authentifizierung</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=linux,github&perline=6&theme=dark" alt="Linux und GitHub als Plattform- und Sicherheitsumfeld" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="70" height="30" src="https://skillicons.dev/icons?i=linux,github&perline=9&theme=dark" alt="Linux und GitHub als Plattform- und Sicherheitsumfeld" loading="lazy"></div>
   <p>Kryptografische Verfahren, Integritätsschutz und nachvollziehbare Audit-Protokolle.</p>
   <ul class="tags"><li class="tag">Ed25519</li><li class="tag">SSH Public-Key Auth</li><li class="tag">HMAC</li><li class="tag">HMAC/Ed25519 WORM-Audit-Chains</li><li class="tag">Auth.js v5</li><li class="tag">Sichere Authentifizierung</li><li class="tag">Audit-Logging</li><li class="tag">Integritätsprüfung</li><li class="tag">Kryptografische Signaturen</li></ul>
 </article>
           <article class="card stack-card stack-card-10">
-  <img class="stack-illustration" src="/assets/stack/10-version-control.svg" alt="Verzweigter Git-Commit-Verlauf mit zusammenlaufenden Branches" width="720" height="210" loading="lazy">
   <h3>Versionsverwaltung & Entwicklungsplattformen</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=git,github,githubactions&perline=6&theme=dark" alt="Git, GitHub und GitHub Actions" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="105" height="30" src="https://skillicons.dev/icons?i=git,github,githubactions&perline=9&theme=dark" alt="Git, GitHub und GitHub Actions" loading="lazy"></div>
   <p>Team- und Repository-Workflows von der Änderung bis zum nachvollziehbaren Release.</p>
   <ul class="tags"><li class="tag">Git</li><li class="tag">GitHub</li><li class="tag">GitHub Actions</li><li class="tag">GitHub Pages</li><li class="tag">Pull Requests</li><li class="tag">Branching-Strategien</li><li class="tag">Code Reviews</li><li class="tag">Release-Management</li><li class="tag">Build-Management</li></ul>
 </article>
           <article class="card stack-card stack-card-11">
-  <img class="stack-illustration" src="/assets/stack/11-formats.svg" alt="Strukturierte Dateien und Code-Symbole für Datenformate" width="720" height="210" loading="lazy">
   <h3>Datenformate & Konfiguration</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=md&perline=6&theme=dark" alt="Markdown" loading="lazy"></div>
+  <div class="stack-tech-icons"><img width="35" height="30" src="https://skillicons.dev/icons?i=md&perline=9&theme=dark" alt="Markdown" loading="lazy"></div>
   <p>Strukturierte Inhalte, Konfigurationen und maschinenlesbare Projektdaten.</p>
   <ul class="tags"><li class="tag">JSON</li><li class="tag">YAML</li><li class="tag">Markdown</li><li class="tag">XML</li><li class="tag">Umgebungsvariablen</li><li class="tag">Konfigurationsdateien</li><li class="tag">Spieldaten</li><li class="tag">Datenbank-Exporte</li></ul>
 </article>
           <article class="card stack-card stack-card-12">
-  <img class="stack-illustration" src="/assets/stack/12-ai-tools.svg" alt="Mikrochip und vernetzte Knoten als Symbol für lokale KI-Werkzeuge" width="720" height="210" loading="lazy">
-  <h3>Entwicklungswerkzeuge & lokale KI</h3>
-  <div class="stack-tech-icons"><img width="360" height="96" src="https://skillicons.dev/icons?i=vscode,py&perline=6&theme=dark" alt="Visual Studio Code und Python" loading="lazy"></div>
+  <h3>Entwicklungswerkzeuge & KI</h3>
+  <div class="stack-tech-icons"><img width="70" height="30" src="https://skillicons.dev/icons?i=vscode,py&perline=9&theme=dark" alt="Visual Studio Code und Python" loading="lazy"></div>
   <p>KI-gestützte Entwicklungswerkzeuge und lokale Laufzeitumgebungen für produktive Workflows.</p>
-  <ul class="tags"><li class="tag">Freebuff Code Agent</li><li class="tag">Codex CLI</li><li class="tag">LM Studio</li><li class="tag">Ollama</li><li class="tag">Visual Studio Code</li><li class="tag">Code-Editoren</li><li class="tag">AppImage</li><li class="tag">Flatpak</li></ul>
+  <ul class="tags"><li class="tag">ChatGPT</li><li class="tag">Buffy</li><li class="tag">Chat-Integration</li><li class="tag">KI-Agenten</li><li class="tag">Freebuff Code Agent</li><li class="tag">Codex CLI</li><li class="tag">LM Studio</li><li class="tag">Ollama</li><li class="tag">Visual Studio Code</li><li class="tag">Code-Editoren</li><li class="tag">AppImage</li><li class="tag">Flatpak</li></ul>
 </article>
         </div>
       </div>
     </section>
 
-    <section class="section workflow-section" id="arbeitsweise" aria-labelledby="workflow-title">
+    <section class="section workflow-section" tabindex="-1" id="arbeitsweise" aria-labelledby="workflow-title">
       <div class="container">
         <div class="section-heading">
           <p class="eyebrow">Arbeitsweise</p>
-          <h2 id="workflow-title">Strukturiert. Prüfbar. Wartbar.</h2>
-          <p>Von der ersten Idee bis zur kontinuierlichen Verbesserung – jeder Schritt hat ein klares Ziel und bleibt nachvollziehbar.</p>
+          <h2 id="workflow-title">Wie ich mit KI entwickle</h2>
+          <p>Im Chat lege ich fest, was sich ändern soll und woran ich das Ergebnis erkenne. Buffy teilt die Arbeit in Sprints auf und übergibt die Aufgaben an den Coding-Agenten Freebuff. Er ändert den Code, startet Builds und Tests und meldet die Ergebnisse im Chat zurück.</p>
+          <p>Wenn ich zum Beispiel eine Spielwelt erweitere, lasse ich dieselbe Strecke vor und nach der Änderung testen. Anhand von Screenshots und FPS-Messungen prüfe ich, wie sich neue Details auf die Darstellung und die Bildrate auswirken.</p>
         </div>
         <ol class="workflow-timeline" aria-label="Fünf Schritte meiner Arbeitsweise">
           <li class="workflow-step"><article class="workflow-card">
             <div class="workflow-card-top"><span class="workflow-number">01</span><span class="workflow-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M15 10h18a3 3 0 0 1 3 3v26H12V13a3 3 0 0 1 3-3Z"/><path d="M19 7h10v7H19zM18 22h12M18 29h12M18 36h7"/></svg></span></div>
-            <p class="workflow-label">Ausrichtung</p><h3>Planen</h3><p>Anforderungen verstehen, Ziele definieren und Aufgaben strukturieren.</p><span class="workflow-outcome">Klare Ziele</span>
+            <p class="workflow-label">Ausrichtung</p><h3>Planen</h3><p>Ich beschreibe im Chat das Ziel und die Kriterien für die Abnahme.</p><span class="workflow-outcome">Klare Ziele</span>
           </article></li>
           <li class="workflow-step"><article class="workflow-card">
             <div class="workflow-card-top"><span class="workflow-number">02</span><span class="workflow-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="m24 7 15 8.5v17L24 41 9 32.5v-17L24 7Z"/><path d="m9 15.5 15 9 15-9M24 24.5V41M16 11.5l15 9"/></svg></span></div>
-            <p class="workflow-label">Fundament</p><h3>Architektur</h3><p>Systeme modular, nachvollziehbar und wartbar aufbauen.</p><span class="workflow-outcome">Klare Struktur</span>
+            <p class="workflow-label">Fundament</p><h3>Architektur</h3><p>Ich lege fest, welche Aufgaben der Client und der Server übernehmen.</p><span class="workflow-outcome">Klare Struktur</span>
           </article></li>
           <li class="workflow-step"><article class="workflow-card">
             <div class="workflow-card-top"><span class="workflow-number">03</span><span class="workflow-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="m18 15-9 9 9 9M30 15l9 9-9 9M27 10l-6 28"/></svg></span></div>
-            <p class="workflow-label">Umsetzung</p><h3>Entwickeln</h3><p>Funktionen implementieren und auf klare Codequalität achten.</p><span class="workflow-outcome">Sauberer Code</span>
+            <p class="workflow-label">Umsetzung</p><h3>Entwickeln</h3><p>Freebuff setzt die Aufgabe um und ergänzt die passenden Tests.</p><span class="workflow-outcome">Sauberer Code</span>
           </article></li>
           <li class="workflow-step"><article class="workflow-card">
             <div class="workflow-card-top"><span class="workflow-number">04</span><span class="workflow-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 7a17 17 0 1 0 17 17"/><path d="M24 15v10l7 4M31 7h10v10"/><path d="m17 24 5 5 10-11"/></svg></span></div>
-            <p class="workflow-label">Qualität</p><h3>Prüfen</h3><p>Tests, Builds, Regressionen und Performance kontrollieren.</p><span class="workflow-outcome">Geprüfte Ergebnisse</span>
+            <p class="workflow-label">Qualität</p><h3>Prüfen</h3><p>Automatische Tests prüfen die Funktion. Ich vergleiche Screenshots und Messwerte.</p><span class="workflow-outcome">Geprüfte Ergebnisse</span>
           </article></li>
           <li class="workflow-step"><article class="workflow-card">
             <div class="workflow-card-top"><span class="workflow-number">05</span><span class="workflow-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M39 13v11H28M9 35V24h11"/><path d="M12 19a15 15 0 0 1 25-5l2 2M9 29l2 2a15 15 0 0 0 25-5"/><path d="M24 17v14M17 24h14"/></svg></span></div>
-            <p class="workflow-label">Weiterentwicklung</p><h3>Verbessern</h3><p>Feedback einarbeiten, dokumentieren und sauber versionieren.</p><span class="workflow-outcome">Kontinuierlicher Fortschritt</span>
+            <p class="workflow-label">Weiterentwicklung</p><h3>Verbessern</h3><p>Bei Fehlern lasse ich nachbessern und erneut testen. Geprüfte Stände sichere ich mit Git.</p><span class="workflow-outcome">Kontinuierlicher Fortschritt</span>
           </article></li>
         </ol>
       </div>
@@ -263,7 +256,7 @@
     <section class="section">
       <div class="container github-panel">
         <div><p class="eyebrow">GitHub & Entwicklung</p><h2>Entwicklung auf GitHub</h2><p>Technische Arbeiten, Repositories und Einblicke in meine Entwicklungsprozesse findest du auf meinem GitHub-Profil.</p></div>
-        <a class="button" href="https://github.com/Agutroil" target="_blank" rel="noopener noreferrer">github.com/Agutroil ↗</a>
+        <a class="button" href="https://github.com/Agutroil" target="_blank" rel="noopener noreferrer">github.com/Agutroil <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
       </div>
     </section>
   </main>
