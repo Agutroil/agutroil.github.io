@@ -1,0 +1,35 @@
+name: Portfolio checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Test internal links, breakpoints and interactive features
+        run: |
+          python -m http.server 8112 --bind 127.0.0.1 &
+          python tools/check_night.py
+      - name: Measure mobile performance
+        run: |
+          python -m http.server 8113 --bind 127.0.0.1 &
+          npx --yes lighthouse@12.8.2 http://127.0.0.1:8113/ --quiet --chrome-flags="--headless --no-sandbox" --output=html --output-path=./lighthouse.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse
+          path: lighthouse.html
