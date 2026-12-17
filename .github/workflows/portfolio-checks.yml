@@ -8,14 +8,14 @@ permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - run: |
@@ -29,7 +29,7 @@ jobs:
         run: |
           python -m http.server 8113 --bind 127.0.0.1 &
           npx --yes lighthouse@12.8.2 http://127.0.0.1:8113/ --quiet --chrome-flags="--headless --no-sandbox" --output=html --output-path=./lighthouse.html
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: lighthouse
           path: lighthouse.html
