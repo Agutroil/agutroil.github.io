@@ -39,7 +39,11 @@ with sync_playwright() as pw:
             assert page.locator('.stack details:visible').count()==1
             page.click('#steps button:last-child')
             assert page.is_visible('#step4')
+            recommendation = page.locator('#arbeitsweise .recommendation a')
+            assert recommendation.get_attribute('href') == 'https://freebuff.com/', path
+            assert recommendation.is_visible(), path
             page.set_viewport_size(dict(width=375,height=800))
+            assert recommendation.is_visible(), path
             page.click('#menu-toggle')
             assert page.is_visible('nav')
             page.keyboard.press('Escape')
