@@ -13,7 +13,7 @@ with sync_playwright() as pw:
     page.route('https://api.github.com/**', lambda route: route.abort())
     anchors = {}
     links = set()
-    for path in ['/', '/en/', '/404.html']:
+    for path in ['/', '/en/', '/404.html', '/tutorials/', '/en/tutorials/']:
         assert page.goto(root + path).ok
         anchors[root + path] = set(page.locator('[id]').evaluate_all('els=>els.map(e=>e.id)'))
         links.update(page.locator('a').evaluate_all('els=>els.map(e=>e.href)'))
@@ -21,6 +21,20 @@ with sync_playwright() as pw:
         for width in [320,375,640,741,960,980,1100,1440]:
             page.set_viewport_size(dict(width=width,height=890))
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width,path)
+        if path.endswith('/tutorials/'):
+            page.click('#plus')
+            assert page.inner_text('output') == '1'
+            page.click('#reset')
+            assert page.inner_text('output') == '0'
+            page.click('.welcome a[href="#buffy"]')
+            page.wait_for_selector('#buffy .lesson')
+            page.fill('#query','EACCES')
+            assert page.locator('details:visible').count() == 1
+            page.click('#clear')
+            page.locator('details').evaluate_all('items => items.forEach(item => item.open = true)')
+            for width in [320,375,860,1280]:
+                page.set_viewport_size(dict(width=width,height=890))
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width,path)
         if os.getenv('AXE'):
             page.add_script_tag(path=os.environ['AXE'])
             print(path,page.evaluate("async()=> (await axe.run()).violations.map(v=>[v.id,v.nodes[0].target])"))

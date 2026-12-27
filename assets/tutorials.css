@@ -1,0 +1,52 @@
+nav [aria-current], h1 span { color:var(--mint) }
+.back { display:inline-block; padding:24px 0 }
+.welcome, .layout { display:grid; align-items:center; gap:clamp(28px,5vw,72px); grid-template-columns:minmax(0,1.5fr) minmax(310px,1fr) }
+.welcome { padding:24px 0 52px; border-bottom:1px solid var(--line) }
+h1 { font-size:clamp(2.4rem,5.6vw,4.7rem); margin:14px 0 20px; text-wrap:balance }
+.welcome p:not(.label) { max-width:55ch; font-size:1.07rem }
+#demo { overflow:hidden; border-radius:20px; border:1px solid #405277; text-align:center; background:radial-gradient(ellipse at 50% 110%,#244366,transparent 71%),linear-gradient(120deg,#181731,#0b1325); padding-bottom:30px }
+.window { display:flex; align-items:center; gap:42px; padding:13px 20px; font: .85rem var(--mono); background:#080c1c99; border-bottom:1px solid var(--line); margin-bottom:26px }
+.window i { width:9px; height:9px; border-radius:50%; background:var(--mint); box-shadow:15px 0 var(--violet),30px 0 #ffc96a }
+output { display:block; font:700 4.5rem/1.3 var(--mono); color:var(--white) }
+#demo .row { justify-content:center; margin-top:12px }
+.layout { grid-template-columns:minmax(205px,26%) minmax(0,1fr); align-items:start; padding:42px 0 85px }
+aside { position:sticky; top:22px; max-height:calc(100vh - 44px); overflow:auto; padding:5px }
+label { display:block; color:var(--white); font-weight:650; margin-bottom:8px }
+#query { width:100%; background:#0c1327 }
+#result, aside small { font: .82rem/1.5 var(--mono); margin:10px 0; color:var(--violet) }
+.toc { display:grid; margin:18px 0 }
+.toc a { padding:12px 0; border-top:1px solid var(--line); font-size:.94rem }
+section { padding:0; scroll-margin-top:24px }
+section + section { margin-top:38px }
+h2 { font-size:clamp(1.45rem,3vw,2rem); margin:0 0 16px }
+details { margin-bottom:12px; scroll-margin-top:18px }
+details:target { border-color:var(--mint) }
+summary { display:grid; grid-template-columns:auto 1fr; gap:16px; padding:20px 46px 20px 20px; align-items:start }
+summary span:first-child { color:var(--mint); font:600 1rem/1.6 var(--mono) }
+summary strong { margin:0; font-size:1.13rem }
+summary small { margin-top:5px; font: .94rem/1.45 system-ui,sans-serif }
+.lesson { padding:0 clamp(16px,2.4vw,32px) 20px }
+.lesson p, .lesson ol { padding:0; margin:0 0 18px; font-size:1rem }
+.lesson ol { padding-left:1.45rem }
+li { margin:.85rem 0; padding:0 0 0 .25rem; font-size:1rem; color:inherit; background:none }
+li::marker, code { color:var(--mint) }
+.lesson strong { font-size:inherit }
+.lesson a { text-decoration:underline; text-underline-offset:4px }
+.lesson .notice { border-left:3px solid #f6c461; background:#ffbe4d0d; padding:13px 17px; color:#ffe3a7 }
+.snippet { margin:18px 0; background:#060b19; border:1px solid var(--line); border-radius:13px; overflow:hidden }
+.snippet div, .refs, .trail { display:flex; flex-wrap:wrap; align-items:center; gap:12px; justify-content:space-between }
+.snippet div { padding:8px 14px; color:var(--violet); font: .86rem var(--mono); border-bottom:1px solid var(--line) }
+.snippet button { padding:6px 12px; font-size:.86rem }
+pre { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; padding:16px; font-size:.92rem }
+.refs { justify-content:flex-start; margin:20px 0; gap:12px 22px }
+.trail { margin-top:24px; border-top:1px solid var(--line); padding-top:16px; font-size:.9rem }
+.trail a { color:var(--violet) }
+footer .bar { padding-block:24px }
+@media(max-width:850px) {
+  .layout,.welcome { grid-template-columns:minmax(0,1fr) }
+  .welcome { padding:10px 0 30px }
+  .layout { padding-top:20px }
+  aside { position:static; max-height:none }
+  summary { gap:10px; padding-left:14px; padding-right:40px }
+  summary:after { right:14px }
+}

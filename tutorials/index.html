@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dein erstes Programm · Freebuff &amp; Buffy | Anton Deister</title>
+  <meta name="description" content="Baue deinen ersten Klickzähler mit Freebuff. Ich zeige dir, wie du den Rechner einrichtest, Buffy einen Auftrag gibst und das Ergebnis selbst prüfst.">
+  <link rel="canonical" href="https://agutroil.github.io/tutorials/">
+  <link rel="alternate" hreflang="de" href="https://agutroil.github.io/tutorials/">
+  <link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/tutorials/">
+  <link rel="icon" href="/assets/gold-star-32.png">
+  <link rel="stylesheet" href="/assets/night.css?v=lang1">
+  <link rel="stylesheet" href="/assets/tutorials.css">
+  <script defer src="/assets/portfolio.js"></script>
+  <script defer src="/assets/tutorials.js"></script>
+</head>
+<body id="top">
+    <a class="skip" href="#main">Zum Inhalt</a>
+    <header>
+      <div class="wrap bar">
+        <div class="languages" role="group" aria-label="Sprache">
+          <a lang="de" hreflang="de" href="/tutorials/" aria-label="Deutsch" aria-current="page">Deutsch</a>
+          <a lang="en" hreflang="en" href="/en/tutorials/" aria-label="English">English</a>
+        </div>
+        <button
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="nav-links"
+          hidden=""
+        >
+          Menu
+        </button>
+        <nav id="nav-links">
+          <a href="/#ueber-mich">Über mich</a
+          ><a href="/#technologien">Technologien</a
+          ><a href="/#arbeitsweise">KI &amp; Workflow</a
+          ><a href="/tutorials/" aria-current="page">Tutorials</a
+          ><a class="outline" href="https://github.com/Agutroil">GitHub ↗︎</a>
+        </nav>
+      </div>
+    </header>
+
+<main id="main" class="wrap">
+  <a class="back" href="/">← Zurück zum Portfolio</a>
+  <div class="welcome">
+    <div>
+      <p class="label">Agutroil · Tutorials</p>
+      <h1>Dein erstes Programm<span>.</span></h1>
+      <p>Baue deinen ersten Klickzähler mit Freebuff. Ich zeige dir, wie du den Rechner einrichtest, Buffy einen Auftrag gibst und das Ergebnis selbst prüfst.</p>
+      <div class="row"><a class="primary" href="#route">Hier starten ↓</a><a class="outline" href="#buffy">Buffy &amp; Freebuff</a></div>
+    </div>
+    <div id="demo">
+      <div class="window"><i aria-hidden="true"></i> klick / index.html</div>
+      <p>Probiere den Zähler aus</p>
+      <output aria-live="polite">0</output>
+      <div class="row" hidden><button class="primary" id="plus">+1</button><button id="reset">Zurücksetzen</button></div>
+      <noscript>Für die Demo aktiviere JavaScript.</noscript>
+    </div>
+  </div>
+  <div class="layout">
+    <aside id="topics">
+      <div hidden id="searchbar">
+        <label for="query">Tutorials durchsuchen</label>
+        <input id="query" type="search" placeholder="z. B. Debian, npm, Git">
+        <div id="result" role="status"></div>
+        <button id="clear" hidden>Suche löschen</button>
+      </div>
+      <div class="toc"><a href="#start">01 · Dein Einstieg</a><a href="#install">02 · Betriebssystem installieren</a><a href="#tools">03 · Terminal und Werkzeuge</a><a href="#agents">04 · Mit KI entwickeln</a><a href="#check">05 · Testen und Fehler lösen</a></div>
+      <small>Stand 27. Dezember 2026</small>
+    </aside>
+    <div class="chapters">
+      <section id="start"><h2>Dein Einstieg</h2>
+<details id="route">
+  <summary><span>01</span><span><strong>Was brauche ich wirklich?</strong><small>Wähle deinen Weg zum ersten eigenen Programm.</small></span></summary>
+  <div class="lesson">
+    <p>Wir bauen einen Klickzähler. Ein Knopf zählt hoch, ein zweiter setzt die Zahl zurück. HTML gibt den Knöpfen einen Platz, CSS gestaltet sie und JavaScript reagiert auf Klicks. Dafür reichen ein Browser und eine einzige Datei.</p>
+<ol><li>Dein Computer läuft bereits? Behalte dein System. Lege im persönlichen Ordner über den Dateimanager einen leeren Ordner <code>klick</code> an. Öffne ihn in Freebuff Desktop und nutze den Startauftrag unten.</li><li>Du möchtest Befehle lernen? Gehe zu <a href="#terminal">Terminal</a>, dann zu den Werkzeugen für dein System. Für Buffy mit lokalen Dateien brauchst du zusätzlich die geöffnete Desktop-App.</li><li>Du hast einen leeren PC? Lies vor der Installation zuerst die <a href="#backup">Checkliste zur Datensicherung</a>. Wähle anschließend genau ein System.</li></ol>
+<a class="jump" href="#desktop">Direkt zu Freebuff Desktop →</a>
+    <div class="trail"><a href="#route"># Direktlink</a><a href="#topics">↑ Übersicht</a><a href="#system">Weiter →</a></div>
+  </div>
+</details>
+<details id="system">
+  <summary><span>02</span><span><strong>Warum ich Debian 13 „Trixie“ nutze</strong><small>Linux, Ubuntu, Windows oder WSL im Vergleich.</small></span></summary>
+  <div class="lesson">
+    <p><strong>Debian 13</strong> ist meine Empfehlung, wenn du Webanwendungen entwickelst und später auf einem Linux-Server betreibst. Ich kann dieselben Befehle, Dateirechte und Skripte lokal erproben. Mit APT installiere ich viele Werkzeuge zusammen. Debian Stable hält Versionswechsel überschaubar. Dafür sind manche Programme älter.</p>
+<p>Debian plant reguläre Unterstützung bis 9. August 2028 und danach LTS bis 30. Juni 2030. In der LTS-Phase sind weniger Rechnerarchitekturen abgedeckt.</p>
+<p><strong>Ubuntu LTS</strong> bietet einen geführten Desktop-Einstieg. Beide Systeme nutzen APT, aber ihre Paketquellen sind verschieden. Mische sie nicht.</p>
+<p><strong>Windows 11</strong> ist praktisch für Visual Studio, Windows-Spiele und bestimmte Geräteprogramme. Mit WSL kannst du parallel eine Linux-Shell nutzen. Für den Klickzähler funktionieren alle drei Systeme gleich gut.</p>
+<div class="refs"><a href="https://www.debian.org/releases/trixie/">Debian 13 · Support ↗</a><a href="https://ubuntu.com/download/desktop">Ubuntu Desktop ↗</a><a href="https://learn.microsoft.com/windows/wsl/install">Microsoft WSL ↗</a></div>
+    <div class="trail"><a href="#system"># Direktlink</a><a href="#topics">↑ Übersicht</a><a href="#backup">Weiter →</a></div>
+  </div>
+</details>
+</section>
+<section id="install"><h2>Betriebssystem installieren</h2>
+<details id="backup">
+  <summary><span>03</span><span><strong>Vor dem Start vom USB-Stick</strong><small>Daten sichern, Laufwerk erkennen und sicher starten.</small></span></summary>
+  <div class="lesson">
+    <p class="notice">Beim Schreiben des Installationsmediums wird der USB-Stick gelöscht. Eine Neuinstallation kann die ganze Zielfestplatte löschen. Wenn du das Laufwerk nicht eindeutig erkennst, brich ab.</p>
+<ol><li>Sichere Dokumente, Fotos, Projekte einschließlich versteckter Dateien, Zugangsdaten und Wiederherstellungscodes extern. Öffne einige Dateien aus der Kopie. Bewahre bei BitLocker den Wiederherstellungsschlüssel getrennt auf.</li><li>Notiere Modell und Größe des Ziellaufwerks. Trenne das Sicherungslaufwerk. Schließe das Netzteil an. Nutze einen leeren USB-Stick mit mindestens 16 GB für diese Anleitung.</li><li>Für Linux lade das passende ISO-Abbild von der offiziellen Seite. Vergleiche seine Prüfsumme mit der veröffentlichten SHA256- oder SHA512-Summe. Schreibe das Abbild mit einem USB-Werkzeug wie Etcher auf den Stick. Wähle Abbild und Stick, kontrolliere die Größe, starte den Schreibvorgang und warte auf die Prüfung. Bloßes Kopieren der ISO reicht nicht. Für Windows nutze das Microsoft-Werkzeug im Windows-Kapitel.</li><li>Starte neu und öffne das einmalige Startmenü deines Herstellers, oft mit F12, Esc oder F9. Wähle den UEFI-Eintrag des USB-Sticks. Falls du Windows behalten möchtest, nutze für den Einstieg WSL oder den Linux-Livemodus und vermeide jede Option zum Löschen des Laufwerks.</li></ol>
+<div class="refs"><a href="https://ubuntu.com/os/docs/latest/how-to/installation/create-a-bootable-usb-stick/">USB-Anleitung ↗</a><a href="https://www.debian.org/releases/trixie/amd64/ch04s03.en.html">Debian USB ↗</a></div>
+    <div class="trail"><a href="#backup"># Direktlink</a><a href="#topics">↑ Übersicht</a><a href="#debian">Weiter →</a></div>
+  </div>
+</details>
+<details id="debian">
+  <summary><span>04</span><span><strong>Debian 13 mit grafischer Oberfläche</strong><small>Vom Installationsabbild bis zu GNOME oder Xfce.</small></span></summary>
+  <div class="lesson">
+    <p class="notice">Erledige zuerst die <a href="#backup">Datensicherung</a>. Dieser Weg setzt einen freien Zielrechner voraus.</p>
+<ol><li>Lade für einen üblichen Intel- oder AMD-PC das Debian-13-Abbild <code>amd64 netinst</code>. Halte Internet bereit, am einfachsten per Netzwerkkabel. Erstelle den Stick und starte davon.</li><li>Wähle „Graphical install“, Sprache, Land und Tastatur. Verbinde das Netzwerk, vergib einen Rechnernamen und lasse die Domain bei einem privaten Heimnetz im Zweifel leer.</li><li>Lasse das Root-Passwort im Debian-Installer leer, damit der erste Benutzer über <code>sudo</code> verwalten kann. Erstelle diesen Benutzer mit einem starken Passwort.</li><li>Nur für ein vollständig freigegebenes Laufwerk wähle geführte Partitionierung der ganzen Platte und alle Dateien auf einer Partition. Prüfe Modell, Größe und die Zusammenfassung vor dem Schreiben. Bei vorhandenen Daten stoppe hier.</li><li>Wähle einen Paketspiegel. In der Softwareauswahl markierst du mit der Leertaste „Debian desktop environment“, genau einen Desktop und die Standard-Systemwerkzeuge. GNOME ist komfortabel, Xfce meine Wahl für ältere PCs. Ein SSH-Server ist für dieses Beispiel entbehrlich.</li><li>Installiere den Bootloader nach Anweisung auf dem Ziellaufwerk. Entferne den Stick bei Aufforderung, starte neu und melde dich an. Suche im Anwendungsmenü nach Terminal.</li></ol>
+<div class="refs"><a href="https://www.debian.org/distrib/">Debian Download ↗</a><a href="https://www.debian.org/releases/trixie/amd64/">Installationshandbuch ↗</a></div>
+<a class="jump" href="#linux">Debian einrichten →</a>
+    <div class="trail"><a href="#debian"># Direktlink</a><a href="#topics">↑ Übersicht</a><a href="#ubuntu">Weiter →</a></div>
+  </div>
+</details>
+<details id="ubuntu">
+  <summary><span>05</span><span><strong>Ubuntu Desktop installieren</strong><small>Erst ausprobieren, dann installieren.</small></span></summary>
+  <div class="lesson">
+    <p class="notice">Prüfe zuerst die <a href="#backup">Datensicherung und den USB-Stick</a>.</p>
+<ol><li>Lade Ubuntu Desktop LTS für deinen PC und starte vom vorbereiteten USB-Stick. Wähle „Ubuntu ausprobieren“. Teste WLAN, Ton, Bildschirm und Tastatur. Im Livemodus gehen Änderungen beim Neustart meist verloren.</li><li>Starte die Installation. Wähle Sprache, Tastatur, Netzwerk und die interaktive Standardinstallation. Prüfe zusätzliche Treiber für deine Hardware.</li><li>„Festplatte löschen und Ubuntu installieren“ löscht das gewählte Laufwerk. Nutze das nur bei bewusstem Ersatz. Willst du vorhandene Systeme behalten, beende die Installation bei unklarer Aufteilung oder BitLocker-Hinweisen.</li><li>Lege Konto, Passwort und Zeitzone fest. Prüfe die letzte Übersicht, installiere, starte neu und entferne den Stick auf Aufforderung. Öffne mit Strg + Alt + T das Terminal.</li></ol>
+<div class="refs"><a href="https://ubuntu.com/download/desktop">Ubuntu Download ↗</a><a href="https://ubuntu.com/os/docs/latest/tutorial/install-ubuntu/install-ubuntu-desktop/">Ubuntu Installation ↗</a></div>
+<a class="jump" href="#linux">Ubuntu einrichten →</a>
+    <div class="trail"><a href="#ubuntu"># Direktlink</a><a href="#topics">↑ Übersicht</a><a href="#windows">Weiter →</a></div>
+  </div>
+</details>
+<details id="windows">
+  <summary><span>06</span><span><strong>Windows 11 neu installieren</strong><small>Installationsmedium, Lizenz und Updates.</small></span></summary>
+  <div class="lesson">
+    <p class="notice">Zum Programmieren reicht ein funktionierendes Windows. Wenn du es behalten willst, springe zu <a href="#wsl">PowerShell und WSL</a>. Eine saubere Neuinstallation entfernt Dateien, Einstellungen und Apps auf dem Ziel.</p>
+<ol><li>Erledige die <a href="#backup">Sicherung</a>. Prüfe die Windows-11-Anforderungen, den Aktivierungsstatus und die Edition unter Einstellungen → System → Aktivierung. Notiere Home oder Pro und sichere nötige Treiber.</li><li>Öffne auf einem Windows-PC die Microsoft-Downloadseite. Lade das Media Creation Tool für Windows 11, starte es und erstelle auf dem leeren USB-Laufwerk das Installationsmedium für den passenden PC.</li><li>Starte den Ziel-PC vom Stick. Wähle Sprache, Tastatur und Windows 11 installieren. Gib den Produktschlüssel ein oder überspringe ihn bei vorhandener digitaler Lizenz für diesen PC. Wähle die dazu passende Edition, falls gefragt.</li><li>Prüfe das Ziel anhand von Größe und Modell. Bei einer leeren Platte markiere den nicht zugewiesenen Speicher und gehe weiter. Lösche bestehende Partitionen nur auf dem eindeutig identifizierten, gesicherten Ziellaufwerk, wenn es komplett ersetzt werden soll. Bei Unsicherheit abbrechen.</li><li>Folge der Kontoeinrichtung. Starte beim Neustart von der internen Platte. Installiere Windows Update und nötige Herstellertreiber, prüfe die Aktivierung und spiele die persönlichen Dateien zurück.</li></ol>
+<div class="refs"><a href="https://www.microsoft.com/software-download/windows11">Windows 11 Download ↗</a><a href="https://support.microsoft.com/de-de/windows/deployment/install-upgrade/reinstall-windows-with-the-installation-media">Microsoft · Neuinstallation ↗</a></div>
+<a class="jump" href="#wsl">Unter Windows entwickeln →</a>
+    <div class="trail"><a href="#windows"># Direktlink</a><a href="#topics">↑ Übersicht</a><a href="#terminal">Weiter →</a></div>
+  </div>
+</details>
+</section>
+<section id="tools"><h2>Terminal und Werkzeuge</h2>
+<details id="terminal">
+  <summary><span>07</span><span><strong>Was mache ich im Terminal?</strong><small>Ordner finden, Befehle lesen und Programme stoppen.</small></span></summary>
+  <div class="lesson">
+    <p>Das Terminal ist ein Fenster für Texteingaben. Darin liest eine Shell wie Bash oder PowerShell deine Befehle. Öffne unter Linux die App Terminal, unter Windows im Startmenü PowerShell. Tippe jede Zeile einzeln und bestätige mit Enter. Der Text vor dem Cursor gehört zur Eingabeaufforderung.</p>
+<div class="snippet"><div>Bash · Linux / WSL</div><pre><code>pwd
+ls -la
+cd ~
+mkdir -p ~/Projekte/klick
+cd ~/Projekte/klick
+pwd</code></pre></div>
+<p><code>pwd</code> zeigt deinen Standort, <code>ls -la</code> auch versteckte Einträge. <code>~</code> ist dein persönlicher Ordner. <code>mkdir -p</code> legt fehlende Ordner an. <code>cd</code> wechselt hinein und <code>cd ..</code> eine Ebene zurück. Am Ende sollte der Pfad auf <code>/Projekte/klick</code> enden.</p>
+<div class="snippet"><div>Windows · PowerShell</div><pre><code>Get-Location
+Get-ChildItem
+New-Item -ItemType Directory -Force -Path &quot;$HOME/Projekte/klick&quot;
+Set-Location &quot;$HOME/Projekte/klick&quot;
+Get-Location</code></pre></div>
+<p>Die Windows-Zeilen zeigen Standort und Inhalt, erstellen den Ordner und wechseln hinein. Nutze Anführungszeichen bei Leerzeichen. Tab ergänzt Namen, ↑ holt den letzten Befehl, Strg + C unterbricht ein laufendes Programm. Unter Linux fügt oft Strg + Umschalt + V Text ein.</p>
+<p class="notice">Führe nur Befehle aus, deren Wirkung du verstehst. Unter Linux erhöht <code>sudo</code> die Rechte für einen Befehl. Beim Tippen des Passworts bleibt die Zeile oft leer. Gib Passwörter ausschließlich im erwarteten Systemdialog ein.</p>
+    <div class="trail"><a href="#terminal"># Direktlink</a><a href="#topics">↑ Übersicht</a><a href="#linux">Weiter →</a></div>
+  </div>
+</details>
+<details id="linux">
+  <summary><span>08</span><span><strong>Debian und Ubuntu einrichten</strong><small>APT, Git, Python, Node.js und Projektabhängigkeiten.</small></span></summary>
+  <div class="lesson">
+    <p>Für den Zähler selbst reicht ein Browser. Für meine Entwicklungsumgebung aktualisiere ich zuerst die Paketlisten und prüfe die angebotenen Updates. Führe die Befehle in Bash aus und lies die Liste vor der Bestätigung.</p>
+<div class="snippet"><div>Bash · APT</div><pre><code>sudo apt update
+sudo apt upgrade</code></pre></div>
+<div class="snippet"><div>Basiswerkzeuge</div><pre><code>sudo apt install git curl less ca-certificates python3 python3-venv
+git --version
+python3 --version</code></pre></div>
+<p>Git sichert Versionen, curl überträgt Dateien, Zertifikate helfen bei der Prüfung von HTTPS und Python startet später die lokale Vorschau. Brauchst du einen Compiler für native Pakete, ergänze bei Bedarf <code>sudo apt install build-essential pkg-config</code>.</p>
+<p>Für die Freebuff-Befehlszeile empfehle ich Node.js in der LTS-Version. Falls du schon ein aktuelles Node mit npm hast, überspringe die Installation. Sonst lade den Versionsmanager nvm über die unten verlinkte Anleitung. Vergleiche die Version und prüfe das Skript vor dem Start. Mit Q verlässt du die Ansicht.</p>
+<div class="snippet"><div>Bash · nvm</div><pre><code>curl -fsSLo &quot;$HOME/nvm-install-v0.40.7.sh&quot; https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.7/install.sh
+less &quot;$HOME/nvm-install-v0.40.7.sh&quot;</code></pre></div>
+<p>Erst nach Prüfung ausführen. Öffne danach ein neues Terminal.</p>
+<div class="snippet"><div>Bash</div><pre><code>bash &quot;$HOME/nvm-install-v0.40.7.sh&quot;</code></pre></div>
+<div class="snippet"><div>Neues Terminal · Bash</div><pre><code>nvm install --lts
+node --version
+npm --version</code></pre></div>
+<p>Die letzten beiden Zeilen sollten Versionsnummern liefern. Bei einem vorhandenen Projekt lies zuerst die README. Ein vertrauenswürdiges npm-Projekt mit <code>package-lock.json</code> nutzt meist <code>npm ci</code> im Projektordner. Es ersetzt vorhandene <code>node_modules</code> und kann Installationsskripte ausführen. Für Python mit <code>requirements.txt</code> nutze eine getrennte Umgebung. Für das Beispiel hier brauchst du keines von beiden.</p>
+<div class="snippet"><div>Optional · Python</div><pre><code>python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+deactivate</code></pre></div>
+<div class="refs"><a href="https://nodejs.org/en/download">Node.js LTS ↗</a><a href="https://github.com/nvm-sh/nvm">nvm ↗</a><a href="https://docs.npmjs.com/cli/commands/npm-ci/">npm ci ↗</a></div>
+<a class="jump" href="#cli">Freebuff im Terminal starten →</a>
+    <div class="trail"><a href="#linux"># Direktlink</a><a href="#topics">↑ Übersicht</a><a href="#wsl">Weiter →</a></div>
+  </div>
+</details>
+<details id="wsl">
+  <summary><span>09</span><span><strong>PowerShell oder Linux unter Windows?</strong><small>Zwei Wege für Windows 11 ohne Neuinstallation.</small></span></summary>
+  <div class="lesson">
+    <p><strong>Windows direkt.</strong> Installiere Git for Windows und Node.js LTS über die offiziellen Installationsprogramme. Öffne PowerShell neu, diesmal als normaler Benutzer. Prüfe die Werkzeuge und lege den Ordner wie im <a href="#terminal">Terminal-Kapitel</a> an.</p>
+<div class="snippet"><div>PowerShell</div><pre><code>git --version
+node --version
+npm.cmd --version</code></pre></div>
+<p><strong>Alternativ mit WSL.</strong> Das Windows-Subsystem für Linux startet eine Linux-Umgebung neben Windows. Öffne zur einmaligen Einrichtung PowerShell als Administrator. Speichere vorher offene Arbeiten.</p>
+<div class="snippet"><div>PowerShell · Administrator</div><pre><code>wsl --install -d Ubuntu</code></pre></div>
+<p>Starte bei Aufforderung neu. Öffne Ubuntu im Startmenü, erstelle Linux-Benutzer und Passwort. Prüfe in PowerShell mit <code>wsl -l -v</code> die Installation. Arbeite in Ubuntu unter <code>~/Projekte/klick</code> mit den Linux-Anleitungen. Installiere dort auch Node und Git. Halte die Windows- und Linux-Installation getrennt. Für Buffy mit einem lokalen Windows-Ordner ist der direkte Desktop-Weg am einfachsten.</p>
+<div class="refs"><a href="https://git-scm.com/download/win">Git for Windows ↗</a><a href="https://nodejs.org/en/download">Node.js ↗</a><a href="https://learn.microsoft.com/windows/wsl/install">WSL ↗</a></div>
+<a class="jump" href="#cli">Zur Befehlszeile →</a>
+    <div class="trail"><a href="#wsl"># Direktlink</a><a href="#topics">↑ Übersicht</a><a href="#desktop">Weiter →</a></div>
+  </div>
+</details>
+</section>
+<section id="agents"><h2>Mit KI entwickeln</h2>
+<details id="desktop">
+  <summary><span>10</span><span><strong>Freebuff Desktop und der Projektordner</strong><small>Der einfachste Start für Buffy unter Linux und Windows.</small></span></summary>
+  <div class="lesson">
+    <ol><li>Lade Freebuff Desktop über die offizielle Installationsseite für dein System. Installiere die App, öffne sie und melde dich an. Nutze für Buffy dasselbe Konto.</li><li>Wähle im Code-Bereich ein neues Projekt und öffne den leeren Ordner <code>klick</code>. Wähle für die Ausführung auf diesem Computer „Local“. Prüfe den vollständigen Pfad. Gib nur den Projektordner frei.</li><li>Lass dir zunächst die vorhandenen Dateien nennen. Siehst du fremde Projekte, Downloads oder persönliche Ordner, stoppe und korrigiere den Pfad. Nutze danach den <a href="#auftrag">Startauftrag</a> direkt oder über Buffy.</li></ol>
+<p>Freebuff kann je nach Freigabe Dateien lesen und ändern, Terminalbefehle starten, Tests ausführen und Git verwenden. Browser, externe Konten und Veröffentlichungen brauchen passende Werkzeuge und Rechte. Auch bei lokaler Arbeit können Inhalte zur KI-Verarbeitung übertragen werden. Halte private Schlüssel, Kundendaten und echte Zugangsdaten aus dem Übungsordner heraus.</p>
+<p class="notice">Ich empfehle Freebuff für den Einstieg. Der Anbieter beschreibt die enthaltenen Modelle aktuell als kostenlos, werbefinanziert und unbegrenzt nutzbar. Ich starte mit einem aktiven Code-Auftrag pro Ordner, damit sich Änderungen nicht überschneiden. Parallele Arbeitsbereiche sind möglich. Eine dauerhafte Preisgarantie gibt es in dieser Empfehlung nicht. Externe Dienste können Geld kosten.</p>
+<div class="refs"><a href="https://freebuff.com/docs/install">Freebuff Desktop ↗</a><a href="https://freebuff.com/docs/projects">Projekte ↗</a><a href="https://freebuff.com/docs/where-it-runs">Local / Cloud ↗</a><a href="https://github.com/CodebuffAI/freebuff">Modelle und Nutzung ↗</a></div>
+    <div class="trail"><a href="#desktop"># Direktlink</a><a href="#topics">↑ Übersicht</a><a href="#cli">Weiter →</a></div>
+  </div>
+</details>
+<details id="cli">
+  <summary><span>11</span><span><strong>Freebuff im Terminal installieren</strong><small>Direkt im eigenen Ordner arbeiten, ohne Buffy zu benötigen.</small></span></summary>
+  <div class="lesson">
+    <p>Wähle nur den Block für dein System. Du brauchst <a href="#linux">Node.js und npm</a> sowie den Ordner aus dem <a href="#terminal">Terminal-Kapitel</a>. Prüfe vor dem Start den Pfad. Wenn <code>cd</code> fehlschlägt, halte an. Führe Freebuff mit normalen Benutzerrechten aus.</p>
+<div class="snippet"><div>Bash · Debian / Ubuntu / WSL</div><pre><code>npm install -g freebuff
+freebuff doctor
+freebuff login
+cd ~/Projekte/klick &amp;&amp; pwd &amp;&amp; freebuff</code></pre></div>
+<div class="snippet"><div>PowerShell · Windows</div><pre><code>npm.cmd install -g freebuff
+freebuff.cmd doctor
+freebuff.cmd login
+Set-Location &quot;$HOME/Projekte/klick&quot; -ErrorAction Stop
+if ($?) { Get-Location; freebuff.cmd }</code></pre></div>
+<p>Mit <code>-g</code> wird der Befehl in deiner npm-Umgebung verfügbar. <code>doctor</code> prüft die Einrichtung. Folge dem angezeigten Anmeldeweg. Sobald der Agent wartet, schreibst du deinen Auftrag in den Chat. Zum Fortsetzen im selben Ordner nutze später <code>freebuff --continue</code> bzw. <code>freebuff.cmd --continue</code> in PowerShell.</p>
+<div class="refs"><a href="https://freebuff.com/docs/cli">Freebuff CLI ↗</a></div>
+<a class="jump" href="#auftrag">Ersten Auftrag kopieren →</a>
+    <div class="trail"><a href="#cli"># Direktlink</a><a href="#topics">↑ Übersicht</a><a href="#chatgpt">Weiter →</a></div>
+  </div>
+</details>
+<details id="chatgpt">
+  <summary><span>12</span><span><strong>Wie lasse ich ChatGPT einen Prompt schreiben?</strong><small>Von der Idee zu einer überprüfbaren Aufgabe.</small></span></summary>
+  <div class="lesson">
+    <p>Ein Prompt ist ein Arbeitsauftrag. Nenne Ziel, Ausgangslage, Grenzen und ein sichtbares Ergebnis. Diesen Text schickst du zuerst an ChatGPT. Tausche die Idee für dein eigenes Vorhaben aus.</p>
+<div class="snippet"><div>ChatGPT</div><pre><code>Ich lerne Programmieren. Schreibe mir einen kurzen Auftrag für Freebuff. Meine Idee ist ein Klickzähler im Browser. Ich starte in einem leeren Ordner und möchte eine einzige HTML-Datei ohne zusätzliche Pakete. Frage nur nach fehlenden Entscheidungen, die das Ergebnis verändern. Liefere den kopierbaren Auftrag, drei Tests mit Sollwerten und eine Erklärung für Anfänger. Schreibe noch keinen Code.</code></pre></div>
+<p>Lies die Antwort. Aus „mach es besser“ sollte zum Beispiel „die Zahl muss nach drei Klicks genau 3 sein“ werden. Kopiere anschließend nur den geprüften Auftrag in Freebuff. Eine automatische Verbindung zwischen ChatGPT und Freebuff brauchst du dafür nicht.</p>
+<a class="jump" href="#auftrag">Mit dem Muster vergleichen →</a>
+    <div class="trail"><a href="#chatgpt"># Direktlink</a><a href="#topics">↑ Übersicht</a><a href="#auftrag">Weiter →</a></div>
+  </div>
+</details>
+<details id="auftrag">
+  <summary><span>13</span><span><strong>Mein erster Auftrag an Freebuff</strong><small>Eine einzige Datei, zwei Knöpfe und drei Tests.</small></span></summary>
+  <div class="lesson">
+    <p>Füge diesen Text im Code-Chat ein. Wenn Buffy den Auftrag übernehmen soll, verwende stattdessen den nächsten Abschnitt. Starte die Aufgabe nur einmal.</p>
+<div class="snippet"><div>Freebuff · Code</div><pre><code>Arbeite ausschließlich im leeren Projektordner klick. Erstelle index.html als eigenständige deutschsprachige Seite mit eingebettetem CSS und JavaScript. Zeige eine große Zahl und die Tasten „+1“ und „Zurücksetzen“. Die Tasten müssen mit Maus, Touch und Tastatur funktionieren. Keine externen Pakete, keine Netzwerkanfragen, kein Upload. Teste den Startwert 0, drei Klicks auf +1 ergeben 3, Zurücksetzen ergibt 0. Melde tatsächliche Ergebnisse und nicht ausgeführte Tests getrennt. Erkläre mir danach, welche Zeile den Zähler ändert.</code></pre></div>
+<p>Du solltest <code>index.html</code> im Ordner sehen. Öffne die Datei mit einem Doppelklick im Browser. Vergleiche das Verhalten mit dem Beispiel oben auf dieser Seite.</p>
+<a class="jump" href="#test">Selbst testen →</a>
+    <div class="trail"><a href="#auftrag"># Direktlink</a><a href="#topics">↑ Übersicht</a><a href="#buffy">Weiter →</a></div>
+  </div>
+</details>
+<details id="buffy">
+  <summary><span>14</span><span><strong>Buffy einbinden und Aufgaben automatisieren</strong><small>Einen Auftrag delegieren, prüfen und gezielt stoppen.</small></span></summary>
+  <div class="lesson">
+    <ol><li>Öffne <a href="#desktop">Freebuff Desktop</a> mit dem Projekt <code>klick</code>. Lass die App geöffnet und den Rechner wach und online. Öffne Buffy mit demselben Konto. Ein lokaler Terminal-Chat allein verbindet den Ordner nicht automatisch mit Buffy.</li><li>Sende den folgenden Auftrag in Buffys Unterhaltung. Kontrolliere beim Start den Projektnamen und den Ausführungsort. Öffne die angezeigte Code-Unterhaltung, um Änderungen und Rückfragen zu sehen.</li><li>Beim ersten Durchlauf bleibe dabei. Wenn der Rechner oder das Projekt fehlt, prüfe Desktop, Konto und Ordner. Lege keine zweite Kopie in der Cloud an, wenn du lokal arbeiten willst.</li></ol>
+<div class="snippet"><div>Buffy · Start</div><pre><code>Buffy, öffne das vorhandene lokale Projekt klick in Freebuff Desktop. Wenn der Ordner nicht eindeutig ist, frage nach. Nutze Freebuff Code für genau einen Auftrag. Wenn index.html fehlt, lass einen eigenständigen Klickzähler mit +1 und Zurücksetzen ohne Pakete erstellen. Falls sie existiert, prüfe die Datei zuerst und erhalte meine Änderungen. Teste 0 beim Start, 3 nach drei Klicks und 0 nach Reset. Bei Fehlern erlaube höchstens zwei Korrekturrunden mit erneuten Tests. Keine Löschungen, Installationen, Veröffentlichungen oder kostenpflichtigen Dienste. Stoppe bei fehlenden Rechten. Berichte über Dateien, beobachtete Werte und offene Tests. Beende danach den Auftrag.</code></pre></div>
+<div class="snippet"><div>Buffy · Folgeauftrag</div><pre><code>Buffy, nutze denselben Code-Chat. Ergänze einen Knopf „−1“. Der Zähler darf nie negativ sein. Prüfe 0 minus 1 ergibt 0 sowie 3 minus 1 ergibt 2 und wiederhole die bisherigen Tests. Behalte alle bisherigen Grenzen bei.</code></pre></div>
+<div class="snippet"><div>Buffy · Stopp</div><pre><code>Buffy, stoppe die laufende Aufgabe für klick jetzt. Starte keine neue. Liste bereits geänderte Dateien, laufende Prozesse und offene Schritte auf.</code></pre></div>
+<p class="notice">Kontrolliere den Status im Code-Chat. Ein gestoppter Auftrag macht frühere Änderungen nicht rückgängig. Ein Prompt ersetzt keine technischen Rechtebeschränkungen.</p>
+<div class="refs"><a href="https://freebuff.com/buffy">Buffy ↗</a><a href="https://freebuff.com/docs/buffy-chats">Chats steuern ↗</a></div>
+    <div class="trail"><a href="#buffy"># Direktlink</a><a href="#topics">↑ Übersicht</a><a href="#test">Weiter →</a></div>
+  </div>
+</details>
+</section>
+<section id="check"><h2>Testen und Fehler lösen</h2>
+<details id="test">
+  <summary><span>15</span><span><strong>Wie prüfe ich das Ergebnis?</strong><small>Browser, lokaler Server und ein manueller Test.</small></span></summary>
+  <div class="lesson">
+    <ol><li>Öffne deine eigene index.html. Nach dem Laden muss 0 erscheinen. Drücke dreimal +1. Erwartet wird 3. Drücke Zurücksetzen. Erwartet wird 0.</li><li>Erreiche beide Tasten mit Tab und löse sie mit Enter aus. Verkleinere das Fenster. Bleiben die Zahl und beide Tasten sichtbar? Vergleiche mit der <a href="#demo">Demo</a>.</li><li>Falls etwas schiefgeht, öffne die Entwicklerwerkzeuge mit F12, dann die Konsole. Kopiere die erste relevante Meldung ohne private Daten. Notiere auch die Klickfolge sowie Soll- und Istwert.</li></ol>
+<p>Optional unter Linux mit Python 3 im Projektordner. Öffne danach <a href="http://127.0.0.1:8000/" rel="noreferrer">127.0.0.1:8000</a> in deinem Browser auf demselben Rechner. Der Server stellt den aktuellen Ordner lokal bereit. Beende ihn mit Strg + C.</p>
+<div class="snippet"><div>Bash · Linux</div><pre><code>python3 -m http.server 8000 --bind 127.0.0.1</code></pre></div>
+<a class="jump" href="#git">Funktionierenden Stand sichern →</a>
+    <div class="trail"><a href="#test"># Direktlink</a><a href="#topics">↑ Übersicht</a><a href="#git">Weiter →</a></div>
+  </div>
+</details>
+<details id="git">
+  <summary><span>16</span><span><strong>Mit Git einen Stand sichern</strong><small>Vor Änderungen den Unterschied sehen und eine Version speichern.</small></span></summary>
+  <div class="lesson">
+    <p>Öffne im neuen Übungsordner ein Terminal. Prüfe den Pfad und ob du die richtige index.html siehst. Initialisiere Git einmal und merke nur diese Datei für die nächste Version vor.</p>
+<div class="snippet"><div>Bash / PowerShell</div><pre><code>git init
+git status --short
+git add -- index.html
+git diff --cached -- index.html</code></pre></div>
+<p>Mit Q verlässt du die lange Ansicht. Prüfe, dass keine privaten Daten enthalten sind. Git braucht einen Namen und eine Mailadresse. Falls sie fehlen, ersetze die Beispielwerte vor dem Ausführen. Diese Angaben stehen später in der Versionsgeschichte.</p>
+<div class="snippet"><div>Git · optional</div><pre><code>git config user.name &quot;Example&quot;
+git config user.email &quot;example@example.org&quot;</code></pre></div>
+<div class="snippet"><div>Git · Commit</div><pre><code>git commit -m &quot;Add working click counter&quot;
+git log -1 --oneline</code></pre></div>
+<p>Ein Commit ist ein lokaler Speicherpunkt. Er lädt nichts hoch und ersetzt keine externe Sicherung. Nach einer Änderung zeigt <code>git diff -- index.html</code> die noch nicht vorgemerkten Unterschiede. Prüfe, teste und wiederhole ab <code>git add</code>.</p>
+    <div class="trail"><a href="#git"># Direktlink</a><a href="#topics">↑ Übersicht</a><a href="#hilfe">Weiter →</a></div>
+  </div>
+</details>
+<details id="hilfe">
+  <summary><span>17</span><span><strong>Was tun, wenn es hakt?</strong><small>Häufige Fehler bei APT, npm, PowerShell, Buffy und im Browser.</small></span></summary>
+  <div class="lesson">
+    <p><strong>command not found</strong> Öffne das Terminal neu. Prüfe unter Linux mit <code>command -v node</code> und <code>command -v freebuff</code>, unter Windows mit <code>Get-Command freebuff.cmd</code> die Installation. WSL und PowerShell sind getrennte Umgebungen.</p>
+<p><strong>APT findet kein Paket.</strong> Prüfe Internet und Paketnamen. Lies die erste Fehlermeldung von <code>sudo apt update</code>. Wenn eine andere Aktualisierung läuft, warte darauf. Lösche keine Sperrdateien.</p>
+<p><strong>EACCES bei npm.</strong> Prüfe mit <code>npm config get prefix</code>, wohin npm schreibt. Nutze die <a href="#linux">nvm-Installation im Benutzerkonto</a>. Starte den Agenten nicht als root.</p>
+<p><strong>PowerShell blockiert npm.ps1.</strong> Nutze bei einer erlaubten lokalen Installation <code>npm.cmd --version</code>. Die systemweite Skriptrichtlinie bleibt unverändert. Bei einem verwalteten Gerät frage die Administration.</p>
+<p><strong>Buffy findet das Projekt nicht.</strong> Prüfe Konto, geöffnete Desktop-App, lokalen Ausführungsort und Projektordner. Öffne den Code-Chat und beantworte offene Rückfragen.</p>
+<p><strong>Address already in use.</strong> Port 8000 ist belegt. Ersetze in Befehl und Browseradresse 8000 durch 8001. Bei einer leeren Seite kontrolliere Pfad und Dateiendung. Unter Windows wird aus index.html leicht index.html.txt.</p>
+<div class="snippet"><div>Fehlermeldung an Freebuff</div><pre><code>Nach drei Klicks auf +1 steht 2 statt 3 im Browser. Reproduziere das zuerst. Erkläre mir die Ursache, korrigiere nur den betroffenen Code und wiederhole die drei ursprünglichen Tests. Melde offen, wenn dir ein Browser fehlt.</code></pre></div>
+<a class="jump" href="#route">Zurück zum Einstieg →</a>
+    <div class="trail"><a href="#hilfe"># Direktlink</a><a href="#topics">↑ Übersicht</a><a href="/">Zurück zum Portfolio</a></div>
+  </div>
+</details>
+</section>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap bar"><a href="/">← Zurück zum Portfolio</a><a href="#top">↑ Nach oben</a></div></footer>
+</body>
+</html>
