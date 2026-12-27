@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" preserveAspectRatio="none">
+  <path fill="#012169" d="M0 0h60v30H0z"/>
+  <clipPath id="halves"><path d="M30 15H0V0zM30 15V0h30zM30 15h30v15zM30 15v15H0z"/></clipPath>
+  <path stroke="white" stroke-width="6" d="M0 0l60 30M60 0L0 30"/>
+  <path stroke="#C8102E" stroke-width="4" clip-path="url(#halves)" d="M0 0l60 30M60 0L0 30"/>
+  <path stroke="white" stroke-width="10" d="M30 0v30M0 15h60"/>
+  <path stroke="#C8102E" stroke-width="6" d="M30 0v30M0 15h60"/>
+</svg>

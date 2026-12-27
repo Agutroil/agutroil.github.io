@@ -86,26 +86,32 @@ nav a,
 }
 .languages {
   display: inline-flex;
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #111a32;
+  gap: 8px;
 }
 .languages a {
   display: grid;
   place-items: center;
   padding-inline: clamp(6px, 1.5vw, 14px);
   min-height: 44px;
-  border-radius: 8px;
-  color: var(--white);
+  border-radius: 9px;
+  color: white;
   font: 700 0.94rem/1 var(--mono);
+  text-shadow: 0 1px 3px #000;
+  background: linear-gradient(#030e2240, #030e22ba 35% 65%, #030e2240),
+    var(--flag) center / 100% 100% no-repeat;
+  box-shadow: inset 0 0 0 1px #ffffff5c;
 }
-.languages a:hover {
-  background: #342958;
+.languages [lang="de"] {
+  --flag: linear-gradient(#000 33.333%, #d00 33.333% 66.667%, #ffce00 66.667%);
+}
+.languages [lang="en"] {
+  --flag: url("flag-gb.svg");
 }
 .languages a[aria-current] {
-  background: var(--mint);
-  color: #071429;
+  box-shadow: 0 0 0 2px var(--mint);
+}
+.languages a:hover {
+  box-shadow: 0 0 0 2px white;
 }
 .motto em {
   color: var(--violet);
@@ -655,4 +661,79 @@ footer {
 }
 main.hero {
   background: radial-gradient(ellipse at 75% 45%, #221946, transparent 58%);
+}
+
+/* Keep the bright cloud bank on the portrait side of the page. */
+.sky {
+  isolation: isolate;
+  --text: #ebf4ff;
+  --violet: #e3d6ff;
+  --line: #b6d8ff47;
+  color: var(--text);
+}
+.sky::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #041633d9, #041633b8 51%, #04163321 81%),
+    url("cloud-sky.webp") center / cover no-repeat;
+}
+.sky header, .sky footer {
+  background: #051732e6;
+}
+.sky .bio > div {
+  text-shadow: 0 2px 6px #00112c99;
+}
+.sky .bio .lead {
+  color: var(--text);
+}
+.sky .bio img {
+  outline-color: #e3f6ffba;
+}
+.sky .band {
+  background: #061731d9;
+}
+.sky details, .sky #notes {
+  background: linear-gradient(130deg, #0b2344f7, #091930eb);
+}
+.sky #technologien {
+  position: relative;
+  isolation: isolate;
+}
+.sky #technologien::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 0 0 100vmax #051735a6;
+  clip-path: inset(0 -100vmax);
+  z-index: -1;
+  background: #051735a6;
+}
+.sky #filters output {
+  padding: 5px 10px;
+  background: #0a1c38;
+  border-radius: 8px;
+}
+@media (max-width: 1150px) {
+  .sky::before {
+    background-image:
+      linear-gradient(90deg, #041633db, #041633be 69%, #04163345),
+      url("cloud-sky.webp");
+  }
+}
+@media (max-width: 740px) {
+  .sky::before {
+    background: linear-gradient(#03153280, #03153265),
+      url("cloud-sky.webp") 68% center / cover no-repeat;
+  }
+  .sky .bio > div {
+    background: #041831c4;
+    border-radius: 18px;
+    padding: clamp(16px, 5vw, 26px);
+  }
+  .sky .bio h1 {
+    font-size: clamp(1.95rem, 8.6vw, 3.5rem);
+  }
 }
