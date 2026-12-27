@@ -562,7 +562,19 @@ footer {
   outline: 1px solid #afa1ed70;
   outline-offset: 6px;
 }
-.bio p:not(.label) {
+.bio h1 {
+  font-size: clamp(2.35rem, 6vw, 4.75rem);
+}
+.bio .motto b {
+  font-weight: 700;
+}
+.bio .motto em {
+  font-style: italic;
+}
+.bio .lead {
+  margin: 1rem 0 1.6rem;
+}
+.bio p:not(.label, .motto) {
   font-size: 1.09rem;
   max-width: 620px;
 }
