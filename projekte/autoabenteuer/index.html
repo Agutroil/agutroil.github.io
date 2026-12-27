@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AutoAbenteuer · Anton Deister | Agutroil</title>
+    <meta name="description" content="Ich entwickle ein 3D-Fahrspiel für Kinder. In Sonnental können sie mit einem roten Spielzeugauto Münzen sammeln, über Rampen springen und in der Garage ihre Lieblingsfarbe wählen.">
+    <link rel="canonical" href="https://agutroil.github.io/projekte/autoabenteuer/">
+    <link rel="alternate" hreflang="de" href="https://agutroil.github.io/projekte/autoabenteuer/">
+    <link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/projects/autoabenteuer/">
+    <link rel="icon" href="/assets/gold-star-32.png">
+    <link rel="stylesheet" href="/assets/night.css?v=terminal1">
+    <link rel="stylesheet" href="/assets/projects.css">
+    <script defer src="/assets/portfolio.js"></script>
+    <script defer src="/assets/projects.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Zum Inhalt</a>
+    <header>
+      <div class="wrap bar">
+        <div class="languages" role="group" aria-label="Sprache">
+          <a lang="de" hreflang="de" href="/projekte/autoabenteuer/" aria-label="Deutsch" aria-current="page">DE</a>
+          <a lang="en" hreflang="en" href="/en/projects/autoabenteuer/" aria-label="English">EN</a>
+        </div>
+        <button
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="nav-links"
+          hidden=""
+        >
+          Menu
+        </button>
+        <nav id="nav-links">
+          <a href="/projekte/">Projektdatenbank</a>
+          <a href="/#ueber-mich">Über mich</a
+          ><a href="/#technologien">Technologien</a
+          ><a href="/#arbeitsweise">KI &amp; Workflow</a
+          ><a class="outline" href="https://github.com/Agutroil">GitHub ↗︎</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap db-main" id="main">
+      <div class="db-back">
+        <a class="outline" href="/">← Zurück zum Portfolio</a>
+        <a href="/projekte/">Projektdatenbank</a>
+      </div>
+      <p class="label">In Entwicklung · 27. Dezember 2026</p>
+      <h1>AutoAbenteuer<span>.</span></h1>
+      <p>Ich entwickle ein 3D-Fahrspiel für Kinder. In Sonnental können sie mit einem roten Spielzeugauto Münzen sammeln, über Rampen springen und in der Garage ihre Lieblingsfarbe wählen.</p>
+      <img class="db-hero" src="/assets/sonnental-banner.webp" width="2172" height="724"
+        alt="Illustration des roten Flitzers auf der Holzbrücke in Sonnental">
+      <div class="db-links">
+        <a href="#status">Entwicklungsstand</a><a href="#screenshots">Screenshots</a>
+        <a href="#tests">Testergebnisse</a><a href="#analysis">Analyse</a>
+      </div>
+      <section id="status">
+        <h2>Entwicklungsstand</h2>
+        <p>Auf Linux kann ich bereits durch Sonnental fahren. Jetzt arbeite ich daran, dass Kinder mit einem kurzen Fingertipp präzise lenken können. Die Android-Testversion ist gebaut. Der erste Test auf einem echten Gerät steht noch aus.</p>
+        <p class="db-meta">Godot 4.8 · GDScript · Blender 4.3.2</p>
+      </section>
+      <section id="screenshots">
+        <h2> Screenshots</h2>
+        <div class="db-gallery">
+          <a href="/assets/autoabenteuer/02_driving.webp"><img src="/assets/autoabenteuer/02_driving.webp" width="1280" height="720" alt="Münzen sammeln in Sonnental">Münzen sammeln in Sonnental</a>
+          <a href="/assets/autoabenteuer/01_vehicle_closeup_after.webp"><img src="/assets/autoabenteuer/01_vehicle_closeup_after.webp" width="1280" height="720" alt="Der rote Flitzer aus der Nähe">Der rote Flitzer aus der Nähe</a>
+          <a href="/assets/autoabenteuer/03_jumping.webp"><img src="/assets/autoabenteuer/03_jumping.webp" width="1280" height="720" alt="Sprung über die Rampe">Sprung über die Rampe</a>
+          <a href="/assets/autoabenteuer/04_game_settings.webp"><img src="/assets/autoabenteuer/04_game_settings.webp" width="1280" height="720" alt="Lenkung und Fahrhilfen">Lenkung und Fahrhilfen</a>
+          <a href="/assets/autoabenteuer/05_game_garage.webp"><img src="/assets/autoabenteuer/05_game_garage.webp" width="1280" height="720" alt="Farbauswahl in der Garage">Farbauswahl in der Garage</a>
+        </div>
+        <dialog aria-label="Screenshots">
+          <img alt="">
+          <div class="row">
+            <button data-prev aria-label="Vorheriges Bild">←</button>
+            <button data-next aria-label="Nächstes Bild">→</button>
+            <span aria-live="polite"></span>
+            <button data-close>Schließen</button>
+          </div>
+        </dialog>
+      </section>
+      <section id="tests">
+        <h2>Testergebnisse</h2>
+        <p>Linux · Bestandene Prüfungen je Testreihe · 27. Dezember 2026</p>
+        <div class="db-report">
+          <div>
+            <h3>Steuerung ohne Grafik</h3>
+            <strong>45 / 45</strong>
+            <p>Alle Prüfungen bestanden. Im Fahrprofil „Entdecker“ erreicht das Auto nach rund 3,4 Sekunden 19 km/h.</p>
+          </div>
+          <div>
+            <h3>Steuerung mit Spielgrafik</h3>
+            <strong class="issue">58 / 65</strong>
+            <p>Sieben Prüfungen sind fehlgeschlagen. Betroffen sind unter anderem das Anfahren, kurze Lenkimpulse und der Wechsel von Neigungs- zu Touchsteuerung.</p>
+          </div>
+          <div>
+            <h3>Rampenfahrten</h3>
+            <strong>128 / 128</strong>
+            <p>Alle simulierten Fahrten bestanden. Zusätzlich gelangen fünf von fünf Fahrten mit Spielgrafik.</p>
+          </div>
+          <div>
+            <h3>Bedienoberfläche</h3>
+            <strong>18 / 18</strong>
+            <p>Die letzte Prüfung der Menüs und Fahransicht auf dem Desktop verlief fehlerfrei.</p>
+          </div>
+        </div>
+      </section>
+      <section id="analysis">
+        <h2>Analyse</h2>
+        <p>Warum reagiert das Auto im Spiel anders als im Test ohne Grafik? Eine mögliche Erklärung ist, dass das Spielfenster den Fokus verliert und die Fahrt pausiert. Das ist noch ungeklärt. Als Nächstes will ich Eingaben, Fensterfokus und Pausen gemeinsam aufzeichnen und die sieben fehlgeschlagenen Prüfungen wiederholen.</p>
+        <div class="db-links"><a href="/projekte/">← Alle Projekte</a></div>
+      </section>
+    </main>
+    <footer><div class="wrap bar"><a class="brand" href="/">Anton Deister</a>
+      <a href="/">← Zurück zum Portfolio</a></div></footer>
+  </body>
+</html>
