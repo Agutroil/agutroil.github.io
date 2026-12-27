@@ -56,6 +56,10 @@ with sync_playwright() as pw:
     for href in links:
         if href.startswith(root):
             key, _, anchor = href.partition('#')
+            if key.endswith(".webp"):
+                response = page.request.get(key)
+                assert response.ok and response.headers["content-type"] == "image/webp", href
+                continue
             assert key in anchors and (not anchor or anchor in anchors[key]), href
     assert not errors, errors
     print('PASS: layout, navigation, images, internal links, search, workflow and technology overview')
