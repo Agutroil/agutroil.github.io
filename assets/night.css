@@ -164,12 +164,27 @@ button:hover,
   border-color: var(--violet);
   background: #342958;
 }
-.hero {
-  background:
-    linear-gradient(transparent 62%, var(--bg)),
-    radial-gradient(ellipse 66% 94% at 0% 12%, #13616599, transparent),
-    radial-gradient(ellipse 68% 96% at 100% 42%, #59379899, transparent),
-    linear-gradient(135deg, #0b1c32, #10152e 50%, #181534);
+#profil.hero {
+  background: #020e24 url(terminal-magic.webp) center / min(100%, 2100px) auto no-repeat;
+}
+#profil .motto { color: var(--mint); }
+#profil .motto b, #profil h1 { color: #fff3d3; }
+#profil .motto em, #profil .label { color: #ffce43; }
+@media (min-width: 961px) {
+  #profil .intro {
+    width: min(52%, 1080px);
+    min-height: min(33.34vw, 700px);
+    display: grid;
+    align-items: center;
+    padding-block: clamp(42px, 4vw, 84px) clamp(76px, 7vw, 147px);
+  }
+}
+@media (max-width: 960px) {
+  #profil.hero {
+    background-position: center bottom;
+    padding-bottom: 33.34vw;
+  }
+  #profil .intro { padding-block: 48px 12px; }
 }
 .split {
   display: grid;
