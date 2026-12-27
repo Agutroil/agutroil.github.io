@@ -5,6 +5,10 @@ exclude:
   - docs
   - README.md
   - assets/Auto-Abenteuer-banner.png
+  - assets/sonnental-banner.webp
+  - assets/nythara-hollow-ruins-preview.webp
+  - assets/nythara-party-preview.webp
+  - assets/nythara-silverwood-preview.webp
   - assets/Profil.png
   - assets/agutroil-banner.png
   - assets/antondeister.png

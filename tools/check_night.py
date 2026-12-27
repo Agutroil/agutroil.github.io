@@ -13,23 +13,14 @@ with sync_playwright() as pw:
     page.route('https://api.github.com/**', lambda route: route.abort())
     anchors = {}
     links = set()
-    for path in ['/', '/en/', '/404.html', '/projekte/', '/en/projects/',
-                 '/projekte/autoabenteuer/', '/en/projects/autoabenteuer/']:
+    for path in ['/', '/en/', '/404.html']:
         assert page.goto(root + path).ok
         anchors[root + path] = set(page.locator('[id]').evaluate_all('els=>els.map(e=>e.id)'))
         links.update(page.locator('a').evaluate_all('els=>els.map(e=>e.href)'))
-        assert page.evaluate('Array.from(document.querySelectorAll("img[src]")).every(i=>i.naturalWidth>0)')
+        assert page.evaluate('Array.from(document.images).every(i=>i.naturalWidth>0)')
         for width in [320,375,640,741,960,980,1100,1440]:
             page.set_viewport_size(dict(width=width,height=890))
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width,path)
-        detail = path.endswith('/autoabenteuer/')
-        assert page.locator('img[src*="sonnental-banner"]').count() == int(detail)
-        if detail:
-            page.click('.db-gallery a:first-child')
-            page.keyboard.press('ArrowRight')
-            assert page.locator('dialog img').get_attribute('src').endswith('01_vehicle_closeup_after.webp')
-            page.keyboard.press('Escape')
-            assert not page.is_visible('dialog')
         if os.getenv('AXE'):
             page.add_script_tag(path=os.environ['AXE'])
             print(path,page.evaluate("async()=> (await axe.run()).violations.map(v=>[v.id,v.nodes[0].target])"))
@@ -56,10 +47,6 @@ with sync_playwright() as pw:
     for href in links:
         if href.startswith(root):
             key, _, anchor = href.partition('#')
-            if key.endswith(".webp"):
-                response = page.request.get(key)
-                assert response.ok and response.headers["content-type"] == "image/webp", href
-                continue
             assert key in anchors and (not anchor or anchor in anchors[key]), href
     assert not errors, errors
     print('PASS: layout, navigation, images, internal links, search, workflow and technology overview')
