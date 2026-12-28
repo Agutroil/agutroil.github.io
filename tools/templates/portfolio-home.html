@@ -100,15 +100,11 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="/assets/night.css" />
-    <script defer="" src="/assets/portfolio.js"></script>
+    <link rel="stylesheet" href="/assets/night.css?v=sky4" />
+    <link rel="stylesheet" href="/assets/projects.css?v=2" />
+    <script defer src="/assets/projects.js?v=2"></script>
+    <script defer="" src="/assets/portfolio.js?v=sections1"></script>
     <script defer="" src="/assets/night.js"></script>
-    <link
-      rel="preload"
-      as="image"
-      href="/assets/sternensee.webp"
-      fetchpriority="high"
-    />
     <meta name="robots" content="index, follow" />
     <meta
       name="twitter:title"
@@ -119,13 +115,14 @@
       content="Ich bin Anton Deister, auch bekannt als Agutroil. Ich entwickle Webanwendungen und Spiele unter Linux und zeige, wie ich mit KI-Agenten arbeite."
     />
   </head>
-  <body id="top">
+  <body id="top" class="sky">
     <a class="skip" href="#main">Zum Inhalt</a>
     <header>
       <div class="wrap bar">
-        <a class="brand" href="/"
-          ><span class="brand-star" aria-hidden="true">✦</span>Agutroil</a
-        >
+        <div class="languages" role="group" aria-label="Sprache">
+          <a lang="de" hreflang="de" href="/" aria-label="Deutsch" aria-current="page">Deutsch</a>
+          <a lang="en" hreflang="en" href="/en/" aria-label="English">English</a>
+        </div>
         <button
           id="menu-toggle"
           aria-expanded="false"
@@ -136,35 +133,24 @@
         </button>
         <nav id="nav-links">
           <a href="/#ueber-mich">Über mich</a
+          ><a href="/#projekte">Projekte</a
           ><a href="/#technologien">Technologien</a
           ><a href="/#arbeitsweise">KI &amp; Workflow</a
-          ><a class="lang" hreflang="en" href="/en/">EN</a
           ><a class="outline" href="https://github.com/Agutroil">GitHub ↗︎</a>
         </nav>
       </div>
     </header>
     <main id="main">
-      <section id="profil" class="hero">
-        <div class="wrap intro">
+      <section class="wrap" id="ueber-mich" tabindex="-1">
+        <div class="split bio">
           <div>
-            <p class="label">Softwareentwickler · Agutroil</p>
-            <h1>Anton Deister<span>.</span></h1>
+            <p class="label">Über mich</p>
+            <h1 id="profil">Anton Deister<span>.</span></h1>
             <p class="motto">Code. <b>Linux.</b> <em>Magic.</em></p>
             <p class="lead">
               Ich entwickle Webanwendungen und Spiele unter Linux. Hier zeige
               ich, welche Werkzeuge ich nutze und wie ich mit KI arbeite.
             </p>
-            <div class="row">
-              <a class="primary" href="#technologien">Technologien ↓</a
-              ><a class="outline" href="#ueber-mich">Über mich</a>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="wrap" id="ueber-mich" tabindex="-1">
-        <div class="split bio">
-          <div>
-            <p class="label">Über mich</p>
             <h2>Was ich entwickle</h2>
             <p>
               Auf GitHub kennt man mich als Agutroil. Ich begleite meine
@@ -272,6 +258,35 @@
             </p>
           </details>
         </div>
+      </section>
+      <section class="wrap" id="projekte" tabindex="-1" aria-labelledby="projects-title">
+        <h2 id="projects-title">Meine aktuellen Projekte</h2>
+        <div class="adventure">
+          <h3>AutoAbenteuer</h3>
+          <p>In meinem Fahrspiel für Kinder erkundest du das Sonnental, sammelst Münzen und probierst im Stuntpark die Rampen aus.</p>
+          <p>Eine spielbare Version erscheint bald für Linux, Windows und Android.</p>
+        </div>
+        <p id="shots-title">28. Dezember 2026 · AutoAbenteuer nach dem ersten Entwicklungstag</p>
+        <div class="shots" role="group" aria-labelledby="shots-title">
+          <button type="button" aria-haspopup="dialog" title="28. Dezember 2026 · AutoAbenteuer nach dem ersten Entwicklungstag">
+            <img src="/assets/sonnental-bridge.webp" alt="Der rote Flitzer auf der Holzbrücke" width="1277" height="718" />
+          </button>
+          <button type="button" aria-haspopup="dialog" title="28. Dezember 2026 · AutoAbenteuer nach dem ersten Entwicklungstag">
+            <img src="/assets/sonnental-road.webp" alt="Münzen sammeln auf der Landstraße" width="1277" height="718" />
+          </button>
+          <button type="button" aria-haspopup="dialog" title="28. Dezember 2026 · AutoAbenteuer nach dem ersten Entwicklungstag">
+            <img src="/assets/sonnental-start.webp" alt="Abzweigung zum Stuntpark im Sonnental" width="1277" height="718" />
+          </button>
+        </div>
+        <dialog id="viewer" aria-labelledby="shots-title">
+          <img src="/assets/sonnental-bridge.webp" alt="" />
+          <div class="viewer-controls">
+            <button type="button" aria-label="Vorheriges Bild">←</button>
+            <span aria-live="polite"></span>
+            <button type="button" aria-label="Nächstes Bild">→</button>
+            <button type="button" autofocus>Schließen ×</button>
+          </div>
+        </dialog>
       </section>
       <section class="wrap" id="technologien" tabindex="-1">
         <p class="label">Tech stack</p>
@@ -756,6 +771,14 @@
               Backup des Spielstands an. Danach kann der nächste Sprint starten.
             </p>
           </div>
+          <aside class="recommendation" aria-labelledby="freebuff-title">
+            <div>
+              <p class="label">Meine Empfehlung</p>
+              <h3 id="freebuff-title">Freebuff</h3>
+              <p class="copy">Wenn du einen kostenlosen KI-Coding-Agenten suchst, empfehle ich Freebuff. Ich nutze ihn, um Fehler nachzustellen, den Code anzupassen und die Änderungen zu testen.</p>
+            </div>
+            <a class="outline" href="https://freebuff.com/">Freebuff ausprobieren ↗</a>
+          </aside>
         </div>
       </section>
     </main>

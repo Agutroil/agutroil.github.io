@@ -50,3 +50,15 @@
     if (!event.target.closest("header")) setMenu(false);
   });
 })();
+
+// Both translations share section IDs. Keep the destination when switching languages.
+(() => {
+  const alternate = document.querySelector(".languages a:not([aria-current])");
+  if (!alternate) return;
+  const syncSection = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    alternate.hash = target?.matches("main > section") ? location.hash : "";
+  };
+  syncSection();
+  window.addEventListener("hashchange", syncSection);
+})();
