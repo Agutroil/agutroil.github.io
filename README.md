@@ -1,6 +1,6 @@
 <a name="profil"></a>
 <p align="center">
-  <a name="profil-banner"><picture><img src="./agutroil-banner.webp" width="100%" alt="Anton Deister · AGUTROIL — Code. Linux. Magic."></picture></a>
+  <a name="profil-banner"><picture><img src="./agutroil-banner.webp" width="100%" alt="Agutroil – Code, Linux &amp; Magic"></picture></a>
 </p>
 
 <p align="center"><strong>Softwareentwicklung · Linux · Web &amp; Apps · Game Development</strong></p>
