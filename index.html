@@ -101,6 +101,8 @@
       }
     </script>
     <link rel="stylesheet" href="/assets/night.css?v=freebuff1" />
+    <link rel="stylesheet" href="/assets/projects.css" />
+    <script defer src="/assets/projects.js"></script>
     <script defer="" src="/assets/portfolio.js"></script>
     <script defer="" src="/assets/night.js"></script>
     <meta name="robots" content="index, follow" />
@@ -255,6 +257,35 @@
             </p>
           </details>
         </div>
+      </section>
+      <section class="wrap" id="projekte" aria-labelledby="projects-title">
+        <h2 id="projects-title">Meine aktuellen Projekte</h2>
+        <div class="adventure">
+          <h3>AutoAbenteuer</h3>
+          <p>In meinem Fahrspiel für Kinder erkundest du das Sonnental, sammelst Münzen und probierst im Stuntpark die Rampen aus.</p>
+          <p>Eine spielbare Version erscheint bald für Linux, Windows und Android.</p>
+        </div>
+        <p id="shots-title">28. Dezember 2026 · AutoAbenteuer nach dem ersten Entwicklungstag</p>
+        <div class="shots" role="group" aria-labelledby="shots-title">
+          <a href="/assets/sonnental-bridge.webp" aria-haspopup="dialog" title="28. Dezember 2026 · AutoAbenteuer nach dem ersten Entwicklungstag">
+            <img src="/assets/sonnental-bridge.webp" alt="Der rote Flitzer auf der Holzbrücke" width="1277" height="718" loading="lazy" />
+          </a>
+          <a href="/assets/sonnental-road.webp" aria-haspopup="dialog" title="28. Dezember 2026 · AutoAbenteuer nach dem ersten Entwicklungstag">
+            <img src="/assets/sonnental-road.webp" alt="Münzen sammeln auf der Landstraße" width="1277" height="718" loading="lazy" />
+          </a>
+          <a href="/assets/sonnental-start.webp" aria-haspopup="dialog" title="28. Dezember 2026 · AutoAbenteuer nach dem ersten Entwicklungstag">
+            <img src="/assets/sonnental-start.webp" alt="Abzweigung zum Stuntpark im Sonnental" width="1277" height="718" loading="lazy" />
+          </a>
+        </div>
+        <dialog id="viewer" aria-labelledby="shots-title">
+          <img alt="" />
+          <div class="viewer-controls">
+            <button type="button" aria-label="Vorheriges Bild">←</button>
+            <span aria-live="polite"></span>
+            <button type="button" aria-label="Nächstes Bild">→</button>
+            <button type="button" autofocus>Schließen ×</button>
+          </div>
+        </dialog>
       </section>
       <section class="wrap" id="technologien" tabindex="-1">
         <p class="label">Tech stack</p>

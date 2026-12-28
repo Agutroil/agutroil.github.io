@@ -99,6 +99,8 @@
       }
     </script>
     <link rel="stylesheet" href="/assets/night.css?v=freebuff1" />
+    <link rel="stylesheet" href="/assets/projects.css" />
+    <script defer src="/assets/projects.js"></script>
     <script defer="" src="/assets/portfolio.js"></script>
     <script defer="" src="/assets/night.js"></script>
     <meta name="robots" content="index, follow" />
@@ -249,6 +251,35 @@
             </p>
           </details>
         </div>
+      </section>
+      <section class="wrap" id="projekte" aria-labelledby="projects-title">
+        <h2 id="projects-title">My current projects</h2>
+        <div class="adventure">
+          <h3>AutoAbenteuer</h3>
+          <p>In my driving game for kids, you can explore Sonnental, collect coins and try out the ramps in the stunt park.</p>
+          <p>A playable version is coming soon to Linux, Windows and Android.</p>
+        </div>
+        <p id="shots-title">December 28, 2026 · AutoAbenteuer after one day of development</p>
+        <div class="shots" role="group" aria-labelledby="shots-title">
+          <a href="/assets/sonnental-bridge.webp" aria-haspopup="dialog" title="December 28, 2026 · AutoAbenteuer after one day of development">
+            <img src="/assets/sonnental-bridge.webp" alt="The little red car on the wooden bridge" width="1277" height="718" loading="lazy" />
+          </a>
+          <a href="/assets/sonnental-road.webp" aria-haspopup="dialog" title="December 28, 2026 · AutoAbenteuer after one day of development">
+            <img src="/assets/sonnental-road.webp" alt="Collecting coins on the country road" width="1277" height="718" loading="lazy" />
+          </a>
+          <a href="/assets/sonnental-start.webp" aria-haspopup="dialog" title="December 28, 2026 · AutoAbenteuer after one day of development">
+            <img src="/assets/sonnental-start.webp" alt="The turnoff to the stunt park in Sonnental" width="1277" height="718" loading="lazy" />
+          </a>
+        </div>
+        <dialog id="viewer" aria-labelledby="shots-title">
+          <img alt="" />
+          <div class="viewer-controls">
+            <button type="button" aria-label="Previous image">←</button>
+            <span aria-live="polite"></span>
+            <button type="button" aria-label="Next image">→</button>
+            <button type="button" autofocus>Close ×</button>
+          </div>
+        </dialog>
       </section>
       <section class="wrap" id="technologien" tabindex="-1">
         <p class="label">Tech stack</p>
