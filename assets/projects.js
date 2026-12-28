@@ -2,24 +2,22 @@
   const viewer = document.querySelector("#viewer");
   if (!viewer?.showModal) return;
 
-  const links = [...document.querySelectorAll(".shots a")];
+  const thumbs = [...document.querySelectorAll(".shots button")];
   const photo = viewer.querySelector("img");
   const counter = viewer.querySelector("span");
   const [previous, next, close] = viewer.querySelectorAll("button");
   let current = 0;
 
   function show(index) {
-    current = (index + links.length) % links.length;
-    const link = links[current];
-    photo.src = link.href;
-    photo.alt = link.querySelector("img").alt;
-    counter.textContent = (current + 1) + " / " + links.length;
+    current = (index + thumbs.length) % thumbs.length;
+    const image = thumbs[current].querySelector("img");
+    photo.src = image.src;
+    photo.alt = image.alt;
+    counter.textContent = (current + 1) + " / " + thumbs.length;
   }
 
-  links.forEach((link, index) => {
-    link.addEventListener("click", (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
+  thumbs.forEach((button, index) => {
+    button.addEventListener("click", () => {
       show(index);
       viewer.showModal();
     });
