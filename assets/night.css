@@ -679,7 +679,7 @@ main.hero {
   /* Match the header navy while preserving mint, lilac and gold highlights. */
   background:
     linear-gradient(90deg, #05173299, #05173270 48%, #0b234426 82%),
-    url("clouds-illustrated.webp?v=2") center top / cover no-repeat,
+    url("clouds-illustrated.webp?v=3") center top / cover no-repeat,
     #061731;
   background-blend-mode: normal, lighten, normal;
 }
@@ -723,14 +723,14 @@ main.hero {
   .sky::before {
     background-image:
       linear-gradient(90deg, #051732b3, #05173294 58%, #0b234430),
-      url("clouds-illustrated.webp?v=2");
+      url("clouds-illustrated.webp?v=3");
   }
 }
 @media (max-width: 740px) {
   .sky::before {
     background-image:
       linear-gradient(#05173273, #06173159),
-      url("clouds-illustrated.webp?v=2");
+      url("clouds-illustrated.webp?v=3");
     background-position: center, 84% center;
   }
   .sky .bio > div {
