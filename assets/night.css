@@ -663,7 +663,7 @@ main.hero {
   background: radial-gradient(ellipse at 75% 45%, #221946, transparent 58%);
 }
 
-/* Keep the bright cloud bank on the portrait side of the page. */
+/* Keep the clouds visible beside the portrait. */
 .sky {
   isolation: isolate;
   --text: #ebf4ff;
@@ -677,8 +677,8 @@ main.hero {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, #041633d9, #041633b8 51%, #04163321 81%),
-    url("cloud-sky.webp") center / cover no-repeat;
+    linear-gradient(90deg, #040e248c, #06132f80 48%, #0416330a 78%),
+    url("clouds-illustrated.webp") center / cover no-repeat;
 }
 .sky header, .sky footer {
   background: #051732e6;
@@ -719,14 +719,14 @@ main.hero {
 @media (max-width: 1150px) {
   .sky::before {
     background-image:
-      linear-gradient(90deg, #041633db, #041633be 69%, #04163345),
-      url("cloud-sky.webp");
+      linear-gradient(90deg, #040e24ad, #06132f88 58%, #04163312),
+      url("clouds-illustrated.webp");
   }
 }
 @media (max-width: 740px) {
   .sky::before {
     background: linear-gradient(#03153280, #03153265),
-      url("cloud-sky.webp") 68% center / cover no-repeat;
+      url("clouds-illustrated.webp") 84% center / cover no-repeat;
   }
   .sky .bio > div {
     background: #041831c4;
