@@ -39,12 +39,15 @@ function filter() {
     const matches =
       (!category.value || +category.value === i) &&
       card.textContent.toLowerCase().includes(q);
+    card.querySelectorAll("li").forEach((item) => {
+      item.classList.toggle("match", !!q && item.textContent.toLowerCase().includes(q));
+    });
     card.hidden = !matches;
     card.open = (!!active || expanded) && matches;
     if (!card.hidden) count++;
   });
   $("#filters output").textContent = count
-    ? count + " / " + cards.length
+    ? count + " / " + cards.length + t(" Bereiche", " categories")
     : t("Keine Treffer", "No matches");
   all.hidden = !!active;
   updateLabel();
