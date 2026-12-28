@@ -98,7 +98,7 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="/assets/night.css?v=sky5" />
+    <link rel="stylesheet" href="/assets/night.css?v=bio1" />
     <link rel="stylesheet" href="/assets/projects.css?v=2" />
     <script defer src="/assets/projects.js?v=2"></script>
     <script defer="" src="/assets/portfolio.js?v=sections1"></script>
@@ -141,7 +141,7 @@
     <main id="main">
       <section class="wrap" id="ueber-mich" tabindex="-1">
         <div class="split bio">
-          <div>
+          <div class="bio-copy">
             <p class="label">About me</p>
             <h1 id="profil">Anton Deister<span>.</span></h1>
             <p class="motto">Code. <b>Linux.</b> <em>Magic.</em></p>
@@ -151,19 +151,22 @@
             </p>
             <h2>What I build</h2>
             <p>
-              On GitHub I go by Agutroil. I take projects from the first sketch
+              On GitHub I go by <b>Agutroil</b>. I take projects from the first sketch
               to release. I especially enjoy finding ways to make games run
               smoothly on older hardware.
             </p>
           </div>
 
-          <img
-            src="/assets/anton-deister-profile.webp"
-            width="560"
-            height="700"
-            alt="Portrait of Anton Deister"
-            loading="lazy"
-          />
+          <div class="portrait">
+            <img
+              src="/assets/anton-deister-profile.webp"
+              width="560"
+              height="700"
+              alt="Portrait of Anton Deister"
+              fetchpriority="high"
+            />
+            <span aria-hidden="true">✦</span>
+          </div>
         </div>
         <div class="focus grid">
           <details>

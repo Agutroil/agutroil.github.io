@@ -8,7 +8,7 @@
     </title>
     <meta
       name="description"
-      content="Ich bin Anton Deister, auch bekannt als Agutroil. Ich entwickle Webanwendungen und Spiele unter Linux und zeige, wie ich mit KI-Agenten arbeite."
+      content="Ich bin Anton Deister, auch bekannt als <b>Agutroil</b>. Ich entwickle Webanwendungen und Spiele unter Linux und zeige, wie ich mit KI-Agenten arbeite."
     />
     <meta name="author" content="Anton Deister" />
     <meta name="theme-color" content="#080c1c" />
@@ -25,7 +25,7 @@
     />
     <meta
       property="og:description"
-      content="Ich bin Anton Deister, auch bekannt als Agutroil. Ich entwickle Webanwendungen und Spiele unter Linux und zeige, wie ich mit KI-Agenten arbeite."
+      content="Ich bin Anton Deister, auch bekannt als <b>Agutroil</b>. Ich entwickle Webanwendungen und Spiele unter Linux und zeige, wie ich mit KI-Agenten arbeite."
     />
     <meta property="og:url" content="https://agutroil.github.io/" />
     <meta
@@ -100,7 +100,7 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="/assets/night.css?v=sky5" />
+    <link rel="stylesheet" href="/assets/night.css?v=bio1" />
     <link rel="stylesheet" href="/assets/projects.css?v=2" />
     <script defer src="/assets/projects.js?v=2"></script>
     <script defer="" src="/assets/portfolio.js?v=sections1"></script>
@@ -112,7 +112,7 @@
     />
     <meta
       name="twitter:description"
-      content="Ich bin Anton Deister, auch bekannt als Agutroil. Ich entwickle Webanwendungen und Spiele unter Linux und zeige, wie ich mit KI-Agenten arbeite."
+      content="Ich bin Anton Deister, auch bekannt als <b>Agutroil</b>. Ich entwickle Webanwendungen und Spiele unter Linux und zeige, wie ich mit KI-Agenten arbeite."
     />
   </head>
   <body id="top" class="sky">
@@ -143,7 +143,7 @@
     <main id="main">
       <section class="wrap" id="ueber-mich" tabindex="-1">
         <div class="split bio">
-          <div>
+          <div class="bio-copy">
             <p class="label">Über mich</p>
             <h1 id="profil">Anton Deister<span>.</span></h1>
             <p class="motto">Code. <b>Linux.</b> <em>Magic.</em></p>
@@ -153,20 +153,23 @@
             </p>
             <h2>Was ich entwickle</h2>
             <p>
-              Auf GitHub kennt man mich als Agutroil. Ich begleite meine
+              Auf GitHub kennt man mich als <b>Agutroil</b>. Ich begleite meine
               Projekte von der ersten Skizze bis zum Release. Besonders gern
               tüftle ich daran, wie Spiele auch auf älterer Hardware flüssig
               laufen.
             </p>
           </div>
 
-          <img
-            src="/assets/anton-deister-profile.webp"
-            width="560"
-            height="700"
-            alt="Porträt von Anton Deister"
-            loading="lazy"
-          />
+          <div class="portrait">
+            <img
+              src="/assets/anton-deister-profile.webp"
+              width="560"
+              height="700"
+              alt="Porträt von Anton Deister"
+              fetchpriority="high"
+            />
+            <span aria-hidden="true">✦</span>
+          </div>
         </div>
         <div class="focus grid">
           <details>
