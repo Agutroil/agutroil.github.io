@@ -692,41 +692,32 @@
       <section class="band" id="arbeitsweise" tabindex="-1">
         <div class="wrap">
           <p class="label">Workflow</p>
-          <h2>How I develop with AI</h2>
+          <h2>How I build with Buffy and Freebuff</h2>
           <p class="copy">
-            I set the direction and decide when a change is ready. Two agents
-            help me plan and implement it. Choose a step for an example.
+            I describe the goal in chat and decide how to measure success. Buffy plans the sprint and coordinates Freebuff through chat. Freebuff writes the code and runs the tests. If a test fails, Buffy automatically sends Freebuff a follow-up task. I make the final call on the release.
           </p>
           <div id="steps" class="row">
-            <button aria-controls="step0">01 · Plan</button
-            ><button aria-controls="step1">02 · Architecture</button
-            ><button aria-controls="step2">03 · Build</button
-            ><button aria-controls="step3">04 · Test</button
-            ><button aria-controls="step4">05 · Improve</button>
+            <button aria-controls="step0">01 · Goal</button>
+            <button aria-controls="step1">02 · Planning</button>
+            <button aria-controls="step2">03 · Development</button>
+            <button aria-controls="step3">04 · Fixes</button>
+            <button aria-controls="step4">05 · Approval</button>
           </div>
           <div id="notes" aria-live="polite">
             <p id="step0">
-              <strong>Brief</strong> — In chat I describe the task. For a new
-              forest scene I define a test route and a minimum frame rate.
+              <strong>My request in chat</strong> — “Make the forest look denser and keep the frame rate at or above 55 FPS from the wooden bridge to the next bend.” That gives me a way to judge both how the scene looks and how smoothly it plays.
             </p>
             <p id="step1">
-              <strong>Buffy</strong> — I decide which data belongs on the
-              server. Buffy plans the sprint, breaks the goal into tasks and
-              sends Freebuff the brief and acceptance criteria.
+              <strong>Buffy plans the sprint</strong> — Buffy breaks my request into tasks and sends them directly to Freebuff. First, record performance on the current route. Then add more trees and drive the same route again.
             </p>
             <p id="step2">
-              <strong>Freebuff</strong> — Freebuff changes the code, runs the
-              build and reports the result and logs in chat.
+              <strong>Freebuff works on the game</strong> — Freebuff updates the scene and the code, builds a playable version and starts the test drive. The test captures screenshots and frame rates at fixed points. Freebuff sends Buffy the results and test log in chat.
             </p>
             <p id="step3">
-              <strong>Tests</strong> — Automated tests follow the same route. I
-              compare screenshots and frame rates before and after. Failures go
-              back to Freebuff with logs.
+              <strong>The automated feedback loop</strong> — If the frame rate drops to 42 FPS at the bend, for example, Buffy sends Freebuff the exact location and the log. Freebuff investigates, adjusts the code and reruns the test. I don’t have to start each run myself.
             </p>
             <p id="step4">
-              <strong>Review</strong> — I review the result, save the approved
-              version in Git and back up the game state. Then the next sprint
-              can start.
+              <strong>My decision</strong> — Buffy summarizes the changes, measurements and open issues. I compare the before and after screenshots and drive the route myself. If the handling feels right too, I approve the build. Otherwise, my feedback goes straight into the next round.
             </p>
           </div>
           <aside class="recommendation" aria-labelledby="freebuff-title">
