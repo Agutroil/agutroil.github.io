@@ -75,21 +75,18 @@ def audit() -> tuple[dict, list[str]]:
     if homepage.is_file():
         home_text = homepage.read_text()
         required_profile_content = ['Agutroil', 'Anton Deister', 'Technologien', 'Arbeitsweise',
-                                    'Planen', 'Architektur', 'Entwickeln', 'Prüfen', 'Verbessern', 'ProfilePage']
+                                    '01 · Ziel', '02 · Planung', '03 · Umsetzung', '04 · Korrektur', '05 · Freigabe', 'ProfilePage']
         if any(value not in home_text for value in required_profile_content):
             errors.append('Portfolio homepage is missing the developer profile or the complete five-step workflow')
-        if re.search(r'\bNythara\b|\bMitternacht\b', home_text, re.I):
-            errors.append('A retired project is still presented on the portfolio homepage')
-    # The projects anchor now belongs to the active, bilingual AutoAbenteuer gallery.
     for page in (homepage, ROOT / 'en/index.html'):
         if not page.is_file():
             errors.append(f'Missing portfolio page: {page.relative_to(ROOT)}')
             continue
-        projects = re.search(r'<section\b[^>]*\bid="projekte"[^>]*>(.*?)</section>', page.read_text(), re.S)
-        if not projects or 'AutoAbenteuer' not in projects.group(1) or 'id="viewer"' not in projects.group(1):
-            errors.append(f'{page.relative_to(ROOT)}: missing AutoAbenteuer gallery')
-        elif re.search(r'\bNythara\b|\bMitternacht\b', projects.group(1), re.I):
-            errors.append(f'{page.relative_to(ROOT)}: retired project in the gallery')
+        page_text = page.read_text()
+        if re.search(r'Nythara|Mitternacht|AutoAbenteuer|Sonnental', page_text, re.I):
+            errors.append(f'{page.relative_to(ROOT)}: retired project in portfolio or metadata')
+        if '#projekte' in page_text and 'id="projekte"' not in page_text:
+            errors.append(f'{page.relative_to(ROOT)}: broken projects navigation')
     for retired_page in [ROOT / 'Mitternacht/index.html', ROOT / 'Mitternacht/database/index.html']:
         if not retired_page.is_file():
             errors.append(f'Missing compatibility redirect for removed project route: {retired_page.relative_to(ROOT)}')
