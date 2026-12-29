@@ -8,7 +8,7 @@
     </title>
     <meta
       name="description"
-      content="Ich bin Anton Deister, auf GitHub als Agutroil bekannt. Ich entwickle Webanwendungen und Spiele unter Linux. Hier zeige ich AutoAbenteuer und meine Arbeit mit KI."
+      content="Ich bin Anton Deister, auf GitHub als Agutroil bekannt. Ich entwickle Webanwendungen und Spiele unter Linux. Hier zeige ich, welche Werkzeuge ich nutze und wie ich mit KI arbeite."
     />
     <meta name="author" content="Anton Deister" />
     <meta name="theme-color" content="#080c1c" />
@@ -27,7 +27,7 @@
     />
     <meta
       property="og:description"
-      content="Ich bin Anton Deister, auf GitHub als Agutroil bekannt. Ich entwickle Webanwendungen und Spiele unter Linux. Hier zeige ich AutoAbenteuer und meine Arbeit mit KI."
+      content="Ich bin Anton Deister, auf GitHub als Agutroil bekannt. Ich entwickle Webanwendungen und Spiele unter Linux. Hier zeige ich, welche Werkzeuge ich nutze und wie ich mit KI arbeite."
     />
     <meta property="og:url" content="https://agutroil.github.io/" />
     <meta
@@ -60,7 +60,7 @@
             "@id": "https://agutroil.github.io/#profile",
             "name": "Anton Deister (Agutroil) – Web- und Spieleentwickler",
             "url": "https://agutroil.github.io/",
-            "description": "Ich bin Anton Deister, auf GitHub als Agutroil bekannt. Ich entwickle Webanwendungen und Spiele unter Linux. Hier zeige ich AutoAbenteuer und meine Arbeit mit KI.",
+            "description": "Ich bin Anton Deister, auf GitHub als Agutroil bekannt. Ich entwickle Webanwendungen und Spiele unter Linux. Hier zeige ich, welche Werkzeuge ich nutze und wie ich mit KI arbeite.",
             "mainEntity": { "@id": "https://agutroil.github.io/#person" },
             "isPartOf": { "@id": "https://agutroil.github.io/#website" },
             "inLanguage": "de"
@@ -104,11 +104,9 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="/assets/night.css?v=bio1" />
-    <link rel="stylesheet" href="/assets/projects.css?v=2" />
-    <script defer src="/assets/projects.js?v=2"></script>
+    <link rel="stylesheet" href="/assets/night.css?v=stack2" />
     <script defer="" src="/assets/portfolio.js?v=sections1"></script>
-    <script defer="" src="/assets/night.js"></script>
+    <script defer="" src="/assets/night.js?v=stack2"></script>
     <meta name="robots" content="index, follow" />
     <meta
       name="twitter:title"
@@ -116,7 +114,7 @@
     />
     <meta
       name="twitter:description"
-      content="Ich bin Anton Deister, auf GitHub als Agutroil bekannt. Ich entwickle Webanwendungen und Spiele unter Linux. Hier zeige ich AutoAbenteuer und meine Arbeit mit KI."
+      content="Ich bin Anton Deister, auf GitHub als Agutroil bekannt. Ich entwickle Webanwendungen und Spiele unter Linux. Hier zeige ich, welche Werkzeuge ich nutze und wie ich mit KI arbeite."
     />
   </head>
   <body id="top" class="sky">
@@ -137,7 +135,6 @@
         </button>
         <nav id="nav-links">
           <a href="/#ueber-mich">Über mich</a
-          ><a href="/#projekte">Projekte</a
           ><a href="/#technologien">Technologien</a
           ><a href="/#arbeitsweise">KI &amp; Workflow</a
           ><a class="outline" href="https://github.com/Agutroil">GitHub ↗︎</a>
@@ -266,35 +263,6 @@
           </details>
         </div>
       </section>
-      <section class="wrap" id="projekte" tabindex="-1" aria-labelledby="projects-title">
-        <h2 id="projects-title">Meine aktuellen Projekte</h2>
-        <div class="adventure">
-          <h3>AutoAbenteuer</h3>
-          <p>In meinem Fahrspiel für Kinder erkundest du das Sonnental, sammelst Münzen und probierst im Stuntpark die Rampen aus.</p>
-          <p>Eine spielbare Version erscheint bald für Linux, Windows und Android.</p>
-        </div>
-        <p id="shots-title">28. Dezember 2026 · AutoAbenteuer nach dem ersten Entwicklungstag</p>
-        <div class="shots" role="group" aria-labelledby="shots-title">
-          <button type="button" aria-haspopup="dialog" title="28. Dezember 2026 · AutoAbenteuer nach dem ersten Entwicklungstag">
-            <img src="/assets/sonnental-bridge.webp" alt="Der rote Flitzer auf der Holzbrücke" width="1277" height="718" />
-          </button>
-          <button type="button" aria-haspopup="dialog" title="28. Dezember 2026 · AutoAbenteuer nach dem ersten Entwicklungstag">
-            <img src="/assets/sonnental-road.webp" alt="Münzen sammeln auf der Landstraße" width="1277" height="718" />
-          </button>
-          <button type="button" aria-haspopup="dialog" title="28. Dezember 2026 · AutoAbenteuer nach dem ersten Entwicklungstag">
-            <img src="/assets/sonnental-start.webp" alt="Abzweigung zum Stuntpark im Sonnental" width="1277" height="718" />
-          </button>
-        </div>
-        <dialog id="viewer" aria-labelledby="shots-title">
-          <img src="/assets/sonnental-bridge.webp" width="1277" height="718" alt="" />
-          <div class="viewer-controls">
-            <button type="button" aria-label="Vorheriges Bild">←</button>
-            <span aria-live="polite"></span>
-            <button type="button" aria-label="Nächstes Bild">→</button>
-            <button type="button" autofocus>Schließen ×</button>
-          </div>
-        </dialog>
-      </section>
       <section class="wrap" id="technologien" tabindex="-1">
         <p class="label">Tech stack</p>
         <h2>Technologien &amp; Werkzeuge</h2>
@@ -310,8 +278,8 @@
           /><select aria-label="Bereich">
             <option value="">Alle Bereiche</option></select
           ><output aria-live="polite"></output>
+          <button id="all" hidden="">Alle Bereiche öffnen</button>
         </div>
-        <button id="all" hidden="">Alle Bereiche öffnen</button>
         <div class="grid stack">
           <details>
             <summary>
@@ -738,44 +706,32 @@
       <section class="band" id="arbeitsweise" tabindex="-1">
         <div class="wrap">
           <p class="label">Arbeitsweise</p>
-          <h2>Wie ich mit KI entwickle</h2>
+          <h2>Wie ich mit Buffy und Freebuff entwickle</h2>
           <p class="copy">
-            Ich bestimme die Richtung und entscheide, wann eine Änderung fertig
-            ist. Zwei Agenten helfen mir bei der Planung und der Umsetzung.
-            Wähle einen Schritt für ein Beispiel.
+            Ich gebe im Chat das Ziel vor und lege fest, woran ich das Ergebnis messe. Buffy plant den Sprint und steuert Freebuff über den Chat. Freebuff schreibt den Code und führt die Tests aus. Wenn ein Test fehlschlägt, beauftragt Buffy automatisch die nächste Korrektur. Die Freigabe liegt bei mir.
           </p>
           <div id="steps" class="row">
-            <button aria-controls="step0">01 · Planen</button
-            ><button aria-controls="step1">02 · Architektur</button
-            ><button aria-controls="step2">03 · Entwickeln</button
-            ><button aria-controls="step3">04 · Prüfen</button
-            ><button aria-controls="step4">05 · Verbessern</button>
+            <button aria-controls="step0">01 · Ziel</button>
+            <button aria-controls="step1">02 · Planung</button>
+            <button aria-controls="step2">03 · Umsetzung</button>
+            <button aria-controls="step3">04 · Korrektur</button>
+            <button aria-controls="step4">05 · Freigabe</button>
           </div>
           <div id="notes" aria-live="polite">
             <p id="step0">
-              <strong>Auftrag</strong> — Ich beschreibe im Chat die Aufgabe. Für
-              eine neue Waldszene lege ich eine feste Teststrecke und eine
-              Mindestbildrate fest.
+              <strong>Mein Auftrag im Chat</strong> — „Der Wald soll dichter wirken. Auf der Fahrt von der Holzbrücke bis zur nächsten Kurve soll die Bildrate bei mindestens 55 FPS bleiben.“ So kann ich später beurteilen, ob die Szene besser aussieht und sich flüssig spielt.
             </p>
             <p id="step1">
-              <strong>Buffy</strong> — Ich lege fest, welche Daten der Server
-              verwaltet. Buffy plant den Sprint, zerlegt das Ziel in
-              Arbeitsschritte und sendet Freebuff den Auftrag samt
-              Prüfkriterien.
+              <strong>Buffy plant den Sprint</strong> — Buffy übersetzt meinen Auftrag in einzelne Aufgaben und schickt sie direkt an Freebuff. Zuerst soll Freebuff die Strecke im aktuellen Spielstand vermessen, dann den Wald verdichten und dieselbe Fahrt wiederholen.
             </p>
             <p id="step2">
-              <strong>Freebuff</strong> — Freebuff ändert den Code, startet den
-              Build und meldet das Ergebnis samt Protokoll im Chat zurück.
+              <strong>Freebuff arbeitet am Spiel</strong> — Freebuff passt die Szene und den Code an, erstellt eine spielbare Version und startet die Testfahrt. An festen Punkten entstehen Screenshots und Messwerte. Freebuff meldet die Ergebnisse samt Testprotokoll im Chat an Buffy zurück.
             </p>
             <p id="step3">
-              <strong>Tests</strong> — Automatische Tests laufen dieselbe
-              Strecke ab. Ich vergleiche Screenshots und FPS vorher und nachher.
-              Bei Fehlern geht der Auftrag mit dem Protokoll zurück an Freebuff.
+              <strong>Die automatische Korrekturschleife</strong> — Misst der Test in der Kurve zum Beispiel nur 42 FPS, schickt Buffy die genaue Stelle und das Protokoll an Freebuff. Freebuff untersucht die Ursache, passt den Code an und wiederholt den Test. Ich muss die einzelnen Durchläufe nicht selbst starten.
             </p>
             <p id="step4">
-              <strong>Freigabe</strong> — Nach den Korrekturen prüfe ich das
-              Ergebnis, sichere die freigegebene Version mit Git und lege ein
-              Backup des Spielstands an. Danach kann der nächste Sprint starten.
+              <strong>Meine Entscheidung</strong> — Buffy fasst die Änderungen, Messwerte und offenen Punkte zusammen. Ich vergleiche die Vorher-Nachher-Bilder und fahre die Strecke selbst. Wenn auch das Fahrgefühl stimmt, gebe ich die Version frei. Sonst geht mein Feedback direkt in die nächste Runde.
             </p>
           </div>
           <aside class="recommendation" aria-labelledby="freebuff-title">
