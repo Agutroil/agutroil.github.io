@@ -16,7 +16,7 @@
 }
 .adventure p { max-width: min(45%, 420px); margin-top: 1em; }
 .adventure p:last-child { color: var(--mint); font-weight: 650; }
-#shots-title { margin: 24px 0 12px; font-weight: 600; }
+#shots-title, #shots-day-2 { margin: 24px 0 12px; font-weight: 600; }
 .shots {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

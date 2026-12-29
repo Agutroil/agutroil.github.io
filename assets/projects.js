@@ -11,6 +11,7 @@
   function show(index) {
     current = (index + thumbs.length) % thumbs.length;
     const image = thumbs[current].querySelector("img");
+    viewer.setAttribute("aria-labelledby", image.closest(".shots").getAttribute("aria-labelledby"));
     photo.src = image.src;
     photo.alt = image.alt;
     counter.textContent = (current + 1) + " / " + thumbs.length;
