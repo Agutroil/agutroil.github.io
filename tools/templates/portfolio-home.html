@@ -333,10 +333,10 @@
             <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v7H3z M3 14h18v7H3z M7 6.5h2 M7 17.5h2"/></svg><span>Systemvoraussetzungen &amp; Webhosting<small>PHP ab 8.3 · HTTPS · Keine Datenbank nötig</small></span></summary>
             <div class="project-body">
               <ul class="setup-list">
-                <li><strong>Was brauche ich?</strong> Du brauchst Speicherplatz für deine Website bei einem Anbieter. Das nennt man Webhosting. Eine Datenbank musst du nicht dazubuchen.</li>
-                <li><strong>Welche Ordner brauche ich?</strong> Du lädst vier Ordner nebeneinander hoch. Nur der Ordner <code>site</code> ist für Besucher bestimmt. In <code>core</code>, <code>admin</code> und <code>themes</code> liegen die Programmdateien.</li>
-                <li><strong>Geht das bei jedem Anbieter?</strong> Das hängt von deinem Vertrag ab. Wenn du nur den Inhalt von <code>site</code> siehst und daneben keine Ordner anlegen kannst, frag deinen Anbieter.</li>
-                <li><strong>Diese Frage kannst du kopieren</strong> „Ich möchte Faltora installieren. Kann ich vier Ordner per SFTP hochladen, sodass nur der Ordner site über meine Internetadresse erreichbar ist? Unterstützt mein Paket PHP ab 8.3 mit PHP-Sitzungen und HTTPS? Können Sie das für mich einrichten?“</li>
+                <li><strong>Was brauche ich?</strong> Ein Webhosting-Paket mit PHP ab 8.3, PHP-Sitzungen und HTTPS. Eine Datenbank musst du nicht dazubuchen.</li>
+                <li><strong>Wo prüfe ich das?</strong> Melde dich bei deinem Hoster an. Öffne „Webhosting“ und dann „PHP-Einstellungen“. Prüfe die PHP-Version für deine neue Website. Wenn du keinen Schalter für Sitzungen findest, ändere nichts. Der geplante Assistent soll testen, ob die Anmeldung funktioniert.</li>
+                <li><strong>Was sollen Besucher sehen?</strong> Nur den Inhalt von <code>site</code>. Stell dir einen Ordner namens <code>Faltora</code> vor. Darin liegen <code>site</code>, <code>core</code>, <code>admin</code> und <code>themes</code> nebeneinander. Nur <code>Faltora/site</code> wird mit deiner Internetadresse verbunden.</li>
+                <li><strong>Kann ich das selbst einstellen?</strong> Suche unter „Domains“ nach „Zielordner“ oder „Verzeichnis“. Die Namen unterscheiden sich je nach Anbieter. Prüfe, ob du einen Unterordner wählen kannst. Lass die Einstellungen einer bestehenden Website unverändert.</li>
               </ul>
             </div>
           </details>
@@ -345,24 +345,18 @@
             <div class="project-body">
               <p class="setup-note">Vorschau – Faltora kannst du noch nicht herunterladen. Diese fünf Schritte zeigen dir, wie die Einrichtung gedacht ist.</p>
               <ol class="setup-list">
-                <li><strong>Mit dem Webspace verbinden</strong> Unter Windows empfehle ich <a href="https://winscp.net/eng/download.php">WinSCP</a>. Öffne das Programm und wähle SFTP für die verschlüsselte Übertragung. Gib Serveradresse, Port, Benutzername und Passwort ein. Diese Angaben bekommst du von deinem Anbieter. Klicke auf „Anmelden“.</li>
-                <li><strong>Vier Ordner hochladen</strong> Wähle bei deinem Anbieter einen leeren, privaten Ordner. Kopiere <code>site</code>, <code>core</code>, <code>admin</code> und <code>themes</code> gemeinsam hinein. Behalte alle Dateien bei. In <code>site</code> liegen auch der Ordner <code>storage</code> und die versteckte Datei <code>.htaccess</code>.</li>
-                <li><strong>Internetadresse einrichten</strong> Bitte deinen Anbieter, deine Internetadresse mit <code>site</code> zu verbinden und HTTPS einzuschalten. Damit Faltora Daten speichern kann, braucht PHP Schreibrechte in <code>site</code> während der Einrichtung und in <code>site/storage</code> auch danach.</li>
-                <li><strong>Zugriff bestätigen</strong> Öffne deine Website und lass das Fenster offen. Lade die Bestätigungsdatei herunter. Kopiere sie unverändert in <code>site</code> neben <code>index.php</code>. Gehe zurück zur Website und bestätige den Schritt.</li>
-                <li><strong>Website einrichten</strong> Wähle ein neues Passwort mit mindestens 15 Zeichen, deine Branche und dein Design. Prüfe deine Kontaktdaten. Faltora speichert sie sofort.</li>
+                <li><strong>Webspace öffnen</strong> Öffne im Kundenbereich „SFTP-Zugänge“. Unter Windows empfehle ich <a href="https://winscp.net/eng/download.php">WinSCP</a>. Wähle dort SFTP und melde dich mit den Angaben aus deinem Kundenbereich an.</li>
+                <li><strong>Dateien hochladen</strong> Lege einen leeren Ordner <code>Faltora</code> außerhalb deiner bisherigen Website an. Kopiere die vier Ordner aus dem entpackten Paket gemeinsam hinein. Behalte alle enthaltenen Dateien bei, auch versteckte. Du kannst nur in einen öffentlichen Ordner hochladen? Prüfe zuerst, ob du den Startordner deines SFTP-Zugangs ändern kannst.</li>
+                <li><strong>Internetadresse verbinden</strong> Wähle unter „Domains“ eine freie Internetadresse aus. Stelle als Zielordner <code>Faltora/site</code> ein und speichere. Aktiviere unter „SSL“ oder „HTTPS“ das Zertifikat für diese Adresse. Wenn du nur den gesamten Ordner <code>Faltora</code> freigeben kannst, brich hier ab.</li>
+                <li><strong>Einrichtung starten</strong> Öffne deine neue Adresse mit <code>https://</code>. Der Assistent soll zuerst den Schutz deiner Daten prüfen. Zur Bestätigung deines Zugriffs lädst du die angezeigte Datei herunter und kopierst sie unverändert neben <code>index.php</code> in <code>site</code>. Bestätige den Schritt im offenen Browserfenster.</li>
+                <li><strong>Website einrichten</strong> Nach erfolgreicher Prüfung wählst du ein eigenes Passwort mit mindestens 15 Zeichen, deine Branche und dein Design. Zum späteren Bearbeiten hängst du <code>/index.php?admin</code> an deine Internetadresse an.</li>
               </ol>
-              <h4>Nach der Einrichtung – so prüfst du den Datenordner selbst</h4>
-              <p>Faltora speichert in <code>site/storage</code> unter anderem deine Inhalte und Sicherungen. Faltora muss dort schreiben dürfen. Besucher dürfen die Dateien nicht direkt öffnen können.</p>
-              <ol class="setup-list">
-                <li><strong>Schutzdatei prüfen</strong> Verbinde dich in WinSCP per SFTP. Öffne auf dem Server <code>site</code> und dann <code>storage</code>. Blende versteckte Dateien ein. Fehlt dort <code>.htaccess</code>, lade die Datei aus dem gleichnamigen Ordner im Faltora-Paket hoch. Überschreibe keine eigene Schutzdatei.</li>
-                <li><strong>Schreibrechte ansehen</strong> Klicke in WinSCP mit der rechten Maustaste auf <code>storage</code> und wähle „Eigenschaften“. Notiere die bisherigen Rechte. Das Häkchen „W“ steht für Schreiben. Lass die Option für Unterordner und Dateien („rekursiv“) ausgeschaltet.</li>
-                <li><strong>Nur bei Bedarf ändern</strong> Wenn PHP laut Anbieter als Eigentümer des Ordners läuft, aktiviere für <code>storage</code> das „W“ beim Eigentümer. Lass „W“ für „Andere“ aus und entziehe einer Gruppe nur dann Schreibrechte, wenn sie diese nicht benötigt. Entferne bei <code>site</code> das für die Einrichtung zusätzlich gesetzte Schreibrecht. Lass die anderen Rechte unverändert. Das kann auch deine eigenen Uploads in <code>site</code> einschränken. Wenn du nicht weißt, welches Konto PHP nutzt, ändere nichts und frag den Support.</li>
-                <li><strong>Speichern testen</strong> Öffne deine Internetadresse mit <code>/index.php?admin</code> am Ende. Erstelle unter „Sicherungen“ eine Sicherung. Prüfe, ob sie in der Liste erscheint.</li>
-                <li><strong>Zugriff von außen testen</strong> Erstelle auf deinem PC eine Textdatei mit dem Inhalt „Test“ und einem eigenen Namen, etwa <code>probe-4827.txt</code>. Lade sie nach <code>site/storage</code> hoch. Öffne in einem privaten Browserfenster deine Internetadresse mit <code>/storage/probe-4827.txt</code> am Ende. Verwende deinen Dateinamen. Lösche die Testdatei danach in WinSCP.</li>
-                <li><strong>Was bedeutet das Ergebnis?</strong> „Zugriff verweigert“ (403) oder „Nicht gefunden“ (404) ist bei der hochgeladenen Datei ein gutes Zeichen. Der Ordner allein reicht als Test nicht aus. Erscheint „Test“, startet ein Download oder ist das Ergebnis unklar, lass die Website bis zur Klärung privat. Die Schreibrechte allein sperren den Browserzugriff nicht.</li>
-              </ol>
-              <h4>Zum Kopieren für den Support</h4>
-              <p>„Bitte sperren Sie den direkten Zugriff über das Internet auf <code>site/storage</code> und alle Dateien darin. Welches Konto verwendet PHP und wie erlaube ich ihm nach der Einrichtung das Schreiben nur im Datenordner?“</p>
+              <h4>Automatischer Schutz deiner Daten · Geplant</h4>
+              <p>Faltora soll den Speicherordner <code>storage</code> selbst anlegen und schützen. Dort liegen zum Beispiel deine Einstellungen und Sicherungen. Du sollst dafür keine Ordnerrechte in WinSCP ändern müssen.</p>
+              <ul class="setup-list">
+                <li><strong>Was prüft Faltora?</strong> Der Assistent soll einen privaten Platz außerhalb des öffentlichen Website-Ordners auswählen. Er soll prüfen, ob Faltora dort speichern kann und ob der Zugriff über das Internet gesperrt ist.</li>
+                <li><strong>Was passiert bei einem Problem?</strong> Kann Faltora den Schutz nicht bestätigen, soll die Einrichtung vor der Eingabe persönlicher Daten anhalten. Du sollst sehen, welche Einstellung du ändern kannst. Danach startest du die Prüfung erneut.</li>
+              </ul>
             </div>
           </details>
           <details id="faltora-database">

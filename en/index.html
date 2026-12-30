@@ -327,10 +327,10 @@
             <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v7H3z M3 14h18v7H3z M7 6.5h2 M7 17.5h2"/></svg><span>System requirements &amp; web hosting<small>PHP 8.3 or later · HTTPS · No database needed</small></span></summary>
             <div class="project-body">
               <ul class="setup-list">
-                <li><strong>What do I need?</strong> You need a place to store your website online. This is called web hosting. You can skip the database add-on.</li>
-                <li><strong>Which folders do I need?</strong> Upload four folders side by side. Only <code>site</code> is meant for visitors. The other three folders, <code>core</code>, <code>admin</code> and <code>themes</code>, hold the program files.</li>
-                <li><strong>Will my hosting plan work?</strong> It depends on your plan. If you can only see the contents of <code>site</code> and cannot create folders alongside it, ask your provider.</li>
-                <li><strong>Copy this question for support</strong> “I’d like to install Faltora. Can I upload four folders using SFTP so that only the site folder is public? Does my plan support PHP 8.3 or later with PHP sessions and HTTPS? Can you set this up for me?”</li>
+                <li><strong>What do I need?</strong> A web hosting plan with PHP 8.3 or later, PHP sessions and HTTPS. You can skip the database add-on.</li>
+                <li><strong>Where can I check?</strong> Sign in to your hosting account. Open “Web hosting”, then “PHP settings”. Check the PHP version for your new site. If you see no session setting, leave things as they are. The planned wizard will check whether sign-in works.</li>
+                <li><strong>What should visitors see?</strong> Only the contents of <code>site</code>. Imagine a folder called <code>Faltora</code> with four folders side by side inside it, called <code>site</code>, <code>core</code>, <code>admin</code> and <code>themes</code>. Only <code>Faltora/site</code> should be linked to your web address.</li>
+                <li><strong>Can I set this up myself?</strong> Under “Domains”, look for “Target folder” or “Document root”. The names vary by provider. Check whether you can select a subfolder. Leave existing websites unchanged.</li>
               </ul>
             </div>
           </details>
@@ -339,24 +339,18 @@
             <div class="project-body">
               <p class="setup-note">Preview – Faltora is not available to download yet. These five steps show how setup is expected to work.</p>
               <ol class="setup-list">
-                <li><strong>Connect to your hosting account</strong> On Windows, I recommend <a href="https://winscp.net/eng/download.php">WinSCP</a>. Open it and choose SFTP to transfer files securely. Enter the server address, port, username and password from your hosting provider. Click “Login”.</li>
-                <li><strong>Upload four folders</strong> Choose an empty, private folder in your hosting account. Copy <code>site</code>, <code>core</code>, <code>admin</code> and <code>themes</code> into it together. Keep all the files in place. The <code>site</code> folder includes <code>storage</code> and the hidden <code>.htaccess</code> file.</li>
-                <li><strong>Set up your web address</strong> Ask your host to point your web address to <code>site</code> and enable HTTPS. To save files, PHP needs permission to write to <code>site</code> during setup and to <code>site/storage</code> even after setup.</li>
-                <li><strong>Confirm access</strong> Open your website and keep the window open. Download the verification file. Copy it unchanged into <code>site</code> next to <code>index.php</code>. Return to your site and confirm.</li>
-                <li><strong>Set up your website</strong> Choose a new password with at least 15 characters. Pick your industry and design. Check your contact details. Faltora saves them immediately.</li>
+                <li><strong>Access your hosting space</strong> Look for “SFTP accounts” in your hosting dashboard. On Windows, I recommend <a href="https://winscp.net/eng/download.php">WinSCP</a>. Choose SFTP in the program and sign in using the details from your dashboard.</li>
+                <li><strong>Upload your files</strong> Create an empty folder called <code>Faltora</code> outside your existing website. Copy the four folders from the extracted package into it together. Keep all files, including hidden ones. If you can only upload to a public folder, first check whether you can change the starting folder of your SFTP account.</li>
+                <li><strong>Connect your web address</strong> Under “Domains”, select an unused web address. Set its target folder to <code>Faltora/site</code> and save. Under “SSL” or “HTTPS”, enable the certificate for this address. Stop here if your only option is to make the entire <code>Faltora</code> folder public.</li>
+                <li><strong>Start setup</strong> Open your new address using <code>https://</code>. The wizard will first check that your data is protected. To confirm access, download the verification file and copy it unchanged into <code>site</code> next to <code>index.php</code>. Confirm in the same browser window.</li>
+                <li><strong>Set up your website</strong> Once the checks pass, choose a unique password with at least 15 characters, your industry and your design. To edit your website later, add <code>/index.php?admin</code> to your web address.</li>
               </ol>
-              <h4>After setup – check the data folder yourself</h4>
-              <p>Faltora stores your content and backups in <code>site/storage</code>. Faltora needs to write to this folder. Visitors should never be able to open its files directly.</p>
-              <ol class="setup-list">
-                <li><strong>Check the protection file</strong> Connect via SFTP in WinSCP. On the server, open <code>site</code>, then <code>storage</code>. Enable “Show hidden files”. If <code>.htaccess</code> is missing, upload it from the matching folder in the Faltora package. Keep any custom protection file you already have.</li>
-                <li><strong>Check write permissions</strong> In WinSCP, right-click <code>storage</code> and choose “Properties”. Note the original permissions. “W” means write access. Leave the option to apply changes recursively to files and subfolders unchecked.</li>
-                <li><strong>Change only what you need</strong> If your host confirms that PHP runs as the folder owner, tick “W” for the owner on <code>storage</code>. Keep “W” off for “Others” and remove group write access only if the group does not need it. On <code>site</code>, remove the extra write permission you added for setup. Leave other permissions unchanged. This may also limit your own uploads to <code>site</code>. If you’re unsure which account PHP uses, ask your host before changing anything.</li>
-                <li><strong>Test saving</strong> Add <code>/index.php?admin</code> to your web address. Open “Backups”, create a backup and check that it appears in the list.</li>
-                <li><strong>Test visitor access</strong> Create a text file on your computer containing only “Test”. Give it a unique name like <code>check-4827.txt</code>. Upload it to <code>site/storage</code>. In a private browser window, add <code>/storage/check-4827.txt</code> to your web address, using your own filename. Delete the test file in WinSCP afterwards.</li>
-                <li><strong>What does the result mean?</strong> “Forbidden” (403) or “Not found” (404) for the uploaded file is a good sign. Checking the folder alone is insufficient. If you see “Test”, a download starts or the result is unclear, keep the site private until your host resolves it. Write permissions alone do not block visitors.</li>
-              </ol>
-              <h4>Copy this question for support</h4>
-              <p>“Please block direct web access to <code>site/storage</code> and all files inside it. Which account does PHP use, and how can I restrict its write access to the data folder after setup?”</p>
+              <h4>Automatic data protection · Planned</h4>
+              <p>The plan is for Faltora to create and protect the <code>storage</code> folder automatically. It holds settings and backups. You should be able to complete setup without changing folder permissions in WinSCP.</p>
+              <ul class="setup-list">
+                <li><strong>What will Faltora check?</strong> The wizard will look for a private location outside the public website folder. It will check that Faltora can save files there and that visitors cannot access them over the internet.</li>
+                <li><strong>What if something goes wrong?</strong> If Faltora cannot confirm that your files are protected, setup will pause before you enter personal details. The wizard will explain which setting to change so you can run the check again.</li>
+              </ul>
             </div>
           </details>
           <details id="faltora-database">
