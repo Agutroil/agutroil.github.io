@@ -327,24 +327,35 @@
             <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v7H3z M3 14h18v7H3z M7 6.5h2 M7 17.5h2"/></svg><span>System requirements &amp; web hosting<small>PHP 8.3 or later · HTTPS · No database needed</small></span></summary>
             <div class="project-body">
               <ul class="setup-list">
-                <li><strong>PHP and HTTPS</strong>Choose a plan with PHP 8.3 or later, PHP sessions enabled and a domain accessible over HTTPS.</li>
-                <li><strong>File access</strong>You need SFTP access to the public website directory and its parent directory. Ask your host if you can choose the document root for your domain.</li>
-                <li><strong>Storage and permissions</strong>PHP needs write access to <code>storage/</code>. Block direct web access to this folder. During setup, PHP also needs temporary write access to the website directory.</li>
-                <li><strong>What you can skip</strong>Faltora stores content in files. You can run it without a database, SSH or Node.js.</li>
+                <li><strong>What does my hosting plan need?</strong> You need PHP 8.3 or later with PHP sessions enabled and a website that opens over HTTPS. Faltora stores your content in files. You can run it without a database, SSH or Node.js.</li>
+                <li><strong>Where do the files go?</strong> Picture four folders side by side. Your domain opens only <code>site</code>. The other three folders, <code>core</code>, <code>admin</code> and <code>themes</code>, contain program files and stay outside the public area.</li>
+                <li><strong>How do I check my access?</strong> Connect to your hosting account using SFTP. If you can create folders alongside your website folder, you have the file access you need. This varies by provider.</li>
+                <li><strong>If you can only see the website folder</strong> Ask your host, “Can I upload four folders via SFTP and have my domain set up so that only the <code>site</code> folder is public?”</li>
               </ul>
             </div>
           </details>
           <details id="faltora-installation">
             <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12 M7 10l5 5 5-5 M4 15v6h16v-6"/></svg><span>Installation guide<small>From file upload to your first sign-in in five steps</small></span></summary>
             <div class="project-body">
-              <p class="setup-note">This preview reflects the current development build. No installer is available yet. Follow the instructions included with the first public release when it becomes available.</p>
+              <p class="setup-note">Preview – Faltora is still in development. Once the download is available, follow the instructions included in the package.</p>
               <ol class="setup-list">
-                <li><strong>Prepare your hosting</strong>Create an empty <code>site/</code> directory and point your domain to it over HTTPS. Use a fresh directory to protect any existing website.</li>
-                <li><strong>Upload the files</strong>Use SFTP to transfer the contents of <code>site/</code>, including <code>storage/</code> and the hidden <code>.htaccess</code> file. Place <code>core/</code>, <code>admin/</code> and <code>themes/</code> alongside <code>site/</code>. Only <code>site/</code> should be public.</li>
-                <li><strong>Confirm access</strong>Open your site over HTTPS. Keep the tab open, download the one-time verification file and upload it unchanged next to <code>index.php</code>. Complete verification in the same tab.</li>
-                <li><strong>Set up your site</strong>Choose a unique password of at least 15 characters. Pick your industry and design, then check your contact details. Setup saves your changes immediately.</li>
-                <li><strong>Check the installation</strong>Remove temporary PHP write access to the website directory. Keep only <code>storage/</code> writable. Check that browsers cannot access this folder directly. Open <code>index.php?admin</code> to edit your site.</li>
+                <li><strong>Upload four folders</strong> Choose an empty, private location in your hosting account. Upload <code>site</code>, <code>core</code>, <code>admin</code> and <code>themes</code> together via SFTP. Keep the folder structure intact. Make sure <code>site</code> includes <code>storage</code> and the hidden <code>.htaccess</code> file.</li>
+                <li><strong>Connect your domain</strong> In your hosting settings, point your domain to <code>site</code> and enable HTTPS. PHP needs permission to write to <code>site</code> during setup and to <code>site/storage</code> at all times.</li>
+                <li><strong>Confirm access</strong> Open your website over HTTPS and keep the tab open. Download the verification file and upload it unchanged to <code>site</code> next to <code>index.php</code>. Confirm this step in the same tab.</li>
+                <li><strong>Design your site</strong> Choose a unique password of at least 15 characters. Pick your industry and design. Check your contact details carefully because Faltora saves your entries immediately.</li>
+                <li><strong>Finish setup</strong> Keep only <code>site/storage</code> writable by PHP. Check that visitors cannot open the files inside it in a browser. Ask your host for help if needed. To edit your site later, add <code>/index.php?admin</code> to the end of your domain name.</li>
               </ol>
+            </div>
+          </details>
+          <details id="faltora-database">
+            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5 M4 12c0 4 16 4 16 0"/></svg><span>Do I need a database?<small>When a database could help and how a connection would work</small></span></summary>
+            <div class="project-body">
+              <ul class="setup-list">
+                <li><strong>Your hosting space is enough to get started</strong> Faltora stores text, prices and settings in files. You can skip the database add-on. Faltora currently has no option to connect an existing MySQL or MariaDB database.</li>
+                <li><strong>When could a database help?</strong> A busy booking site could quickly find all available appointments on a given day. If two people tried to reserve the same slot, a booking feature could use a database to prevent double bookings.</li>
+                <li><strong>How would I connect one?</strong> If Faltora supports databases in the future, you would create a database and a dedicated user with your host. Your host would provide the server address and database name. You would enter these in Faltora along with the username and password, then test the connection.</li>
+                <li><strong>What about existing content?</strong> Connecting a database alone would not transfer your content. Switching would require backing up your files, importing the data and checking the result.</li>
+              </ul>
             </div>
           </details>
           <p>There’s no public release, installer or update yet. No launch date has been set. Once the first version is available, you’ll find installation packages and release notes on <a href="https://github.com/Agutroil/Faltora-Releases/">Faltora Releases ↗</a>.</p>
