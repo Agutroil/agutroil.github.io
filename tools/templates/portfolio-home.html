@@ -351,7 +351,18 @@
                 <li><strong>Zugriff bestätigen</strong> Öffne deine Website und lass das Fenster offen. Lade die Bestätigungsdatei herunter. Kopiere sie unverändert in <code>site</code> neben <code>index.php</code>. Gehe zurück zur Website und bestätige den Schritt.</li>
                 <li><strong>Website einrichten</strong> Wähle ein neues Passwort mit mindestens 15 Zeichen, deine Branche und dein Design. Prüfe deine Kontaktdaten. Faltora speichert sie sofort.</li>
               </ol>
-              <p><strong>Nach der Einrichtung</strong> Bitte deinen Anbieter zu prüfen, dass PHP nur noch in <code>site/storage</code> speichern darf und niemand die Dateien dort über den Browser öffnen kann. Zum Bearbeiten hängst du <code>/index.php?admin</code> an deine Internetadresse an.</p>
+              <h4>Nach der Einrichtung – so prüfst du den Datenordner selbst</h4>
+              <p>Faltora speichert in <code>site/storage</code> unter anderem deine Inhalte und Sicherungen. Faltora muss dort schreiben dürfen. Besucher dürfen die Dateien nicht direkt öffnen können.</p>
+              <ol class="setup-list">
+                <li><strong>Schutzdatei prüfen</strong> Verbinde dich in WinSCP per SFTP. Öffne auf dem Server <code>site</code> und dann <code>storage</code>. Blende versteckte Dateien ein. Fehlt dort <code>.htaccess</code>, lade die Datei aus dem gleichnamigen Ordner im Faltora-Paket hoch. Überschreibe keine eigene Schutzdatei.</li>
+                <li><strong>Schreibrechte ansehen</strong> Klicke in WinSCP mit der rechten Maustaste auf <code>storage</code> und wähle „Eigenschaften“. Notiere die bisherigen Rechte. Das Häkchen „W“ steht für Schreiben. Lass die Option für Unterordner und Dateien („rekursiv“) ausgeschaltet.</li>
+                <li><strong>Nur bei Bedarf ändern</strong> Wenn PHP laut Anbieter als Eigentümer des Ordners läuft, aktiviere für <code>storage</code> das „W“ beim Eigentümer. Lass „W“ für „Andere“ aus und entziehe einer Gruppe nur dann Schreibrechte, wenn sie diese nicht benötigt. Entferne bei <code>site</code> das für die Einrichtung zusätzlich gesetzte Schreibrecht. Lass die anderen Rechte unverändert. Das kann auch deine eigenen Uploads in <code>site</code> einschränken. Wenn du nicht weißt, welches Konto PHP nutzt, ändere nichts und frag den Support.</li>
+                <li><strong>Speichern testen</strong> Öffne deine Internetadresse mit <code>/index.php?admin</code> am Ende. Erstelle unter „Sicherungen“ eine Sicherung. Prüfe, ob sie in der Liste erscheint.</li>
+                <li><strong>Zugriff von außen testen</strong> Erstelle auf deinem PC eine Textdatei mit dem Inhalt „Test“ und einem eigenen Namen, etwa <code>probe-4827.txt</code>. Lade sie nach <code>site/storage</code> hoch. Öffne in einem privaten Browserfenster deine Internetadresse mit <code>/storage/probe-4827.txt</code> am Ende. Verwende deinen Dateinamen. Lösche die Testdatei danach in WinSCP.</li>
+                <li><strong>Was bedeutet das Ergebnis?</strong> „Zugriff verweigert“ (403) oder „Nicht gefunden“ (404) ist bei der hochgeladenen Datei ein gutes Zeichen. Der Ordner allein reicht als Test nicht aus. Erscheint „Test“, startet ein Download oder ist das Ergebnis unklar, lass die Website bis zur Klärung privat. Die Schreibrechte allein sperren den Browserzugriff nicht.</li>
+              </ol>
+              <h4>Zum Kopieren für den Support</h4>
+              <p>„Bitte sperren Sie den direkten Zugriff über das Internet auf <code>site/storage</code> und alle Dateien darin. Welches Konto verwendet PHP und wie erlaube ich ihm nach der Einrichtung das Schreiben nur im Datenordner?“</p>
             </div>
           </details>
           <details id="faltora-database">

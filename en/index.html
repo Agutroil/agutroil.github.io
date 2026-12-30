@@ -345,7 +345,18 @@
                 <li><strong>Confirm access</strong> Open your website and keep the window open. Download the verification file. Copy it unchanged into <code>site</code> next to <code>index.php</code>. Return to your site and confirm.</li>
                 <li><strong>Set up your website</strong> Choose a new password with at least 15 characters. Pick your industry and design. Check your contact details. Faltora saves them immediately.</li>
               </ol>
-              <p><strong>After setup</strong> Ask your host to check that PHP can only write to <code>site/storage</code> and visitors cannot open the files inside it in a browser. To edit your site, add <code>/index.php?admin</code> to your web address.</p>
+              <h4>After setup – check the data folder yourself</h4>
+              <p>Faltora stores your content and backups in <code>site/storage</code>. Faltora needs to write to this folder. Visitors should never be able to open its files directly.</p>
+              <ol class="setup-list">
+                <li><strong>Check the protection file</strong> Connect via SFTP in WinSCP. On the server, open <code>site</code>, then <code>storage</code>. Enable “Show hidden files”. If <code>.htaccess</code> is missing, upload it from the matching folder in the Faltora package. Keep any custom protection file you already have.</li>
+                <li><strong>Check write permissions</strong> In WinSCP, right-click <code>storage</code> and choose “Properties”. Note the original permissions. “W” means write access. Leave the option to apply changes recursively to files and subfolders unchecked.</li>
+                <li><strong>Change only what you need</strong> If your host confirms that PHP runs as the folder owner, tick “W” for the owner on <code>storage</code>. Keep “W” off for “Others” and remove group write access only if the group does not need it. On <code>site</code>, remove the extra write permission you added for setup. Leave other permissions unchanged. This may also limit your own uploads to <code>site</code>. If you’re unsure which account PHP uses, ask your host before changing anything.</li>
+                <li><strong>Test saving</strong> Add <code>/index.php?admin</code> to your web address. Open “Backups”, create a backup and check that it appears in the list.</li>
+                <li><strong>Test visitor access</strong> Create a text file on your computer containing only “Test”. Give it a unique name like <code>check-4827.txt</code>. Upload it to <code>site/storage</code>. In a private browser window, add <code>/storage/check-4827.txt</code> to your web address, using your own filename. Delete the test file in WinSCP afterwards.</li>
+                <li><strong>What does the result mean?</strong> “Forbidden” (403) or “Not found” (404) for the uploaded file is a good sign. Checking the folder alone is insufficient. If you see “Test”, a download starts or the result is unclear, keep the site private until your host resolves it. Write permissions alone do not block visitors.</li>
+              </ol>
+              <h4>Copy this question for support</h4>
+              <p>“Please block direct web access to <code>site/storage</code> and all files inside it. Which account does PHP use, and how can I restrict its write access to the data folder after setup?”</p>
             </div>
           </details>
           <details id="faltora-database">
