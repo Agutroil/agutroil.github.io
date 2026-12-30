@@ -39,3 +39,28 @@
   .project-body { padding-inline: 14px; }
   #projekte summary { padding-left: 14px; }
 }
+
+#projekte details + details { margin-top: 12px; }
+#projekte details { --tint: var(--mint); }
+#projekte #faltora-hosting { --tint: #91ceff; }
+#projekte #faltora-installation { --tint: #cfbaff; }
+#projekte details:is(:hover, [open]) { border-color: var(--tint); }
+#projekte summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #f4f8ff;
+  line-height: 1.35;
+}
+#projekte summary:focus-visible { outline: 3px solid var(--tint); border-radius: 16px; }
+#projekte summary svg { color: var(--tint); flex: none; }
+#projekte summary small { margin-top: 4px; color: #bed0e6; font-size: .88rem; font-weight: 400; }
+#projekte summary::after { top: 50%; transform: translateY(-50%); color: var(--tint); }
+#projekte .setup-list { margin: 0; padding: 0; font-size: .96rem; line-height: 1.6; }
+#projekte .setup-list li { border-top: 1px solid #afcff52b; padding: 14px 0; max-width: 80ch; }
+#projekte ul.setup-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 300px),1fr)); gap: 0 32px; }
+#projekte ol.setup-list { padding-left: 1.65rem; }
+#projekte .setup-list strong { display: block; color: var(--tint); margin-bottom: 4px; }
+#projekte .setup-list li::marker { color: var(--tint); font-weight: 700; }
+#projekte .setup-list code { color: white; font-size: .92em; }
+#projekte .project-body .setup-note { color: #ffe0aa; margin: 0 0 16px; }

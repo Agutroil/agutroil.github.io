@@ -287,7 +287,7 @@
             </div>
           </div>
           <details>
-            <summary>Prototyp, geplante Updates und Kosten</summary>
+            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v16H3z M3 9h18 M9 9v11"/></svg><span>Funktionen und Kosten<small>Prototyp, geplante Updates und Preise</small></span></summary>
             <div class="project-body">
               <h4>Vom Schaufenster auf den Bildschirm</h4>
               <p>Dein Blumenladen öffnet am Muttertag schon um acht Uhr. Mit Faltora sollst du die Sonderöffnungszeiten direkt am Handy eintragen, die Vorschau prüfen und den Hinweis rechtzeitig veröffentlichen können.</p>
@@ -327,6 +327,30 @@
               <h4>Was kostet Faltora?</h4>
               <p>Faltora soll für alle kostenlos sein. Das gilt auch für die Branchenvorlagen, Designs und künftigen Updates. Ein Abo oder kostenpflichtige Zusatzfunktionen sind nicht vorgesehen. Domain und Webhosting wählst und bezahlst du selbst.</p>
               <p>Entwicklung und Pflege von <a href="https://github.com/Agutroil">Anton Deister · Agutroil</a> · <a href="/">Portfolio</a></p>
+            </div>
+          </details>
+          <details id="faltora-hosting">
+            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v7H3z M3 14h18v7H3z M7 6.5h2 M7 17.5h2"/></svg><span>Systemvoraussetzungen &amp; Webhosting<small>PHP ab 8.3 · HTTPS · Keine Datenbank nötig</small></span></summary>
+            <div class="project-body">
+              <ul class="setup-list">
+                <li><strong>PHP und HTTPS</strong>Wähle ein Hosting-Paket mit PHP 8.3 oder neuer, aktivierten PHP-Sitzungen und einer über HTTPS erreichbaren Domain.</li>
+                <li><strong>Dateizugriff</strong>Du brauchst SFTP-Zugriff auf das öffentliche Website-Verzeichnis und die Ebene darüber. Frage deinen Anbieter, ob du das Zielverzeichnis der Domain selbst festlegen kannst.</li>
+                <li><strong>Speicher und Rechte</strong>PHP muss in <code>storage/</code> schreiben können. Direkte Webzugriffe auf diesen Ordner müssen gesperrt sein. Während der Einrichtung braucht PHP zusätzlich Schreibzugriff auf das Website-Verzeichnis.</li>
+                <li><strong>Was du dir sparen kannst</strong>Faltora speichert Inhalte in Dateien. Für den Betrieb brauchst du weder eine Datenbank noch SSH oder Node.js.</li>
+              </ul>
+            </div>
+          </details>
+          <details id="faltora-installation">
+            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12 M7 10l5 5 5-5 M4 15v6h16v-6"/></svg><span>Installationsanleitung<small>Vom Datei-Upload bis zur ersten Anmeldung in fünf Schritten</small></span></summary>
+            <div class="project-body">
+              <p class="setup-note">Vorschau für den aktuellen Entwicklungsstand. Es gibt noch keinen Installationsdownload. Für die erste öffentliche Version gilt die Anleitung im jeweiligen Paket.</p>
+              <ol class="setup-list">
+                <li><strong>Webspace vorbereiten</strong>Lege ein leeres Verzeichnis <code>site/</code> an und richte die Domain über HTTPS darauf ein. Verwende für die Erstinstallation keinen Ordner mit einer bestehenden Website.</li>
+                <li><strong>Dateien hochladen</strong>Übertrage den Inhalt von <code>site/</code> per SFTP inklusive <code>storage/</code> und der versteckten Datei <code>.htaccess</code>. Lege <code>core/</code>, <code>admin/</code> und <code>themes/</code> neben <code>site/</code> ab. Nur <code>site/</code> darf öffentlich erreichbar sein.</li>
+                <li><strong>Zugriff bestätigen</strong>Öffne die Website über HTTPS. Lass den Tab geöffnet, lade die einmalige Bestätigungsdatei herunter und übertrage sie unverändert neben <code>index.php</code>. Schließe die Bestätigung im selben Tab ab.</li>
+                <li><strong>Website einrichten</strong>Vergib ein einzigartiges Passwort mit mindestens 15 Zeichen. Wähle Branche und Design und prüfe deine Kontaktdaten. Die Einrichtung speichert deine Angaben sofort.</li>
+                <li><strong>Installation prüfen</strong>Entziehe PHP die vorübergehenden Schreibrechte im Website-Verzeichnis. Nur <code>storage/</code> bleibt beschreibbar. Prüfe, dass der Browser nicht direkt auf diesen Ordner zugreifen kann. Öffne <code>index.php?admin</code> für die weitere Bearbeitung.</li>
+              </ol>
             </div>
           </details>
           <p>Es gibt noch keine öffentliche Version, keinen Installationsdownload und keine freigegebenen Updates. Ein Starttermin steht noch nicht fest. Nach der ersten Freigabe findest du Installationspakete und Versionshinweise auf <a href="https://github.com/Agutroil/Faltora-Releases/">Faltora Releases ↗</a>.</p>

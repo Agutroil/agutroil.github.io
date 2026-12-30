@@ -281,7 +281,7 @@
             </div>
           </div>
           <details>
-            <summary>Prototype, planned updates and costs</summary>
+            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v16H3z M3 9h18 M9 9v11"/></svg><span>Features and costs<small>Prototype, planned updates and pricing</small></span></summary>
             <div class="project-body">
               <h4>From shop window to screen</h4>
               <p>Your flower shop opens at 8 am on Mother’s Day. With Faltora, you’ll be able to enter those special hours on your phone, check the preview and publish the notice in time.</p>
@@ -321,6 +321,30 @@
               <h4>How much will Faltora cost?</h4>
               <p>I plan to keep Faltora free for everyone, including industry templates, designs and future updates. There are no plans for subscriptions or paid extras. You choose and pay for your own domain and web hosting.</p>
               <p>Developed and maintained by <a href="https://github.com/Agutroil">Anton Deister · Agutroil</a> · <a href="/en/">Portfolio</a></p>
+            </div>
+          </details>
+          <details id="faltora-hosting">
+            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v7H3z M3 14h18v7H3z M7 6.5h2 M7 17.5h2"/></svg><span>System requirements &amp; web hosting<small>PHP 8.3 or later · HTTPS · No database needed</small></span></summary>
+            <div class="project-body">
+              <ul class="setup-list">
+                <li><strong>PHP and HTTPS</strong>Choose a plan with PHP 8.3 or later, PHP sessions enabled and a domain accessible over HTTPS.</li>
+                <li><strong>File access</strong>You need SFTP access to the public website directory and its parent directory. Ask your host if you can choose the document root for your domain.</li>
+                <li><strong>Storage and permissions</strong>PHP needs write access to <code>storage/</code>. Block direct web access to this folder. During setup, PHP also needs temporary write access to the website directory.</li>
+                <li><strong>What you can skip</strong>Faltora stores content in files. You can run it without a database, SSH or Node.js.</li>
+              </ul>
+            </div>
+          </details>
+          <details id="faltora-installation">
+            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12 M7 10l5 5 5-5 M4 15v6h16v-6"/></svg><span>Installation guide<small>From file upload to your first sign-in in five steps</small></span></summary>
+            <div class="project-body">
+              <p class="setup-note">This preview reflects the current development build. No installer is available yet. Follow the instructions included with the first public release when it becomes available.</p>
+              <ol class="setup-list">
+                <li><strong>Prepare your hosting</strong>Create an empty <code>site/</code> directory and point your domain to it over HTTPS. Use a fresh directory to protect any existing website.</li>
+                <li><strong>Upload the files</strong>Use SFTP to transfer the contents of <code>site/</code>, including <code>storage/</code> and the hidden <code>.htaccess</code> file. Place <code>core/</code>, <code>admin/</code> and <code>themes/</code> alongside <code>site/</code>. Only <code>site/</code> should be public.</li>
+                <li><strong>Confirm access</strong>Open your site over HTTPS. Keep the tab open, download the one-time verification file and upload it unchanged next to <code>index.php</code>. Complete verification in the same tab.</li>
+                <li><strong>Set up your site</strong>Choose a unique password of at least 15 characters. Pick your industry and design, then check your contact details. Setup saves your changes immediately.</li>
+                <li><strong>Check the installation</strong>Remove temporary PHP write access to the website directory. Keep only <code>storage/</code> writable. Check that browsers cannot access this folder directly. Open <code>index.php?admin</code> to edit your site.</li>
+              </ol>
             </div>
           </details>
           <p>There’s no public release, installer or update yet. No launch date has been set. Once the first version is available, you’ll find installation packages and release notes on <a href="https://github.com/Agutroil/Faltora-Releases/">Faltora Releases ↗</a>.</p>
