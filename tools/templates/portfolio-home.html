@@ -332,6 +332,10 @@
           <details id="faltora-hosting">
             <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v7H3z M3 14h18v7H3z M7 6.5h2 M7 17.5h2"/></svg><span>Systemvoraussetzungen &amp; Webhosting<small>PHP ab 8.3 · HTTPS · Keine Datenbank nötig</small></span></summary>
             <div class="project-body">
+              <h4>Automatische Einrichtung auf deinem Webspace · Geplant</h4>
+              <p>Du lädst Faltora hoch und öffnest deine Website. Der Einrichtungsassistent soll PHP, die Anmeldung und die verschlüsselte Verbindung prüfen. Er soll den privaten Datenordner selbst anlegen, die nötigen Rechte setzen und den Schutz testen. Du musst dafür keine Zahlen für Ordnerrechte kennen.</p>
+              <h4>Was bleibt für dich zu tun?</h4>
+              <p>Du wählst deine Internetadresse und bestätigst, dass die Website dir gehört. Wenn dein Hoster den Zielordner oder HTTPS nur im Kundenbereich ändern lässt, soll Faltora dir genau diesen Schritt erklären. Danach soll die Prüfung automatisch weiterlaufen.</p>
               <ul class="setup-list">
                 <li><strong>Was brauche ich?</strong> Ein Webhosting-Paket mit PHP ab 8.3, PHP-Sitzungen und HTTPS. Eine Datenbank musst du nicht dazubuchen.</li>
                 <li><strong>Wo prüfe ich das?</strong> Melde dich bei deinem Hoster an. Öffne „Webhosting“ und dann „PHP-Einstellungen“. Prüfe die PHP-Version für deine neue Website. Wenn du keinen Schalter für Sitzungen findest, ändere nichts. Der geplante Assistent soll testen, ob die Anmeldung funktioniert.</li>
@@ -341,9 +345,9 @@
             </div>
           </details>
           <details id="faltora-installation">
-            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12 M7 10l5 5 5-5 M4 15v6h16v-6"/></svg><span>Installationsanleitung<small>Vom Datei-Upload bis zur ersten Anmeldung in fünf Schritten</small></span></summary>
+            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12 M7 10l5 5 5-5 M4 15v6h16v-6"/></svg><span>Installationsanleitung<small>Geplant · Faltora prüft dein Hosting und schützt den Datenordner automatisch</small></span></summary>
             <div class="project-body">
-              <p class="setup-note">Vorschau – Faltora kannst du noch nicht herunterladen. Diese fünf Schritte zeigen dir, wie die Einrichtung gedacht ist.</p>
+              <p class="setup-note">Vorschau – noch kein Download. So soll die automatische Einrichtung funktionieren.</p>
               <ol class="setup-list">
                 <li><strong>Webspace öffnen</strong> Öffne im Kundenbereich „SFTP-Zugänge“. Unter Windows empfehle ich <a href="https://winscp.net/eng/download.php">WinSCP</a>. Wähle dort SFTP und melde dich mit den Angaben aus deinem Kundenbereich an.</li>
                 <li><strong>Dateien hochladen</strong> Lege einen leeren Ordner <code>Faltora</code> außerhalb deiner bisherigen Website an. Kopiere die vier Ordner aus dem entpackten Paket gemeinsam hinein. Behalte alle enthaltenen Dateien bei, auch versteckte. Du kannst nur in einen öffentlichen Ordner hochladen? Prüfe zuerst, ob du den Startordner deines SFTP-Zugangs ändern kannst.</li>

@@ -326,6 +326,10 @@
           <details id="faltora-hosting">
             <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v7H3z M3 14h18v7H3z M7 6.5h2 M7 17.5h2"/></svg><span>System requirements &amp; web hosting<small>PHP 8.3 or later · HTTPS · No database needed</small></span></summary>
             <div class="project-body">
+              <h4>Automatic setup on your web hosting account · Planned</h4>
+              <p>Upload Faltora and open your website. The setup wizard will check PHP, sign-in and the encrypted connection. It will create a private data folder, set the permissions it needs and test that the folder is protected. You won’t need to know any permission codes.</p>
+              <h4>What do you need to do?</h4>
+              <p>Choose your web address and confirm that the site belongs to you. If your host only lets you change the target folder or HTTPS in its dashboard, Faltora will guide you through that step. The checks will then resume automatically.</p>
               <ul class="setup-list">
                 <li><strong>What do I need?</strong> A web hosting plan with PHP 8.3 or later, PHP sessions and HTTPS. You can skip the database add-on.</li>
                 <li><strong>Where can I check?</strong> Sign in to your hosting account. Open “Web hosting”, then “PHP settings”. Check the PHP version for your new site. If you see no session setting, leave things as they are. The planned wizard will check whether sign-in works.</li>
@@ -335,9 +339,9 @@
             </div>
           </details>
           <details id="faltora-installation">
-            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12 M7 10l5 5 5-5 M4 15v6h16v-6"/></svg><span>Installation guide<small>From file upload to your first sign-in in five steps</small></span></summary>
+            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12 M7 10l5 5 5-5 M4 15v6h16v-6"/></svg><span>Installation guide<small>Planned · Faltora will check your hosting and protect the data folder automatically</small></span></summary>
             <div class="project-body">
-              <p class="setup-note">Preview – Faltora is not available to download yet. These five steps show how setup is expected to work.</p>
+              <p class="setup-note">Preview – no download yet. Here’s how automatic setup is intended to work.</p>
               <ol class="setup-list">
                 <li><strong>Access your hosting space</strong> Look for “SFTP accounts” in your hosting dashboard. On Windows, I recommend <a href="https://winscp.net/eng/download.php">WinSCP</a>. Choose SFTP in the program and sign in using the details from your dashboard.</li>
                 <li><strong>Upload your files</strong> Create an empty folder called <code>Faltora</code> outside your existing website. Copy the four folders from the extracted package into it together. Keep all files, including hidden ones. If you can only upload to a public folder, first check whether you can change the starting folder of your SFTP account.</li>
