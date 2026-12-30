@@ -39,11 +39,27 @@ with sync_playwright() as pw:
             assert page.locator('.stack details:visible').count()==1
             page.click('#steps button:last-child')
             assert page.is_visible('#step4')
-            recommendation = page.locator('#arbeitsweise .recommendation a')
-            assert recommendation.get_attribute('href') == 'https://freebuff.com/', path
-            assert recommendation.is_visible(), path
-            page.set_viewport_size(dict(width=375,height=800))
-            assert recommendation.is_visible(), path
+            recommendations = page.locator('#arbeitsweise .recommendation a')
+            expected_links = [
+                'https://freebuff.com/',
+                'https://chatgpt.com/',
+                'https://winscp.net/eng/download.php',
+            ]
+            for mobile in (False, True):
+                if mobile:
+                    page.set_viewport_size(dict(width=375, height=800))
+                assert recommendations.count() == len(expected_links), path
+                for index, href in enumerate(expected_links):
+                    link = recommendations.nth(index)
+                    assert link.get_attribute('href') == href, (path, href)
+                    assert link.is_visible(), (path, href, mobile)
+                for section in ('hosting', 'installation', 'database'):
+                    panel = page.locator('#faltora-' + section)
+                    toggle = panel.locator('summary')
+                    toggle.press('Enter')
+                    assert panel.locator('.project-body').is_visible(), (path, section)
+                    toggle.press('Enter')
+                    assert not panel.locator('.project-body').is_visible(), (path, section)
             page.click('#menu-toggle')
             assert page.is_visible('nav')
             page.keyboard.press('Escape')
