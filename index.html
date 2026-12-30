@@ -329,53 +329,6 @@
               <p>Entwicklung und Pflege von <a href="https://github.com/Agutroil">Anton Deister · Agutroil</a> · <a href="/">Portfolio</a></p>
             </div>
           </details>
-          <details id="faltora-hosting">
-            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v7H3z M3 14h18v7H3z M7 6.5h2 M7 17.5h2"/></svg><span>Systemvoraussetzungen &amp; Webhosting<small>PHP ab 8.3 · HTTPS · Keine Datenbank nötig</small></span></summary>
-            <div class="project-body">
-              <h4>Automatische Einrichtung auf deinem Webspace · Geplant</h4>
-              <p>Du lädst Faltora hoch und öffnest deine Website. Der Einrichtungsassistent soll PHP, die Anmeldung und die verschlüsselte Verbindung prüfen. Er soll den privaten Datenordner selbst anlegen, die nötigen Rechte setzen und den Schutz testen. Du musst dafür keine Zahlen für Ordnerrechte kennen.</p>
-              <h4>Was bleibt für dich zu tun?</h4>
-              <p>Du wählst deine Internetadresse und bestätigst, dass die Website dir gehört. Wenn dein Hoster den Zielordner oder HTTPS nur im Kundenbereich ändern lässt, soll Faltora dir genau diesen Schritt erklären. Danach soll die Prüfung automatisch weiterlaufen.</p>
-              <ul class="setup-list">
-                <li><strong>Was brauche ich?</strong> Ein Webhosting-Paket mit PHP ab 8.3, PHP-Sitzungen und HTTPS. Eine Datenbank musst du nicht dazubuchen.</li>
-                <li><strong>Wo prüfe ich das?</strong> Melde dich bei deinem Hoster an. Öffne „Webhosting“ und dann „PHP-Einstellungen“. Prüfe die PHP-Version für deine neue Website. Wenn du keinen Schalter für Sitzungen findest, ändere nichts. Der geplante Assistent soll testen, ob die Anmeldung funktioniert.</li>
-                <li><strong>Was sollen Besucher sehen?</strong> Nur den Inhalt von <code>site</code>. Stell dir einen Ordner namens <code>Faltora</code> vor. Darin liegen <code>site</code>, <code>core</code>, <code>admin</code> und <code>themes</code> nebeneinander. Nur <code>Faltora/site</code> wird mit deiner Internetadresse verbunden.</li>
-                <li><strong>Kann ich das selbst einstellen?</strong> Suche unter „Domains“ nach „Zielordner“ oder „Verzeichnis“. Die Namen unterscheiden sich je nach Anbieter. Prüfe, ob du einen Unterordner wählen kannst. Lass die Einstellungen einer bestehenden Website unverändert.</li>
-              </ul>
-            </div>
-          </details>
-          <details id="faltora-installation">
-            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12 M7 10l5 5 5-5 M4 15v6h16v-6"/></svg><span>Installationsanleitung<small>Geplant · Faltora prüft dein Hosting und schützt den Datenordner automatisch</small></span></summary>
-            <div class="project-body">
-              <p class="setup-note">Vorschau – noch kein Download. So soll die automatische Einrichtung funktionieren.</p>
-              <ol class="setup-list">
-                <li><strong>Webspace öffnen</strong> Öffne im Kundenbereich „SFTP-Zugänge“. Unter Windows empfehle ich <a href="https://winscp.net/eng/download.php">WinSCP</a>. Wähle dort SFTP und melde dich mit den Angaben aus deinem Kundenbereich an.</li>
-                <li><strong>Dateien hochladen</strong> Lege einen leeren Ordner <code>Faltora</code> außerhalb deiner bisherigen Website an. Kopiere die vier Ordner aus dem entpackten Paket gemeinsam hinein. Behalte alle enthaltenen Dateien bei, auch versteckte. Du kannst nur in einen öffentlichen Ordner hochladen? Prüfe zuerst, ob du den Startordner deines SFTP-Zugangs ändern kannst.</li>
-                <li><strong>Internetadresse verbinden</strong> Wähle unter „Domains“ eine freie Internetadresse aus. Stelle als Zielordner <code>Faltora/site</code> ein und speichere. Aktiviere unter „SSL“ oder „HTTPS“ das Zertifikat für diese Adresse. Wenn du nur den gesamten Ordner <code>Faltora</code> freigeben kannst, brich hier ab.</li>
-                <li><strong>Einrichtung starten</strong> Öffne deine neue Adresse mit <code>https://</code>. Der Assistent soll zuerst den Schutz deiner Daten prüfen. Zur Bestätigung deines Zugriffs lädst du die angezeigte Datei herunter und kopierst sie unverändert neben <code>index.php</code> in <code>site</code>. Bestätige den Schritt im offenen Browserfenster.</li>
-                <li><strong>Website einrichten</strong> Nach erfolgreicher Prüfung wählst du ein eigenes Passwort mit mindestens 15 Zeichen, deine Branche und dein Design. Zum späteren Bearbeiten hängst du <code>/index.php?admin</code> an deine Internetadresse an.</li>
-              </ol>
-              <h4>Automatischer Schutz deiner Daten · Geplant</h4>
-              <p>Faltora soll den Speicherordner <code>storage</code> selbst anlegen und schützen. Dort liegen zum Beispiel deine Einstellungen und Sicherungen. Du sollst dafür keine Ordnerrechte in WinSCP ändern müssen.</p>
-              <ul class="setup-list">
-                <li><strong>Was prüft Faltora?</strong> Der Assistent soll einen privaten Platz außerhalb des öffentlichen Website-Ordners auswählen. Er soll prüfen, ob Faltora dort speichern kann und ob der Zugriff über das Internet gesperrt ist.</li>
-                <li><strong>Was passiert bei einem Problem?</strong> Kann Faltora den Schutz nicht bestätigen, soll die Einrichtung vor der Eingabe persönlicher Daten anhalten. Du sollst sehen, welche Einstellung du ändern kannst. Danach startest du die Prüfung erneut.</li>
-              </ul>
-            </div>
-          </details>
-          <details id="faltora-database">
-            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5 M4 12c0 4 16 4 16 0"/></svg><span>Datenbanken · In Entwicklung<small>Du entscheidest, wie Faltora deine Inhalte speichert</small></span></summary>
-            <div class="project-body">
-              <p class="setup-note">Eine Datenbank bleibt freiwillig. Bei der Einrichtung sollst du künftig zwischen drei Möglichkeiten wählen können.</p>
-              <ul class="setup-list">
-                <li><strong>1. Ohne Datenbank starten</strong> Für eine Website mit Öffnungszeiten, Preisen und Fotos reicht es meist, die Inhalte in Dateien zu speichern. So arbeitet Faltora schon heute. Du musst nichts dazubuchen.</li>
-                <li><strong>2. SQLite automatisch einrichten</strong> Du wählst SQLite aus. Faltora soll dann selbst eine Datenbank in einer Datei auf deinem Webspace anlegen. Dafür brauchst du keine zusätzlichen Zugangsdaten.</li>
-                <li><strong>3. MySQL oder MariaDB verbinden</strong> Du legst bei deinem Anbieter eine Datenbank an. Der Assistent soll dich nach Serveradresse, Datenbankname, Benutzername und Passwort fragen. Mit „Verbindung testen“ prüfst du, ob alles stimmt.</li>
-                <li><strong>Wann lohnt sich eine Datenbank?</strong> Stell dir einen Friseursalon vor. Wenn zwei Kunden gleichzeitig denselben Termin buchen wollen, kann ein Buchungssystem mit einer Datenbank dafür sorgen, dass nur eine Buchung bestätigt wird.</li>
-              </ul>
-              <p><strong>Kann ich später wechseln?</strong> Ja, das ist geplant. Faltora soll zuerst deine Website sichern, dann deine Inhalte übertragen und prüfen. Erst wenn die Prüfung erfolgreich ist, soll Faltora auf den neuen Speicher umstellen.</p>
-            </div>
-          </details>
           <p>Es gibt noch keine öffentliche Version, keinen Installationsdownload und keine freigegebenen Updates. Ein Starttermin steht noch nicht fest. Nach der ersten Freigabe findest du Installationspakete und Versionshinweise auf <a href="https://github.com/Agutroil/Faltora-Releases/">Faltora Releases ↗</a>.</p>
         </article>
       </section>
