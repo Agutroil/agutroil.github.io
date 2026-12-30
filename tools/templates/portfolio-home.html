@@ -355,14 +355,16 @@
             </div>
           </details>
           <details id="faltora-database">
-            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5 M4 12c0 4 16 4 16 0"/></svg><span>Brauche ich eine Datenbank?<small>Wann sie sinnvoll wäre und wie du sie verbinden würdest</small></span></summary>
+            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5 M4 12c0 4 16 4 16 0"/></svg><span>Datenbanken · In Entwicklung<small>Du entscheidest, wie Faltora deine Inhalte speichert</small></span></summary>
             <div class="project-body">
+              <p class="setup-note">Eine Datenbank bleibt freiwillig. Bei der Einrichtung sollst du künftig zwischen drei Möglichkeiten wählen können.</p>
               <ul class="setup-list">
-                <li><strong>Muss ich etwas einrichten?</strong> Nein. Faltora speichert Texte, Preise und Einstellungen in Dateien. Wenn dein Anbieter eine Datenbank mitliefert, kannst du sie leer lassen.</li>
-                <li><strong>Wann hilft eine Datenbank?</strong> Stell dir einen Friseursalon mit vielen Terminen vor. Ein Buchungssystem könnte mit einer Datenbank schnell freie Zeiten finden und verhindern, dass zwei Kunden denselben Termin buchen.</li>
-                <li><strong>Kann ich eine Datenbank verbinden?</strong> Das geht in Faltora zurzeit nicht. Du musst dafür also keine Einstellung suchen.</li>
-                <li><strong>Wie würde das später gehen?</strong> Falls diese Funktion kommt, würdest du beim Anbieter eine Datenbank mit eigenem Benutzer anlegen. Dann würdest du in Faltora die Serveradresse, den Datenbanknamen, den Benutzernamen und das Passwort eingeben und die Verbindung testen. Bestehende Inhalte müsstest du extra sichern und übertragen.</li>
+                <li><strong>1. Ohne Datenbank starten</strong> Für eine Website mit Öffnungszeiten, Preisen und Fotos reicht es meist, die Inhalte in Dateien zu speichern. So arbeitet Faltora schon heute. Du musst nichts dazubuchen.</li>
+                <li><strong>2. SQLite automatisch einrichten</strong> Du wählst SQLite aus. Faltora soll dann selbst eine Datenbank in einer Datei auf deinem Webspace anlegen. Dafür brauchst du keine zusätzlichen Zugangsdaten.</li>
+                <li><strong>3. MySQL oder MariaDB verbinden</strong> Du legst bei deinem Anbieter eine Datenbank an. Der Assistent soll dich nach Serveradresse, Datenbankname, Benutzername und Passwort fragen. Mit „Verbindung testen“ prüfst du, ob alles stimmt.</li>
+                <li><strong>Wann lohnt sich eine Datenbank?</strong> Stell dir einen Friseursalon vor. Wenn zwei Kunden gleichzeitig denselben Termin buchen wollen, kann ein Buchungssystem mit einer Datenbank dafür sorgen, dass nur eine Buchung bestätigt wird.</li>
               </ul>
+              <p><strong>Kann ich später wechseln?</strong> Ja, das ist geplant. Faltora soll zuerst deine Website sichern, dann deine Inhalte übertragen und prüfen. Erst wenn die Prüfung erfolgreich ist, soll Faltora auf den neuen Speicher umstellen.</p>
             </div>
           </details>
           <p>Es gibt noch keine öffentliche Version, keinen Installationsdownload und keine freigegebenen Updates. Ein Starttermin steht noch nicht fest. Nach der ersten Freigabe findest du Installationspakete und Versionshinweise auf <a href="https://github.com/Agutroil/Faltora-Releases/">Faltora Releases ↗</a>.</p>

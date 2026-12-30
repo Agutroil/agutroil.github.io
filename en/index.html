@@ -349,14 +349,16 @@
             </div>
           </details>
           <details id="faltora-database">
-            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5 M4 12c0 4 16 4 16 0"/></svg><span>Do I need a database?<small>When a database could help and how a connection would work</small></span></summary>
+            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5 M4 12c0 4 16 4 16 0"/></svg><span>Databases · In development<small>Choose how Faltora stores your content</small></span></summary>
             <div class="project-body">
+              <p class="setup-note">Using a database will be optional. We’re working on three choices for setup.</p>
               <ul class="setup-list">
-                <li><strong>Do I need to set anything up?</strong> No. Faltora saves text, prices and settings in files. If a database comes with your hosting plan, you can leave it empty.</li>
-                <li><strong>When would a database help?</strong> Imagine a hair salon with a busy calendar. A booking system could use a database to find free slots quickly and prevent two customers from booking the same appointment.</li>
-                <li><strong>Can I connect a database?</strong> Faltora currently has no option to connect a database.</li>
-                <li><strong>How might it work in the future?</strong> If this feature becomes available, you would create a database and a dedicated user with your host. In Faltora, you would enter the server address, database name, username and password, then test the connection. You would need to back up and transfer existing content separately.</li>
+                <li><strong>1. Start without a database</strong> For a site with opening hours, prices and photos, storing content in files is usually enough. This is how Faltora works today. You don’t need to buy any extras.</li>
+                <li><strong>2. Set up SQLite automatically</strong> Choose SQLite and Faltora will create a database in a single file on your hosting account. You won’t need any extra login details.</li>
+                <li><strong>3. Connect MySQL or MariaDB</strong> Create a database with your hosting provider. The setup wizard will ask for the server address, database name, username and password. Select “Test connection” to check your details.</li>
+                <li><strong>When is a database useful?</strong> Imagine two customers trying to book the same appointment at a hair salon. A booking system can use a database to make sure only one of them gets a confirmation.</li>
               </ul>
+              <p><strong>Can I switch later?</strong> That’s the plan. Faltora will back up your site, transfer your content and check the result. It will switch to the new storage option only after the checks pass.</p>
             </div>
           </details>
           <p>There’s no public release, installer or update yet. No launch date has been set. Once the first version is available, you’ll find installation packages and release notes on <a href="https://github.com/Agutroil/Faltora-Releases/">Faltora Releases ↗</a>.</p>
