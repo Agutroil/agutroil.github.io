@@ -333,34 +333,35 @@
             <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v7H3z M3 14h18v7H3z M7 6.5h2 M7 17.5h2"/></svg><span>Systemvoraussetzungen &amp; Webhosting<small>PHP ab 8.3 · HTTPS · Keine Datenbank nötig</small></span></summary>
             <div class="project-body">
               <ul class="setup-list">
-                <li><strong>Was muss mein Webhosting können?</strong> Du brauchst PHP ab 8.3 mit aktivierten PHP-Sitzungen und eine Website, die über HTTPS erreichbar ist. Faltora speichert deine Inhalte in Dateien. Du brauchst keine Datenbank, kein SSH und kein Node.js.</li>
-                <li><strong>Wo kommen die Dateien hin?</strong> Stell dir vier Ordner nebeneinander vor. Deine Domain öffnet nur <code>site</code>. Die drei anderen Ordner <code>core</code>, <code>admin</code> und <code>themes</code> enthalten Programmdateien und bleiben außerhalb des öffentlichen Bereichs.</li>
-                <li><strong>Wie prüfe ich meinen Zugang?</strong> Öffne deinen Webspace per SFTP. Wenn du neben dem Website-Ordner weitere Ordner anlegen kannst, hast du den nötigen Dateizugriff. Das ist je nach Anbieter unterschiedlich.</li>
-                <li><strong>So fragst du beim Anbieter nach</strong> „Kann ich vier Ordner per SFTP hochladen und meine Domain so einrichten lassen, dass nur der Ordner <code>site</code> öffentlich ist?“</li>
+                <li><strong>Was brauche ich?</strong> Du brauchst Speicherplatz für deine Website bei einem Anbieter. Das nennt man Webhosting. Eine Datenbank musst du nicht dazubuchen.</li>
+                <li><strong>Welche Ordner brauche ich?</strong> Du lädst vier Ordner nebeneinander hoch. Nur der Ordner <code>site</code> ist für Besucher bestimmt. In <code>core</code>, <code>admin</code> und <code>themes</code> liegen die Programmdateien.</li>
+                <li><strong>Geht das bei jedem Anbieter?</strong> Das hängt von deinem Vertrag ab. Wenn du nur den Inhalt von <code>site</code> siehst und daneben keine Ordner anlegen kannst, frag deinen Anbieter.</li>
+                <li><strong>Diese Frage kannst du kopieren</strong> „Ich möchte Faltora installieren. Kann ich vier Ordner per SFTP hochladen, sodass nur der Ordner site über meine Internetadresse erreichbar ist? Unterstützt mein Paket PHP ab 8.3 mit PHP-Sitzungen und HTTPS? Können Sie das für mich einrichten?“</li>
               </ul>
             </div>
           </details>
           <details id="faltora-installation">
             <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12 M7 10l5 5 5-5 M4 15v6h16v-6"/></svg><span>Installationsanleitung<small>Vom Datei-Upload bis zur ersten Anmeldung in fünf Schritten</small></span></summary>
             <div class="project-body">
-              <p class="setup-note">Vorschau – Faltora ist noch in Entwicklung. Sobald der Download verfügbar ist, findest du die passende Anleitung im Paket.</p>
+              <p class="setup-note">Vorschau – Faltora kannst du noch nicht herunterladen. Diese fünf Schritte zeigen dir, wie die Einrichtung gedacht ist.</p>
               <ol class="setup-list">
-                <li><strong>Vier Ordner hochladen</strong> Wähle einen leeren, nicht öffentlichen Bereich deines Webspace. Lade <code>site</code>, <code>core</code>, <code>admin</code> und <code>themes</code> per SFTP zusammen dorthin hoch. Behalte die Ordnerstruktur bei. In <code>site</code> gehören auch <code>storage</code> und die versteckte Datei <code>.htaccess</code>.</li>
-                <li><strong>Domain verbinden</strong> Wähle beim Anbieter <code>site</code> als Startordner deiner Domain. Aktiviere HTTPS. PHP muss während der Einrichtung in <code>site</code> und dauerhaft in <code>site/storage</code> schreiben dürfen.</li>
-                <li><strong>Zugriff bestätigen</strong> Öffne deine Website über HTTPS und lass den Tab offen. Lade die Bestätigungsdatei herunter und lade sie unverändert in <code>site</code> neben <code>index.php</code> hoch. Bestätige den Schritt im offenen Tab.</li>
-                <li><strong>Website gestalten</strong> Wähle ein eigenes Passwort mit mindestens 15 Zeichen, das du nur hier verwendest. Wähle deine Branche und dein Design. Prüfe deine Kontaktdaten, denn Faltora speichert deine Angaben sofort.</li>
-                <li><strong>Einrichtung abschließen</strong> Lass PHP nur noch in <code>site/storage</code> schreiben. Prüfe, dass die Dateien dort über den Browser gesperrt sind. Falls du Hilfe brauchst, frag deinen Anbieter. Zum Bearbeiten hängst du später <code>/index.php?admin</code> an deine Domain an.</li>
+                <li><strong>Mit dem Webspace verbinden</strong> Unter Windows empfehle ich <a href="https://winscp.net/eng/download.php">WinSCP</a>. Öffne das Programm und wähle SFTP für die verschlüsselte Übertragung. Gib Serveradresse, Port, Benutzername und Passwort ein. Diese Angaben bekommst du von deinem Anbieter. Klicke auf „Anmelden“.</li>
+                <li><strong>Vier Ordner hochladen</strong> Wähle bei deinem Anbieter einen leeren, privaten Ordner. Kopiere <code>site</code>, <code>core</code>, <code>admin</code> und <code>themes</code> gemeinsam hinein. Behalte alle Dateien bei. In <code>site</code> liegen auch der Ordner <code>storage</code> und die versteckte Datei <code>.htaccess</code>.</li>
+                <li><strong>Internetadresse einrichten</strong> Bitte deinen Anbieter, deine Internetadresse mit <code>site</code> zu verbinden und HTTPS einzuschalten. Damit Faltora Daten speichern kann, braucht PHP Schreibrechte in <code>site</code> während der Einrichtung und in <code>site/storage</code> auch danach.</li>
+                <li><strong>Zugriff bestätigen</strong> Öffne deine Website und lass das Fenster offen. Lade die Bestätigungsdatei herunter. Kopiere sie unverändert in <code>site</code> neben <code>index.php</code>. Gehe zurück zur Website und bestätige den Schritt.</li>
+                <li><strong>Website einrichten</strong> Wähle ein neues Passwort mit mindestens 15 Zeichen, deine Branche und dein Design. Prüfe deine Kontaktdaten. Faltora speichert sie sofort.</li>
               </ol>
+              <p><strong>Nach der Einrichtung</strong> Bitte deinen Anbieter zu prüfen, dass PHP nur noch in <code>site/storage</code> speichern darf und niemand die Dateien dort über den Browser öffnen kann. Zum Bearbeiten hängst du <code>/index.php?admin</code> an deine Internetadresse an.</p>
             </div>
           </details>
           <details id="faltora-database">
             <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5 M4 12c0 4 16 4 16 0"/></svg><span>Brauche ich eine Datenbank?<small>Wann sie sinnvoll wäre und wie du sie verbinden würdest</small></span></summary>
             <div class="project-body">
               <ul class="setup-list">
-                <li><strong>Für den Start reicht dein Webhosting</strong> Faltora speichert Texte, Preise und Einstellungen in Dateien. Du brauchst keine Datenbank zu buchen. Eine vorhandene MySQL- oder MariaDB-Datenbank lässt sich derzeit nicht mit Faltora verbinden.</li>
-                <li><strong>Wann wäre eine Datenbank hilfreich?</strong> Bei vielen Buchungen könntest du zum Beispiel schnell alle freien Termine eines Tages suchen. Wenn zwei Personen gleichzeitig denselben Termin buchen, könnte eine passende Buchungsfunktion mit einer Datenbank eine Doppelbuchung verhindern.</li>
-                <li><strong>Wie würde die Verbindung funktionieren?</strong> Falls Faltora später Datenbanken unterstützt, würdest du beim Hoster eine Datenbank mit eigenem Benutzer anlegen. Der Hoster nennt dir die Serveradresse und den Datenbanknamen. Diese Angaben würdest du zusammen mit Benutzername und Passwort in Faltora eintragen und die Verbindung testen.</li>
-                <li><strong>Was passiert mit bestehenden Inhalten?</strong> Eine Verbindung allein überträgt keine Inhalte. Für einen Umstieg müssten die Dateien zuerst gesichert und die Daten anschließend importiert und geprüft werden.</li>
+                <li><strong>Muss ich etwas einrichten?</strong> Nein. Faltora speichert Texte, Preise und Einstellungen in Dateien. Wenn dein Anbieter eine Datenbank mitliefert, kannst du sie leer lassen.</li>
+                <li><strong>Wann hilft eine Datenbank?</strong> Stell dir einen Friseursalon mit vielen Terminen vor. Ein Buchungssystem könnte mit einer Datenbank schnell freie Zeiten finden und verhindern, dass zwei Kunden denselben Termin buchen.</li>
+                <li><strong>Kann ich eine Datenbank verbinden?</strong> Das geht in Faltora zurzeit nicht. Du musst dafür also keine Einstellung suchen.</li>
+                <li><strong>Wie würde das später gehen?</strong> Falls diese Funktion kommt, würdest du beim Anbieter eine Datenbank mit eigenem Benutzer anlegen. Dann würdest du in Faltora die Serveradresse, den Datenbanknamen, den Benutzernamen und das Passwort eingeben und die Verbindung testen. Bestehende Inhalte müsstest du extra sichern und übertragen.</li>
               </ul>
             </div>
           </details>
@@ -845,6 +846,22 @@
               <p class="copy">Wenn du einen kostenlosen KI-Coding-Agenten suchst, empfehle ich Freebuff. Ich nutze ihn, um Fehler nachzustellen, den Code anzupassen und die Änderungen zu testen.</p>
             </div>
             <a class="outline" href="https://freebuff.com/">Freebuff ausprobieren ↗</a>
+          </aside>
+          <aside class="recommendation" aria-labelledby="chatgpt-title">
+            <div>
+              <p class="label">Arbeitsaufträge für die Automatisierung</p>
+              <h3 id="chatgpt-title">ChatGPT</h3>
+              <p class="copy">Mit ChatGPT schreibe ich Arbeitsaufträge für Buffy und Freebuff. Darin steht, was sie automatisch erledigen und wie sie das Ergebnis prüfen sollen. Ein Beispiel aus dieser Website ist der Auftrag „Baue einen aufklappbaren Bereich ein und teste auf dem Handy und am PC, ob er sich öffnen und schließen lässt.“</p>
+            </div>
+            <a class="outline" href="https://chatgpt.com/">ChatGPT öffnen ↗</a>
+          </aside>
+          <aside class="recommendation" aria-labelledby="winscp-title">
+            <div>
+              <p class="label">Dateien hochladen unter Windows</p>
+              <h3 id="winscp-title">WinSCP</h3>
+              <p class="copy">Mit WinSCP kopierst du Dateien von deinem Windows-PC auf deinen Webspace. Ich empfehle dir dafür die verschlüsselte Verbindung über SFTP. Die Zugangsdaten bekommst du bei deinem Anbieter.</p>
+            </div>
+            <a class="outline" href="https://winscp.net/eng/download.php">WinSCP herunterladen ↗</a>
           </aside>
         </div>
       </section>

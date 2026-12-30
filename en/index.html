@@ -327,34 +327,35 @@
             <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v7H3z M3 14h18v7H3z M7 6.5h2 M7 17.5h2"/></svg><span>System requirements &amp; web hosting<small>PHP 8.3 or later · HTTPS · No database needed</small></span></summary>
             <div class="project-body">
               <ul class="setup-list">
-                <li><strong>What does my hosting plan need?</strong> You need PHP 8.3 or later with PHP sessions enabled and a website that opens over HTTPS. Faltora stores your content in files. You can run it without a database, SSH or Node.js.</li>
-                <li><strong>Where do the files go?</strong> Picture four folders side by side. Your domain opens only <code>site</code>. The other three folders, <code>core</code>, <code>admin</code> and <code>themes</code>, contain program files and stay outside the public area.</li>
-                <li><strong>How do I check my access?</strong> Connect to your hosting account using SFTP. If you can create folders alongside your website folder, you have the file access you need. This varies by provider.</li>
-                <li><strong>If you can only see the website folder</strong> Ask your host, “Can I upload four folders via SFTP and have my domain set up so that only the <code>site</code> folder is public?”</li>
+                <li><strong>What do I need?</strong> You need a place to store your website online. This is called web hosting. You can skip the database add-on.</li>
+                <li><strong>Which folders do I need?</strong> Upload four folders side by side. Only <code>site</code> is meant for visitors. The other three folders, <code>core</code>, <code>admin</code> and <code>themes</code>, hold the program files.</li>
+                <li><strong>Will my hosting plan work?</strong> It depends on your plan. If you can only see the contents of <code>site</code> and cannot create folders alongside it, ask your provider.</li>
+                <li><strong>Copy this question for support</strong> “I’d like to install Faltora. Can I upload four folders using SFTP so that only the site folder is public? Does my plan support PHP 8.3 or later with PHP sessions and HTTPS? Can you set this up for me?”</li>
               </ul>
             </div>
           </details>
           <details id="faltora-installation">
             <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12 M7 10l5 5 5-5 M4 15v6h16v-6"/></svg><span>Installation guide<small>From file upload to your first sign-in in five steps</small></span></summary>
             <div class="project-body">
-              <p class="setup-note">Preview – Faltora is still in development. Once the download is available, follow the instructions included in the package.</p>
+              <p class="setup-note">Preview – Faltora is not available to download yet. These five steps show how setup is expected to work.</p>
               <ol class="setup-list">
-                <li><strong>Upload four folders</strong> Choose an empty, private location in your hosting account. Upload <code>site</code>, <code>core</code>, <code>admin</code> and <code>themes</code> together via SFTP. Keep the folder structure intact. Make sure <code>site</code> includes <code>storage</code> and the hidden <code>.htaccess</code> file.</li>
-                <li><strong>Connect your domain</strong> In your hosting settings, point your domain to <code>site</code> and enable HTTPS. PHP needs permission to write to <code>site</code> during setup and to <code>site/storage</code> at all times.</li>
-                <li><strong>Confirm access</strong> Open your website over HTTPS and keep the tab open. Download the verification file and upload it unchanged to <code>site</code> next to <code>index.php</code>. Confirm this step in the same tab.</li>
-                <li><strong>Design your site</strong> Choose a unique password of at least 15 characters. Pick your industry and design. Check your contact details carefully because Faltora saves your entries immediately.</li>
-                <li><strong>Finish setup</strong> Keep only <code>site/storage</code> writable by PHP. Check that visitors cannot open the files inside it in a browser. Ask your host for help if needed. To edit your site later, add <code>/index.php?admin</code> to the end of your domain name.</li>
+                <li><strong>Connect to your hosting account</strong> On Windows, I recommend <a href="https://winscp.net/eng/download.php">WinSCP</a>. Open it and choose SFTP to transfer files securely. Enter the server address, port, username and password from your hosting provider. Click “Login”.</li>
+                <li><strong>Upload four folders</strong> Choose an empty, private folder in your hosting account. Copy <code>site</code>, <code>core</code>, <code>admin</code> and <code>themes</code> into it together. Keep all the files in place. The <code>site</code> folder includes <code>storage</code> and the hidden <code>.htaccess</code> file.</li>
+                <li><strong>Set up your web address</strong> Ask your host to point your web address to <code>site</code> and enable HTTPS. To save files, PHP needs permission to write to <code>site</code> during setup and to <code>site/storage</code> even after setup.</li>
+                <li><strong>Confirm access</strong> Open your website and keep the window open. Download the verification file. Copy it unchanged into <code>site</code> next to <code>index.php</code>. Return to your site and confirm.</li>
+                <li><strong>Set up your website</strong> Choose a new password with at least 15 characters. Pick your industry and design. Check your contact details. Faltora saves them immediately.</li>
               </ol>
+              <p><strong>After setup</strong> Ask your host to check that PHP can only write to <code>site/storage</code> and visitors cannot open the files inside it in a browser. To edit your site, add <code>/index.php?admin</code> to your web address.</p>
             </div>
           </details>
           <details id="faltora-database">
             <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5 M4 12c0 4 16 4 16 0"/></svg><span>Do I need a database?<small>When a database could help and how a connection would work</small></span></summary>
             <div class="project-body">
               <ul class="setup-list">
-                <li><strong>Your hosting space is enough to get started</strong> Faltora stores text, prices and settings in files. You can skip the database add-on. Faltora currently has no option to connect an existing MySQL or MariaDB database.</li>
-                <li><strong>When could a database help?</strong> A busy booking site could quickly find all available appointments on a given day. If two people tried to reserve the same slot, a booking feature could use a database to prevent double bookings.</li>
-                <li><strong>How would I connect one?</strong> If Faltora supports databases in the future, you would create a database and a dedicated user with your host. Your host would provide the server address and database name. You would enter these in Faltora along with the username and password, then test the connection.</li>
-                <li><strong>What about existing content?</strong> Connecting a database alone would not transfer your content. Switching would require backing up your files, importing the data and checking the result.</li>
+                <li><strong>Do I need to set anything up?</strong> No. Faltora saves text, prices and settings in files. If a database comes with your hosting plan, you can leave it empty.</li>
+                <li><strong>When would a database help?</strong> Imagine a hair salon with a busy calendar. A booking system could use a database to find free slots quickly and prevent two customers from booking the same appointment.</li>
+                <li><strong>Can I connect a database?</strong> Faltora currently has no option to connect a database.</li>
+                <li><strong>How might it work in the future?</strong> If this feature becomes available, you would create a database and a dedicated user with your host. In Faltora, you would enter the server address, database name, username and password, then test the connection. You would need to back up and transfer existing content separately.</li>
               </ul>
             </div>
           </details>
@@ -799,6 +800,22 @@
               <p class="copy">If you’re looking for a free AI coding agent, I recommend Freebuff. I use it to reproduce bugs, edit code and test the changes.</p>
             </div>
             <a class="outline" href="https://freebuff.com/">Try Freebuff ↗</a>
+          </aside>
+          <aside class="recommendation" aria-labelledby="chatgpt-title">
+            <div>
+              <p class="label">Planning automated tasks</p>
+              <h3 id="chatgpt-title">ChatGPT</h3>
+              <p class="copy">I use ChatGPT to turn an idea into a clear brief for Buffy and Freebuff. For example, “Add a section that opens and closes, test it on phones and desktops, and tell me what worked.”</p>
+            </div>
+            <a class="outline" href="https://chatgpt.com/">Open ChatGPT ↗</a>
+          </aside>
+          <aside class="recommendation" aria-labelledby="winscp-title">
+            <div>
+              <p class="label">Uploading files on Windows</p>
+              <h3 id="winscp-title">WinSCP</h3>
+              <p class="copy">I recommend WinSCP for copying files from your Windows PC to your web hosting account. Choose SFTP for an encrypted connection. Your host provides the login details.</p>
+            </div>
+            <a class="outline" href="https://winscp.net/eng/download.php">Download WinSCP ↗</a>
           </aside>
         </div>
       </section>
