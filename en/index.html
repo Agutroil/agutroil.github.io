@@ -323,53 +323,6 @@
               <p>Developed and maintained by <a href="https://github.com/Agutroil">Anton Deister · Agutroil</a> · <a href="/en/">Portfolio</a></p>
             </div>
           </details>
-          <details id="faltora-hosting">
-            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v7H3z M3 14h18v7H3z M7 6.5h2 M7 17.5h2"/></svg><span>System requirements &amp; web hosting<small>PHP 8.3 or later · HTTPS · No database needed</small></span></summary>
-            <div class="project-body">
-              <h4>Automatic setup on your web hosting account · Planned</h4>
-              <p>Upload Faltora and open your website. The setup wizard will check PHP, sign-in and the encrypted connection. It will create a private data folder, set the permissions it needs and test that the folder is protected. You won’t need to know any permission codes.</p>
-              <h4>What do you need to do?</h4>
-              <p>Choose your web address and confirm that the site belongs to you. If your host only lets you change the target folder or HTTPS in its dashboard, Faltora will guide you through that step. The checks will then resume automatically.</p>
-              <ul class="setup-list">
-                <li><strong>What do I need?</strong> A web hosting plan with PHP 8.3 or later, PHP sessions and HTTPS. You can skip the database add-on.</li>
-                <li><strong>Where can I check?</strong> Sign in to your hosting account. Open “Web hosting”, then “PHP settings”. Check the PHP version for your new site. If you see no session setting, leave things as they are. The planned wizard will check whether sign-in works.</li>
-                <li><strong>What should visitors see?</strong> Only the contents of <code>site</code>. Imagine a folder called <code>Faltora</code> with four folders side by side inside it, called <code>site</code>, <code>core</code>, <code>admin</code> and <code>themes</code>. Only <code>Faltora/site</code> should be linked to your web address.</li>
-                <li><strong>Can I set this up myself?</strong> Under “Domains”, look for “Target folder” or “Document root”. The names vary by provider. Check whether you can select a subfolder. Leave existing websites unchanged.</li>
-              </ul>
-            </div>
-          </details>
-          <details id="faltora-installation">
-            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12 M7 10l5 5 5-5 M4 15v6h16v-6"/></svg><span>Installation guide<small>Planned · Faltora will check your hosting and protect the data folder automatically</small></span></summary>
-            <div class="project-body">
-              <p class="setup-note">Preview – no download yet. Here’s how automatic setup is intended to work.</p>
-              <ol class="setup-list">
-                <li><strong>Access your hosting space</strong> Look for “SFTP accounts” in your hosting dashboard. On Windows, I recommend <a href="https://winscp.net/eng/download.php">WinSCP</a>. Choose SFTP in the program and sign in using the details from your dashboard.</li>
-                <li><strong>Upload your files</strong> Create an empty folder called <code>Faltora</code> outside your existing website. Copy the four folders from the extracted package into it together. Keep all files, including hidden ones. If you can only upload to a public folder, first check whether you can change the starting folder of your SFTP account.</li>
-                <li><strong>Connect your web address</strong> Under “Domains”, select an unused web address. Set its target folder to <code>Faltora/site</code> and save. Under “SSL” or “HTTPS”, enable the certificate for this address. Stop here if your only option is to make the entire <code>Faltora</code> folder public.</li>
-                <li><strong>Start setup</strong> Open your new address using <code>https://</code>. The wizard will first check that your data is protected. To confirm access, download the verification file and copy it unchanged into <code>site</code> next to <code>index.php</code>. Confirm in the same browser window.</li>
-                <li><strong>Set up your website</strong> Once the checks pass, choose a unique password with at least 15 characters, your industry and your design. To edit your website later, add <code>/index.php?admin</code> to your web address.</li>
-              </ol>
-              <h4>Automatic data protection · Planned</h4>
-              <p>The plan is for Faltora to create and protect the <code>storage</code> folder automatically. It holds settings and backups. You should be able to complete setup without changing folder permissions in WinSCP.</p>
-              <ul class="setup-list">
-                <li><strong>What will Faltora check?</strong> The wizard will look for a private location outside the public website folder. It will check that Faltora can save files there and that visitors cannot access them over the internet.</li>
-                <li><strong>What if something goes wrong?</strong> If Faltora cannot confirm that your files are protected, setup will pause before you enter personal details. The wizard will explain which setting to change so you can run the check again.</li>
-              </ul>
-            </div>
-          </details>
-          <details id="faltora-database">
-            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5 M4 12c0 4 16 4 16 0"/></svg><span>Databases · In development<small>Choose how Faltora stores your content</small></span></summary>
-            <div class="project-body">
-              <p class="setup-note">Using a database will be optional. We’re working on three choices for setup.</p>
-              <ul class="setup-list">
-                <li><strong>1. Start without a database</strong> For a site with opening hours, prices and photos, storing content in files is usually enough. This is how Faltora works today. You don’t need to buy any extras.</li>
-                <li><strong>2. Set up SQLite automatically</strong> Choose SQLite and Faltora will create a database in a single file on your hosting account. You won’t need any extra login details.</li>
-                <li><strong>3. Connect MySQL or MariaDB</strong> Create a database with your hosting provider. The setup wizard will ask for the server address, database name, username and password. Select “Test connection” to check your details.</li>
-                <li><strong>When is a database useful?</strong> Imagine two customers trying to book the same appointment at a hair salon. A booking system can use a database to make sure only one of them gets a confirmation.</li>
-              </ul>
-              <p><strong>Can I switch later?</strong> That’s the plan. Faltora will back up your site, transfer your content and check the result. It will switch to the new storage option only after the checks pass.</p>
-            </div>
-          </details>
           <p>There’s no public release, installer or update yet. No launch date has been set. Once the first version is available, you’ll find installation packages and release notes on <a href="https://github.com/Agutroil/Faltora-Releases/">Faltora Releases ↗</a>.</p>
         </article>
       </section>
