@@ -1,10 +1,9 @@
 <a name="profil"></a>
 <p align="center">
-  <a name="profil-banner"><picture><img src="./assets/breeze.webp" width="100%" alt="Illustration mit pastellfarbenen Wolken am blauen Himmel"></picture></a>
+  <a name="profil-banner"><picture><img src="./Agutroil-Clouds.webp" width="100%" alt="Agutroil – Code, Linux and Magic"></picture></a>
 </p>
 
 <h1 align="center">Anton Deister · Agutroil</h1>
-<p align="center"><em>Code. Linux. Magic.</em></p>
 <p align="center"><strong>Softwareentwicklung · Linux · Web &amp; Apps · Game Development</strong></p>
 
 <p align="center">
