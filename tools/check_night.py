@@ -1,5 +1,6 @@
 """Run from repository root with the static site served at 127.0.0.1:8112."""
 import os
+import json
 from playwright.sync_api import sync_playwright
 
 
@@ -28,6 +29,20 @@ with sync_playwright() as pw:
             page.add_script_tag(path=os.environ['AXE'])
             print(path,page.evaluate("async()=> (await axe.run()).violations.map(v=>[v.id,v.nodes[0].target])"))
         if path in ['/', '/en/']:
+            graph = json.loads(page.locator('script[type="application/ld+json"]').text_content())['@graph']
+            person = next(node for node in graph if node['@type'] == 'Person')
+            profile = next(node for node in graph if node['@type'] == 'ProfilePage')
+            assert (person['name'], person['alternateName']) == ('Anton Deister', 'Agutroil')
+            assert profile['mainEntity']['@id'] == person['@id']
+            assert '2007' in page.locator('.bio-copy').inner_text()
+            assert profile['mentions']['name'] == 'Faltora'
+            assert profile['mentions']['softwareVersion'] in page.locator('#faltora-studio summary').inner_text()
+            assert page.locator('nav a[href$="#faq"]').count() == 1
+            questions = page.locator('#faq details')
+            assert questions.count() == 6
+            for question in questions.all():
+                question.locator('summary').press('Enter')
+                assert question.locator('p').is_visible()
             # Measure open panels and rotated dialogs, not just the collapsed page.
             page.locator('#faltora-studio summary').click()
             page.locator('#faltora-features summary').click()
