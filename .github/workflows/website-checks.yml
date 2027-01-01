@@ -28,5 +28,7 @@ jobs:
         run: python3 tools/nythara_previews.py
       - name: Check links, metadata, privacy and size budgets
         run: python3 tools/check_website.py
+      - name: Check versions, statistics and news against central JSON
+        run: python3 tools/check_versions.py
       - name: Check whitespace
         run: git diff --check

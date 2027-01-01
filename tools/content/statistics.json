@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "confirmedBy": "Faltora",
+  "statistics": [
+    {"key": "templates", "value": 60, "de": "Vorlagen", "en": "templates"},
+    {"key": "industries", "value": 20, "de": "Branchen", "en": "industries"},
+    {"key": "colorStyles", "value": 20, "de": "Farbstile", "en": "colour schemes"},
+    {"key": "designFamilies", "value": 15, "de": "Designfamilien", "en": "design families"},
+    {"key": "modules", "value": 16, "de": "Module", "en": "modules"},
+    {"key": "languages", "value": 2, "de": "Sprachen", "en": "languages"}
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "version": "1.28.1",
+      "date": "2027-01-01",
+      "type": "tooling",
+      "de": "Zentrale Versionsquelle core/version.php; Build-Nummern entfernt; Werkzeug scripts/version.php prüft und synchronisiert.",
+      "en": "Central version source core/version.php; build numbers removed; tool scripts/version.php checks and synchronises."
+    },
+    {
+      "version": "1.28.1",
+      "date": "2027-01-01",
+      "type": "fix",
+      "de": "Vier Darstellungsfehler behoben: Verlauf, Fußzeile, Öffnungszeiten und Studio-Panels.",
+      "en": "Four display issues fixed: revision history, footer, opening hours and studio panels."
+    },
+    {
+      "version": "1.28.0",
+      "date": "2027-01-01",
+      "type": "feature",
+      "de": "Oberfläche vollständig auf Deutsch und Englisch; EN-Beispieldaten und gestaltete Formularseite.",
+      "en": "Interface fully in German and English; English sample data and styled form page."
+    },
+    {
+      "version": "1.27.0",
+      "date": "2027-01-01",
+      "type": "baseline",
+      "de": "Ausgangsversion v1.27.0 der Prüfhistorie; Kundenprobe Teil 2.",
+      "en": "Baseline version v1.27.0 of the review history; customer trial part 2."
+    }
+  ]
+}
