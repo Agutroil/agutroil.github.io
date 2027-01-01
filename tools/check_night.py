@@ -5,6 +5,7 @@ from playwright.sync_api import sync_playwright
 
 from build_news import news_paths
 from build_changelog import changelog_paths
+from build_projects import projects_paths
 
 
 root = 'http://127.0.0.1:8112'
@@ -22,7 +23,7 @@ with sync_playwright() as pw:
         '/en/': ['/legal-notice.html', '/privacy.html'],
     }
     homes = {url: home for home, pages in legal.items() for url in pages}
-    for path in ['/', '/en/', '/404.html', *homes, *news_paths(), *changelog_paths()]:
+    for path in ['/', '/en/', '/404.html', *homes, *news_paths(), *changelog_paths(), *projects_paths()]:
         assert page.goto(root + path).ok
         anchors[root + path] = set(page.locator('[id]').evaluate_all('els=>els.map(e=>e.id)'))
         links.update(page.locator('a').evaluate_all('els=>els.map(e=>e.href)'))

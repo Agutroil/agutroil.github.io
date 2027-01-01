@@ -19,6 +19,7 @@ from site_assets import ROOT, image_size
 from site_layout import footer
 from build_news import sitemap_entries as news_sitemap_entries
 from build_changelog import sitemap_entries as changelog_sitemap_entries
+from build_projects import sitemap_entries as projects_sitemap_entries
 
 BASE = 'https://agutroil.github.io'
 DATABASE = ROOT / 'Nythara/database'
@@ -201,7 +202,8 @@ def build_outputs() -> dict[Path, str]:
     ET.register_namespace('', namespace)
     ET.register_namespace('xhtml', xhtml)
     sitemap = ET.Element(f'{{{namespace}}}urlset')
-    for entry in sorted(news_sitemap_entries() + changelog_sitemap_entries(), key=lambda item: item['loc']):
+    for entry in sorted(news_sitemap_entries() + changelog_sitemap_entries() + projects_sitemap_entries(),
+                        key=lambda item: item['loc']):
         url = ET.SubElement(sitemap, f'{{{namespace}}}url')
         ET.SubElement(url, f'{{{namespace}}}loc').text = entry['loc']
         if entry.get('lastmod'):

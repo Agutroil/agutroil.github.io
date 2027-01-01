@@ -4,9 +4,18 @@
     <title>Agutroil – Faltora changelog</title>
     <link>https://agutroil.github.io/en/changelog/</link>
     <atom:link href="https://agutroil.github.io/en/changelog/changelog.xml" rel="self" type="application/rss+xml" />
-    <description>Faltora changelog with 46 documented versions and the portfolio versions.</description>
+    <description>Faltora changelog with 47 documented versions and the portfolio versions.</description>
     <language>en</language>
     <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Faltora 1.29.0 – English design names and English number formats fixed.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-29-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-29-0</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>English design names and English number formats fixed. The English design selection shows readable names such as “Hair salon”, “Streak”, “Urban Cut” and “Natural Light” instead of “Friseur” or raw IDs. Contrast values, size figures, durations and module sums use a decimal point and thousands separators in English.</description>
+      <category>Faltora</category>
+      <category>Bug fix</category>
+    </item>
     <item>
       <title>Faltora 1.28.1 – Interface polish: four display issues fixed and version display centralised.</title>
       <link>https://agutroil.github.io/en/changelog/#v1-28-1</link>
@@ -420,6 +429,14 @@
       <description>Pilot version of the CMS. A one-page CMS offers 20 industry styles and three layout families. The studio shows a live preview; setup finishes with a confirmation file. Sessions and forms are protected; content is stored atomically. A content security policy and first tests secure the start.</description>
       <category>Faltora</category>
       <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Portfolio 1.04.0</title>
+      <link>https://agutroil.github.io/en/changelog/#portfolio-1-04-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#portfolio-1-04-0</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Projects are described bilingually with status filter, sorting, search and RSS feed; the editorial Faltora 1.29.0 entry is documented in the changelog.</description>
+      <category>Portfolio</category>
     </item>
     <item>
       <title>Portfolio 1.03.0</title>
