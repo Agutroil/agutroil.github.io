@@ -219,7 +219,15 @@ def audit() -> tuple[dict, list[str]]:
                     'unmerged game revision': r'\b32a2679[0-9a-f]*\b',
                     'source marketing': r'open[ -]source|source code|github repository|view source|(?-i:\bMIT\b)|\bclone\b|\bfork\b'})
             for label, pattern in patterns.items():
-                if re.search(pattern, text, re.I): fail(path, label)
+                if label == 'personal email' and path.relative_to(ROOT).as_posix() in {
+                    'index.html', 'en/index.html', 'impressum.html', 'datenschutz.html',
+                    'legal-notice.html', 'privacy.html',
+                }:
+                    # Only the public contact mailbox is permitted on these pages.
+                    if any(m.group() != 'kontakt@agutroil.de' for m in re.finditer(pattern, text, re.I)):
+                        fail(path, label)
+                elif re.search(pattern, text, re.I):
+                    fail(path, label)
         if path.suffix == '.json':
             try: json.loads(path.read_text())
             except ValueError: fail(path, 'Invalid JSON')
