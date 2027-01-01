@@ -12,6 +12,7 @@
     <link rel="alternate" hreflang="de" href="https://agutroil.github.io/neuigkeiten/" />
     <link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/news/" />
     <link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/neuigkeiten/" />
+    <link rel="alternate" type="application/rss+xml" title="Agutroil – Neuigkeiten" href="https://agutroil.github.io/neuigkeiten/feed.xml" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/gold-star-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/gold-star-180.png" />
     <meta property="og:site_name" content="Agutroil" />
@@ -41,7 +42,8 @@
       "isPartOf": {
         "@type": "WebSite",
         "name": "Agutroil",
-        "url": "https://agutroil.github.io/"
+        "url": "https://agutroil.github.io/",
+        "version": "1.01.0"
       },
       "hasPart": [
         {
@@ -49,6 +51,7 @@
           "headline": "Faltora 1.28.1 behebt vier Darstellungsfehler",
           "datePublished": "2027-01-01",
           "url": "https://agutroil.github.io/neuigkeiten/faltora-1-28-1-darstellung/",
+          "articleSection": "Faltora",
           "inLanguage": "de"
         },
         {
@@ -56,6 +59,7 @@
           "headline": "Zentrale Versionsverwaltung im Faltora-CMS",
           "datePublished": "2027-01-01",
           "url": "https://agutroil.github.io/neuigkeiten/faltora-zentrale-versionsverwaltung/",
+          "articleSection": "Infrastruktur",
           "inLanguage": "de"
         },
         {
@@ -63,6 +67,7 @@
           "headline": "Designbibliothek des Portfolios erweitert",
           "datePublished": "2027-01-01",
           "url": "https://agutroil.github.io/neuigkeiten/portfolio-designbibliothek/",
+          "articleSection": "Portfolio",
           "inLanguage": "de"
         },
         {
@@ -70,6 +75,7 @@
           "headline": "Architekturkonzept für das Faltora-Update-System",
           "datePublished": "2027-01-01",
           "url": "https://agutroil.github.io/neuigkeiten/update-architekturkonzept/",
+          "articleSection": "Faltora",
           "inLanguage": "de"
         }
       ]
@@ -100,6 +106,7 @@
     <link rel="stylesheet" href="/assets/footer-links.css" />
     <link rel="stylesheet" href="/assets/news.css" />
     <script defer src="/assets/portfolio.js?v=sections1"></script>
+    <script defer src="/assets/news.js"></script>
   </head>
   <body id="top" class="sky">
     <a class="skip" href="#main">Zum Inhalt</a>
@@ -123,31 +130,67 @@
       <section class="wrap news-page" id="neuigkeiten" tabindex="-1">
         <p class="label">Agutroil</p>
         <h1>Neuigkeiten</h1>
-        <p class="lead">Meldungen aus meiner Entwicklung, neueste zuerst.</p>
-        <div class="news-grid news-archive-grid">
-        <article class="news-card">
-          <p class="news-meta"><time datetime="2027-01-01">2027-01-01</time> · <span>Faltora</span> · Version 1.28.1</p>
+        <p class="lead">Meldungen aus meiner Entwicklung, neueste zuerst. Filtere nach Kategorie, Projekt, Jahr oder Suche.</p>
+        <nav class="news-nav" aria-label="Neuigkeiten-Navigation">
+          <a class="outline" href="/neuigkeiten/verlauf/">Entwicklungsverlauf</a>
+          <a class="outline" href="/neuigkeiten/feed.xml">RSS-Feed</a>
+        </nav>
+        <form class="news-filters" id="news-filters" method="get" action="/neuigkeiten/" hidden="">
+          <div class="news-filter-field">
+            <label for="news-search">Suche</label>
+            <input type="search" id="news-search" name="q" autocomplete="off" placeholder="Meldungen durchsuchen …" />
+          </div>
+          <div class="news-filter-field">
+            <label for="news-category">Kategorie</label>
+            <select id="news-category" name="category">
+              <option value="">Alle Kategorien</option>
+              <option value="Faltora">Faltora</option><option value="Portfolio">Portfolio</option><option value="Infrastruktur">Infrastruktur</option>
+            </select>
+          </div>
+          <div class="news-filter-field">
+            <label for="news-project">Projekt</label>
+            <select id="news-project" name="project">
+              <option value="">Alle Projekte</option>
+              <option value="Faltora">Faltora</option><option value="Portfolio">Portfolio</option>
+            </select>
+          </div>
+          <div class="news-filter-field">
+            <label for="news-year">Jahr</label>
+            <select id="news-year" name="year">
+              <option value="">Alle Jahre</option>
+              <option value="2027">2027</option>
+            </select>
+          </div>
+          <div class="news-filter-actions">
+            <button type="button" class="outline" id="news-reset">Zurücksetzen</button>
+          </div>
+        </form>
+        <p class="news-count" id="news-count" role="status" aria-live="polite">4 Meldungen</p>
+        <p class="news-empty" id="news-empty" hidden="">Keine Meldungen passen zu den gewählten Filtern. Setze die Filter zurück oder ändere die Suche.</p>
+        <div class="news-grid news-archive-grid" id="news-list">
+        <article class="news-card" data-category="Faltora" data-project="Faltora" data-year="2027" data-search="faltora 1.28.1 behebt vier darstellungsfehler version 1.28.1 behebt vier darstellungsfehler in verlauf, fußzeile, öffnungszeiten und studio. faltora faltora 1.28.1 2027-01-01 in faltora 1.28.1 sind vier darstellungsfehler behoben: ein doppeltes „utc“ in der verlaufsvorschau, ein fehlender abstand in der klassischen fußzeile, die öffnungszeiten-auswahl in voller breite sowie studio-panels und tabellen auf großen bildschirmen. die version 1.28.1 ist der aktuelle entwicklungsstand des prototyps. es gibt noch keinen öffentlichen download.">
+          <p class="news-meta"><time datetime="2027-01-01">2027-01-01</time> · <span class="news-category">Faltora</span> · <span>Faltora</span> · Version 1.28.1</p>
           <h2><a href="/neuigkeiten/faltora-1-28-1-darstellung/">Faltora 1.28.1 behebt vier Darstellungsfehler</a></h2>
           <p>Version 1.28.1 behebt vier Darstellungsfehler in Verlauf, Fußzeile, Öffnungszeiten und Studio.</p>
           <a class="news-image" href="/neuigkeiten/faltora-1-28-1-darstellung/"><img src="/assets/faltora-studio/1.28.1/de/01-dashboard.webp" width="1920" height="1080" decoding="async" alt="Dashboard von Faltora Studio 1.28.1 mit Schnellstart, letzter Sicherung, Entwürfen und Telefonnummer von Salon Lotte" /></a>
           <a class="news-more" href="/neuigkeiten/faltora-1-28-1-darstellung/">Weiterlesen<span class="visually-hidden">: Faltora 1.28.1 behebt vier Darstellungsfehler</span> →</a>
         </article>
-        <article class="news-card">
-          <p class="news-meta"><time datetime="2027-01-01">2027-01-01</time> · <span>Faltora</span> · Version 1.28.1</p>
+        <article class="news-card" data-category="Infrastruktur" data-project="Faltora" data-year="2027" data-search="zentrale versionsverwaltung im faltora-cms faltora nutzt jetzt eine zentrale versionsquelle. build-nummern sind aus der anzeige entfernt. infrastruktur faltora 1.28.1 2027-01-01 mit p19 ist core/version.php die einzige verbindliche versionsquelle für faltora. version, prüfhistorie und paket-ids stehen zentral an einer stelle. ein werkzeug prüft und synchronisiert alle abhängigen angaben. build-nummern-anzeigen entfallen; die version bleibt bei 1.28.1, weil es eine werkzeugänderung ist.">
+          <p class="news-meta"><time datetime="2027-01-01">2027-01-01</time> · <span class="news-category">Infrastruktur</span> · <span>Faltora</span> · Version 1.28.1</p>
           <h2><a href="/neuigkeiten/faltora-zentrale-versionsverwaltung/">Zentrale Versionsverwaltung im Faltora-CMS</a></h2>
           <p>Faltora nutzt jetzt eine zentrale Versionsquelle. Build-Nummern sind aus der Anzeige entfernt.</p>
 
           <a class="news-more" href="/neuigkeiten/faltora-zentrale-versionsverwaltung/">Weiterlesen<span class="visually-hidden">: Zentrale Versionsverwaltung im Faltora-CMS</span> →</a>
         </article>
-        <article class="news-card">
-          <p class="news-meta"><time datetime="2027-01-01">2027-01-01</time> · <span>Portfolio</span></p>
+        <article class="news-card" data-category="Portfolio" data-project="Portfolio" data-year="2027" data-search="designbibliothek des portfolios erweitert das portfolio zeigt jetzt 60 vorlagen aus 20 branchen, 20 farbstile und 15 designfamilien. portfolio portfolio  2027-01-01 die designbibliothek des portfolios umfasst 60 vorlagen aus 20 branchen. dazu kommen 20 farbstile und 15 designfamilien. faltora bestätigt diese zahlen. zum aktuellen stand gehören außerdem 16 module und 2 sprachen.">
+          <p class="news-meta"><time datetime="2027-01-01">2027-01-01</time> · <span class="news-category">Portfolio</span> · <span>Portfolio</span></p>
           <h2><a href="/neuigkeiten/portfolio-designbibliothek/">Designbibliothek des Portfolios erweitert</a></h2>
           <p>Das Portfolio zeigt jetzt 60 Vorlagen aus 20 Branchen, 20 Farbstile und 15 Designfamilien.</p>
 
           <a class="news-more" href="/neuigkeiten/portfolio-designbibliothek/">Weiterlesen<span class="visually-hidden">: Designbibliothek des Portfolios erweitert</span> →</a>
         </article>
-        <article class="news-card">
-          <p class="news-meta"><time datetime="2027-01-01">2027-01-01</time> · <span>Faltora</span></p>
+        <article class="news-card" data-category="Faltora" data-project="Faltora" data-year="2027" data-search="architekturkonzept für das faltora-update-system ein architekturkonzept beschreibt, wie sich faltora künftig aktualisieren soll. faltora faltora  2027-01-01 das architekturkonzept für das faltora-update-system beschreibt den ablauf einer aktualisierung: änderungen ansehen, website sichern, aktualisieren und prüfen. die aktive speicherart wechselt nie automatisch. vor einem update wird eine vollständige sicherung außerhalb des webroots abgelegt; bei einem abbruch wird der vorherige stand wiederhergestellt. der austausch der programmdateien bleibt derzeit manuell.">
+          <p class="news-meta"><time datetime="2027-01-01">2027-01-01</time> · <span class="news-category">Faltora</span> · <span>Faltora</span></p>
           <h2><a href="/neuigkeiten/update-architekturkonzept/">Architekturkonzept für das Faltora-Update-System</a></h2>
           <p>Ein Architekturkonzept beschreibt, wie sich Faltora künftig aktualisieren soll.</p>
 
@@ -180,6 +223,7 @@
       </div>
       <div class="site-footer-meta">
         <span>© 2027 Anton Deister · Agutroil · <span aria-hidden="true">🐧</span> Powered by Linux · Crafted by Agutroil</span>
+        <span class="site-footer-version">Portfolio 1.01.0</span>
 
       </div>
     </div>

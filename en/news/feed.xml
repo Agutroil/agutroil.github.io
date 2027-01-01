@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Agutroil – News</title>
+    <link>https://agutroil.github.io/en/news/</link>
+    <atom:link href="https://agutroil.github.io/en/news/feed.xml" rel="self" type="application/rss+xml" />
+    <description>News from the development of Anton Deister (Agutroil).</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Faltora 1.28.1 fixes four display issues</title>
+      <link>https://agutroil.github.io/en/news/faltora-1-28-1-darstellung/</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/news/faltora-1-28-1-darstellung/</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Version 1.28.1 fixes four display issues in the revision history, footer, opening hours and studio.</description>
+      <category>Faltora</category>
+    </item>
+    <item>
+      <title>Central version management in the Faltora CMS</title>
+      <link>https://agutroil.github.io/en/news/faltora-zentrale-versionsverwaltung/</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/news/faltora-zentrale-versionsverwaltung/</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Faltora now uses a central version source. Build numbers are removed from the display.</description>
+      <category>Infrastruktur</category>
+    </item>
+    <item>
+      <title>Portfolio design library expanded</title>
+      <link>https://agutroil.github.io/en/news/portfolio-designbibliothek/</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/news/portfolio-designbibliothek/</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>The portfolio now shows 60 templates from 20 industries, 20 colour schemes and 15 design families.</description>
+      <category>Portfolio</category>
+    </item>
+    <item>
+      <title>Architecture concept for the Faltora update system</title>
+      <link>https://agutroil.github.io/en/news/update-architekturkonzept/</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/news/update-architekturkonzept/</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>An architecture concept describes how Faltora should update in future.</description>
+      <category>Faltora</category>
+    </item>
+  </channel>
+</rss>

@@ -3,6 +3,7 @@ from html import escape
 import re
 from string import Template
 from site_assets import ROOT
+from site_content import portfolio_version
 
 
 def database_book() -> str:
@@ -33,5 +34,6 @@ def footer(language: str = 'en', revision: str = '', de_url: str | None = None,
         en_url='/en/',
         de_current=' aria-current="page"' if german else '',
         en_current='' if german else ' aria-current="page"',
+        portfolio_version=portfolio_version(),
         detail=f'<span id="footer-source">Game Data Revision: {escape(revision)}</span>' if revision else '')
     return '\n'.join(line.rstrip() for line in rendered.splitlines()) + '\n'

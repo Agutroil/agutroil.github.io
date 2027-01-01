@@ -164,6 +164,9 @@ with sync_playwright() as pw:
                 assert href.startswith(tuple(root + '/assets/faltora-studio/1.28.1/' + lang + '/' for lang in ('de', 'en')))
                 assert page.request.get(href).ok
                 continue
+            if href.split('#', 1)[0].endswith('.xml'):
+                assert page.request.get(href.split('#', 1)[0]).ok
+                continue
             key, _, anchor = href.partition('#')
             assert key in anchors and (not anchor or anchor in anchors[key]), href
     # Exercise touch input at phone width, including multi-touch zoom and drag.

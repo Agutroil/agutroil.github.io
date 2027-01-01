@@ -1,9 +1,11 @@
 {
   "schemaVersion": 1,
+  "categories": ["Faltora", "Portfolio", "Infrastruktur"],
   "entries": [
     {
       "id": "faltora-1-28-1-darstellung",
       "date": "2027-01-01",
+      "category": "Faltora",
       "project": "Faltora",
       "version": "1.28.1",
       "image": {
@@ -34,6 +36,7 @@
     {
       "id": "faltora-zentrale-versionsverwaltung",
       "date": "2027-01-01",
+      "category": "Infrastruktur",
       "project": "Faltora",
       "version": "1.28.1",
       "image": null,
@@ -57,6 +60,7 @@
     {
       "id": "portfolio-designbibliothek",
       "date": "2027-01-01",
+      "category": "Portfolio",
       "project": "Portfolio",
       "version": null,
       "image": null,
@@ -80,6 +84,7 @@
     {
       "id": "update-architekturkonzept",
       "date": "2027-01-01",
+      "category": "Faltora",
       "project": "Faltora",
       "version": null,
       "image": null,

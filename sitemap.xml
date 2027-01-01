@@ -1,39 +1,99 @@
 <?xml version="1.0" encoding="utf-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://agutroil.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://agutroil.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/" />
   </url>
   <url>
     <loc>https://agutroil.github.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://agutroil.github.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/" />
   </url>
   <url>
     <loc>https://agutroil.github.io/en/news/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://agutroil.github.io/neuigkeiten/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/news/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/neuigkeiten/" />
   </url>
   <url>
     <loc>https://agutroil.github.io/en/news/faltora-1-28-1-darstellung/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://agutroil.github.io/neuigkeiten/faltora-1-28-1-darstellung/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/news/faltora-1-28-1-darstellung/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/neuigkeiten/faltora-1-28-1-darstellung/" />
   </url>
   <url>
     <loc>https://agutroil.github.io/en/news/faltora-zentrale-versionsverwaltung/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://agutroil.github.io/neuigkeiten/faltora-zentrale-versionsverwaltung/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/news/faltora-zentrale-versionsverwaltung/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/neuigkeiten/faltora-zentrale-versionsverwaltung/" />
   </url>
   <url>
     <loc>https://agutroil.github.io/en/news/portfolio-designbibliothek/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://agutroil.github.io/neuigkeiten/portfolio-designbibliothek/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/news/portfolio-designbibliothek/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/neuigkeiten/portfolio-designbibliothek/" />
+  </url>
+  <url>
+    <loc>https://agutroil.github.io/en/news/timeline/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://agutroil.github.io/neuigkeiten/verlauf/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/news/timeline/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/neuigkeiten/verlauf/" />
   </url>
   <url>
     <loc>https://agutroil.github.io/en/news/update-architekturkonzept/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://agutroil.github.io/neuigkeiten/update-architekturkonzept/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/news/update-architekturkonzept/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/neuigkeiten/update-architekturkonzept/" />
   </url>
   <url>
     <loc>https://agutroil.github.io/neuigkeiten/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://agutroil.github.io/neuigkeiten/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/news/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/neuigkeiten/" />
   </url>
   <url>
     <loc>https://agutroil.github.io/neuigkeiten/faltora-1-28-1-darstellung/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://agutroil.github.io/neuigkeiten/faltora-1-28-1-darstellung/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/news/faltora-1-28-1-darstellung/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/neuigkeiten/faltora-1-28-1-darstellung/" />
   </url>
   <url>
     <loc>https://agutroil.github.io/neuigkeiten/faltora-zentrale-versionsverwaltung/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://agutroil.github.io/neuigkeiten/faltora-zentrale-versionsverwaltung/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/news/faltora-zentrale-versionsverwaltung/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/neuigkeiten/faltora-zentrale-versionsverwaltung/" />
   </url>
   <url>
     <loc>https://agutroil.github.io/neuigkeiten/portfolio-designbibliothek/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://agutroil.github.io/neuigkeiten/portfolio-designbibliothek/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/news/portfolio-designbibliothek/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/neuigkeiten/portfolio-designbibliothek/" />
   </url>
   <url>
     <loc>https://agutroil.github.io/neuigkeiten/update-architekturkonzept/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://agutroil.github.io/neuigkeiten/update-architekturkonzept/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/news/update-architekturkonzept/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/neuigkeiten/update-architekturkonzept/" />
+  </url>
+  <url>
+    <loc>https://agutroil.github.io/neuigkeiten/verlauf/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://agutroil.github.io/neuigkeiten/verlauf/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/news/timeline/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/neuigkeiten/verlauf/" />
   </url>
 </urlset>

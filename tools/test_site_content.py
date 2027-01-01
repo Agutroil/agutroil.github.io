@@ -5,19 +5,111 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import bump_portfolio_version as bump
 import check_versions
+import build_news
 import site_content
-from build_news import archive_url, news_paths, render_home_news
-from site_content import ContentError, load_all, news_url, sorted_news
+from build_news import archive_url, news_paths, render_home_news, sitemap_entries
+from site_content import (ContentError, feed_url, load_all, news_url,
+                          portfolio_version, sorted_news, timeline_url)
 
 
 class ContentTests(unittest.TestCase):
     def test_all_content_files_load_and_validate(self):
         content = load_all()
         self.assertEqual(set(content), {'versions', 'statistics', 'features', 'news',
-                                        'changelog', 'milestones', 'roadmap'})
+                                        'changelog', 'milestones', 'roadmap', 'portfolioVersion'})
         self.assertEqual(content['versions']['startingPoint'], '1.28.1')
         self.assertEqual(content['versions']['historyFrom'], '1.27.0')
+        self.assertEqual(content['portfolioVersion']['version'], '1.01.0')
+        self.assertEqual(content['portfolioVersion']['history'][0]['version'], '1.00.0')
+        self.assertEqual(content['portfolioVersion']['history'][0]['package'], 'P-AW03')
+        self.assertEqual(content['portfolioVersion']['history'][-1]['package'], 'P-AW04')
+
+    def test_news_categories_are_valid_and_assigned(self):
+        news = load_all()['news']
+        self.assertEqual(news['categories'], ['Faltora', 'Portfolio', 'Infrastruktur'])
+        self.assertEqual({entry['category'] for entry in news['entries']},
+                         {'Faltora', 'Portfolio', 'Infrastruktur'})
+
+    def test_portfolio_version_bump_dry_run_and_double_protection(self):
+        data = load_all()['portfolioVersion']
+        self.assertEqual(bump.next_version('1.00.0'), '1.01.0')
+        updated = bump.bump_data(data, 'P-AW05', 'Nächstes Paket', '2027-01-02')
+        self.assertEqual(updated['version'], '1.02.0')
+        self.assertEqual(updated['history'][-1]['package'], 'P-AW05')
+        self.assertEqual(data['version'], '1.01.0')
+        with self.assertRaises(ContentError):
+            bump.bump_data(data, 'P-AW04', 'Doppelt', '2027-01-02')
+        duplicate_version = json.loads(json.dumps(data))
+        duplicate_version['history'][-1]['version'] = '1.02.0'
+        with self.assertRaises(ContentError):
+            bump.bump_data(duplicate_version, 'P-AW05', 'Doppelt', '2027-01-02')
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'portfolio-version.json'
+            path.write_text(json.dumps(data))
+            before = path.read_text()
+            with mock.patch.object(site_content, 'CONTENT', Path(directory)), \
+                    mock.patch.object(bump, 'VERSION_FILE', path):
+                with mock.patch.object(bump, 'load_portfolio_version', return_value=data):
+                    self.assertEqual(bump.main(['--package', 'P-AW05', '--summary', 'Test', '--date', '2027-01-02', '--dry-run']), 0)
+                    self.assertEqual(path.read_text(), before)
+                    self.assertEqual(bump.main(['--package', 'P-AW05', '--summary', 'Test', '--date', '2027-01-02', '--apply']), 0)
+                    written = json.loads(path.read_text())
+                    self.assertEqual(written['version'], '1.02.0')
+                    self.assertEqual(written['history'][-1]['package'], 'P-AW05')
+        self.assertEqual(portfolio_version(), '1.01.0')
+        self.assertEqual(bump.main(['--package', 'P-AW05', '--summary', 'x', '--dry-run', '--apply']), 2)
+
+    def test_sitemap_entries_include_news_timeline_and_language_alternates(self):
+        entries = sitemap_entries()
+        locs = [entry['loc'] for entry in entries]
+        self.assertEqual(len(locs), len(set(locs)))
+        for path in news_paths():
+            self.assertIn('https://agutroil.github.io' + path, locs)
+        self.assertIn('https://agutroil.github.io' + timeline_url('de'), locs)
+        self.assertIn('https://agutroil.github.io' + timeline_url('en'), locs)
+        for entry in entries:
+            self.assertEqual(set(entry['alternates']), {'de', 'en', 'x-default'})
+            self.assertIn(entry['loc'], locs)
+            for href in entry['alternates'].values():
+                self.assertIn(href, locs)
+
+    def test_timeline_is_static_and_grouped_by_year(self):
+        for locale in ('de', 'en'):
+            path = timeline_url(locale)
+            self.assertIn(path, news_paths())
+            html = build_news._timeline(locale)
+            prefix = 'jahr' if locale == 'de' else 'year'
+            for entry in sorted_news():
+                self.assertIn(entry[locale]['title'], html)
+                self.assertIn(news_url(entry['id'], locale), html)
+            for year in {entry['date'][:4] for entry in sorted_news()}:
+                self.assertIn(f'id="{prefix}-{year}"', html)
+                self.assertIn(f'href="#{prefix}-{year}"', html)
+            self.assertIn('news-category', html)
+
+    def test_rss_feeds_have_all_fields_per_language(self):
+        import xml.etree.ElementTree as ET
+        for locale in ('de', 'en'):
+            feed = ET.fromstring(build_news._feed(locale))
+            self.assertEqual(feed.tag, 'rss')
+            channel = feed.find('channel')
+            items = channel.findall('item')
+            self.assertEqual(len(items), len(sorted_news()))
+            self.assertEqual(channel.findtext('link'), 'https://agutroil.github.io' + archive_url(locale))
+            for item, entry in zip(items, sorted_news()):
+                content = entry[locale]
+                link = 'https://agutroil.github.io' + news_url(entry['id'], locale)
+                self.assertEqual(item.findtext('title'), content['title'])
+                self.assertEqual(item.findtext('link'), link)
+                self.assertEqual(item.findtext('guid'), link)
+                self.assertEqual(item.findtext('description'), content['summary'])
+                self.assertEqual(item.findtext('category'), entry['category'])
+                self.assertTrue(item.findtext('pubDate'))
+        self.assertEqual(portfolio_version(), '1.01.0')
+        self.assertEqual(feed_url('de'), '/neuigkeiten/feed.xml')
+        self.assertEqual(feed_url('en'), '/en/news/feed.xml')
 
     def test_confirmed_statistics(self):
         values = {item['key']: item['value'] for item in load_all()['statistics']['statistics']}

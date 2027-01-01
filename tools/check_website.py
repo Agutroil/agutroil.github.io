@@ -221,7 +221,7 @@ def audit() -> tuple[dict, list[str]]:
             for label, pattern in patterns.items():
                 relative_posix = path.relative_to(ROOT).as_posix()
                 if label == 'personal email' and (relative_posix in {
-                    'index.html', 'en/index.html', 'impressum.html', 'datenschutz.html',
+                    'index.html', 'en/index.html', '404.html', 'impressum.html', 'datenschutz.html',
                     'legal-notice.html', 'privacy.html', 'Nythara/index.html',
                 } or relative_posix.startswith('neuigkeiten/') or relative_posix.startswith('en/news/')):
                     # Only the public contact mailbox is permitted on these pages.
@@ -248,6 +248,20 @@ def audit() -> tuple[dict, list[str]]:
     for url in urls:
         if urlsplit(url).fragment: errors.append('Hash route in sitemap')
         check_ref(url, ROOT / 'sitemap.xml')
+    xhtml = '{http://www.w3.org/1999/xhtml}link'
+    for url_node in sitemap.findall('.//{*}url'):
+        loc = url_node.findtext('{*}loc')
+        alternates = url_node.findall(xhtml)
+        if not alternates:
+            errors.append(f'Sitemap entry has no language alternates: {loc}')
+        languages = set()
+        for link in alternates:
+            href = link.get('href')
+            languages.add(link.get('hreflang'))
+            if link.get('rel') != 'alternate': errors.append(f'Sitemap alternate without rel=alternate: {loc}')
+            if href not in urls: errors.append(f'Sitemap alternate URL is not listed in sitemap: {href}')
+        if alternates and languages != {'de', 'en', 'x-default'}:
+            errors.append(f'Sitemap entry has incomplete language alternates: {loc}')
     if meta['source_short_commit'] != 'b2bac4d': errors.append('Unexpected game data revision')
     if meta['source_commit'] != 'b2bac4d03207db30e3d8e0314056b9f96a64e0e0': errors.append('Unexpected full game data revision')
     robots = (ROOT / 'robots.txt').read_text()
