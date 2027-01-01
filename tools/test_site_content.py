@@ -22,10 +22,10 @@ class ContentTests(unittest.TestCase):
                                         'changelog', 'milestones', 'roadmap', 'portfolioVersion'})
         self.assertEqual(content['versions']['startingPoint'], '1.28.1')
         self.assertEqual(content['versions']['historyFrom'], '1.27.0')
-        self.assertEqual(content['portfolioVersion']['version'], '1.02.0')
+        self.assertEqual(content['portfolioVersion']['version'], '1.03.0')
         self.assertEqual(content['portfolioVersion']['history'][0]['version'], '1.00.0')
         self.assertEqual(content['portfolioVersion']['history'][0]['package'], 'P-AW03')
-        self.assertEqual(content['portfolioVersion']['history'][-1]['package'], 'P-AW05')
+        self.assertEqual(content['portfolioVersion']['history'][-1]['package'], 'P-AW06')
         for entry in content['portfolioVersion']['history']:
             self.assertTrue(entry['benefit']['de'])
             self.assertTrue(entry['benefit']['en'])
@@ -34,6 +34,11 @@ class ContentTests(unittest.TestCase):
         self.assertEqual(content['changelog']['entries'][-1]['version'], '0.1')
         self.assertNotIn('0.7.0', {entry['version'] for entry in content['changelog']['entries']})
         self.assertEqual({entry['type'] for entry in content['changelog']['entries']}, {'feature', 'fix'})
+        for entry in content['changelog']['entries']:
+            self.assertTrue(entry['source'])
+            self.assertIs(entry['reviewed'], True)
+        for entry in content['versions']['entries']:
+            self.assertIs(entry['reviewed'], True)
 
     def test_news_categories_are_valid_and_assigned(self):
         news = load_all()['news']
@@ -45,20 +50,20 @@ class ContentTests(unittest.TestCase):
         current = load_all()['portfolioVersion']
         data = json.loads(json.dumps(current))
         data['history'] = data['history'][:-1]
-        data['version'] = '1.01.0'
+        data['version'] = '1.02.0'
         self.assertEqual(bump.next_version('1.00.0'), '1.01.0')
-        updated = bump.bump_data(data, 'P-AW05', 'Nächstes Paket', '2027-01-02',
+        updated = bump.bump_data(data, 'P-AW06', 'Nächstes Paket', '2027-01-02',
                                  benefit_de='Nutzen auf Deutsch', benefit_en='Benefit in English')
-        self.assertEqual(updated['version'], '1.02.0')
-        self.assertEqual(updated['history'][-1]['package'], 'P-AW05')
+        self.assertEqual(updated['version'], '1.03.0')
+        self.assertEqual(updated['history'][-1]['package'], 'P-AW06')
         self.assertEqual(updated['history'][-1]['benefit'], {'de': 'Nutzen auf Deutsch', 'en': 'Benefit in English'})
-        self.assertEqual(data['version'], '1.01.0')
+        self.assertEqual(data['version'], '1.02.0')
         with self.assertRaises(ContentError):
-            bump.bump_data(data, 'P-AW04', 'Doppelt', '2027-01-02', benefit_de='x', benefit_en='y')
+            bump.bump_data(data, 'P-AW05', 'Doppelt', '2027-01-02', benefit_de='x', benefit_en='y')
         duplicate_version = json.loads(json.dumps(data))
-        duplicate_version['history'][-1]['version'] = '1.02.0'
+        duplicate_version['history'][-1]['version'] = '1.03.0'
         with self.assertRaises(ContentError):
-            bump.bump_data(duplicate_version, 'P-AW06', 'Doppelt', '2027-01-02', benefit_de='x', benefit_en='y')
+            bump.bump_data(duplicate_version, 'P-AW07', 'Doppelt', '2027-01-02', benefit_de='x', benefit_en='y')
         with self.assertRaises(ContentError):
             bump.bump_data(data, 'P-AW06', 'Ohne Nutzen', '2027-01-02')
         with tempfile.TemporaryDirectory() as directory:
@@ -68,17 +73,17 @@ class ContentTests(unittest.TestCase):
             with mock.patch.object(site_content, 'CONTENT', Path(directory)), \
                     mock.patch.object(bump, 'VERSION_FILE', path):
                 with mock.patch.object(bump, 'load_portfolio_version', return_value=data):
-                    args = ['--package', 'P-AW05', '--summary', 'Test', '--date', '2027-01-02',
+                    args = ['--package', 'P-AW06', '--summary', 'Test', '--date', '2027-01-02',
                             '--benefit-de', 'Nutzen DE', '--benefit-en', 'Benefit EN']
                     self.assertEqual(bump.main([*args, '--dry-run']), 0)
                     self.assertEqual(path.read_text(), before)
                     self.assertEqual(bump.main([*args, '--apply']), 0)
                     written = json.loads(path.read_text())
-                    self.assertEqual(written['version'], '1.02.0')
-                    self.assertEqual(written['history'][-1]['package'], 'P-AW05')
+                    self.assertEqual(written['version'], '1.03.0')
+                    self.assertEqual(written['history'][-1]['package'], 'P-AW06')
                     self.assertEqual(written['history'][-1]['benefit']['de'], 'Nutzen DE')
-        self.assertEqual(portfolio_version(), '1.02.0')
-        self.assertEqual(bump.main(['--package', 'P-AW05', '--summary', 'x', '--benefit-de', 'x',
+        self.assertEqual(portfolio_version(), '1.03.0')
+        self.assertEqual(bump.main(['--package', 'P-AW06', '--summary', 'x', '--benefit-de', 'x',
                                     '--benefit-en', 'x', '--dry-run', '--apply']), 2)
 
     def test_sitemap_entries_include_news_changelog_timeline_and_language_alternates(self):
@@ -129,7 +134,7 @@ class ContentTests(unittest.TestCase):
                 self.assertEqual(item.findtext('description'), content['summary'])
                 self.assertEqual(item.findtext('category'), entry['category'])
                 self.assertTrue(item.findtext('pubDate'))
-        self.assertEqual(portfolio_version(), '1.02.0')
+        self.assertEqual(portfolio_version(), '1.03.0')
         self.assertEqual(feed_url('de'), '/neuigkeiten/feed.xml')
         self.assertEqual(feed_url('en'), '/en/news/feed.xml')
 
@@ -190,6 +195,8 @@ class ContentTests(unittest.TestCase):
         for entry in entries:
             self.assertIn(entry['type'], ('feature', 'fix'))
             self.assertRegex(entry['date'], r'^\d{4}-\d{2}-\d{2}$')
+            self.assertTrue(entry['source'])
+            self.assertIs(entry['reviewed'], True)
             for locale in ('de', 'en'):
                 self.assertTrue(entry['summary'][locale])
                 self.assertTrue(entry['changes'][locale])
@@ -203,14 +210,27 @@ class ContentTests(unittest.TestCase):
             self.assertIn('href="#major-1"', html)
             self.assertIn('href="#major-0"', html)
             self.assertIn('id="portfolio-versionen"', html)
-            for version in ('1.00.0', '1.01.0', '1.02.0'):
+            for version in ('1.00.0', '1.01.0', '1.02.0', '1.03.0'):
                 self.assertIn(f'Portfolio {version}', html)
             self.assertIn(build_changelog.changelog_feed_url(locale), html)
             feed = build_changelog._feed(locale)
             self.assertIn('<rss', feed)
-            self.assertEqual(feed.count('<item>'), 49)
+            self.assertEqual(feed.count('<item>'), 50)
         self.assertIn('Eigene Versionen dieses Portfolios', build_changelog._page('de'))
         self.assertIn('Dedicated versions of this portfolio', build_changelog._page('en'))
+
+    def test_nythara_redirect_has_german_footer_and_english_pages_keep_english_footer(self):
+        root = Path(__file__).resolve().parents[1]
+        nythara = (root / 'Nythara/index.html').read_text()
+        self.assertIn('<html lang="de">', nythara)
+        self.assertIn('aria-label="Fußnavigation"', nythara)
+        self.assertIn('href="/changelog/#v1-28-1"', nythara)
+        self.assertNotIn('href="/en/changelog/#v1-28-1"', nythara)
+        for name in ('en/index.html', 'en/news/index.html'):
+            html = (root / name).read_text()
+            self.assertIn('aria-label="Footer navigation"', html)
+            self.assertIn('href="/en/changelog/#v1-28-1"', html)
+            self.assertNotIn('href="/changelog/#v1-28-1"', html)
 
     def test_homepage_shows_three_newest_and_archive_paths(self):
         for locale in ('de', 'en'):

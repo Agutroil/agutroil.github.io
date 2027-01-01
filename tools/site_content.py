@@ -285,6 +285,9 @@ def load_changelog() -> dict:
             _fail(file, f'entries must be sorted from newest to oldest: {version}')
         previous_key = key
         _iso_date(entry.get('date'), file, f'entries[{index}].date')
+        _text(entry.get('source'), file, f'entries[{index}].source')
+        if not isinstance(entry.get('reviewed'), bool):
+            _fail(file, f'entries[{index}].reviewed must be a boolean')
         entry_type = _text(entry.get('type'), file, f'entries[{index}].type')
         if entry_type not in ('feature', 'fix'):
             _fail(file, f'entries[{index}].type must be feature or fix: {entry_type!r}')

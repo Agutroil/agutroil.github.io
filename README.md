@@ -23,6 +23,17 @@ python3 tools/check_website.py
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 
+## Faltora-Abgleich
+
+`tools/sync_faltora.py` liest den lokalen Faltora-Klon unter `/home/deister/Faltora` (`core/version.php`, `docs/CHANGELOG.md`, `docs/PROJECT_STATUS.md`, `docs/DEVELOPMENT_LOG.md`). Bei einem Git-Klon gilt der committete Stand `HEAD`; uncommittete Arbeit wird nicht übernommen, `--worktree` liest den Arbeitsstand. Es gibt keinen Netz- oder GitHub-Zugriff und Faltora wird nur gelesen.
+
+```sh
+python3 tools/sync_faltora.py --check      # Standard: nur Unterschiede, Exit 1 bei Änderungen oder fehlendem Pflichtbeleg
+python3 tools/sync_faltora.py --apply      # schreibt versions.json und changelog.json
+```
+
+Der Abgleich startet nach einem abgenommenen Faltora-Schritt durch einen Entwickler oder Anton selbst. Neue Versionen werden nur mit Changelog-Eintrag ergänzt; Lücken, doppelte Versionen und Versionen ohne Beleg werden als offene Punkte gemeldet und nicht erfunden. Vorhandene redaktionell geprüfte Einträge (`"reviewed": true`) werden nie überschrieben. Neue Einträge sind Entwürfe (`"reviewed": false`), Deutsch und Englisch werden lokal erzeugt; die englische Fassung wird vor Veröffentlichung geprüft und bei Bedarf redaktionell überarbeitet. Neuigkeiten werden weder erzeugt noch geändert. Danach `tools/build_site.py` ausführen, prüfen, committen und auf `main` pushen.
+
 ## Screenshots
 
 <details>

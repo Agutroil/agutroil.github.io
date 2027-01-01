@@ -21,7 +21,12 @@
           "The interface shows the version consistently in two-part padded form."
         ]
       },
-      "news": ["faltora-1-28-1-darstellung", "faltora-zentrale-versionsverwaltung"]
+      "news": [
+        "faltora-1-28-1-darstellung",
+        "faltora-zentrale-versionsverwaltung"
+      ],
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora core/version.php; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.28.0",
@@ -42,7 +47,9 @@
           "English sample data and a styled public form page added.",
           "Switching language keeps content, images and settings intact."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora core/version.php; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.27.0",
@@ -63,7 +70,9 @@
           "Outdated free-text opening-hours notes are hidden when valid structured hours exist.",
           "Useful extra notes stay visible; damaged data still falls back safely to the note text."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora core/version.php; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.26.0",
@@ -86,7 +95,9 @@
           "An update from 1.25.0 to 1.26.0 keeps customer data field by field and rolls back safely on errors.",
           "The update area reports missing or damaged catalog data clearly without disturbing the website."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.25.0",
@@ -109,7 +120,9 @@
           "Contrast, font sizes and reduced motion are covered for every template.",
           "The public homepage stays lightweight and works without custom JavaScript."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.24.0",
@@ -132,7 +145,9 @@
           "Roles, permissions, password change, two-factor sign-in and sessions were tested in real environments.",
           "A SQLite restore issue was fixed."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.23.0",
@@ -155,7 +170,9 @@
           "20 requested industries with 60 template drafts and neutral image surfaces for new industries added.",
           "The local contact form with inbox, export and spam protection is included."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.22.0",
@@ -176,7 +193,9 @@
           "A local form module with inbox, spam protection, export and confirmed deletion was added.",
           "The English footer was corrected when switching languages."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md"
     },
     {
       "version": "1.21.0",
@@ -199,7 +218,9 @@
           "All 20 industries received bilingual content, images with alt text and matching modules.",
           "60 template drafts were checked individually in German and English on desktop and mobile."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.20.0",
@@ -222,7 +243,9 @@
           "Missing required fields are shown clearly before switching.",
           "A display issue in dark templates and a stray separator in service descriptions were fixed."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.19.0",
@@ -245,7 +268,9 @@
           "Customer images are protected against accidental overwriting.",
           "Editors can maintain alt text for each language."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.18.0",
@@ -268,7 +293,9 @@
           "Restored pages are published normally again.",
           "Search stays responsive even with more than 1,000 pages."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.17.1",
@@ -291,7 +318,9 @@
           "Trash view, action buttons and tables display better.",
           "Component checks were extended to 297 individual checks."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.17.0",
@@ -314,7 +343,9 @@
           "Roles with clear permissions control editing, publishing and user management.",
           "The editorial editor autosaves, detects conflicts and switches language without loss."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.16.0",
@@ -337,7 +368,9 @@
           "A dashboard and user management with capabilities per role make getting started easier.",
           "The phone field in forms was fixed on small screens."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.15.0",
@@ -360,7 +393,9 @@
           "The interface shows status, backup state, time estimate, protocol and measurements.",
           "Load tests cover 100 to 100,000 entries for filesystem and SQLite."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.14.0",
@@ -383,7 +418,9 @@
           "A switch can be undone; an automatic fallback protects against errors.",
           "Backups and exports can be checked, restored and managed."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.13.0",
@@ -406,7 +443,9 @@
           "A summary before finishing and rollback on cancellation protect the setup.",
           "A diagnostic tool checks storage folders, extensions and reachability without writing."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.12.0",
@@ -429,7 +468,9 @@
           "A command-line tool shows status, migrates with a dry run and runs a self-test.",
           "The diagnostics area names storage type, status, size, records and schema version."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.11.2",
@@ -450,7 +491,9 @@
           "Desktop and mobile images are available as PNG and WebP with identical dimensions.",
           "Test report and documentation describe the captures and the process."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.11.1",
@@ -473,7 +516,9 @@
           "Buttons and links validate their target and offer clear styles; free script input stays excluded.",
           "A context toolbar adapts to the selection; undo and redo cover all new actions."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.11.0",
@@ -496,7 +541,9 @@
           "Phone, tablet and desktop views show the same content.",
           "A form-based path without JavaScript remains available; unsaved changes are reported."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.10.1",
@@ -517,7 +564,9 @@
           "An error when rendering the preview during setup was fixed.",
           "Regression tests for preview and cancellation were added."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.10.0",
@@ -540,7 +589,9 @@
           "An industry filter shows only matching blocks; missing data is explained with jump links.",
           "Changes stay in the draft and become visible only when published."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.9.0",
@@ -563,7 +614,9 @@
           "A suggestion can be adopted as a draft and discarded again without changing the published page.",
           "Previews are available only when signed in and show no editor marks."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.8.1",
@@ -586,7 +639,9 @@
           "Browser checks cover five widths, phone menu, form errors, setup and reduced motion.",
           "The German default without language choice remains unchanged."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.8.0",
@@ -609,7 +664,9 @@
           "Setup is reachable through a safe language choice; dates and numbers follow the language.",
           "Error messages and page texts appear in the selected language."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md"
     },
     {
       "version": "1.7.0",
@@ -632,7 +689,9 @@
           "The active page is marked; required links stay visible in every footer.",
           "Variants can be adopted as a draft and discarded again in the studio."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.6.0",
@@ -655,7 +714,9 @@
           "A family comparison shows 15 real previews with a mood filter and draft adoption.",
           "Setup and legacy designs stay linked; missing motifs fall back to calm surfaces."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.5.0",
@@ -678,7 +739,9 @@
           "The website shows the current status such as open, opens later or closed.",
           "Opening hours are added to the page's structured data; old free text remains as a note."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.4.0",
@@ -701,7 +764,9 @@
           "The current state is saved before restore; conflicts and damaged data are detected.",
           "The latest 30 versions and one older version per day are kept; storage space is monitored."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.3.0",
@@ -724,7 +789,9 @@
           "Content groups appear as collapsible sections with one field per row.",
           "Preview opens as a dedicated screen on phones and returns with state kept; dialogs are focusable."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.2.0",
@@ -747,7 +814,9 @@
           "A status bar shows published, saved, unsaved or failed; manual saving and undo/redo are available.",
           "All areas are reachable by link without JavaScript; interface elements work with keyboard and zoom."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.1.0",
@@ -770,7 +839,9 @@
           "Cancelling writes nothing; focus trap and Escape work.",
           "Sample texts are inserted into empty fields only after confirmation."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "1.0.0",
@@ -793,7 +864,9 @@
           "Images resolve in a fixed order: own image, industry image, fallback motif or no image.",
           "The studio shows cards with real previews and keeps data when switching templates."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "0.9.0",
@@ -816,7 +889,9 @@
           "Password rules with strength indicator, optional 2FA with local QR code and ten recovery codes are available.",
           "A backup is created before first write; cancelling rolls the setup back."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "0.8.0",
@@ -839,7 +914,9 @@
           "Reduced motion is respected; an accessibility report lists strengths and open items.",
           "The hosting check inspects available modules and services without installing or starting anything."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "0.6.0",
@@ -862,7 +939,9 @@
           "Layout and palette are separate; three new families add elegant, minimal and playful designs.",
           "Media is validated, stored protected and rendered only when an image is set."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "0.5.0",
@@ -885,7 +964,9 @@
           "A design trial tests new templates without publishing.",
           "The hosting matrix adds protection and access rules; 248 checks pass."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md"
     },
     {
       "version": "0.4.0",
@@ -908,7 +989,9 @@
           "Auto draft adds saving, adopting and discarding; saving resolves the draft.",
           "Protection rules and checks cover templates, drafts and hosting."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md; Faltora docs/DEVELOPMENT_LOG.md"
     },
     {
       "version": "0.3.0",
@@ -931,7 +1014,9 @@
           "2FA uses time-based codes and ten single-use recovery codes.",
           "Idle and absolute session times are limited; all sessions can be ended after confirmation."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md"
     },
     {
       "version": "0.2.2",
@@ -954,7 +1039,9 @@
           "A backup area allows saving, checking, restoring and exporting content.",
           "Errors show a code, calm text and next step; sign-in attempts are rate-limited."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md"
     },
     {
       "version": "0.2.1",
@@ -977,7 +1064,9 @@
           "Legacy data migrates automatically with backup and is repeatable.",
           "Clear error pages, password rules and bound sessions improve stability."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md"
     },
     {
       "version": "0.2.0",
@@ -1000,7 +1089,9 @@
           "Internal files and storage folders are protected from direct calls; external storage is supported.",
           "A test-server router and configuration templates ease local development and tests."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md"
     },
     {
       "version": "0.1.1",
@@ -1023,7 +1114,9 @@
           "Security headers and protection rules for storage folders were added.",
           "A long-term documentation set describes planning, architecture, tests and handover."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md"
     },
     {
       "version": "0.1",
@@ -1046,7 +1139,9 @@
           "Sessions and forms are protected; content is stored atomically.",
           "A content security policy and first tests secure the start."
         ]
-      }
+      },
+      "reviewed": true,
+      "source": "Faltora docs/CHANGELOG.md"
     }
   ]
 }
