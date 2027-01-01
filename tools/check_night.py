@@ -43,7 +43,6 @@ with sync_playwright() as pw:
             expected_links = [
                 'https://freebuff.com/',
                 'https://chatgpt.com/',
-                'https://winscp.net/eng/download.php',
             ]
             for mobile in (False, True):
                 if mobile:
@@ -53,11 +52,36 @@ with sync_playwright() as pw:
                     link = recommendations.nth(index)
                     assert link.get_attribute('href') == href, (path, href)
                     assert link.is_visible(), (path, href, mobile)
-                for section in ('hosting', 'installation', 'database'):
+                for section in ('studio', 'features'):
                     panel = page.locator('#faltora-' + section)
                     toggle = panel.locator('summary')
                     toggle.press('Enter')
                     assert panel.locator('.project-body').is_visible(), (path, section)
+                    if section == 'studio':
+                        items = panel.locator('.studio-gallery a')
+                        assert items.count() == 9
+                        modal = page.locator('.studio-viewer')
+                        for i in range(9):
+                            items.nth(i).click()
+                            assert modal.is_visible()
+                            assert modal.locator('img').evaluate('el => el.src') == items.nth(i).evaluate('a => a.href')
+                            if i == 0:
+                                page.keyboard.press('ArrowLeft')
+                                assert '9 / 9' in modal.locator('strong').inner_text()
+                                page.keyboard.press('ArrowRight')
+                                modal.locator('[data-action=in]').click()
+                                assert modal.locator('[data-action=reset]').inner_text() == '140%'
+                                modal.locator('[data-action=reset]').click()
+                                modal.locator('[data-action=full]').click()
+                                page.wait_for_function("document.fullscreenElement || document.querySelector('.studio-viewer.wide')")
+                                modal.locator('[data-action=full]').click()
+                                page.wait_for_function("!document.fullscreenElement && !document.querySelector('.studio-viewer.wide')")
+                            if i % 2:
+                                page.keyboard.press('Escape')
+                            else:
+                                modal.locator('[data-action=close]').click()
+                            modal.wait_for(state='hidden')
+                            assert items.nth(i).evaluate('a => document.activeElement === a')
                     toggle.press('Enter')
                     assert not panel.locator('.project-body').is_visible(), (path, section)
             page.click('#menu-toggle')
@@ -66,6 +90,10 @@ with sync_playwright() as pw:
             assert not page.is_visible('nav')
     for href in links:
         if href.startswith(root):
+            if '/assets/faltora-studio/' in href:
+                assert href.startswith(root + '/assets/faltora-studio/1.27.0/')
+                assert page.request.get(href).ok
+                continue
             key, _, anchor = href.partition('#')
             assert key in anchors and (not anchor or anchor in anchors[key]), href
     assert not errors, errors

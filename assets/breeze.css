@@ -1,0 +1,121 @@
+/* Daylight palette and surfaces for the portfolio */
+:root, body.sky {
+  color-scheme: light;
+  --bg: #e7f6ff;
+  --panel: #fff;
+  --line: #c4d9e8;
+  --white: #132d50;
+  --text: #29415e;
+  --mint: #006858;
+  --violet: #62449e;
+  --paper: #fffffff2;
+  --shadow: 0 12px 35px #28559914;
+  color: var(--text);
+}
+body.sky::before {
+  inset: 0;
+  background: #b7e5ff url("breeze.webp") center center / cover no-repeat;
+}
+body.sky header, body.sky footer {
+  background: #ffffffef;
+  border-color: #fff;
+}
+.sky header .bar { min-height: 74px; }
+.sky .languages { border-radius: 30px; background: #e5eff9; padding: 4px; gap: 0; }
+.sky .languages a {
+  background: none;
+  color: var(--white);
+  font: 650 .88rem system-ui;
+  text-shadow: none;
+  border-radius: 24px;
+  min-height: 38px;
+  box-shadow: none;
+}
+.sky .languages a[aria-current] { background: white; box-shadow: 0 2px 6px #17345b20; }
+.sky nav a:hover, .sky .languages a:hover { color: var(--violet); }
+.sky :is(.outline, #menu-toggle, .primary, #steps button, #filters #all) {
+  background: #fff;
+  border: 1px solid #aac3d7;
+  border-radius: 24px;
+  color: var(--white);
+}
+.sky :is(nav .outline,.primary,#steps button[aria-pressed=true], #filters #all, .recommendation .outline) {
+  color: white; background: #203d68; border-color: transparent;
+}
+.sky :is(.outline, #menu-toggle, .primary, #steps button, #filters #all):hover { background: #604693; color: white; }
+.sky .label { color: #155578; font: 750 .8rem/1.5 system-ui; letter-spacing: .14em; }
+.sky .label:before { background: #359b99; }
+.sky :is(h1,h2,h3) { color: var(--white); text-wrap: balance; }
+.sky h2 { letter-spacing: -.045em; }
+.sky #ueber-mich { border: 0; padding-block: clamp(32px,6vw,92px) 25px; }
+.sky .bio {
+  background: linear-gradient(105deg,#fffffff5 0%,#ffffffe6 44%,#ffffff24 83%);
+  border: 1px solid #ffffffba;
+  padding: clamp(28px,4.4vw,68px);
+  border-radius: 40px;
+  box-shadow: var(--shadow);
+}
+.sky .bio-copy { text-shadow: none; }
+.sky .bio h1 { font-size: clamp(2.35rem,5.55vw,4.85rem); line-height: 1.12; letter-spacing: -.068em; }
+.sky .bio .motto { margin-top: 10px; font: 600 clamp(1.55rem,3vw,2.7rem)/1.2 Georgia,serif; color: #254c7a; }
+.sky .bio .motto em { color: var(--violet); }
+.sky .bio h2 + p { color: var(--text); }
+.sky .portrait {
+  border-radius: 48% 48% 42% 42%;
+  padding: 7px;
+  background: #fff;
+  border: 0;
+  box-shadow: 10px 12px 0 #fbd4b2, -10px -8px 0 #d9ceff, 0 16px 36px #35458424;
+}
+.sky .portrait::before, .sky #technologien::before { content: none; }
+.sky .focus.grid { margin-top: 22px; }
+.sky .focus details, .sky #technologien .stack details {
+  --accent: #04685d;
+  background: #f1fffa;
+  border: 1px solid white;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+.sky :is(.focus,#technologien .stack) details:nth-child(4n+2) { --accent: #633d92; background: #f6f1ff; }
+.sky :is(.focus,#technologien .stack) details:nth-child(4n+3) { --accent: #954723; background: #fff5ec; }
+.sky :is(.focus,#technologien .stack) details:nth-child(4n) { --accent: #175ba6; background: #eff8ff; }
+.sky .focus summary small,.sky .stack summary small,.sky .stack details p,
+.sky #technologien h2 + p,.sky small,.sky .copy { color: var(--text); }
+.sky .stack li, .sky .stack .logos b { background: white; color: var(--white); }
+.sky .stack li.match { background: var(--mint); color: white; }
+.sky .stack details[open] summary::after { color: white; }
+.sky #projekte, .sky #technologien, .sky .band .wrap, .sky main.hero {
+  background: var(--paper);
+  padding: clamp(20px,4vw,52px);
+  border: 1px solid white;
+  border-radius: 32px;
+  box-shadow: var(--shadow);
+  margin-block: 28px;
+}
+.sky .band { background: transparent; padding-block: 0 20px; border: 0; }
+.sky #projekte article { background: #effaf7; border-color: #c4e6dc; color: var(--text); }
+.sky #projekte :is(h4,summary,summary:hover,summary:hover::after) { color: var(--white); }
+.sky #projekte summary small { color: var(--text); }
+.sky #projekte .project-intro small { color: #814116; }
+.sky #projekte details { background: white; border-color: var(--line); }
+.sky #projekte details:hover, .sky #projekte details[open] { border-color: #68aa9d; }
+.studio-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+.studio-stats span { background: #daf2ec; padding: 7px 14px; color: #125b50; border-radius: 12px; font-size: .96rem; }
+.sky #filters, .sky #notes { background: #eef4fa; }
+.sky #filters :is(input, select) { color: var(--white); background-color: white; border-color: #a7bfd5; }
+.sky #filters input::placeholder { color: #546882; }
+.sky #filters output { color: var(--text); background: transparent; }
+.sky #notes { color: var(--text); }
+.sky .recommendation { background: #f3effc; padding: 24px; border-radius: 22px; border: none; }
+.sky .recommendation + .recommendation { background: #e7f7f2; margin-top: 16px; }
+.sky footer code { color: var(--white); }
+@media (max-width: 740px) {
+  body.sky::before { background-position: 16% center; }
+  .sky .bio { padding: 28px 18px; border-radius: 24px; background: #ffffffed; }
+  .sky .bio h1 { font-size: clamp(1.85rem,9vw,3rem); }
+  .sky #projekte, .sky #technologien, .sky .band .wrap { padding: 18px 12px; border-radius: 24px; }
+  .sky #projekte article { padding: 14px; }
+  .sky #projekte summary { gap: 8px; padding-left: 10px; padding-right: 36px; }
+  .sky #projekte summary svg { display: none; }
+  .sky .recommendation { padding: 16px; }
+}
