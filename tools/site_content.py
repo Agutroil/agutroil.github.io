@@ -18,7 +18,7 @@ from site_assets import ROOT
 CONTENT = ROOT / 'tools/content'
 FILES = ('versions.json', 'statistics.json', 'features.json', 'news.json',
          'changelog.json', 'milestones.json', 'roadmap.json',
-         'portfolio-version.json', 'projects.json')
+         'portfolio-version.json', 'portfolio-history.json', 'projects.json')
 SEMVER = re.compile(r'^\d+\.\d+\.\d+$')
 PORTFOLIO_VERSION = re.compile(r'^\d+\.\d{2}\.0$')
 PACKAGE_ID = re.compile(r'^faltora-\d{4}-\d{3}$')
@@ -199,6 +199,43 @@ def load_portfolio_version() -> dict:
             _text(benefit.get(locale), file, f'history[{index}].benefit.{locale}')
     if history[-1]['version'] != version:
         _fail(file, 'version must equal the last history entry')
+    return data
+
+
+def load_portfolio_history() -> dict:
+    file = 'portfolio-history.json'
+    data = _load(file)
+    if data.get('published') is not False:
+        _fail(file, 'published must be false; the portfolio history is internal')
+    _text(data.get('note'), file, 'note')
+    entries = data.get('entries')
+    if not isinstance(entries, list) or not entries:
+        _fail(file, 'entries must be a non-empty list')
+    seen_versions = set()
+    previous_key = None
+    for index, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            _fail(file, f'entries[{index}] must be an object')
+        version = _text(entry.get('version'), file, f'entries[{index}].version')
+        if not PORTFOLIO_VERSION.fullmatch(version):
+            _fail(file, f'entries[{index}].version must look like 1.01.0: {version!r}')
+        if version in seen_versions:
+            _fail(file, f'duplicate archived portfolio version: {version}')
+        seen_versions.add(version)
+        key = tuple(int(part) for part in version.split('.'))
+        if previous_key is not None and key <= previous_key:
+            _fail(file, f'entries must be sorted from oldest to newest: {version}')
+        previous_key = key
+        package = _text(entry.get('package'), file, f'entries[{index}].package')
+        if not PORTFOLIO_PACKAGE.fullmatch(package):
+            _fail(file, f'entries[{index}].package must look like P-AW04: {package!r}')
+        _iso_date(entry.get('date'), file, f'entries[{index}].date')
+        _text(entry.get('summary'), file, f'entries[{index}].summary')
+        benefit = entry.get('benefit')
+        if not isinstance(benefit, dict):
+            _fail(file, f'entries[{index}].benefit must be an object')
+        for locale in ('de', 'en'):
+            _text(benefit.get(locale), file, f'entries[{index}].benefit.{locale}')
     return data
 
 
@@ -423,6 +460,7 @@ def load_all() -> dict:
         'milestones': load_milestones(),
         'roadmap': load_roadmap(),
         'portfolioVersion': load_portfolio_version(),
+        'portfolioHistory': load_portfolio_history(),
         'projects': load_projects(),
     }
 

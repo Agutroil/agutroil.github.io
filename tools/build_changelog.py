@@ -10,8 +10,7 @@ import xml.etree.ElementTree as ET
 
 from site_assets import ROOT, image_size
 from site_content import (changelog_anchor, changelog_feed_url, changelog_url,
-                          load_changelog, load_portfolio_version, news_url,
-                          portfolio_version, sorted_news)
+                          load_changelog, news_url, portfolio_version, sorted_news)
 from site_layout import footer
 from build_projects import projects_index_url
 
@@ -31,10 +30,6 @@ def _clean(text: str) -> str:
 
 def _rfc822(value: str) -> str:
     return format_datetime(datetime.combine(date.fromisoformat(value), time(0), tzinfo=timezone.utc), usegmt=True)
-
-
-def portfolio_anchor(version: str) -> str:
-    return 'portfolio-' + version.replace('.', '-')
 
 
 def _type_label(entry_type: str, locale: str) -> str:
@@ -191,24 +186,18 @@ def _render_entry(entry: dict, locale: str, open_entry: bool) -> str:
 def _page(locale: str) -> str:
     german = locale == 'de'
     entries = load_changelog()['entries']
-    portfolio_data = load_portfolio_version()['history']
-    portfolio_history = list(reversed(portfolio_data))
-    portfolio_first = portfolio_data[0]['version']
-    portfolio_last = portfolio_data[-1]['version']
     path = changelog_url(locale)
     counterpart = changelog_url('en' if german else 'de')
     latest = entries[0]
     title = 'Changelog · Agutroil' if german else 'Changelog · Agutroil'
     description = (
-        f'Faltora-Changelog mit {len(entries)} belegten Versionen von 0.1 bis {latest["version"]} '
-        f'und den Portfolio-Versionen {portfolio_first} bis {portfolio_last}.' if german else
-        f'Faltora changelog with {len(entries)} documented versions from 0.1 to {latest["version"]} '
-        f'and portfolio versions {portfolio_first} to {portfolio_last}.')
+        f'Faltora-Changelog mit {len(entries)} belegten Versionen von 0.1 bis {latest["version"]}.' if german else
+        f'Faltora changelog with {len(entries)} documented versions from 0.1 to {latest["version"]}.')
     heading = 'Changelog'
     intro = (
-        'Alle belegten Faltora-Versionen und die Portfolio-Versionen im Überblick. '
+        'Alle belegten Faltora-Versionen im Überblick. '
         'Neueste zuerst; Einträge lassen sich aufklappen.' if german else
-        'All documented Faltora versions and the portfolio versions at a glance. '
+        'All documented Faltora versions at a glance. '
         'Newest first; entries can be expanded.')
     types = list(TYPE_LABELS)
     years = sorted({entry['date'][:4] for entry in entries}, reverse=True)
@@ -259,7 +248,6 @@ def _page(locale: str) -> str:
             majors.append(major)
     jump_links = ''.join(
         f'<a class="outline" href="#major-{major}">Faltora {escape(major)}.x</a>' for major in majors)
-    jump_links += f'<a class="outline" href="#portfolio-versionen">{"Portfolio-Versionen" if german else "Portfolio versions"}</a>'
     sections = []
     for major in majors:
         major_entries = [entry for entry in entries if entry['version'].split('.')[0] == major]
@@ -270,26 +258,6 @@ def _page(locale: str) -> str:
 {rendered}
           </div>
         </section>''')
-    portfolio_cards = []
-    for item in portfolio_history:
-        anchor = portfolio_anchor(item['version'])
-        benefit = item['benefit'][locale]
-        portfolio_cards.append(f'''          <article class="portfolio-version" id="{anchor}">
-            <h3>Portfolio {escape(item['version'])}</h3>
-            <p class="news-meta"><time datetime="{escape(item['date'])}">{escape(item['date'])}</time></p>
-            <p>{escape(benefit)}</p>
-          </article>''')
-    portfolio_section = f'''        <section class="changelog-major portfolio-versions" id="portfolio-versionen" aria-labelledby="portfolio-versionen-title">
-          <h2 id="portfolio-versionen-title">Portfolio-Versionen</h2>
-          <p class="changelog-portfolio-intro">Eigene Versionen dieses Portfolios, getrennt von der Faltora-Entwicklung.</p>
-          <div class="portfolio-version-list">
-{chr(10).join(portfolio_cards)}
-          </div>
-        </section>'''
-    if not german:
-        portfolio_section = portfolio_section.replace('Portfolio-Versionen', 'Portfolio versions', 1).replace(
-            'Eigene Versionen dieses Portfolios, getrennt von der Faltora-Entwicklung.',
-            'Dedicated versions of this portfolio, separate from Faltora development.')
     main = f'''      <section class="wrap news-page changelog-page" id="changelog" tabindex="-1">
         <p class="label">Agutroil · Changelog</p>
         <h1>{heading}</h1>
@@ -305,7 +273,6 @@ def _page(locale: str) -> str:
         <div id="changelog-list">
 {chr(10).join(sections)}
         </div>
-{portfolio_section}
       </section>'''
     item_list = {
         '@type': 'ItemList',
@@ -340,7 +307,6 @@ def _page(locale: str) -> str:
 def _feed(locale: str) -> str:
     german = locale == 'de'
     entries = load_changelog()['entries']
-    portfolio_history = list(reversed(load_portfolio_version()['history']))
     rss = ET.Element('rss', {'version': '2.0'})
     channel = ET.SubElement(rss, 'channel')
     ET.SubElement(channel, 'title').text = 'Agutroil – Faltora-Changelog' if german else 'Agutroil – Faltora changelog'
@@ -348,9 +314,9 @@ def _feed(locale: str) -> str:
     ET.SubElement(channel, f'{{{ATOM}}}link', {'href': BASE + changelog_feed_url(locale), 'rel': 'self',
                                                'type': 'application/rss+xml'})
     ET.SubElement(channel, 'description').text = (
-        f'Faltora-Changelog mit {len(entries)} belegten Versionen und den Portfolio-Versionen.'
+        f'Faltora-Changelog mit {len(entries)} belegten Versionen.'
         if german else
-        f'Faltora changelog with {len(entries)} documented versions and the portfolio versions.')
+        f'Faltora changelog with {len(entries)} documented versions.')
     ET.SubElement(channel, 'language').text = 'de-DE' if german else 'en'
     ET.SubElement(channel, 'lastBuildDate').text = _rfc822(entries[0]['date'])
     for entry in entries:
@@ -366,16 +332,6 @@ def _feed(locale: str) -> str:
         ET.SubElement(item, 'description').text = summary + ' ' + ' '.join(changes)
         ET.SubElement(item, 'category').text = 'Faltora'
         ET.SubElement(item, 'category').text = _type_label(entry['type'], locale)
-    for entry in portfolio_history:
-        link = BASE + changelog_url(locale) + '#' + portfolio_anchor(entry['version'])
-        item = ET.SubElement(channel, 'item')
-        ET.SubElement(item, 'title').text = f'Portfolio {entry["version"]}'
-        ET.SubElement(item, 'link').text = link
-        guid = ET.SubElement(item, 'guid', {'isPermaLink': 'true'})
-        guid.text = link
-        ET.SubElement(item, 'pubDate').text = _rfc822(entry['date'])
-        ET.SubElement(item, 'description').text = entry['benefit'][locale]
-        ET.SubElement(item, 'category').text = 'Portfolio'
     ET.indent(rss, space='  ')
     return '<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(rss, encoding='unicode') + '\n'
 

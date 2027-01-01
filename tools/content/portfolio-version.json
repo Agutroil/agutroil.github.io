@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.04.0",
+  "version": "1.05.0",
   "history": [
     {
       "version": "1.00.0",
@@ -50,6 +50,16 @@
       "benefit": {
         "de": "Projekte sind zweisprachig mit Statusfilter, Sortierung, Suche und RSS-Feed beschrieben; der Faltora-Stand 1.29.0 ist redaktionell geprüft im Changelog.",
         "en": "Projects are described bilingually with status filter, sorting, search and RSS feed; the editorial Faltora 1.29.0 entry is documented in the changelog."
+      }
+    },
+    {
+      "version": "1.05.0",
+      "package": "P-AW08",
+      "date": "2027-01-01",
+      "summary": "Portfolio-Versionen aus Changelog und Fuß entfernen",
+      "benefit": {
+        "de": "Der Changelog zeigt nur die Faltora-Entwicklung; Portfolio-Versionsnummern sind aus der sichtbaren Website und dem Fuß entfernt.",
+        "en": "The changelog shows only Faltora development; portfolio version numbers are removed from the visible website and footer."
       }
     }
   ]

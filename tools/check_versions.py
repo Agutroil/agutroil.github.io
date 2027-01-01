@@ -18,7 +18,7 @@ from site_assets import ROOT
 from site_content import (archive_url, changelog_anchor, changelog_current_url,
                           changelog_feed_url, changelog_latest_version,
                           changelog_url, feature_list, feed_url, load_all,
-                          load_changelog, load_portfolio_version,
+                          load_changelog, load_portfolio_history, load_portfolio_version,
                           load_statistics, news_url, portfolio_version,
                           sorted_news, timeline_url)
 
@@ -86,6 +86,8 @@ def run_checks() -> list[str]:
     for path in html_files:
         text = path.read_text(encoding='utf-8')
         relative = path.relative_to(ROOT).as_posix()
+        if re.search(r'Portfolio\s+1\.', text, re.I):
+            fail(f'{relative}: visible portfolio version text found')
         for pattern in old_wrong:
             if re.search(pattern, text, re.I):
                 fail(f'{relative}: obsolete statistic found: {pattern}')
@@ -232,8 +234,12 @@ def run_checks() -> list[str]:
         if not page.jsonld:
             fail(f'{path.relative_to(ROOT)}: archive JSON-LD missing')
 
-    # Portfolio version display and structured data must match the central file.
+    # Portfolio version stays internal; structured data must still match the central file.
     pv = portfolio_version()
+    archive = load_portfolio_history()
+    archived_versions = [entry['version'] for entry in archive['entries']]
+    if archived_versions != ['1.00.0', '1.01.0', '1.02.0', '1.03.0', '1.04.0']:
+        fail(f'tools/content/portfolio-history.json: expected archived versions 1.00.0 to 1.04.0, found {archived_versions}')
     versioned_pages = {'index.html', 'en/index.html', '404.html', 'impressum.html',
                        'datenschutz.html', 'legal-notice.html', 'privacy.html', 'Nythara/index.html'}
     versioned_paths = {path.relative_to(ROOT).as_posix() for path in html_files}
@@ -242,8 +248,8 @@ def run_checks() -> list[str]:
         text = path.read_text(encoding='utf-8')
         is_news = relative.startswith('neuigkeiten/') or relative.startswith('en/news/')
         if 'class="site-footer"' in text or relative in versioned_pages or is_news:
-            if f'Portfolio {pv}' not in text or 'site-footer-version' not in text:
-                fail(f'{relative}: footer does not show Portfolio {pv}')
+            if 'site-footer-version' in text or re.search(r'Portfolio\s+1\.', text, re.I):
+                fail(f'{relative}: footer must not show a portfolio version')
         page = Page(text)
         for block in page.jsonld:
             try:
@@ -416,7 +422,7 @@ def run_checks() -> list[str]:
             page = Page(text)
             for marker in ('id="changelog-filters"', 'id="changelog-search"', 'id="changelog-type"',
                            'id="changelog-year"', 'id="changelog-reset"', 'id="changelog-count"',
-                           'id="changelog-empty"', 'id="changelog-list"', 'id="portfolio-versionen"',
+                           'id="changelog-empty"', 'id="changelog-list"',
                            f'href="{changelog_feed_url(locale)}"',
                            f'href="{BASE + changelog_feed_url(locale)}"',
                            f'href="{changelog_url(locale)}"',
@@ -428,8 +434,13 @@ def run_checks() -> list[str]:
             for major in majors:
                 if f'major-{major}' not in page.ids or f'href="#major-{major}"' not in text:
                     fail(f'{relative}: major jump link or anchor missing: major-{major}')
-            if 'href="#portfolio-versionen"' not in text:
-                fail(f'{relative}: portfolio jump link missing')
+            for required_major in ('1', '0'):
+                if f'major-{required_major}' not in page.ids or f'href="#major-{required_major}"' not in text:
+                    fail(f'{relative}: required jump link or anchor missing: major-{required_major}')
+            for forbidden in ('portfolio-versionen', 'portfolio-version', 'Portfolio 1.',
+                              'Portfolio-Versionen', 'Portfolio versions', 'portfolio-1-'):
+                if forbidden in text:
+                    fail(f'{relative}: portfolio version display must be removed: {forbidden}')
             if text.count('class="changelog-entry"') != len(changelog):
                 fail(f'{relative}: expected {len(changelog)} changelog entries, found {text.count("class=\"changelog-entry\"")}')
             for index, entry in enumerate(changelog):
@@ -450,12 +461,6 @@ def run_checks() -> list[str]:
                 for news_id in entry.get('news', []):
                     if news_url(news_id, locale) not in page.links:
                         fail(f'{relative}: news link missing for {entry["version"]}: {news_id}')
-            for item in portfolio_history:
-                anchor = 'portfolio-' + item['version'].replace('.', '-')
-                if anchor not in page.ids:
-                    fail(f'{relative}: portfolio anchor missing: {anchor}')
-                if f'Portfolio {item["version"]}' not in text or item['benefit'][locale] not in text:
-                    fail(f'{relative}: portfolio version or benefit missing: {item["version"]}')
             if not page.jsonld:
                 fail(f'{relative}: changelog JSON-LD missing')
             else:
@@ -514,10 +519,13 @@ def run_checks() -> list[str]:
         except (TypeError, ValueError):
             fail(f'{relative}: invalid lastBuildDate')
         items = channel.findall('item')
-        expected_count = len(changelog) + len(portfolio_history)
+        expected_count = len(changelog)
         if len(items) != expected_count:
             fail(f'{relative}: expected {expected_count} feed items, found {len(items)}')
-        for item, entry in zip(items[:len(changelog)], changelog):
+        feed_text = feed_path.read_text(encoding='utf-8')
+        if 'Portfolio 1.' in feed_text or '#portfolio-' in feed_text:
+            fail(f'{relative}: portfolio version feed entry found')
+        for item, entry in zip(items, changelog):
             link = BASE + changelog_url(locale) + '#' + changelog_anchor(entry['version'])
             expected_title = f'Faltora {entry["version"]} – {entry["summary"][locale]}'
             expected_description = entry['summary'][locale] + ' ' + ' '.join(entry['changes'][locale])
@@ -537,26 +545,6 @@ def run_checks() -> list[str]:
                     fail(f'{relative}: feed item {entry["version"]} pubDate does not match date')
             except (TypeError, ValueError):
                 fail(f'{relative}: feed item {entry["version"]} has invalid pubDate')
-        for item, entry in zip(items[len(changelog):], reversed(portfolio_history)):
-            link = BASE + changelog_url(locale) + '#portfolio-' + entry['version'].replace('.', '-')
-            if (item.findtext('title') or '') != f'Portfolio {entry["version"]}':
-                fail(f'{relative}: feed item title mismatch for portfolio {entry["version"]}')
-            if (item.findtext('link') or '') != link or (item.findtext('guid') or '') != link:
-                fail(f'{relative}: feed item link/guid mismatch for portfolio {entry["version"]}')
-            if (item.findtext('description') or '') != entry['benefit'][locale]:
-                fail(f'{relative}: feed item description mismatch for portfolio {entry["version"]}')
-            categories = [node.text for node in item.findall('category')]
-            if categories != ['Portfolio']:
-                fail(f'{relative}: feed item categories mismatch for portfolio {entry["version"]}')
-            guid = item.find('guid')
-            if guid is None or guid.get('isPermaLink') != 'true':
-                fail(f'{relative}: feed item portfolio {entry["version"]} guid is not a permalink')
-            try:
-                parsed = parsedate_to_datetime(item.findtext('pubDate') or '')
-                if parsed.date().isoformat() != entry['date']:
-                    fail(f'{relative}: feed item portfolio {entry["version"]} pubDate does not match date')
-            except (TypeError, ValueError):
-                fail(f'{relative}: feed item portfolio {entry["version"]} has invalid pubDate')
     return errors
 
 
