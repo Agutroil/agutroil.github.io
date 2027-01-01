@@ -61,7 +61,7 @@ def build_outputs():
     text = game.read_text()
     if not re.search(FOOTER_PATTERN, text, re.S):
         raise ValueError('Shared footer markers missing from Nythara/index.html')
-    outputs[game] = re.sub(FOOTER_PATTERN, lambda _: footer(), text, count=1, flags=re.S)
+    outputs[game] = re.sub(FOOTER_PATTERN, lambda _: footer('de'), text, count=1, flags=re.S)
     # The English homepage is hand-authored. Keep the marked news section in sync.
     english = ROOT / 'en/index.html'
     english_text = english.read_text()

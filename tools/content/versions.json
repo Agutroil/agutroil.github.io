@@ -9,7 +9,8 @@
       "date": "2027-01-01",
       "packageId": "faltora-2027-004",
       "summary": "Zentrale Versionsverwaltung nach neuer Richtlinie; Build-Nummern entfernt.",
-      "source": "Faltora core/version.php; docs/PROJECT_STATUS.md Abschnitt P19"
+      "source": "Faltora core/version.php; docs/PROJECT_STATUS.md Abschnitt P19",
+      "reviewed": true
     },
     {
       "version": "1.28.1",
@@ -17,7 +18,8 @@
       "date": "2027-01-01",
       "packageId": "faltora-2027-003",
       "summary": "Feinschliff Oberfläche: vier Darstellungsfehler in Verlauf, Fußzeile, Öffnungszeiten und Studio behoben.",
-      "source": "Faltora docs/CHANGELOG.md; Commit 6485226"
+      "source": "Faltora docs/CHANGELOG.md; Commit 6485226",
+      "reviewed": true
     },
     {
       "version": "1.28.0",
@@ -25,7 +27,8 @@
       "date": "2027-01-01",
       "packageId": "faltora-2027-002",
       "summary": "Englisch vollständig: Oberflächentexte DE/EN und EN-Beispieldaten.",
-      "source": "Faltora docs/CHANGELOG.md; Commit 411856c"
+      "source": "Faltora docs/CHANGELOG.md; Commit 411856c",
+      "reviewed": true
     },
     {
       "version": "1.27.0",
@@ -33,7 +36,8 @@
       "date": "2027-01-01",
       "packageId": "faltora-2027-001",
       "summary": "Ausgangsversion v1.27.0 der Prüfhistorie (P16B Kundenprobe Teil 2).",
-      "source": "Faltora core/version.php; docs/CHANGELOG.md"
+      "source": "Faltora core/version.php; docs/CHANGELOG.md",
+      "reviewed": true
     }
   ],
   "gaps": [

@@ -190,16 +190,19 @@ def _render_entry(entry: dict, locale: str, open_entry: bool) -> str:
 def _page(locale: str) -> str:
     german = locale == 'de'
     entries = load_changelog()['entries']
-    portfolio_history = list(reversed(load_portfolio_version()['history']))
+    portfolio_data = load_portfolio_version()['history']
+    portfolio_history = list(reversed(portfolio_data))
+    portfolio_first = portfolio_data[0]['version']
+    portfolio_last = portfolio_data[-1]['version']
     path = changelog_url(locale)
     counterpart = changelog_url('en' if german else 'de')
     latest = entries[0]
     title = 'Changelog · Agutroil' if german else 'Changelog · Agutroil'
     description = (
         f'Faltora-Changelog mit {len(entries)} belegten Versionen von 0.1 bis {latest["version"]} '
-        'und den Portfolio-Versionen 1.00.0 bis 1.02.0.' if german else
+        f'und den Portfolio-Versionen {portfolio_first} bis {portfolio_last}.' if german else
         f'Faltora changelog with {len(entries)} documented versions from 0.1 to {latest["version"]} '
-        'and portfolio versions 1.00.0 to 1.02.0.')
+        f'and portfolio versions {portfolio_first} to {portfolio_last}.')
     heading = 'Changelog'
     intro = (
         'Alle belegten Faltora-Versionen und die Portfolio-Versionen im Überblick. '

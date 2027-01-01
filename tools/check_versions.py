@@ -256,8 +256,7 @@ def run_checks() -> list[str]:
         if 'class="site-footer"' in text:
             page_locale = 'en' if '<html lang="en"' in text[:400] else 'de'
             expected_changelog = f'href="{changelog_current_url(page_locale)}"'
-            alternate_changelog = f'href="{changelog_current_url("de" if page_locale == "en" else "en")}"'
-            if expected_changelog not in text and alternate_changelog not in text:
+            if expected_changelog not in text:
                 fail(f'{relative}: footer misses changelog link {expected_changelog}')
         if relative in {'index.html', 'en/index.html', '404.html'} and relative != '404.html':
             graph = json.loads(page.jsonld[0])['@graph'] if page.jsonld else []
