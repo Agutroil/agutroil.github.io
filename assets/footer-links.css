@@ -1,0 +1,20 @@
+footer .portfolio-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 1.65rem;
+  padding: .6rem 0 1rem;
+  border-top: 1px solid var(--line);
+}
+.sky footer .portfolio-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #155578;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.sky footer .portfolio-links a:hover {color:#62449e}
+.sky footer .portfolio-links a:focus-visible {outline:3px solid #62449e;outline-offset:3px}
