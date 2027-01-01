@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "projects": [
+    {
+      "id": "faltora",
+      "slug": "faltora",
+      "name": "Faltora",
+      "status": "in-progress",
+      "version": "1.29.0",
+      "date": "2027-01-01",
+      "lastModified": "2027-01-01",
+      "image": {
+        "de": "/assets/faltora-studio/1.28.1/de/01-dashboard.webp",
+        "en": "/assets/faltora-studio/1.28.1/en/01-dashboard.webp"
+      },
+      "imageAlt": {
+        "de": "Dashboard von Faltora Studio mit Schnellstart, letzter Sicherung, Entwürfen und Telefonnummer von Salon Lotte",
+        "en": "Faltora Studio dashboard with quick start, last backup, drafts and phone number for Salon Lotte"
+      },
+      "summary": {
+        "de": "Kostenloses CMS für kleine Unternehmen, Selbstständige und Vereine auf eigenem PHP-Webhosting. Prototyp, noch kein Download.",
+        "en": "Free CMS for small businesses, freelancers and clubs on their own PHP hosting. Prototype, no download yet."
+      },
+      "what": {
+        "de": "Faltora ist ein Content-Management-System (CMS) für kleine Unternehmen, Selbstständige und Vereine. Du pflegst deine Website auf deinem eigenen PHP-Webhosting; Domain und Hosting wählst und bezahlst du selbst. Das Projekt ist ein Prototyp und noch nicht öffentlich als Download verfügbar.",
+        "en": "Faltora is a content management system (CMS) for small businesses, freelancers and clubs. You maintain your website on your own PHP hosting; you choose and pay for your domain and hosting yourself. The project is a prototype and not yet available as a public download."
+      },
+      "users": {
+        "de": "Kleine Unternehmen, Selbstständige und Vereine, die ihre Website selbst pflegen möchten. Die Screenshots zeigen den Beispielbetrieb „Salon Lotte“.",
+        "en": "Small businesses, freelancers and clubs that want to maintain their website themselves. The screenshots show the sample business “Salon Lotte”."
+      },
+      "capabilities": {
+        "de": [
+          "60 Vorlagen aus 20 Branchen mit passenden Beispieltexten und Symbolen.",
+          "20 Farbstile und 15 Designfamilien, unabhängig von der Branche wählbar.",
+          "16 Module und 2 Sprachen (Deutsch und Englisch) im Studio.",
+          "Firmenname, Leistungen, Preise, Öffnungszeiten und Kontaktangaben bearbeiten.",
+          "Änderungen vor dem Veröffentlichen in der Live-Vorschau ansehen.",
+          "Terminanfragen im Postfach bearbeiten, Status ändern und eine interne Notiz hinterlegen.",
+          "Bilder mit deutschen und englischen Alternativtexten, Fokuspunkt und Zuschnitt verwalten.",
+          "Eine frühere Fassung als Entwurf zurückholen, während die veröffentlichte Website unverändert bleibt."
+        ],
+        "en": [
+          "60 templates from 20 industries with matching sample texts and icons.",
+          "20 colour schemes and 15 design families, selectable regardless of industry.",
+          "16 modules and 2 languages (German and English) in the studio.",
+          "Edit your business name, services, prices, opening hours and contact details.",
+          "Preview changes on the page before publishing.",
+          "Process appointment requests in the inbox, change their status and add an internal note.",
+          "Manage images with German and English alt texts, focal point and crop.",
+          "Restore an earlier version as a draft while the published website stays unchanged."
+        ]
+      },
+      "statusText": {
+        "de": "Faltora 1.29.0 ist der aktuelle Entwicklungsstand (01.01.2027). Es gibt noch keinen öffentlichen Download und keinen festen Starttermin. Die Screenshots stammen aus Faltora Studio 1.28.1; die 18 WebP-Dateien liegen in den Beständen des Portfolios (9 Deutsch, 9 Englisch).",
+        "en": "Faltora 1.29.0 is the current state of development (2027-01-01). There is no public download yet and no fixed launch date. The screenshots are from Faltora Studio 1.28.1; the 18 WebP files are in the portfolio collection (9 German, 9 English)."
+      },
+      "tech": {
+        "de": "Faltora ist eine PHP-Anwendung und läuft auf deinem eigenen PHP-Webhosting. Eine einfache Website speichert ihre Daten in Dateien auf diesem Hosting; bedient wird die Oberfläche im Browser. Domain und Webhosting bringst du selbst mit.",
+        "en": "Faltora is a PHP application and runs on your own PHP hosting. A basic website stores its data in files on that hosting; you use the interface in a web browser. You provide your own domain and hosting."
+      },
+      "links": {
+        "de": [
+          {
+            "label": "Changelog zu Faltora 1.29.0",
+            "href": "/changelog/#v1-29-0"
+          },
+          {
+            "label": "Neuigkeiten rund um Faltora",
+            "href": "/neuigkeiten/"
+          },
+          {
+            "label": "Faltora-Releases auf GitHub (öffentlich)",
+            "href": "https://github.com/Agutroil/Faltora-Releases"
+          }
+        ],
+        "en": [
+          {
+            "label": "Changelog for Faltora 1.29.0",
+            "href": "/en/changelog/#v1-29-0"
+          },
+          {
+            "label": "News about Faltora",
+            "href": "/en/news/"
+          },
+          {
+            "label": "Faltora-Releases on GitHub (public)",
+            "href": "https://github.com/Agutroil/Faltora-Releases"
+          }
+        ]
+      },
+      "sourceNote": {
+        "de": "Der Quelltext von Faltora ist nicht öffentlich. Öffentlich ist das Repository Faltora-Releases; dort sollen später Installationspakete und Versionshinweise erscheinen.",
+        "en": "The Faltora source code is not public. The Faltora-Releases repository is public; installation packages and release notes are planned to appear there later."
+      },
+      "gallery": {
+        "de": [
+          {
+            "src": "/assets/faltora-studio/1.28.1/de/01-dashboard.webp",
+            "alt": "Schnellstart, letzte Sicherung, Entwürfe und Telefonnummer von Salon Lotte",
+            "caption": "Dashboard"
+          },
+          {
+            "src": "/assets/faltora-studio/1.28.1/de/02-editor.webp",
+            "alt": "Werkzeuge zum Verschieben, Duplizieren und Ausblenden des Kopfbereichs",
+            "caption": "Seiteneditor"
+          },
+          {
+            "src": "/assets/faltora-studio/1.28.1/de/03-live-vorschau.webp",
+            "alt": "Firmenname und Überschrift neben der Live-Vorschau von Salon Lotte",
+            "caption": "Live-Vorschau"
+          },
+          {
+            "src": "/assets/faltora-studio/1.28.1/de/04-medienverwaltung.webp",
+            "alt": "Bild mit zweisprachigem Alternativtext, Fokuspunkt und Zuschnitt",
+            "caption": "Medienverwaltung"
+          },
+          {
+            "src": "/assets/faltora-studio/1.28.1/de/05-designauswahl.webp",
+            "alt": "Auswahl von Layout, Farbwelt und Sprache für Salon Lotte",
+            "caption": "Designauswahl"
+          },
+          {
+            "src": "/assets/faltora-studio/1.28.1/de/06-module.webp",
+            "alt": "16 aktive Module und Einstellungen für Leistungen und Preise",
+            "caption": "Module"
+          },
+          {
+            "src": "/assets/faltora-studio/1.28.1/de/07-startseite.webp",
+            "alt": "Startseite von Salon Lotte mit Titelbild und der Schaltfläche „Termin anfragen“",
+            "caption": "Startseite"
+          },
+          {
+            "src": "/assets/faltora-studio/1.28.1/de/08-anfrage-postfach.webp",
+            "alt": "Terminanfrage mit Statusfeld und Platz für eine interne Notiz",
+            "caption": "Anfrage-Postfach"
+          },
+          {
+            "src": "/assets/faltora-studio/1.28.1/de/09-verlauf.webp",
+            "alt": "Veröffentlichte Änderungen der Telefonnummer im Versionsverlauf",
+            "caption": "Versionsverlauf"
+          }
+        ],
+        "en": [
+          {
+            "src": "/assets/faltora-studio/1.28.1/en/01-dashboard.webp",
+            "alt": "Quick start, last backup, drafts and phone number for Salon Lotte",
+            "caption": "Dashboard"
+          },
+          {
+            "src": "/assets/faltora-studio/1.28.1/en/02-editor.webp",
+            "alt": "Controls to move, duplicate or hide the hero section",
+            "caption": "Page editor"
+          },
+          {
+            "src": "/assets/faltora-studio/1.28.1/en/03-live-vorschau.webp",
+            "alt": "Company name and headline beside the live preview of Salon Lotte",
+            "caption": "Live preview"
+          },
+          {
+            "src": "/assets/faltora-studio/1.28.1/en/04-medienverwaltung.webp",
+            "alt": "Image with bilingual alt text, focal point and crop settings",
+            "caption": "Media library"
+          },
+          {
+            "src": "/assets/faltora-studio/1.28.1/en/05-designauswahl.webp",
+            "alt": "Layout, colour palette and language selection for Salon Lotte",
+            "caption": "Design selection"
+          },
+          {
+            "src": "/assets/faltora-studio/1.28.1/en/06-module.webp",
+            "alt": "16 active modules and settings for services and prices",
+            "caption": "Modules"
+          },
+          {
+            "src": "/assets/faltora-studio/1.28.1/en/07-startseite.webp",
+            "alt": "Salon Lotte homepage with a hero image and a Request an appointment button",
+            "caption": "Homepage"
+          },
+          {
+            "src": "/assets/faltora-studio/1.28.1/en/08-anfrage-postfach.webp",
+            "alt": "Appointment request with status and a field for an internal note",
+            "caption": "Inquiry inbox"
+          },
+          {
+            "src": "/assets/faltora-studio/1.28.1/en/09-verlauf.webp",
+            "alt": "Published phone number changes in the revision history",
+            "caption": "Version history"
+          }
+        ]
+      }
+    },
+    {
+      "id": "agutroil",
+      "slug": "agutroil",
+      "name": "Agutroil",
+      "status": "active",
+      "version": "1.04.0",
+      "date": "2027-01-01",
+      "lastModified": "2027-01-01",
+      "image": {
+        "de": "/assets/agutroil-banner-profile.webp",
+        "en": "/assets/agutroil-banner-profile.webp"
+      },
+      "imageAlt": {
+        "de": "Agutroil – Code, Linux, Magic",
+        "en": "Agutroil – Code, Linux, Magic"
+      },
+      "summary": {
+        "de": "Persönliche Entwicklerseite von Anton Deister (Agutroil): Projekte, Technologien, Arbeitsweise, Neuigkeiten und Changelog.",
+        "en": "Personal developer website of Anton Deister (Agutroil): projects, technologies, workflow, news and changelog."
+      },
+      "what": {
+        "de": "Agutroil ist die persönliche Website von Anton Deister. Seit 2007 entwickelt er Websites; auf GitHub ist er als Agutroil bekannt. Die Seite stellt ihn, seine Projekte, Technologien und Arbeitsweise vor und bündelt Neuigkeiten, Changelog, Suche und RSS-Feeds.",
+        "en": "Agutroil is the personal website of Anton Deister. He has been building websites since 2007 and is known as Agutroil on GitHub. The site introduces him, his projects, technologies and workflow, and brings together news, changelog, search and RSS feeds."
+      },
+      "users": {
+        "de": "Besucherinnen und Besucher, die sich über Anton Deister, Faltora und die Arbeitsweise informieren oder Kontakt aufnehmen möchten.",
+        "en": "Visitors who want to learn about Anton Deister, Faltora and his workflow, or get in touch."
+      },
+      "capabilities": {
+        "de": [
+          "Profil, Projekte, Technologien, KI-Workflow und FAQ auf Deutsch und Englisch.",
+          "Projektübersicht mit Statusfilter, Sortierung nach letzter Änderung und Suche.",
+          "Neuigkeiten mit Suche und Filtern sowie Entwicklungsverlauf nach Jahr.",
+          "Faltora-Changelog und Portfolio-Versionen mit Suche, Filtern und Ankern.",
+          "RSS-Feeds für Neuigkeiten, Changelog und Projekte; XML-Sitemap mit Sprachalternativen."
+        ],
+        "en": [
+          "Profile, projects, technologies, AI workflow and FAQ in German and English.",
+          "Project overview with status filter, sorting by last change and search.",
+          "News with search and filters, plus a development timeline by year.",
+          "Faltora changelog and portfolio versions with search, filters and anchors.",
+          "RSS feeds for news, changelog and projects; XML sitemap with language alternates."
+        ]
+      },
+      "statusText": {
+        "de": "Portfolio 1.04.0, Stand 01.01.2027. Die Seite wird laufend gepflegt; der Quelltext und die Build-Werkzeuge liegen öffentlich auf GitHub.",
+        "en": "Portfolio 1.04.0, as of 2027-01-01. The site is actively maintained; the source code and build tools are public on GitHub."
+      },
+      "tech": {
+        "de": "Die Seiten sind statisches HTML, CSS und JavaScript. Python-Werkzeuge erzeugen wiederkehrende Teile wie Neuigkeiten, Changelog, Projektseiten, Sitemap und Feeds. Automatische Prüfungen laufen bei GitHub Actions; veröffentlicht wird über GitHub Pages.",
+        "en": "The pages are static HTML, CSS and JavaScript. Python tools generate recurring parts such as news, changelog, project pages, sitemap and feeds. Automated checks run on GitHub Actions; the site is published with GitHub Pages."
+      },
+      "links": {
+        "de": [
+          {
+            "label": "Changelog: Portfolio 1.04.0",
+            "href": "/changelog/#portfolio-1-04-0"
+          },
+          {
+            "label": "Neuigkeiten aus dem Portfolio",
+            "href": "/neuigkeiten/"
+          },
+          {
+            "label": "Quelltext auf GitHub (öffentlich)",
+            "href": "https://github.com/Agutroil/agutroil.github.io"
+          }
+        ],
+        "en": [
+          {
+            "label": "Changelog: Portfolio 1.04.0",
+            "href": "/en/changelog/#portfolio-1-04-0"
+          },
+          {
+            "label": "Portfolio news",
+            "href": "/en/news/"
+          },
+          {
+            "label": "Source code on GitHub (public)",
+            "href": "https://github.com/Agutroil/agutroil.github.io"
+          }
+        ]
+      },
+      "sourceNote": {
+        "de": "Der Quelltext des Portfolios ist im öffentlichen Repository agutroil.github.io einsehbar.",
+        "en": "The portfolio source code is available in the public agutroil.github.io repository."
+      },
+      "gallery": {
+        "de": [],
+        "en": []
+      }
+    }
+  ]
+}

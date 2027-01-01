@@ -1,8 +1,17 @@
 {
   "schemaVersion": 1,
-  "startingPoint": "1.28.1",
+  "startingPoint": "1.29.0",
   "historyFrom": "1.27.0",
   "entries": [
+    {
+      "version": "1.29.0",
+      "type": "fix",
+      "date": "2027-01-01",
+      "packageId": "faltora-2027-005",
+      "summary": "Englische Designnamen und englische Zahlenformate bereinigt.",
+      "source": "Faltora docs/CHANGELOG.md; Faltora core/version.php",
+      "reviewed": true
+    },
     {
       "version": "1.28.1",
       "type": "tooling",

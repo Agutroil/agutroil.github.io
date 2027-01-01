@@ -18,7 +18,7 @@ from site_assets import ROOT
 CONTENT = ROOT / 'tools/content'
 FILES = ('versions.json', 'statistics.json', 'features.json', 'news.json',
          'changelog.json', 'milestones.json', 'roadmap.json',
-         'portfolio-version.json')
+         'portfolio-version.json', 'projects.json')
 SEMVER = re.compile(r'^\d+\.\d+\.\d+$')
 PORTFOLIO_VERSION = re.compile(r'^\d+\.\d{2}\.0$')
 PACKAGE_ID = re.compile(r'^faltora-\d{4}-\d{3}$')
@@ -346,6 +346,73 @@ def load_roadmap() -> dict:
     return data
 
 
+def load_projects() -> dict:
+    file = 'projects.json'
+    data = _load(file)
+    projects = data.get('projects')
+    if not isinstance(projects, list) or not projects:
+        _fail(file, 'projects must be a non-empty list')
+    seen_ids = set()
+    seen_slugs = set()
+    allowed_status = {'active', 'paused', 'in-progress'}
+    for index, project in enumerate(projects):
+        if not isinstance(project, dict):
+            _fail(file, f'projects[{index}] must be an object')
+        project_id = _text(project.get('id'), file, f'projects[{index}].id')
+        slug = _text(project.get('slug'), file, f'projects[{index}].slug')
+        if not NEWS_ID.fullmatch(slug):
+            _fail(file, f'projects[{index}].slug is invalid: {slug!r}')
+        if project_id in seen_ids or slug in seen_slugs:
+            _fail(file, f'duplicate project id or slug: {project_id!r}/{slug!r}')
+        seen_ids.add(project_id)
+        seen_slugs.add(slug)
+        _text(project.get('name'), file, f'projects[{index}].name')
+        status = _text(project.get('status'), file, f'projects[{index}].status')
+        if status not in allowed_status:
+            _fail(file, f'projects[{index}].status is invalid: {status!r}')
+        _text(project.get('version'), file, f'projects[{index}].version')
+        _iso_date(project.get('date'), file, f'projects[{index}].date')
+        _iso_date(project.get('lastModified'), file, f'projects[{index}].lastModified')
+        for field in ('image', 'imageAlt', 'summary', 'what', 'users', 'statusText', 'tech',
+                      'links', 'sourceNote', 'gallery', 'capabilities'):
+            if field not in project:
+                _fail(file, f'projects[{index}] missing field {field}')
+        for locale in ('de', 'en'):
+            source = _text(project['image'].get(locale), file, f'projects[{index}].image.{locale}')
+            if not source.startswith('/assets/') or '..' in source:
+                _fail(file, f'projects[{index}].image.{locale} must point to /assets/')
+            if not (ROOT / source.lstrip('/')).is_file():
+                _fail(file, f'projects[{index}].image.{locale} does not exist: {source}')
+            _text(project['imageAlt'].get(locale), file, f'projects[{index}].imageAlt.{locale}')
+            for field in ('summary', 'what', 'users', 'statusText', 'tech', 'sourceNote'):
+                _text(project[field].get(locale), file, f'projects[{index}].{field}.{locale}')
+            capabilities = project['capabilities'].get(locale)
+            if not isinstance(capabilities, list) or not capabilities:
+                _fail(file, f'projects[{index}].capabilities.{locale} must be a non-empty list')
+            for c_index, item in enumerate(capabilities):
+                _text(item, file, f'projects[{index}].capabilities.{locale}[{c_index}]')
+            links = project['links'].get(locale)
+            if not isinstance(links, list) or not links:
+                _fail(file, f'projects[{index}].links.{locale} must be a non-empty list')
+            for l_index, item in enumerate(links):
+                if not isinstance(item, dict):
+                    _fail(file, f'projects[{index}].links.{locale}[{l_index}] must be an object')
+                _text(item.get('label'), file, f'projects[{index}].links.{locale}[{l_index}].label')
+                _text(item.get('href'), file, f'projects[{index}].links.{locale}[{l_index}].href')
+            gallery = project['gallery'].get(locale)
+            if not isinstance(gallery, list):
+                _fail(file, f'projects[{index}].gallery.{locale} must be a list')
+            for g_index, item in enumerate(gallery):
+                if not isinstance(item, dict):
+                    _fail(file, f'projects[{index}].gallery.{locale}[{g_index}] must be an object')
+                source = _text(item.get('src'), file, f'projects[{index}].gallery.{locale}[{g_index}].src')
+                if not source.startswith('/assets/') or '..' in source or not (ROOT / source.lstrip('/')).is_file():
+                    _fail(file, f'projects[{index}].gallery.{locale}[{g_index}].src does not exist: {source}')
+                _text(item.get('alt'), file, f'projects[{index}].gallery.{locale}[{g_index}].alt')
+                _text(item.get('caption'), file, f'projects[{index}].gallery.{locale}[{g_index}].caption')
+    return data
+
+
 def load_all() -> dict:
     return {
         'versions': load_versions(),
@@ -356,6 +423,7 @@ def load_all() -> dict:
         'milestones': load_milestones(),
         'roadmap': load_roadmap(),
         'portfolioVersion': load_portfolio_version(),
+        'projects': load_projects(),
     }
 
 

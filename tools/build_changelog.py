@@ -13,6 +13,7 @@ from site_content import (changelog_anchor, changelog_feed_url, changelog_url,
                           load_changelog, load_portfolio_version, news_url,
                           portfolio_version, sorted_news)
 from site_layout import footer
+from build_projects import projects_index_url
 
 BASE = 'https://agutroil.github.io'
 PREVIEW = '/assets/preview.jpg'
@@ -113,7 +114,7 @@ def _header(locale: str, de_url: str, en_url: str, changelog_path: str) -> str:
         <button id="menu-toggle" aria-expanded="false" aria-controls="nav-links" hidden="" type="button">{'Menü' if german else 'Menu'}</button>
         <nav id="nav-links" aria-label="{label}">
           <a href="{home}">{'Startseite' if german else 'Home'}</a
-          ><a href="{home}#projekte">{'Meine Projekte' if german else 'My projects'}</a
+          ><a href="{projects_index_url(locale)}">{'Projekte' if german else 'Projects'}</a
           ><a href="{home}#technologien">{'Technologien' if german else 'Tech stack'}</a
           ><a href="{home}#faq">FAQ</a
           ><a href="{changelog_path}" aria-current="page">Changelog</a

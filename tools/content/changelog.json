@@ -2,6 +2,27 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "version": "1.29.0",
+      "date": "2027-01-01",
+      "type": "fix",
+      "summary": {
+        "de": "Englische Designnamen und englische Zahlenformate bereinigt.",
+        "en": "English design names and English number formats fixed."
+      },
+      "changes": {
+        "de": [
+          "Die englische Designauswahl zeigt verständliche Namen wie „Hair salon“, „Streak“, „Urban Cut“ und „Natural Light“ statt „Friseur“ oder roher IDs.",
+          "Kontrastwerte, Größenangaben, Zeitangaben und Modulsummen verwenden auf Englisch Dezimalpunkt und Tausenderkomma."
+        ],
+        "en": [
+          "The English design selection shows readable names such as “Hair salon”, “Streak”, “Urban Cut” and “Natural Light” instead of “Friseur” or raw IDs.",
+          "Contrast values, size figures, durations and module sums use a decimal point and thousands separators in English."
+        ]
+      },
+      "source": "Faltora docs/CHANGELOG.md; Faltora core/version.php",
+      "reviewed": true
+    },
+    {
       "version": "1.28.1",
       "date": "2027-01-01",
       "type": "fix",

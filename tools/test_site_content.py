@@ -9,28 +9,31 @@ import bump_portfolio_version as bump
 import check_versions
 import build_changelog
 import build_news
+import build_projects
 import site_content
 from build_news import archive_url, news_paths, render_home_news, sitemap_entries
 from site_content import (ContentError, feed_url, load_all, news_url,
                           portfolio_version, sorted_news, timeline_url)
+from build_projects import project_url, projects_feed_url, projects_index_url, projects_paths
 
 
 class ContentTests(unittest.TestCase):
     def test_all_content_files_load_and_validate(self):
         content = load_all()
         self.assertEqual(set(content), {'versions', 'statistics', 'features', 'news',
-                                        'changelog', 'milestones', 'roadmap', 'portfolioVersion'})
-        self.assertEqual(content['versions']['startingPoint'], '1.28.1')
+                                        'changelog', 'milestones', 'roadmap', 'portfolioVersion',
+                                        'projects'})
+        self.assertEqual(content['versions']['startingPoint'], '1.29.0')
         self.assertEqual(content['versions']['historyFrom'], '1.27.0')
-        self.assertEqual(content['portfolioVersion']['version'], '1.03.0')
+        self.assertEqual(content['portfolioVersion']['version'], '1.04.0')
         self.assertEqual(content['portfolioVersion']['history'][0]['version'], '1.00.0')
         self.assertEqual(content['portfolioVersion']['history'][0]['package'], 'P-AW03')
-        self.assertEqual(content['portfolioVersion']['history'][-1]['package'], 'P-AW06')
+        self.assertEqual(content['portfolioVersion']['history'][-1]['package'], 'P-AW07')
         for entry in content['portfolioVersion']['history']:
             self.assertTrue(entry['benefit']['de'])
             self.assertTrue(entry['benefit']['en'])
-        self.assertEqual(len(content['changelog']['entries']), 46)
-        self.assertEqual(content['changelog']['entries'][0]['version'], '1.28.1')
+        self.assertEqual(len(content['changelog']['entries']), 47)
+        self.assertEqual(content['changelog']['entries'][0]['version'], '1.29.0')
         self.assertEqual(content['changelog']['entries'][-1]['version'], '0.1')
         self.assertNotIn('0.7.0', {entry['version'] for entry in content['changelog']['entries']})
         self.assertEqual({entry['type'] for entry in content['changelog']['entries']}, {'feature', 'fix'})
@@ -49,7 +52,7 @@ class ContentTests(unittest.TestCase):
     def test_portfolio_version_bump_dry_run_and_double_protection(self):
         current = load_all()['portfolioVersion']
         data = json.loads(json.dumps(current))
-        data['history'] = data['history'][:-1]
+        data['history'] = data['history'][:-2]
         data['version'] = '1.02.0'
         self.assertEqual(bump.next_version('1.00.0'), '1.01.0')
         updated = bump.bump_data(data, 'P-AW06', 'Nächstes Paket', '2027-01-02',
@@ -82,17 +85,19 @@ class ContentTests(unittest.TestCase):
                     self.assertEqual(written['version'], '1.03.0')
                     self.assertEqual(written['history'][-1]['package'], 'P-AW06')
                     self.assertEqual(written['history'][-1]['benefit']['de'], 'Nutzen DE')
-        self.assertEqual(portfolio_version(), '1.03.0')
+        self.assertEqual(portfolio_version(), '1.04.0')
         self.assertEqual(bump.main(['--package', 'P-AW06', '--summary', 'x', '--benefit-de', 'x',
                                     '--benefit-en', 'x', '--dry-run', '--apply']), 2)
 
     def test_sitemap_entries_include_news_changelog_timeline_and_language_alternates(self):
-        entries = sitemap_entries() + build_changelog.sitemap_entries()
+        entries = sitemap_entries() + build_changelog.sitemap_entries() + build_projects.sitemap_entries()
         locs = [entry['loc'] for entry in entries]
         self.assertEqual(len(locs), len(set(locs)))
         for path in news_paths():
             self.assertIn('https://agutroil.github.io' + path, locs)
         for path in build_changelog.changelog_paths():
+            self.assertIn('https://agutroil.github.io' + path, locs)
+        for path in projects_paths():
             self.assertIn('https://agutroil.github.io' + path, locs)
         self.assertIn('https://agutroil.github.io' + timeline_url('de'), locs)
         self.assertIn('https://agutroil.github.io' + timeline_url('en'), locs)
@@ -134,7 +139,7 @@ class ContentTests(unittest.TestCase):
                 self.assertEqual(item.findtext('description'), content['summary'])
                 self.assertEqual(item.findtext('category'), entry['category'])
                 self.assertTrue(item.findtext('pubDate'))
-        self.assertEqual(portfolio_version(), '1.03.0')
+        self.assertEqual(portfolio_version(), '1.04.0')
         self.assertEqual(feed_url('de'), '/neuigkeiten/feed.xml')
         self.assertEqual(feed_url('en'), '/en/news/feed.xml')
 
@@ -183,12 +188,17 @@ class ContentTests(unittest.TestCase):
     def test_changelog_content_has_confirmed_versions_and_news_links(self):
         entries = load_all()['changelog']['entries']
         versions = [entry['version'] for entry in entries]
-        self.assertEqual(len(versions), 46)
-        self.assertEqual(versions[0], '1.28.1')
+        self.assertEqual(len(versions), 47)
+        self.assertEqual(versions[0], '1.29.0')
         self.assertEqual(versions[-1], '0.1')
         self.assertIn('1.22.0', versions)
         self.assertNotIn('0.7.0', versions)
-        self.assertNotIn('1.29.0', versions)
+        self.assertIn('1.29.0', versions)
+        newest = entries[0]
+        self.assertEqual(newest['date'], '2027-01-01')
+        self.assertEqual(newest['type'], 'fix')
+        self.assertEqual(newest['summary']['de'], 'Englische Designnamen und englische Zahlenformate bereinigt.')
+        self.assertEqual(newest['summary']['en'], 'English design names and English number formats fixed.')
         by_version = {entry['version']: entry for entry in entries}
         self.assertIn('faltora-1-28-1-darstellung', by_version['1.28.1']['news'])
         self.assertIn('faltora-zentrale-versionsverwaltung', by_version['1.28.1']['news'])
@@ -204,18 +214,18 @@ class ContentTests(unittest.TestCase):
     def test_changelog_pages_anchors_portfolio_section_and_feed(self):
         for locale in ('de', 'en'):
             html = build_changelog._page(locale)
-            self.assertEqual(html.count('class="changelog-entry"'), 46)
-            self.assertIn('id="v1-28-1" open=""', html)
+            self.assertEqual(html.count('class="changelog-entry"'), 47)
+            self.assertIn('id="v1-29-0" open=""', html)
             self.assertIn('id="v0-1"', html)
             self.assertIn('href="#major-1"', html)
             self.assertIn('href="#major-0"', html)
             self.assertIn('id="portfolio-versionen"', html)
-            for version in ('1.00.0', '1.01.0', '1.02.0', '1.03.0'):
+            for version in ('1.00.0', '1.01.0', '1.02.0', '1.03.0', '1.04.0'):
                 self.assertIn(f'Portfolio {version}', html)
             self.assertIn(build_changelog.changelog_feed_url(locale), html)
             feed = build_changelog._feed(locale)
             self.assertIn('<rss', feed)
-            self.assertEqual(feed.count('<item>'), 50)
+            self.assertEqual(feed.count('<item>'), 52)
         self.assertIn('Eigene Versionen dieses Portfolios', build_changelog._page('de'))
         self.assertIn('Dedicated versions of this portfolio', build_changelog._page('en'))
 
@@ -224,13 +234,13 @@ class ContentTests(unittest.TestCase):
         nythara = (root / 'Nythara/index.html').read_text()
         self.assertIn('<html lang="de">', nythara)
         self.assertIn('aria-label="Fußnavigation"', nythara)
-        self.assertIn('href="/changelog/#v1-28-1"', nythara)
-        self.assertNotIn('href="/en/changelog/#v1-28-1"', nythara)
+        self.assertIn('href="/changelog/#v1-29-0"', nythara)
+        self.assertNotIn('href="/en/changelog/#v1-29-0"', nythara)
         for name in ('en/index.html', 'en/news/index.html'):
             html = (root / name).read_text()
             self.assertIn('aria-label="Footer navigation"', html)
-            self.assertIn('href="/en/changelog/#v1-28-1"', html)
-            self.assertNotIn('href="/changelog/#v1-28-1"', html)
+            self.assertIn('href="/en/changelog/#v1-29-0"', html)
+            self.assertNotIn('href="/changelog/#v1-29-0"', html)
 
     def test_homepage_shows_three_newest_and_archive_paths(self):
         for locale in ('de', 'en'):
@@ -242,6 +252,74 @@ class ContentTests(unittest.TestCase):
             self.assertNotIn(news_url(sorted_news()[-1]['id'], locale), html)
         self.assertIn('/neuigkeiten/', news_paths())
         self.assertIn('/en/news/', news_paths())
+
+
+class ProjectContentTests(unittest.TestCase):
+    def test_projects_are_publicly_evidenced_and_bilingual(self):
+        projects = load_all()['projects']['projects']
+        self.assertEqual([project['slug'] for project in projects], ['faltora', 'agutroil'])
+        for project in projects:
+            for locale in ('de', 'en'):
+                self.assertTrue(project['summary'][locale])
+                self.assertTrue(project['what'][locale])
+                self.assertTrue(project['users'][locale])
+                self.assertTrue(project['statusText'][locale])
+                self.assertTrue(project['tech'][locale])
+                self.assertTrue(project['capabilities'][locale])
+                self.assertTrue(project['links'][locale])
+        faltora = projects[0]
+        self.assertEqual(faltora['status'], 'in-progress')
+        self.assertEqual(faltora['version'], '1.29.0')
+        self.assertEqual(faltora['date'], '2027-01-01')
+        self.assertEqual(len(faltora['gallery']['de']), 9)
+        self.assertEqual(len(faltora['gallery']['en']), 9)
+
+    def test_project_overview_filter_sort_structure_and_feeds(self):
+        from check_website import Document
+        import xml.etree.ElementTree as ET
+        for locale in ('de', 'en'):
+            html = build_projects._overview(locale)
+            doc = Document(html)
+            self.assertEqual(doc.headings.count(1), 1)
+            self.assertIn('id="projects-filters"', html)
+            self.assertIn('id="projects-status"', html)
+            self.assertIn('id="projects-sort"', html)
+            self.assertIn('id="projects-search"', html)
+            for project in load_all()['projects']['projects']:
+                self.assertIn(f'href="{project_url(project["slug"], locale)}"', html)
+                self.assertIn(f'data-status="{project["status"]}"', html)
+                self.assertIn(f'data-modified="{project["lastModified"]}"', html)
+            graph = json.loads(doc.scripts[0]['text'])['@graph']
+            page = next(node for node in graph if node.get('@type') == 'CollectionPage')
+            self.assertEqual(page['inLanguage'], locale)
+            self.assertEqual(page['mainEntity']['@type'], 'ItemList')
+            self.assertEqual(page['mainEntity']['numberOfItems'], 2)
+            feed = ET.fromstring(build_projects._feed(locale))
+            channel = feed.find('channel')
+            self.assertEqual(channel.findtext('link'), 'https://agutroil.github.io' + projects_index_url(locale))
+            self.assertEqual(len(channel.findall('item')), 2)
+            self.assertEqual(html.count('type="application/rss+xml"'), 1)
+
+    def test_project_details_have_structured_data_gallery_and_dimensions(self):
+        from check_website import Document
+        for project in load_all()['projects']['projects']:
+            for locale in ('de', 'en'):
+                html = build_projects._detail(project, locale)
+                doc = Document(html)
+                self.assertEqual(doc.headings.count(1), 1)
+                self.assertEqual(doc.canonicals, ['https://agutroil.github.io' + project_url(project['slug'], locale)])
+                self.assertTrue(doc.images)
+                for image in doc.images:
+                    self.assertTrue(int(image['width']) > 0 and int(image['height']) > 0)
+                    self.assertTrue(image.get('alt'))
+                graph = json.loads(doc.scripts[0]['text'])['@graph']
+                self.assertTrue(any(node.get('@type') in ('SoftwareApplication', 'CreativeWork') for node in graph))
+                self.assertTrue(any(node.get('@type') == 'BreadcrumbList' for node in graph))
+                if project['slug'] == 'faltora':
+                    self.assertEqual(html.count('class="project-shot"'), 9)
+                    app = next(node for node in graph if node.get('@type') == 'SoftwareApplication')
+                    self.assertEqual(app['softwareVersion'], '1.29.0')
+                    self.assertEqual(app['dateModified'], '2027-01-01')
 
 
 class BuiltContentTests(unittest.TestCase):

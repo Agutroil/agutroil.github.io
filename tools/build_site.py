@@ -81,8 +81,10 @@ def build_outputs():
         rendered = footer(language).rstrip() + '\n'
         outputs[path] = re.sub(FOOTER_PATTERN, lambda _: rendered, legal_text, count=1, flags=re.S)
     from build_changelog import build_outputs as build_changelog
+    from build_projects import build_outputs as build_projects
     outputs.update(build_news())
     outputs.update(build_changelog())
+    outputs.update(build_projects())
     return outputs
 
 

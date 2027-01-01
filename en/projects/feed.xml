@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Agutroil – Projects</title>
+    <link>https://agutroil.github.io/en/projects/</link>
+    <description>Publicly documented projects by Anton Deister (Agutroil).</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://agutroil.github.io/en/projects/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Faltora</title>
+      <link>https://agutroil.github.io/en/projects/faltora/</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/projects/faltora/</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Free CMS for small businesses, freelancers and clubs on their own PHP hosting. Prototype, no download yet.</description>
+      <category>In progress</category>
+    </item>
+    <item>
+      <title>Agutroil</title>
+      <link>https://agutroil.github.io/en/projects/agutroil/</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/projects/agutroil/</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Personal developer website of Anton Deister (Agutroil): projects, technologies, workflow, news and changelog.</description>
+      <category>Active</category>
+    </item>
+  </channel>
+</rss>

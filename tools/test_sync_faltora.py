@@ -19,8 +19,13 @@ def copy_sample(tmp: Path, duplicate=False, bad_history=False, gap=False) -> tup
     content = tmp / 'content'
     shutil.copytree(SAMPLE, faltora)
     content.mkdir()
-    for name in ('versions.json', 'changelog.json'):
-        shutil.copy2(CONTENT / name, content / name)
+    versions = json.loads((CONTENT / 'versions.json').read_text())
+    versions['entries'] = [entry for entry in versions['entries'] if entry['version'] != '1.29.0']
+    versions['startingPoint'] = '1.28.1'
+    (content / 'versions.json').write_text(json.dumps(versions, ensure_ascii=False, indent=2) + '\n')
+    changelog = json.loads((CONTENT / 'changelog.json').read_text())
+    changelog['entries'] = [entry for entry in changelog['entries'] if entry['version'] != '1.29.0']
+    (content / 'changelog.json').write_text(json.dumps(changelog, ensure_ascii=False, indent=2) + '\n')
     if duplicate:
         changelog = faltora / 'docs/CHANGELOG.md'
         text = changelog.read_text()
@@ -58,6 +63,7 @@ class SyncFaltoraTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             faltora, content = copy_sample(Path(directory))
             before_changelog = json.loads((content / 'changelog.json').read_text())
+            before_versions = json.loads((content / 'versions.json').read_text())['entries']
             code, plan, out, err = call(sync_faltora.run_apply, faltora, content)
             self.assertEqual(code, 0)
             self.assertEqual(plan['new_changelog'], ['1.29.0'])
@@ -92,7 +98,6 @@ class SyncFaltoraTests(unittest.TestCase):
             self.assertEqual(newest['packageId'], 'faltora-2027-005')
             self.assertEqual(newest['source'], entry['source'])
             self.assertIs(newest['reviewed'], False)
-            before_versions = json.loads((CONTENT / 'versions.json').read_text())['entries']
             self.assertEqual([item['version'] for item in versions['entries'][1:]],
                              [item['version'] for item in before_versions])
 
