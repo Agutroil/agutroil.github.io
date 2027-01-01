@@ -28,11 +28,14 @@ def next_version(current: str) -> str:
 
 
 def bump_data(data: dict, package: str, summary: str, entry_date: str,
-              file: str = 'portfolio-version.json') -> dict:
+              file: str = 'portfolio-version.json', benefit_de: str = '',
+              benefit_en: str = '') -> dict:
     _text(package, file, 'package')
     if not PORTFOLIO_PACKAGE.fullmatch(package):
         _fail(file, f'package must look like P-AW05: {package!r}')
     _text(summary, file, 'summary')
+    _text(benefit_de, file, 'benefit.de')
+    _text(benefit_en, file, 'benefit.en')
     _iso_date(entry_date, file, 'date')
     history = data.get('history')
     if not isinstance(history, list) or not history:
@@ -45,7 +48,8 @@ def bump_data(data: dict, package: str, summary: str, entry_date: str,
     updated = json.loads(json.dumps(data))
     updated['version'] = new_version
     updated['history'].append({'version': new_version, 'package': package,
-                               'date': entry_date, 'summary': summary.strip()})
+                               'date': entry_date, 'summary': summary.strip(),
+                               'benefit': {'de': benefit_de.strip(), 'en': benefit_en.strip()}})
     return updated
 
 
@@ -61,6 +65,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--package', required=True, help='package ID, for example P-AW05')
     parser.add_argument('--summary', required=True, help='short description of the package')
+    parser.add_argument('--benefit-de', required=True, help='German benefit for the changelog')
+    parser.add_argument('--benefit-en', required=True, help='English benefit for the changelog')
     parser.add_argument('--date', default=date.today().isoformat(), help='ISO date (default: today)')
     parser.add_argument('--apply', action='store_true', help='write the new entry (default: dry run)')
     parser.add_argument('--dry-run', action='store_true', help='explicit dry run; does not write')
@@ -70,7 +76,8 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     try:
         current = load_portfolio_version()
-        updated = bump_data(current, args.package, args.summary, args.date)
+        updated = bump_data(current, args.package, args.summary, args.date,
+                            benefit_de=args.benefit_de, benefit_en=args.benefit_en)
     except ContentError as error:
         print(f'FEHLER: {error}', file=sys.stderr)
         return 1

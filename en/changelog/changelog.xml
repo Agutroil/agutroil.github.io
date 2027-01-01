@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Agutroil – Faltora changelog</title>
+    <link>https://agutroil.github.io/en/changelog/</link>
+    <atom:link href="https://agutroil.github.io/en/changelog/changelog.xml" rel="self" type="application/rss+xml" />
+    <description>Faltora changelog with 46 documented versions and the portfolio versions.</description>
+    <language>en</language>
+    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Faltora 1.28.1 – Interface polish: four display issues fixed and version display centralised.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-28-1</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-28-1</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Interface polish: four display issues fixed and version display centralised. Revision history, footer, opening-hours selector and studio panels display cleanly on desktop and mobile. The version comes from one central source; build numbers are no longer shown. The interface shows the version consistently in two-part padded form.</description>
+      <category>Faltora</category>
+      <category>Bug fix</category>
+    </item>
+    <item>
+      <title>Faltora 1.28.0 – The visible interface, sample data and form page are fully available in German and English.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-28-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-28-0</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>The visible interface, sample data and form page are fully available in German and English. All visible texts in the studio, setup and customer website are available in both languages. English sample data and a styled public form page added. Switching language keeps content, images and settings intact.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.27.0 – Customer trial part 2: clearer guidance for restore and opening hours.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-27-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-27-0</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Customer trial part 2: clearer guidance for restore and opening hours. The notice after restoring names the correct order: adopt the draft, then publish. Outdated free-text opening-hours notes are hidden when valid structured hours exist. Useful extra notes stay visible; damaged data still falls back safely to the note text.</description>
+      <category>Faltora</category>
+      <category>Bug fix</category>
+    </item>
+    <item>
+      <title>Faltora 1.26.0 – Local catalog and updates without an internet connection.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-26-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-26-0</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Local catalog and updates without an internet connection. A local catalog lists core, studio, templates and sample data with size and checksum. Sample data can be installed and cleanly removed through the interface. An update from 1.25.0 to 1.26.0 keeps customer data field by field and rolls back safely on errors. The update area reports missing or damaged catalog data clearly without disturbing the website.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.25.0 – Performance and accessibility significantly improved.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-25-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-25-0</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Performance and accessibility significantly improved. Database access, import and restore were accelerated for large content sets. Keyboard use, dialogs, form errors and zoom up to 400% were checked and improved systematically. Contrast, font sizes and reduced motion are covered for every template. The public homepage stays lightweight and works without custom JavaScript.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.24.0 – Hosting compatibility and access protection expanded.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-24-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-24-0</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Hosting compatibility and access protection expanded. Faltora runs on ordinary PHP hosting with Apache or nginx, including subfolders and without SSH. Installation packages include protection rules for private folders and files. Roles, permissions, password change, two-factor sign-in and sessions were tested in real environments. A SQLite restore issue was fixed.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.23.0 – 16 modules and the complete industry catalog are available.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-23-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-23-0</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>16 modules and the complete industry catalog are available. All 16 modules can be enabled, configured, disabled, exported and, after confirmation, deleted in the studio. Inactive modules are rendered neither on the website nor through direct addresses. 20 requested industries with 60 template drafts and neutral image surfaces for new industries added. The local contact form with inbox, export and spam protection is included.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.22.0 – Intermediate step: industry catalog aligned to 20 requested industries and first form module added.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-22-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-22-0</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Intermediate step: industry catalog aligned to 20 requested industries and first form module added. Eight new industries and their content, layouts and image surfaces were prepared. A local form module with inbox, spam protection, export and confirmed deletion was added. The English footer was corrected when switching languages.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.21.0 – Template follow-up, industry content and tables for menus and vehicles.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-21-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-21-0</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Template follow-up, industry content and tables for menus and vehicles. Menu and vehicle lists support extended tables; older formats remain valid. Images load reliably on English pages and in subfolders with correct paths. All 20 industries received bilingual content, images with alt text and matching modules. 60 template drafts were checked individually in German and English on desktop and mobile.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.20.0 – 60 industry templates and a template switch that keeps content.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-20-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-20-0</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>60 industry templates and a template switch that keeps content. The catalog covers 60 templates from 20 industries; hair salon remains complete with three dedicated salon templates. A template switch saves the current state, creates a version and keeps texts, images and settings. Missing required fields are shown clearly before switching. A display issue in dark templates and a stray separator in service descriptions were fixed.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.19.0 – Media management with alt text per language, cropping and replacement.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-19-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-19-0</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Media management with alt text per language, cropping and replacement. Images get alt text in German and English and a selectable crop area. Image usage is shown; images can be replaced individually or across several places. Customer images are protected against accidental overwriting. Editors can maintain alt text for each language.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.18.0 – Public search and safe control of publication status.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-18-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-18-0</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Public search and safe control of publication status. A local search finds German and English content with umlaut handling, excerpts and paging. Pages can be withdrawn; withdrawn versions disappear from search, sitemap and direct addresses. Restored pages are published normally again. Search stays responsive even with more than 1,000 pages.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.17.1 – Corrections to language, preview and components.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-17-1</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-17-1</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Corrections to language, preview and components. Remaining English setup texts and other language spots were cleaned up. The editor preview shows the selected output language correctly. Trash view, action buttons and tables display better. Component checks were extended to 297 individual checks.</description>
+      <category>Faltora</category>
+      <category>Bug fix</category>
+    </item>
+    <item>
+      <title>Faltora 1.17.0 – Page tree, dashboard, roles and an editor with conflict handling.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-17-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-17-0</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Page tree, dashboard, roles and an editor with conflict handling. Pages can be ordered as a tree, moved to trash, restored and redirected per language. A dashboard shows tiles, onboarding help and open issues. Roles with clear permissions control editing, publishing and user management. The editorial editor autosaves, detects conflicts and switches language without loss.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.16.0 – Editorial pages, trash, redirects and user roles added.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-16-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-16-0</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Editorial pages, trash, redirects and user roles added. Pages support hierarchy, order, trash and restore. Public addresses return clean redirects or a clear 404 page. A dashboard and user management with capabilities per role make getting started easier. The phone field in forms was fixed on small screens.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.15.0 – Update system with backup, migration and load tests up to 100,000 entries.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-15-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-15-0</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Update system with backup, migration and load tests up to 100,000 entries. Updates check compatibility, offer a dry run and create a complete backup outside the web root before installation. If a step fails, the previous state is restored automatically and the status remains verifiable. The interface shows status, backup state, time estimate, protocol and measurements. Load tests cover 100 to 100,000 entries for filesystem and SQLite.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.14.0 – Database and storage switching with a guided assistant.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-14-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-14-0</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Database and storage switching with a guided assistant. A studio area shows active storage type, schema version, records, size and status. An assistant guides through nine steps to the target storage, checks compatibility, backs up first and verifies completeness. A switch can be undone; an automatic fallback protects against errors. Backups and exports can be checked, restored and managed.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.13.0 – MySQL/MariaDB as a third storage type and installation assistant.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-13-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-13-0</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>MySQL/MariaDB as a third storage type and installation assistant. MySQL and MariaDB are available alongside filesystem and SQLite. The installation assistant supports simple, automatic and advanced modes with a connection test. A summary before finishing and rollback on cancellation protect the setup. A diagnostic tool checks storage folders, extensions and reachability without writing.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.12.0 – Shared storage interface and SQLite as a second storage type.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-12-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-12-0</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Shared storage interface and SQLite as a second storage type. Filesystem and SQLite use the same interface; existing installations remain unchanged. SQLite stores content, settings, users, drafts, versions and module data with schema version and migrations. A command-line tool shows status, migrates with a dry run and runs a self-test. The diagnostics area names storage type, status, size, records and schema version.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.11.2 – Real screenshots for dashboard, editor and sample website.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-11-2</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-11-2</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Real screenshots for dashboard, editor and sample website. A reproducible demo salon creates real captures of dashboard, editor and website. Desktop and mobile images are available as PNG and WebP with identical dimensions. Test report and documentation describe the captures and the process.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.11.1 – Visual editor completed: draft, spacing, backgrounds and context toolbar.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-11-1</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-11-1</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Visual editor completed: draft, spacing, backgrounds and context toolbar. The editor automatically saves a draft and asks before restoring it. Spacing, alignment, text alignment, background palette and image background are selectable per section. Buttons and links validate their target and offer clear styles; free script input stays excluded. A context toolbar adapts to the selection; undo and redo cover all new actions.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.11.0 – Visual editor for the website.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-11-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-11-0</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Visual editor for the website. Sections can be edited, moved, duplicated, hidden or removed directly in the preview. Texts and images can be changed in place; undo and redo keep up to 50 steps. Phone, tablet and desktop views show the same content. A form-based path without JavaScript remains available; unsaved changes are reported.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.10.1 – Installer preview improved.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-10-1</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-10-1</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Installer preview improved. The preview beside the setup form shows industry, layout family and colour scheme live again. An error when rendering the preview during setup was fixed. Regression tests for preview and cancellation were added.</description>
+      <category>Faltora</category>
+      <category>Bug fix</category>
+    </item>
+    <item>
+      <title>Faltora 1.10.0 – Component library with 33 building blocks.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-10-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-10-0</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Component library with 33 building blocks. 33 standalone building blocks cover content, prices, team, gallery, opening hours and more. Building blocks can be inserted, moved, duplicated, hidden and extended with custom data. An industry filter shows only matching blocks; missing data is explained with jump links. Changes stay in the draft and become visible only when published.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.9.0 – Design suggestions and logo colours in the studio.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-9-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-9-0</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Design suggestions and logo colours in the studio. Each industry receives three suitable design suggestions with family, palette, font pair and reasons. Colours from the logo are read locally and feed into suggestions. A suggestion can be adopted as a draft and discarded again without changing the published page. Previews are available only when signed in and show no editor marks.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.8.1 – English studio and setup improved.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-8-1</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-8-1</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>English studio and setup improved. Mixed language in studio, access, history, comparison, media, system check and setup was removed. Industry and palette names as well as error messages appear in English. Browser checks cover five widths, phone menu, form errors, setup and reduced motion. The German default without language choice remains unchanged.</description>
+      <category>Faltora</category>
+      <category>Bug fix</category>
+    </item>
+    <item>
+      <title>Faltora 1.8.0 – German and English multilingual support introduced.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-8-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-8-0</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>German and English multilingual support introduced. Studio and customer website can switch between German and English. The language is stored and restored in drafts, backups and versions. Setup is reachable through a safe language choice; dates and numbers follow the language. Error messages and page texts appear in the selected language.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.7.0 – Header and footer variants for all templates.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-7-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-7-0</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Header and footer variants for all templates. Four header and three footer variants are available for all 15 families and three salon templates. The mobile menu works with the keyboard, shows visible text and returns focus cleanly. The active page is marked; required links stay visible in every footer. Variants can be adopted as a draft and discarded again in the studio.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.6.0 – Design engine with 15 design families.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-6-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-6-0</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Design engine with 15 design families. Nine new design families complement the six existing families. Each family includes twelve palettes and two font pairs; contrast is checked visibly. A family comparison shows 15 real previews with a mood filter and draft adoption. Setup and legacy designs stay linked; missing motifs fall back to calm surfaces.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.5.0 – Structured opening hours with special dates.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-5-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-5-0</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Structured opening hours with special dates. All seven days can be maintained with up to three time windows, closed days and appointments. Up to 60 special dates override exactly their date and expire automatically. The website shows the current status such as open, opens later or closed. Opening hours are added to the page's structured data; old free text remains as a note.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.4.0 – Versions and a time machine in the studio.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-4-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-4-0</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Versions and a time machine in the studio. Versions are created on publish, on design and image changes and on manual saves. The history area lists versions by day, allows a read-only preview and restore. The current state is saved before restore; conflicts and damaged data are detected. The latest 30 versions and one older version per day are kept; storage space is monitored.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.3.0 – Phone view and studio on the phone.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-3-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-3-0</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Phone view and studio on the phone. On phones, a compact header with status and the most important actions stays visible. Tools collapse; a fixed navigation bar leads to all six areas. Content groups appear as collapsible sections with one field per row. Preview opens as a dedicated screen on phones and returns with state kept; dialogs are focusable.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.2.0 – Modern studio with live preview and clear areas.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-2-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-2-0</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Modern studio with live preview and clear areas. The studio gets a header, a sidebar with six areas and a live preview. Content is grouped into company, contact, services and prices, opening hours and legal texts. A status bar shows published, saved, unsaved or failed; manual saving and undo/redo are available. All areas are reachable by link without JavaScript; interface elements work with keyboard and zoom.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.1.0 – Design comparison for the three salon templates.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-1-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-1-0</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Design comparison for the three salon templates. A comparison window shows Strähne, Urban Cut and Naturlicht with descriptions and a real preview of own content. A choice can be adopted as a draft; the published page stays unchanged until publishing. Cancelling writes nothing; focus trap and Escape work. Sample texts are inserted into empty fields only after confirmation.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 1.0.0 – Three dedicated salon templates.</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-0-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-0-0</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Three dedicated salon templates. Strähne, Urban Cut and Naturlicht expand the templates as dedicated salon designs. A shared salon styling covers focus, reduced motion and widths down to 320 px. Images resolve in a fixed order: own image, industry image, fallback motif or no image. The studio shows cards with real previews and keeps data when switching templates.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 0.9.0 – Guided setup in five steps.</title>
+      <link>https://agutroil.github.io/en/changelog/#v0-9-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v0-9-0</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Guided setup in five steps. Welcome, system check, storage and key, operation, access and summary guide through setup. Progress, going back without loss, resuming and clear permission hints are included. Password rules with strength indicator, optional 2FA with local QR code and ten recovery codes are available. A backup is created before first write; cancelling rolls the setup back.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 0.8.0 – Backups, drafts and sensitive settings stored encrypted.</title>
+      <link>https://agutroil.github.io/en/changelog/#v0-8-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v0-8-0</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Backups, drafts and sensitive settings stored encrypted. Sensitive settings, backups and drafts are stored encrypted; automatic migration upgrades existing data. A tool rotates the key with verification and safe fallback. Reduced motion is respected; an accessibility report lists strengths and open items. The hosting check inspects available modules and services without installing or starting anything.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 0.6.0 – Media management and flexible design with six families and 20 palettes.</title>
+      <link>https://agutroil.github.io/en/changelog/#v0-6-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v0-6-0</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Media management and flexible design with six families and 20 palettes. Logo, favicon and section images can be uploaded, replaced, ordered and given alt text. Image focus can be set with mouse and keyboard; large images can be converted to WebP. Layout and palette are separate; three new families add elegant, minimal and playful designs. Media is validated, stored protected and rendered only when an image is set.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 0.5.0 – Solid structure, auto draft and design trial consolidated.</title>
+      <link>https://agutroil.github.io/en/changelog/#v0-5-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v0-5-0</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Solid structure, auto draft and design trial consolidated. Core, admin and templates are permanently separated. The automatic draft saves after a short pause and offers to adopt or discard. A design trial tests new templates without publishing. The hosting matrix adds protection and access rules; 248 checks pass.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 0.4.0 – Separation, templates, auto draft and hosting matrix.</title>
+      <link>https://agutroil.github.io/en/changelog/#v0-4-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v0-4-0</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Separation, templates, auto draft and hosting matrix. The application is split into core, admin and templates; the entry point stays short and protected. A declarative template registry allows new designs without rebuilding the application. Auto draft adds saving, adopting and discarding; saving resolves the draft. Protection rules and checks cover templates, drafts and hosting.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 0.3.0 – Access with password change, recovery, 2FA and sessions.</title>
+      <link>https://agutroil.github.io/en/changelog/#v0-3-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v0-3-0</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Access with password change, recovery, 2FA and sessions. An access area combines password, two-factor sign-in and sessions. Password change ends other sessions; a one-time code allows recovery without a mail server. 2FA uses time-based codes and ten single-use recovery codes. Idle and absolute session times are limited; all sessions can be ended after confirmation.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 0.2.2 – Backup, restore, error handling and sign-in protection.</title>
+      <link>https://agutroil.github.io/en/changelog/#v0-2-2</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v0-2-2</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Backup, restore, error handling and sign-in protection. Content and configuration are backed up before every save; retention by count and days is configurable. Restore shows a preview, verifies checksums, detects conflicts and saves the current state. A backup area allows saving, checking, restoring and exporting content. Errors show a code, calm text and next step; sign-in attempts are rate-limited.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 0.2.1 – Architecture, data model, migration and separation of credentials.</title>
+      <link>https://agutroil.github.io/en/changelog/#v0-2-1</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v0-2-1</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Architecture, data model, migration and separation of credentials. Content is stored as structured data with named fields; configuration and secrets are separate. Multiple administrators and roles with clear capabilities are supported. Legacy data migrates automatically with backup and is repeatable. Clear error pages, password rules and bound sessions improve stability.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 0.2.0 – System check and storage protection.</title>
+      <link>https://agutroil.github.io/en/changelog/#v0-2-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v0-2-0</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>System check and storage protection. A system check covers 16 points around PHP, extensions, disk space, permissions, sessions and HTTPS. Setup shows green, yellow, red or grey with a solution hint and blocks on red items. Internal files and storage folders are protected from direct calls; external storage is supported. A test-server router and configuration templates ease local development and tests.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Faltora 0.1.1 – Technical audit, foundation and documentation.</title>
+      <link>https://agutroil.github.io/en/changelog/#v0-1-1</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v0-1-1</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Technical audit, foundation and documentation. A technical audit records features, gaps, severity and effort. Test tools automatically check many widths, combinations, zoom and long words. Security headers and protection rules for storage folders were added. A long-term documentation set describes planning, architecture, tests and handover.</description>
+      <category>Faltora</category>
+      <category>Bug fix</category>
+    </item>
+    <item>
+      <title>Faltora 0.1 – Pilot version of the CMS.</title>
+      <link>https://agutroil.github.io/en/changelog/#v0-1</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v0-1</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Pilot version of the CMS. A one-page CMS offers 20 industry styles and three layout families. The studio shows a live preview; setup finishes with a confirmation file. Sessions and forms are protected; content is stored atomically. A content security policy and first tests secure the start.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
+    <item>
+      <title>Portfolio 1.02.0</title>
+      <link>https://agutroil.github.io/en/changelog/#portfolio-1-02-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#portfolio-1-02-0</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Every documented Faltora version and all portfolio versions can be read in one place, with filters, search, anchors and an RSS feed.</description>
+      <category>Portfolio</category>
+    </item>
+    <item>
+      <title>Portfolio 1.01.0</title>
+      <link>https://agutroil.github.io/en/changelog/#portfolio-1-01-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#portfolio-1-01-0</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>News can be filtered and searched; timeline, RSS feeds, automatic sitemap and a footer at the bottom of the window make the site easier to use.</description>
+      <category>Portfolio</category>
+    </item>
+    <item>
+      <title>Portfolio 1.00.0</title>
+      <link>https://agutroil.github.io/en/changelog/#portfolio-1-00-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#portfolio-1-00-0</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Dedicated version source and an organised inventory for the portfolio.</description>
+      <category>Portfolio</category>
+    </item>
+  </channel>
+</rss>

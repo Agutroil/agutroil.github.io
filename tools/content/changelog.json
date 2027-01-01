@@ -4,30 +4,1049 @@
     {
       "version": "1.28.1",
       "date": "2027-01-01",
-      "type": "tooling",
-      "de": "Zentrale Versionsquelle core/version.php; Build-Nummern entfernt; Werkzeug scripts/version.php prüft und synchronisiert.",
-      "en": "Central version source core/version.php; build numbers removed; tool scripts/version.php checks and synchronises."
-    },
-    {
-      "version": "1.28.1",
-      "date": "2027-01-01",
       "type": "fix",
-      "de": "Vier Darstellungsfehler behoben: Verlauf, Fußzeile, Öffnungszeiten und Studio-Panels.",
-      "en": "Four display issues fixed: revision history, footer, opening hours and studio panels."
+      "summary": {
+        "de": "Feinschliff der Oberfläche: vier Darstellungsfehler behoben und die Versionsanzeige zentralisiert.",
+        "en": "Interface polish: four display issues fixed and version display centralised."
+      },
+      "changes": {
+        "de": [
+          "Verlauf, Fußzeile, Öffnungszeiten-Auswahl und Studio-Panels werden auf Desktop und Mobil sauber dargestellt.",
+          "Die Version stammt aus einer zentralen Quelle; Build-Nummern werden nicht mehr angezeigt.",
+          "Die Oberfläche zeigt die Version einheitlich in zweistelliger Schreibweise."
+        ],
+        "en": [
+          "Revision history, footer, opening-hours selector and studio panels display cleanly on desktop and mobile.",
+          "The version comes from one central source; build numbers are no longer shown.",
+          "The interface shows the version consistently in two-part padded form."
+        ]
+      },
+      "news": ["faltora-1-28-1-darstellung", "faltora-zentrale-versionsverwaltung"]
     },
     {
       "version": "1.28.0",
       "date": "2027-01-01",
       "type": "feature",
-      "de": "Oberfläche vollständig auf Deutsch und Englisch; EN-Beispieldaten und gestaltete Formularseite.",
-      "en": "Interface fully in German and English; English sample data and styled form page."
+      "summary": {
+        "de": "Die sichtbare Oberfläche, Beispieldaten und Formularseite sind vollständig auf Deutsch und Englisch verfügbar.",
+        "en": "The visible interface, sample data and form page are fully available in German and English."
+      },
+      "changes": {
+        "de": [
+          "Alle sichtbaren Texte in Verwaltung, Einrichtung und Kundenwebsite liegen in beiden Sprachen vor.",
+          "Englische Beispieldaten und eine gestaltete öffentliche Formularseite ergänzt.",
+          "Der Sprachwechsel erhält Inhalte, Bilder und Einstellungen."
+        ],
+        "en": [
+          "All visible texts in the studio, setup and customer website are available in both languages.",
+          "English sample data and a styled public form page added.",
+          "Switching language keeps content, images and settings intact."
+        ]
+      }
     },
     {
       "version": "1.27.0",
       "date": "2027-01-01",
-      "type": "baseline",
-      "de": "Ausgangsversion v1.27.0 der Prüfhistorie; Kundenprobe Teil 2.",
-      "en": "Baseline version v1.27.0 of the review history; customer trial part 2."
+      "type": "fix",
+      "summary": {
+        "de": "Kundenprobe Teil 2: Hinweise zur Wiederherstellung und zu Öffnungszeiten verständlicher gemacht.",
+        "en": "Customer trial part 2: clearer guidance for restore and opening hours."
+      },
+      "changes": {
+        "de": [
+          "Der Hinweis nach dem Wiederherstellen nennt die richtige Reihenfolge: Entwurf übernehmen, dann veröffentlichen.",
+          "Veraltete Freitext-Hinweise zu Öffnungszeiten werden ausgeblendet, wenn gültige strukturierte Zeiten vorliegen.",
+          "Hilfreiche Zusatzhinweise bleiben sichtbar; beschädigte Daten fallen weiterhin sicher auf den Hinweistext zurück."
+        ],
+        "en": [
+          "The notice after restoring names the correct order: adopt the draft, then publish.",
+          "Outdated free-text opening-hours notes are hidden when valid structured hours exist.",
+          "Useful extra notes stay visible; damaged data still falls back safely to the note text."
+        ]
+      }
+    },
+    {
+      "version": "1.26.0",
+      "date": "2027-01-01",
+      "type": "feature",
+      "summary": {
+        "de": "Lokaler Katalog und Updates ohne Internet.",
+        "en": "Local catalog and updates without an internet connection."
+      },
+      "changes": {
+        "de": [
+          "Ein lokaler Katalog listet Kern, Studio, Vorlagen und Beispieldaten mit Größe und Prüfsumme.",
+          "Beispieldaten lassen sich über die Oberfläche installieren und restlos entfernen.",
+          "Ein Update von 1.25.0 auf 1.26.0 erhält Kundendaten feldgenau und rollt bei Fehlern sicher zurück.",
+          "Der Update-Bereich meldet fehlende oder beschädigte Katalogdaten verständlich, ohne die Website zu stören."
+        ],
+        "en": [
+          "A local catalog lists core, studio, templates and sample data with size and checksum.",
+          "Sample data can be installed and cleanly removed through the interface.",
+          "An update from 1.25.0 to 1.26.0 keeps customer data field by field and rolls back safely on errors.",
+          "The update area reports missing or damaged catalog data clearly without disturbing the website."
+        ]
+      }
+    },
+    {
+      "version": "1.25.0",
+      "date": "2026-12-31",
+      "type": "feature",
+      "summary": {
+        "de": "Leistung und Barrierefreiheit deutlich verbessert.",
+        "en": "Performance and accessibility significantly improved."
+      },
+      "changes": {
+        "de": [
+          "Datenbankzugriffe, Import und Wiederherstellung wurden für große Bestände beschleunigt.",
+          "Tastaturbedienung, Dialoge, Formularfehler und Zoom bis 400 % wurden systematisch geprüft und nachgebessert.",
+          "Kontraste, Schriftgrößen und reduzierte Bewegung sind für alle Vorlagen abgesichert.",
+          "Die Startseite bleibt leichtgewichtig und ohne eigenes JavaScript nutzbar."
+        ],
+        "en": [
+          "Database access, import and restore were accelerated for large content sets.",
+          "Keyboard use, dialogs, form errors and zoom up to 400% were checked and improved systematically.",
+          "Contrast, font sizes and reduced motion are covered for every template.",
+          "The public homepage stays lightweight and works without custom JavaScript."
+        ]
+      }
+    },
+    {
+      "version": "1.24.0",
+      "date": "2026-12-31",
+      "type": "feature",
+      "summary": {
+        "de": "Hostingfähigkeit und Zugangsschutz ausgebaut.",
+        "en": "Hosting compatibility and access protection expanded."
+      },
+      "changes": {
+        "de": [
+          "Faltora läuft auf gewöhnlichem PHP-Webspace mit Apache oder nginx, auch in Unterordnern und ohne SSH.",
+          "Die Installationspakete enthalten Schutzregeln für private Ordner und Dateien.",
+          "Rollen, Rechte, Passwortwechsel, Zwei-Faktor-Anmeldung und Sitzungen wurden in echten Umgebungen geprüft.",
+          "Ein Fehler bei der Wiederherstellung mit SQLite wurde behoben."
+        ],
+        "en": [
+          "Faltora runs on ordinary PHP hosting with Apache or nginx, including subfolders and without SSH.",
+          "Installation packages include protection rules for private folders and files.",
+          "Roles, permissions, password change, two-factor sign-in and sessions were tested in real environments.",
+          "A SQLite restore issue was fixed."
+        ]
+      }
+    },
+    {
+      "version": "1.23.0",
+      "date": "2026-12-31",
+      "type": "feature",
+      "summary": {
+        "de": "16 Module und der vollständige Branchenkatalog sind nutzbar.",
+        "en": "16 modules and the complete industry catalog are available."
+      },
+      "changes": {
+        "de": [
+          "Alle 16 Module lassen sich im Studio aktivieren, einstellen, deaktivieren, exportieren und nach Bestätigung löschen.",
+          "Inaktive Module werden weder auf der Website noch über direkte Adressen ausgegeben.",
+          "20 Auftragsbranchen mit 60 Vorlagenentwürfen und eigenen neutralen Flächenmotiven für neue Branchen ergänzt.",
+          "Das lokale Kontaktformular mit Postfach, Export und Spamschutz ist enthalten."
+        ],
+        "en": [
+          "All 16 modules can be enabled, configured, disabled, exported and, after confirmation, deleted in the studio.",
+          "Inactive modules are rendered neither on the website nor through direct addresses.",
+          "20 requested industries with 60 template drafts and neutral image surfaces for new industries added.",
+          "The local contact form with inbox, export and spam protection is included."
+        ]
+      }
+    },
+    {
+      "version": "1.22.0",
+      "date": "2026-12-31",
+      "type": "feature",
+      "summary": {
+        "de": "Zwischenstand: Branchenkatalog auf 20 Auftragsbranchen umgestellt und Formularmodul begonnen.",
+        "en": "Intermediate step: industry catalog aligned to 20 requested industries and first form module added."
+      },
+      "changes": {
+        "de": [
+          "Acht neue Branchen und die dazugehörigen Inhalte, Layouts und Bildflächen wurden vorbereitet.",
+          "Ein lokales Formularmodul mit Postfach, Spamschutz, Export und bestätigtem Löschen entstand.",
+          "Die englische Fußzeile wurde bei Sprachwechsel korrigiert."
+        ],
+        "en": [
+          "Eight new industries and their content, layouts and image surfaces were prepared.",
+          "A local form module with inbox, spam protection, export and confirmed deletion was added.",
+          "The English footer was corrected when switching languages."
+        ]
+      }
+    },
+    {
+      "version": "1.21.0",
+      "date": "2026-12-31",
+      "type": "feature",
+      "summary": {
+        "de": "Vorlagen-Nacharbeit, Brancheninhalte und Tabellen für Menü und Fahrzeuge.",
+        "en": "Template follow-up, industry content and tables for menus and vehicles."
+      },
+      "changes": {
+        "de": [
+          "Menü- und Fahrzeuglisten unterstützen erweiterte Tabellen; ältere Formate bleiben gültig.",
+          "Bilder werden auf englischen Seiten und in Unterordnern zuverlässig mit korrekten Pfaden geladen.",
+          "Alle 20 Branchen erhielten zweisprachige Inhalte, Bilder mit Alternativtexten und passende Module.",
+          "60 Vorlagenentwürfe wurden einzeln in Deutsch und Englisch auf Desktop und Mobil geprüft."
+        ],
+        "en": [
+          "Menu and vehicle lists support extended tables; older formats remain valid.",
+          "Images load reliably on English pages and in subfolders with correct paths.",
+          "All 20 industries received bilingual content, images with alt text and matching modules.",
+          "60 template drafts were checked individually in German and English on desktop and mobile."
+        ]
+      }
+    },
+    {
+      "version": "1.20.0",
+      "date": "2026-12-31",
+      "type": "feature",
+      "summary": {
+        "de": "60 Vorlagen für 20 Branchen und ein Vorlagenwechsel, der Inhalte erhält.",
+        "en": "60 industry templates and a template switch that keeps content."
+      },
+      "changes": {
+        "de": [
+          "Der Katalog umfasst 60 Vorlagen aus 20 Branchen; Friseur bleibt mit drei eigenen Salonvorlagen vollständig.",
+          "Ein Vorlagenwechsel sichert vorher den Stand, legt eine Version an und erhält Texte, Bilder und Einstellungen.",
+          "Fehlende Pflichtfelder werden vor dem Wechsel klar angezeigt.",
+          "Ein Darstellungsfehler in dunklen Vorlagen und ein Trennzeichen in Leistungsbeschreibungen wurden behoben."
+        ],
+        "en": [
+          "The catalog covers 60 templates from 20 industries; hair salon remains complete with three dedicated salon templates.",
+          "A template switch saves the current state, creates a version and keeps texts, images and settings.",
+          "Missing required fields are shown clearly before switching.",
+          "A display issue in dark templates and a stray separator in service descriptions were fixed."
+        ]
+      }
+    },
+    {
+      "version": "1.19.0",
+      "date": "2026-12-31",
+      "type": "feature",
+      "summary": {
+        "de": "Medienverwaltung mit Alternativtexten je Sprache, Zuschnitt und Ersetzen.",
+        "en": "Media management with alt text per language, cropping and replacement."
+      },
+      "changes": {
+        "de": [
+          "Bilder erhalten Alternativtexte auf Deutsch und Englisch sowie einen wählbaren Bildausschnitt.",
+          "Die Verwendungen eines Bildes werden angezeigt; Bilder lassen sich einzeln oder mehrfach ersetzen.",
+          "Kundenbilder sind gegen versehentliches Überschreiben geschützt.",
+          "Die Redaktion kann Alternativtexte je Sprache pflegen."
+        ],
+        "en": [
+          "Images get alt text in German and English and a selectable crop area.",
+          "Image usage is shown; images can be replaced individually or across several places.",
+          "Customer images are protected against accidental overwriting.",
+          "Editors can maintain alt text for each language."
+        ]
+      }
+    },
+    {
+      "version": "1.18.0",
+      "date": "2026-12-31",
+      "type": "feature",
+      "summary": {
+        "de": "Öffentliche Suche und sichere Steuerung des Veröffentlichungszustands.",
+        "en": "Public search and safe control of publication status."
+      },
+      "changes": {
+        "de": [
+          "Eine lokale Suche findet Inhalte auf Deutsch und Englisch mit Umlautbehandlung, Ausschnitten und Seitenaufteilung.",
+          "Seiten lassen sich zurückziehen; zurückgezogene Fassungen verschwinden aus Suche, Sitemap und direkter Adresse.",
+          "Wiederhergestellte Seiten werden wieder normal veröffentlicht.",
+          "Die Suche bleibt auch bei über 1.000 Seiten reaktionsschnell."
+        ],
+        "en": [
+          "A local search finds German and English content with umlaut handling, excerpts and paging.",
+          "Pages can be withdrawn; withdrawn versions disappear from search, sitemap and direct addresses.",
+          "Restored pages are published normally again.",
+          "Search stays responsive even with more than 1,000 pages."
+        ]
+      }
+    },
+    {
+      "version": "1.17.1",
+      "date": "2026-12-31",
+      "type": "fix",
+      "summary": {
+        "de": "Korrekturen an Sprache, Vorschau und Bausteinen.",
+        "en": "Corrections to language, preview and components."
+      },
+      "changes": {
+        "de": [
+          "Resttexte in der englischen Einrichtung und weitere Sprachstellen wurden bereinigt.",
+          "Die Editor-Vorschau zeigt die gewählte Ausgabesprache korrekt.",
+          "Papierkorb, Aktionsknöpfe und Tabellen wurden besser dargestellt.",
+          "Die Prüfung der 33 Bausteine wurde auf 297 Einzelprüfungen erweitert."
+        ],
+        "en": [
+          "Remaining English setup texts and other language spots were cleaned up.",
+          "The editor preview shows the selected output language correctly.",
+          "Trash view, action buttons and tables display better.",
+          "Component checks were extended to 297 individual checks."
+        ]
+      }
+    },
+    {
+      "version": "1.17.0",
+      "date": "2026-12-31",
+      "type": "feature",
+      "summary": {
+        "de": "Seitenbaum, Dashboard, Rollen und ein Editor mit Konfliktbehandlung.",
+        "en": "Page tree, dashboard, roles and an editor with conflict handling."
+      },
+      "changes": {
+        "de": [
+          "Seiten lassen sich als Baum ordnen, in den Papierkorb verschieben, wiederherstellen und je Sprache weiterleiten.",
+          "Ein Dashboard zeigt Kacheln, Einstiegshilfen und offene Probleme.",
+          "Rollen mit klaren Rechten steuern Bearbeiten, Veröffentlichen und Benutzerverwaltung.",
+          "Der Redaktionseditor speichert automatisch, erkennt Konflikte und wechselt die Sprache ohne Verlust."
+        ],
+        "en": [
+          "Pages can be ordered as a tree, moved to trash, restored and redirected per language.",
+          "A dashboard shows tiles, onboarding help and open issues.",
+          "Roles with clear permissions control editing, publishing and user management.",
+          "The editorial editor autosaves, detects conflicts and switches language without loss."
+        ]
+      }
+    },
+    {
+      "version": "1.16.0",
+      "date": "2026-12-31",
+      "type": "feature",
+      "summary": {
+        "de": "Redaktionsseiten, Papierkorb, Weiterleitungen und Benutzerrollen ergänzt.",
+        "en": "Editorial pages, trash, redirects and user roles added."
+      },
+      "changes": {
+        "de": [
+          "Seiten unterstützen Hierarchie, Reihenfolge, Papierkorb und Wiederherstellen.",
+          "Öffentliche Adressen liefern saubere Weiterleitungen oder eine verständliche 404-Seite.",
+          "Ein Dashboard und eine Benutzerverwaltung mit Fähigkeiten je Rolle erleichtern den Einstieg.",
+          "Das Telefonfeld in Formularen wurde auf kleinen Bildschirmen korrigiert."
+        ],
+        "en": [
+          "Pages support hierarchy, order, trash and restore.",
+          "Public addresses return clean redirects or a clear 404 page.",
+          "A dashboard and user management with capabilities per role make getting started easier.",
+          "The phone field in forms was fixed on small screens."
+        ]
+      }
+    },
+    {
+      "version": "1.15.0",
+      "date": "2026-12-30",
+      "type": "feature",
+      "summary": {
+        "de": "Update-System mit Sicherung, Migration und Lasttests bis 100.000 Einträge.",
+        "en": "Update system with backup, migration and load tests up to 100,000 entries."
+      },
+      "changes": {
+        "de": [
+          "Updates prüfen Kompatibilität, bieten einen Probelauf und sichern vor der Installation vollständig außerhalb des Webroots.",
+          "Schlägt ein Schritt fehl, wird der vorherige Stand automatisch wiederhergestellt und der Zustand bleibt prüfbar.",
+          "Die Oberfläche zeigt Status, Sicherungszustand, Zeitplanung, Protokoll und Messwerte.",
+          "Lastmessungen decken 100 bis 100.000 Einträge für Dateisystem und SQLite ab."
+        ],
+        "en": [
+          "Updates check compatibility, offer a dry run and create a complete backup outside the web root before installation.",
+          "If a step fails, the previous state is restored automatically and the status remains verifiable.",
+          "The interface shows status, backup state, time estimate, protocol and measurements.",
+          "Load tests cover 100 to 100,000 entries for filesystem and SQLite."
+        ]
+      }
+    },
+    {
+      "version": "1.14.0",
+      "date": "2026-12-30",
+      "type": "feature",
+      "summary": {
+        "de": "Datenbank- und Speicherwechsel mit Wechsel-Assistent.",
+        "en": "Database and storage switching with a guided assistant."
+      },
+      "changes": {
+        "de": [
+          "Ein Studio-Bereich zeigt aktive Speicherart, Schema-Version, Datensätze, Größe und Zustand.",
+          "Ein Assistent führt in neun Schritten zum Zielspeicher, prüft Kompatibilität, sichert vorher und prüft die Vollständigkeit.",
+          "Ein Wechsel lässt sich rückgängig machen; ein automatischer Rückfall schützt bei Fehlern.",
+          "Sicherungen und Exporte lassen sich prüfen, wiederherstellen und verwalten."
+        ],
+        "en": [
+          "A studio area shows active storage type, schema version, records, size and status.",
+          "An assistant guides through nine steps to the target storage, checks compatibility, backs up first and verifies completeness.",
+          "A switch can be undone; an automatic fallback protects against errors.",
+          "Backups and exports can be checked, restored and managed."
+        ]
+      }
+    },
+    {
+      "version": "1.13.0",
+      "date": "2026-12-30",
+      "type": "feature",
+      "summary": {
+        "de": "MySQL/MariaDB als dritte Speicherart und Installationsassistent.",
+        "en": "MySQL/MariaDB as a third storage type and installation assistant."
+      },
+      "changes": {
+        "de": [
+          "MySQL und MariaDB stehen als Speicherart neben Dateisystem und SQLite zur Verfügung.",
+          "Der Installationsassistent unterstützt Einfach-, Automatik- und Erweitermodus mit Verbindungstest.",
+          "Eine Zusammenfassung vor dem Abschluss und ein Rollback bei Abbruch schützen die Einrichtung.",
+          "Ein Diagnosewerkzeug prüft Speicherordner, Erweiterungen und Erreichbarkeit ohne Schreibzugriff."
+        ],
+        "en": [
+          "MySQL and MariaDB are available alongside filesystem and SQLite.",
+          "The installation assistant supports simple, automatic and advanced modes with a connection test.",
+          "A summary before finishing and rollback on cancellation protect the setup.",
+          "A diagnostic tool checks storage folders, extensions and reachability without writing."
+        ]
+      }
+    },
+    {
+      "version": "1.12.0",
+      "date": "2026-12-30",
+      "type": "feature",
+      "summary": {
+        "de": "Gemeinsame Speicherschnittstelle und SQLite als zweite Speicherart.",
+        "en": "Shared storage interface and SQLite as a second storage type."
+      },
+      "changes": {
+        "de": [
+          "Dateisystem und SQLite nutzen dieselbe Schnittstelle; bestehende Installationen bleiben unverändert.",
+          "SQLite speichert Inhalte, Einstellungen, Benutzer, Entwürfe, Versionen und Moduldaten mit Schema-Version und Migrationen.",
+          "Ein Kommandozeilenwerkzeug zeigt Status, migriert mit Probelauf und führt einen Selbsttest aus.",
+          "Die Diagnoseanzeige nennt Speicherart, Status, Größe, Datensätze und Schema-Version."
+        ],
+        "en": [
+          "Filesystem and SQLite use the same interface; existing installations remain unchanged.",
+          "SQLite stores content, settings, users, drafts, versions and module data with schema version and migrations.",
+          "A command-line tool shows status, migrates with a dry run and runs a self-test.",
+          "The diagnostics area names storage type, status, size, records and schema version."
+        ]
+      }
+    },
+    {
+      "version": "1.11.2",
+      "date": "2026-12-30",
+      "type": "feature",
+      "summary": {
+        "de": "Echte Screenshots für Dashboard, Editor und Beispielwebsite.",
+        "en": "Real screenshots for dashboard, editor and sample website."
+      },
+      "changes": {
+        "de": [
+          "Ein reproduzierbarer Demo-Salon erzeugt echte Aufnahmen von Dashboard, Editor und Website.",
+          "Desktop- und Mobilaufnahmen liegen als PNG und WebP mit gleichen Maßen vor.",
+          "Testbericht und Dokumentation beschreiben die Aufnahmen und den Ablauf."
+        ],
+        "en": [
+          "A reproducible demo salon creates real captures of dashboard, editor and website.",
+          "Desktop and mobile images are available as PNG and WebP with identical dimensions.",
+          "Test report and documentation describe the captures and the process."
+        ]
+      }
+    },
+    {
+      "version": "1.11.1",
+      "date": "2026-12-30",
+      "type": "feature",
+      "summary": {
+        "de": "Visueller Editor abgeschlossen: Entwurf, Abstände, Hintergründe und Bedienleiste.",
+        "en": "Visual editor completed: draft, spacing, backgrounds and context toolbar."
+      },
+      "changes": {
+        "de": [
+          "Der Editor sichert automatisch einen Entwurf und fragt beim Wiederherstellen nach.",
+          "Abstände, Ausrichtung, Textausrichtung, Hintergrundpalette und Bildhintergrund sind je Abschnitt wählbar.",
+          "Buttons und Links prüfen ihr Ziel und bieten klare Stile; freie Skripteingabe bleibt ausgeschlossen.",
+          "Eine Kontextleiste passt sich der Auswahl an; Undo und Redo decken alle neuen Aktionen ab."
+        ],
+        "en": [
+          "The editor automatically saves a draft and asks before restoring it.",
+          "Spacing, alignment, text alignment, background palette and image background are selectable per section.",
+          "Buttons and links validate their target and offer clear styles; free script input stays excluded.",
+          "A context toolbar adapts to the selection; undo and redo cover all new actions."
+        ]
+      }
+    },
+    {
+      "version": "1.11.0",
+      "date": "2026-12-30",
+      "type": "feature",
+      "summary": {
+        "de": "Visueller Editor für die Website.",
+        "en": "Visual editor for the website."
+      },
+      "changes": {
+        "de": [
+          "Abschnitte werden direkt in der Vorschau bearbeitet, verschoben, dupliziert, ausgeblendet oder entfernt.",
+          "Texte und Bilder lassen sich an Ort und Stelle ändern; Undo und Redo speichern bis zu 50 Schritte.",
+          "Geräteansichten für Telefon, Tablet und Desktop zeigen dieselben Inhalte.",
+          "Ein Formularweg ohne JavaScript bleibt verfügbar; ungespeicherte Änderungen werden gemeldet."
+        ],
+        "en": [
+          "Sections can be edited, moved, duplicated, hidden or removed directly in the preview.",
+          "Texts and images can be changed in place; undo and redo keep up to 50 steps.",
+          "Phone, tablet and desktop views show the same content.",
+          "A form-based path without JavaScript remains available; unsaved changes are reported."
+        ]
+      }
+    },
+    {
+      "version": "1.10.1",
+      "date": "2026-12-30",
+      "type": "fix",
+      "summary": {
+        "de": "Installer-Vorschau nachgebessert.",
+        "en": "Installer preview improved."
+      },
+      "changes": {
+        "de": [
+          "Die Vorschau neben dem Einrichtungsformular zeigt wieder Branche, Layoutfamilie und Farbwelt live.",
+          "Ein Fehler beim Rendern der Vorschau im Einrichtungszustand wurde behoben.",
+          "Regressionstests für Vorschau und Abbruch wurden ergänzt."
+        ],
+        "en": [
+          "The preview beside the setup form shows industry, layout family and colour scheme live again.",
+          "An error when rendering the preview during setup was fixed.",
+          "Regression tests for preview and cancellation were added."
+        ]
+      }
+    },
+    {
+      "version": "1.10.0",
+      "date": "2026-12-30",
+      "type": "feature",
+      "summary": {
+        "de": "Komponentenbibliothek mit 33 Bausteinen.",
+        "en": "Component library with 33 building blocks."
+      },
+      "changes": {
+        "de": [
+          "33 eigenständige Bausteine decken Inhalte, Preise, Team, Galerie, Öffnungszeiten und mehr ab.",
+          "Bausteine lassen sich einfügen, verschieben, duplizieren, ausblenden und mit eigenen Daten ergänzen.",
+          "Ein Branchenfilter zeigt nur passende Bausteine; fehlende Daten werden mit Sprungmarken erklärt.",
+          "Änderungen landen im Entwurf und werden erst mit dem Veröffentlichen sichtbar."
+        ],
+        "en": [
+          "33 standalone building blocks cover content, prices, team, gallery, opening hours and more.",
+          "Building blocks can be inserted, moved, duplicated, hidden and extended with custom data.",
+          "An industry filter shows only matching blocks; missing data is explained with jump links.",
+          "Changes stay in the draft and become visible only when published."
+        ]
+      }
+    },
+    {
+      "version": "1.9.0",
+      "date": "2026-12-30",
+      "type": "feature",
+      "summary": {
+        "de": "Designvorschläge und Logofarben im Studio.",
+        "en": "Design suggestions and logo colours in the studio."
+      },
+      "changes": {
+        "de": [
+          "Je Branche werden drei passende Designvorschläge mit Familie, Palette, Schriftpaar und Gründen angeboten.",
+          "Farben aus dem Logo werden lokal ausgelesen und fließen in Vorschläge ein.",
+          "Ein Vorschlag lässt sich als Entwurf übernehmen und wieder verwerfen, ohne die veröffentlichte Seite zu ändern.",
+          "Vorschauen sind nur angemeldet erreichbar und zeigen keine Editorzeichen."
+        ],
+        "en": [
+          "Each industry receives three suitable design suggestions with family, palette, font pair and reasons.",
+          "Colours from the logo are read locally and feed into suggestions.",
+          "A suggestion can be adopted as a draft and discarded again without changing the published page.",
+          "Previews are available only when signed in and show no editor marks."
+        ]
+      }
+    },
+    {
+      "version": "1.8.1",
+      "date": "2026-12-30",
+      "type": "fix",
+      "summary": {
+        "de": "Englische Verwaltung und Einrichtung nachgebessert.",
+        "en": "English studio and setup improved."
+      },
+      "changes": {
+        "de": [
+          "Gemischte Sprache in Studio, Zugang, Verlauf, Vergleich, Medien, Systemcheck und Einrichtung wurde beseitigt.",
+          "Branchen- und Palettennamen sowie Fehlermeldungen erscheinen auf Englisch.",
+          "Browserprüfungen decken fünf Breiten, Telefonmenü, Formularfehler, Einrichtung und reduzierte Bewegung ab.",
+          "Der deutsche Bestand ohne Sprachwahl bleibt unverändert."
+        ],
+        "en": [
+          "Mixed language in studio, access, history, comparison, media, system check and setup was removed.",
+          "Industry and palette names as well as error messages appear in English.",
+          "Browser checks cover five widths, phone menu, form errors, setup and reduced motion.",
+          "The German default without language choice remains unchanged."
+        ]
+      }
+    },
+    {
+      "version": "1.8.0",
+      "date": "2026-12-30",
+      "type": "feature",
+      "summary": {
+        "de": "Mehrsprachigkeit Deutsch und Englisch eingeführt.",
+        "en": "German and English multilingual support introduced."
+      },
+      "changes": {
+        "de": [
+          "Verwaltung und Kundenwebsite lassen sich auf Deutsch und Englisch umschalten.",
+          "Die Sprache werden in Entwurf, Sicherung und Version gespeichert und wiederhergestellt.",
+          "Die Einrichtung ist über eine sichere Sprachwahl erreichbar; Datum und Zahlen folgen der Sprache.",
+          "Fehlermeldungen und Seitentexte erscheinen in der gewählten Sprache."
+        ],
+        "en": [
+          "Studio and customer website can switch between German and English.",
+          "The language is stored and restored in drafts, backups and versions.",
+          "Setup is reachable through a safe language choice; dates and numbers follow the language.",
+          "Error messages and page texts appear in the selected language."
+        ]
+      }
+    },
+    {
+      "version": "1.7.0",
+      "date": "2026-12-30",
+      "type": "feature",
+      "summary": {
+        "de": "Navigations- und Fußzeilenvarianten für alle Vorlagen.",
+        "en": "Header and footer variants for all templates."
+      },
+      "changes": {
+        "de": [
+          "Vier Kopfzeilen- und drei Fußzeilenvarianten stehen für alle 15 Familien und drei Salonvorlagen bereit.",
+          "Das Mobilmenü ist per Tastatur bedienbar, zeigt sichtbaren Text und gibt den Fokus sauber zurück.",
+          "Die aktive Seite wird markiert; Pflichtlinks bleiben in jeder Fußzeile sichtbar.",
+          "Varianten lassen sich im Studio als Entwurf übernehmen und wieder verwerfen."
+        ],
+        "en": [
+          "Four header and three footer variants are available for all 15 families and three salon templates.",
+          "The mobile menu works with the keyboard, shows visible text and returns focus cleanly.",
+          "The active page is marked; required links stay visible in every footer.",
+          "Variants can be adopted as a draft and discarded again in the studio."
+        ]
+      }
+    },
+    {
+      "version": "1.6.0",
+      "date": "2026-12-30",
+      "type": "feature",
+      "summary": {
+        "de": "Design-Engine mit 15 Designfamilien.",
+        "en": "Design engine with 15 design families."
+      },
+      "changes": {
+        "de": [
+          "Neun neue Designfamilien ergänzen die sechs bestehenden Familien.",
+          "Jede Familie bringt zwölf Paletten und zwei Schriftpaare mit; Kontraste werden sichtbar geprüft.",
+          "Ein Familienvergleich zeigt 15 echte Vorschauen mit Stimmungsfilter und Übernahme als Entwurf.",
+          "Einrichtung und Altdesigns bleiben zugeordnet; fehlende Motive fallen auf ruhige Flächen zurück."
+        ],
+        "en": [
+          "Nine new design families complement the six existing families.",
+          "Each family includes twelve palettes and two font pairs; contrast is checked visibly.",
+          "A family comparison shows 15 real previews with a mood filter and draft adoption.",
+          "Setup and legacy designs stay linked; missing motifs fall back to calm surfaces."
+        ]
+      }
+    },
+    {
+      "version": "1.5.0",
+      "date": "2026-12-30",
+      "type": "feature",
+      "summary": {
+        "de": "Strukturierte Öffnungszeiten mit Sonderterminen.",
+        "en": "Structured opening hours with special dates."
+      },
+      "changes": {
+        "de": [
+          "Alle sieben Tage lassen sich mit bis zu drei Zeitfenstern, Ruhetagen und Terminen nach Vereinbarung pflegen.",
+          "Bis zu 60 Sondertermine überschreiben gezielt ihr Datum und laufen automatisch aus.",
+          "Die Website zeigt den aktuellen Status wie geöffnet, öffnet später oder geschlossen.",
+          "Öffnungszeiten werden in die strukturierten Daten der Seite übernommen; alte Freitexte bleiben als Hinweis erhalten."
+        ],
+        "en": [
+          "All seven days can be maintained with up to three time windows, closed days and appointments.",
+          "Up to 60 special dates override exactly their date and expire automatically.",
+          "The website shows the current status such as open, opens later or closed.",
+          "Opening hours are added to the page's structured data; old free text remains as a note."
+        ]
+      }
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-12-30",
+      "type": "feature",
+      "summary": {
+        "de": "Versionen und eine Time Machine im Studio.",
+        "en": "Versions and a time machine in the studio."
+      },
+      "changes": {
+        "de": [
+          "Beim Veröffentlichen, bei Design- und Bildwechseln sowie bei manuellen Sicherungen entstehen Versionen.",
+          "Der Bereich Verlauf zeigt Versionen nach Tagen, erlaubt eine schreibgeschützte Vorschau und das Wiederherstellen.",
+          "Vor dem Wiederherstellen wird der aktuelle Stand gesichert; Konflikte und beschädigte Daten werden erkannt.",
+          "Die letzten 30 Versionen und je Tag eine ältere bleiben erhalten; der Speicherplatz wird überwacht."
+        ],
+        "en": [
+          "Versions are created on publish, on design and image changes and on manual saves.",
+          "The history area lists versions by day, allows a read-only preview and restore.",
+          "The current state is saved before restore; conflicts and damaged data are detected.",
+          "The latest 30 versions and one older version per day are kept; storage space is monitored."
+        ]
+      }
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-12-30",
+      "type": "feature",
+      "summary": {
+        "de": "Telefonansicht und Studio am Telefon.",
+        "en": "Phone view and studio on the phone."
+      },
+      "changes": {
+        "de": [
+          "Am Telefon bleibt eine kompakte Kopfzeile mit Status und den wichtigsten Aktionen sichtbar.",
+          "Werkzeuge klappen ein; eine feste Navigationsleiste führt zu allen sechs Bereichen.",
+          "Inhaltsgruppen erscheinen als aufklappbare Abschnitte mit einem Feld je Zeile.",
+          "Die Vorschau öffnet am Telefon als eigener Bildschirm und kehrt mit erhaltenem Stand zurück; Dialoge sind fokussierbar."
+        ],
+        "en": [
+          "On phones, a compact header with status and the most important actions stays visible.",
+          "Tools collapse; a fixed navigation bar leads to all six areas.",
+          "Content groups appear as collapsible sections with one field per row.",
+          "Preview opens as a dedicated screen on phones and returns with state kept; dialogs are focusable."
+        ]
+      }
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-30",
+      "type": "feature",
+      "summary": {
+        "de": "Modernes Studio mit Live-Vorschau und klaren Bereichen.",
+        "en": "Modern studio with live preview and clear areas."
+      },
+      "changes": {
+        "de": [
+          "Das Studio erhält Kopfzeile, Seitenleiste mit sechs Bereichen und eine Live-Vorschau.",
+          "Inhalte sind in Gruppen für Firma, Kontakt, Leistungen und Preise, Öffnungszeiten und Rechtstexte gegliedert.",
+          "Eine Statusleiste zeigt veröffentlicht, gespeichert, ungespeichert oder fehlgeschlagen; manuelles Sichern und Undo/Redo sind verfügbar.",
+          "Alle Bereiche sind ohne JavaScript per Link erreichbar; Oberflächenelemente sind tastatur- und zoomsicher."
+        ],
+        "en": [
+          "The studio gets a header, a sidebar with six areas and a live preview.",
+          "Content is grouped into company, contact, services and prices, opening hours and legal texts.",
+          "A status bar shows published, saved, unsaved or failed; manual saving and undo/redo are available.",
+          "All areas are reachable by link without JavaScript; interface elements work with keyboard and zoom."
+        ]
+      }
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-30",
+      "type": "feature",
+      "summary": {
+        "de": "Designvergleich der drei Salonvorlagen.",
+        "en": "Design comparison for the three salon templates."
+      },
+      "changes": {
+        "de": [
+          "Ein Vergleichsfenster zeigt Strähne, Urban Cut und Naturlicht mit Beschreibung und echter Vorschau der eigenen Inhalte.",
+          "Eine Auswahl lässt sich als Entwurf übernehmen; die veröffentlichte Seite bleibt bis zum Veröffentlichen unverändert.",
+          "Abbrechen schreibt nichts; Fokusfalle und Escape sind bedienbar.",
+          "Beispieltexte werden nur nach Bestätigung in leere Felder übernommen."
+        ],
+        "en": [
+          "A comparison window shows Strähne, Urban Cut and Naturlicht with descriptions and a real preview of own content.",
+          "A choice can be adopted as a draft; the published page stays unchanged until publishing.",
+          "Cancelling writes nothing; focus trap and Escape work.",
+          "Sample texts are inserted into empty fields only after confirmation."
+        ]
+      }
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-30",
+      "type": "feature",
+      "summary": {
+        "de": "Drei eigene Salonvorlagen.",
+        "en": "Three dedicated salon templates."
+      },
+      "changes": {
+        "de": [
+          "Strähne, Urban Cut und Naturlicht ergänzen die Vorlagen als eigenständige Salondesigns.",
+          "Eine gemeinsame Salon-Gestaltung deckt Fokus, reduzierte Bewegung und Breiten bis 320 px ab.",
+          "Bilder lösen in fester Reihenfolge auf: eigenes Bild, Branchenbild, Rückfallmotiv oder kein Bild.",
+          "Das Studio zeigt Karten mit echter Vorschau und erhält Daten bei einem Vorlagenwechsel."
+        ],
+        "en": [
+          "Strähne, Urban Cut and Naturlicht expand the templates as dedicated salon designs.",
+          "A shared salon styling covers focus, reduced motion and widths down to 320 px.",
+          "Images resolve in a fixed order: own image, industry image, fallback motif or no image.",
+          "The studio shows cards with real previews and keeps data when switching templates."
+        ]
+      }
+    },
+    {
+      "version": "0.9.0",
+      "date": "2026-12-30",
+      "type": "feature",
+      "summary": {
+        "de": "Geführte Einrichtung in fünf Schritten.",
+        "en": "Guided setup in five steps."
+      },
+      "changes": {
+        "de": [
+          "Willkommen, Systemcheck, Ablage und Schlüssel, Betrieb, Zugang und Zusammenfassung führen durch die Einrichtung.",
+          "Fortschritt, Zurück ohne Verlust, Wiederaufnahme und klare Rechtehinweise sind enthalten.",
+          "Passwortregeln mit Stärkeanzeige, optionales 2FA mit lokalem QR-Code und zehn Wiederherstellungscodes stehen bereit.",
+          "Vor dem ersten Schreiben entsteht eine Sicherung; ein Abbruch rollt die Einrichtung zurück."
+        ],
+        "en": [
+          "Welcome, system check, storage and key, operation, access and summary guide through setup.",
+          "Progress, going back without loss, resuming and clear permission hints are included.",
+          "Password rules with strength indicator, optional 2FA with local QR code and ten recovery codes are available.",
+          "A backup is created before first write; cancelling rolls the setup back."
+        ]
+      }
+    },
+    {
+      "version": "0.8.0",
+      "date": "2026-12-30",
+      "type": "feature",
+      "summary": {
+        "de": "Sicherungen, Entwürfe und sensible Einstellungen verschlüsselt abgelegt.",
+        "en": "Backups, drafts and sensitive settings stored encrypted."
+      },
+      "changes": {
+        "de": [
+          "Sensible Einstellungen, Sicherungen und Entwürfe werden verschlüsselt gespeichert; eine automatische Migration übernimmt alte Bestände.",
+          "Ein Werkzeug rotiert den Schlüssel mit Prüfung und sicherem Rückfall.",
+          "Reduzierte Bewegung wird respektiert; ein Barrierefreiheitsbericht listet Stärken und offene Punkte.",
+          "Der Hostingcheck prüft verfügbare Module und Dienste, ohne etwas zu installieren oder zu starten."
+        ],
+        "en": [
+          "Sensitive settings, backups and drafts are stored encrypted; automatic migration upgrades existing data.",
+          "A tool rotates the key with verification and safe fallback.",
+          "Reduced motion is respected; an accessibility report lists strengths and open items.",
+          "The hosting check inspects available modules and services without installing or starting anything."
+        ]
+      }
+    },
+    {
+      "version": "0.6.0",
+      "date": "2026-12-29",
+      "type": "feature",
+      "summary": {
+        "de": "Medienverwaltung und freie Gestaltung mit sechs Familien und 20 Paletten.",
+        "en": "Media management and flexible design with six families and 20 palettes."
+      },
+      "changes": {
+        "de": [
+          "Logo, Favicon und Bereichsbilder lassen sich hochladen, austauschen, anordnen und mit Alternativtext versehen.",
+          "Bildausschnitt ist per Maus und Tastatur wählbar; große Bilder werden auf Wunsch in WebP umgewandelt.",
+          "Layout und Palette sind voneinander getrennt; drei neue Familien ergänzen Elegant, Minimal und Verspielt.",
+          "Medien werden geprüft, geschützt abgelegt und nur bei gesetzten Bildern ausgegeben."
+        ],
+        "en": [
+          "Logo, favicon and section images can be uploaded, replaced, ordered and given alt text.",
+          "Image focus can be set with mouse and keyboard; large images can be converted to WebP.",
+          "Layout and palette are separate; three new families add elegant, minimal and playful designs.",
+          "Media is validated, stored protected and rendered only when an image is set."
+        ]
+      }
+    },
+    {
+      "version": "0.5.0",
+      "date": "2026-12-29",
+      "type": "feature",
+      "summary": {
+        "de": "Tragfähige Struktur, Autoentwurf und Design-Probelauf gefestigt.",
+        "en": "Solid structure, auto draft and design trial consolidated."
+      },
+      "changes": {
+        "de": [
+          "Kern, Verwaltung und Vorlagen sind dauerhaft getrennt.",
+          "Der automatische Entwurf speichert nach kurzer Pause und bietet Übernehmen oder Verwerfen an.",
+          "Ein Design-Probelauf testet neue Vorlagen ohne Veröffentlichung.",
+          "Die Hosting-Matrix ergänzt Regeln für Schutz und Zugriff; 248 Prüfungen sind grün."
+        ],
+        "en": [
+          "Core, admin and templates are permanently separated.",
+          "The automatic draft saves after a short pause and offers to adopt or discard.",
+          "A design trial tests new templates without publishing.",
+          "The hosting matrix adds protection and access rules; 248 checks pass."
+        ]
+      }
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-29",
+      "type": "feature",
+      "summary": {
+        "de": "Trennung, Vorlagen, Autoentwurf und Hosting-Matrix.",
+        "en": "Separation, templates, auto draft and hosting matrix."
+      },
+      "changes": {
+        "de": [
+          "Die Anwendung ist in Kern, Verwaltung und Vorlagen aufgeteilt; der Einstieg bleibt kurz und geschützt.",
+          "Eine deklarative Vorlagenliste erlaubt neue Designs ohne Umbau der Anwendung.",
+          "Der Autoentwurf ergänzt Sicherung, Übernahme und Verwerfen; beim Speichern wird der Entwurf aufgelöst.",
+          "Schutzregeln und Prüfungen decken Vorlagen, Entwürfe und Hosting ab."
+        ],
+        "en": [
+          "The application is split into core, admin and templates; the entry point stays short and protected.",
+          "A declarative template registry allows new designs without rebuilding the application.",
+          "Auto draft adds saving, adopting and discarding; saving resolves the draft.",
+          "Protection rules and checks cover templates, drafts and hosting."
+        ]
+      }
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-29",
+      "type": "feature",
+      "summary": {
+        "de": "Zugang mit Passwortwechsel, Wiederherstellung, 2FA und Sitzungen.",
+        "en": "Access with password change, recovery, 2FA and sessions."
+      },
+      "changes": {
+        "de": [
+          "Ein Bereich Zugang bündelt Passwort, Zwei-Faktor-Anmeldung und Sitzungen.",
+          "Passwortwechsel beendet andere Sitzungen; ein Einmalcode erlaubt Wiederherstellung ohne Mailserver.",
+          "2FA nutzt zeitbasierte Codes und zehn einmalige Wiederherstellungscodes.",
+          "Untätigkeit und absolute Sitzungsdauer sind begrenzt; alle Sitzungen lassen sich mit Bestätigung beenden."
+        ],
+        "en": [
+          "An access area combines password, two-factor sign-in and sessions.",
+          "Password change ends other sessions; a one-time code allows recovery without a mail server.",
+          "2FA uses time-based codes and ten single-use recovery codes.",
+          "Idle and absolute session times are limited; all sessions can be ended after confirmation."
+        ]
+      }
+    },
+    {
+      "version": "0.2.2",
+      "date": "2026-12-29",
+      "type": "feature",
+      "summary": {
+        "de": "Sicherung, Wiederherstellung, Fehlerbehandlung und Anmeldeschutz.",
+        "en": "Backup, restore, error handling and sign-in protection."
+      },
+      "changes": {
+        "de": [
+          "Inhalte und Konfiguration werden vor jedem Speichern gesichert; Aufbewahrung nach Anzahl und Tagen lässt sich einstellen.",
+          "Die Wiederherstellung zeigt eine Vorschau, prüft Prüfsummen, erkennt Konflikte und sichert den aktuellen Stand.",
+          "Ein Sicherungsbereich erlaubt Sichern, Prüfen, Wiederherstellen und Inhalte exportieren.",
+          "Fehler erscheinen mit Code, ruhigem Text und nächstem Schritt; Anmeldeversuche werden begrenzt."
+        ],
+        "en": [
+          "Content and configuration are backed up before every save; retention by count and days is configurable.",
+          "Restore shows a preview, verifies checksums, detects conflicts and saves the current state.",
+          "A backup area allows saving, checking, restoring and exporting content.",
+          "Errors show a code, calm text and next step; sign-in attempts are rate-limited."
+        ]
+      }
+    },
+    {
+      "version": "0.2.1",
+      "date": "2026-12-29",
+      "type": "feature",
+      "summary": {
+        "de": "Architektur, Datenmodell, Migration und Trennung von Zugangsdaten.",
+        "en": "Architecture, data model, migration and separation of credentials."
+      },
+      "changes": {
+        "de": [
+          "Inhalte liegen als strukturierte Daten mit benannten Feldern vor; Konfiguration und Geheimnisse sind getrennt.",
+          "Mehrere Administratoren und Rollen mit klaren Fähigkeiten werden unterstützt.",
+          "Alte Bestände werden automatisch mit Sicherung migriert und sind wiederholbar.",
+          "Verständliche Fehlerseiten, Passwortregeln und gebundene Sitzungen erhöhen die Stabilität."
+        ],
+        "en": [
+          "Content is stored as structured data with named fields; configuration and secrets are separate.",
+          "Multiple administrators and roles with clear capabilities are supported.",
+          "Legacy data migrates automatically with backup and is repeatable.",
+          "Clear error pages, password rules and bound sessions improve stability."
+        ]
+      }
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-29",
+      "type": "feature",
+      "summary": {
+        "de": "Systemcheck und Speicherschutz.",
+        "en": "System check and storage protection."
+      },
+      "changes": {
+        "de": [
+          "Ein Systemcheck prüft 16 Punkte zu PHP, Erweiterungen, Speicherplatz, Rechten, Sitzung und HTTPS.",
+          "Die Einrichtung zeigt grün, gelb, rot oder grau mit Lösungssatz und blockiert bei roten Punkten.",
+          "Interne Dateien und Speicherordner sind gegen direkten Aufruf geschützt; externe Ablage wird unterstützt.",
+          "Ein Testserver-Router und Konfigurationsvorlagen erleichtern lokale Entwicklung und Tests."
+        ],
+        "en": [
+          "A system check covers 16 points around PHP, extensions, disk space, permissions, sessions and HTTPS.",
+          "Setup shows green, yellow, red or grey with a solution hint and blocks on red items.",
+          "Internal files and storage folders are protected from direct calls; external storage is supported.",
+          "A test-server router and configuration templates ease local development and tests."
+        ]
+      }
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-12-29",
+      "type": "fix",
+      "summary": {
+        "de": "Technisches Audit, Fundament und Dokumentation.",
+        "en": "Technical audit, foundation and documentation."
+      },
+      "changes": {
+        "de": [
+          "Ein technisches Audit erfasst Funktionen, Lücken, Schwere und Aufwand.",
+          "Testwerkzeuge prüfen viele Breiten, Kombinationen, Zoom und lange Wörter automatisch.",
+          "Sicherheitsheader und Schutzregeln für Speicherordner wurden ergänzt.",
+          "Ein Langzeit-Dokumentationspaket beschreibt Planung, Architektur, Tests und Übergabe."
+        ],
+        "en": [
+          "A technical audit records features, gaps, severity and effort.",
+          "Test tools automatically check many widths, combinations, zoom and long words.",
+          "Security headers and protection rules for storage folders were added.",
+          "A long-term documentation set describes planning, architecture, tests and handover."
+        ]
+      }
+    },
+    {
+      "version": "0.1",
+      "date": "2026-12-29",
+      "type": "feature",
+      "summary": {
+        "de": "Pilotversion des CMS.",
+        "en": "Pilot version of the CMS."
+      },
+      "changes": {
+        "de": [
+          "Ein Einseiten-CMS bietet 20 Branchenstile und drei Layoutfamilien.",
+          "Das Studio zeigt eine Live-Vorschau; die Einrichtung schließt mit Bestätigungsdatei ab.",
+          "Sitzungen und Formulare sind geschützt; Inhalte werden atomar gespeichert.",
+          "Eine Content-Sicherheitsrichtlinie und erste Tests sichern den Start ab."
+        ],
+        "en": [
+          "A one-page CMS offers 20 industry styles and three layout families.",
+          "The studio shows a live preview; setup finishes with a confirmation file.",
+          "Sessions and forms are protected; content is stored atomically.",
+          "A content security policy and first tests secure the start."
+        ]
+      }
     }
   ]
 }

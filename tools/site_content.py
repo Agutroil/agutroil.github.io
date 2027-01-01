@@ -192,6 +192,11 @@ def load_portfolio_version() -> dict:
         seen_packages.add(package)
         _iso_date(entry.get('date'), file, f'history[{index}].date')
         _text(entry.get('summary'), file, f'history[{index}].summary')
+        benefit = entry.get('benefit')
+        if not isinstance(benefit, dict):
+            _fail(file, f'history[{index}].benefit must be an object')
+        for locale in ('de', 'en'):
+            _text(benefit.get(locale), file, f'history[{index}].benefit.{locale}')
     if history[-1]['version'] != version:
         _fail(file, 'version must equal the last history entry')
     return data
@@ -257,20 +262,49 @@ def load_news() -> dict:
 
 def load_changelog() -> dict:
     file = 'changelog.json'
+    changelog_version = re.compile(r'^\d+\.\d+(?:\.\d+)?$')
     data = _load(file)
     entries = data.get('entries')
     if not isinstance(entries, list) or not entries:
         _fail(file, 'entries must be a non-empty list')
+    seen = set()
+    news_ids = {entry['id'] for entry in load_news()['entries']}
+    previous_key = None
     for index, entry in enumerate(entries):
         if not isinstance(entry, dict):
             _fail(file, f'entries[{index}] must be an object')
         version = _text(entry.get('version'), file, f'entries[{index}].version')
-        if not SEMVER.fullmatch(version):
-            _fail(file, f'entries[{index}].version is not a semantic version')
+        if not changelog_version.fullmatch(version):
+            _fail(file, f'entries[{index}].version is not a valid version')
+        if version in seen:
+            _fail(file, f'duplicate changelog version: {version}')
+        seen.add(version)
+        key = tuple(int(part) for part in version.split('.'))
+        key = key + (0,) * (3 - len(key))
+        if previous_key is not None and key >= previous_key:
+            _fail(file, f'entries must be sorted from newest to oldest: {version}')
+        previous_key = key
         _iso_date(entry.get('date'), file, f'entries[{index}].date')
-        _text(entry.get('type'), file, f'entries[{index}].type')
-        _text(entry.get('de'), file, f'entries[{index}].de')
-        _text(entry.get('en'), file, f'entries[{index}].en')
+        entry_type = _text(entry.get('type'), file, f'entries[{index}].type')
+        if entry_type not in ('feature', 'fix'):
+            _fail(file, f'entries[{index}].type must be feature or fix: {entry_type!r}')
+        summary = entry.get('summary')
+        changes = entry.get('changes')
+        if not isinstance(summary, dict) or not isinstance(changes, dict):
+            _fail(file, f'entries[{index}] needs summary and changes objects')
+        for locale in ('de', 'en'):
+            _text(summary.get(locale), file, f'entries[{index}].summary.{locale}')
+            items = changes.get(locale)
+            if not isinstance(items, list) or not items:
+                _fail(file, f'entries[{index}].changes.{locale} must be a non-empty list')
+            for c_index, item in enumerate(items):
+                _text(item, file, f'entries[{index}].changes.{locale}[{c_index}]')
+        news = entry.get('news', [])
+        if not isinstance(news, list):
+            _fail(file, f'entries[{index}].news must be a list')
+        for news_id in news:
+            if news_id not in news_ids:
+                _fail(file, f'entries[{index}].news references unknown news id: {news_id!r}')
     return data
 
 
@@ -365,6 +399,26 @@ def portfolio_version() -> str:
     return load_portfolio_version()['version']
 
 
+def changelog_url(locale: str) -> str:
+    return '/changelog/' if locale == 'de' else '/en/changelog/'
+
+
+def changelog_feed_url(locale: str) -> str:
+    return changelog_url(locale) + 'changelog.xml'
+
+
+def changelog_anchor(version: str) -> str:
+    return 'v' + version.replace('.', '-')
+
+
+def changelog_latest_version() -> str:
+    return load_changelog()['entries'][0]['version']
+
+
+def changelog_current_url(locale: str) -> str:
+    return changelog_url(locale) + '#' + changelog_anchor(changelog_latest_version())
+
+
 def main() -> int:
     try:
         content = load_all()
@@ -373,6 +427,7 @@ def main() -> int:
         return 1
     print('Inhalte gültig: ' + ', '.join(FILES) + f' ({len(content["news"]["entries"])} Meldungen, '
           f'{len(content["versions"]["entries"])} Versionseinträge, '
+          f'{len(content["changelog"]["entries"])} Changelog-Einträge, '
           f'Portfolio {content["portfolioVersion"]["version"]})')
     return 0
 
