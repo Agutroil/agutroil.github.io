@@ -14,12 +14,24 @@ def screenshot_dialog(language: str = 'en') -> str:
     """The portfolio no longer contains an old-game screenshot gallery."""
     return ''
 
-def footer(language: str = 'en', revision: str = '') -> str:
+def footer(language: str = 'en', revision: str = '', de_url: str | None = None,
+           en_url: str | None = None) -> str:
+    """Shared footer for every page: same links and language switch everywhere."""
     german = language == 'de'
     rendered = Template((ROOT / 'tools/templates/site-footer.html').read_text()).substitute(
         navigation_label='Fußnavigation' if german else 'Footer navigation',
+        language_label='Sprache' if german else 'Language',
+        home_url='/' if german else '/en/',
         home_label='Startseite' if german else 'Home',
-        projects_label='Projekte' if german else 'Projects',
-        database_label='Datenbank' if german else 'Database',
+        news_url='/neuigkeiten/' if german else '/en/news/',
+        news_label='Neuigkeiten' if german else 'News',
+        legal_1_url='/impressum.html' if german else '/legal-notice.html',
+        legal_1_label='Impressum' if german else 'Legal notice',
+        legal_2_url='/datenschutz.html' if german else '/privacy.html',
+        legal_2_label='Datenschutz' if german else 'Privacy',
+        de_url='/',
+        en_url='/en/',
+        de_current=' aria-current="page"' if german else '',
+        en_current='' if german else ' aria-current="page"',
         detail=f'<span id="footer-source">Game Data Revision: {escape(revision)}</span>' if revision else '')
     return '\n'.join(line.rstrip() for line in rendered.splitlines()) + '\n'
