@@ -96,5 +96,31 @@ with sync_playwright() as pw:
                 continue
             key, _, anchor = href.partition('#')
             assert key in anchors and (not anchor or anchor in anchors[key]), href
+    # Exercise touch input at phone width, including multi-touch zoom and drag.
+    phone = browser.new_page(viewport=dict(width=390, height=844), has_touch=True,
+                             is_mobile=True, reduced_motion='reduce')
+    phone.goto(root + '/')
+    phone.locator('#faltora-studio summary').tap()
+    phone.locator('.studio-gallery a').first.tap()
+    touch = phone.context.new_cdp_session(phone)
+    def gesture(kind, points):
+        touch.send('Input.dispatchTouchEvent', dict(type=kind, touchPoints=[
+            dict(x=x, y=y, id=i) for i, (x, y) in enumerate(points)]))
+    gesture('touchStart', [(290, 420)])
+    gesture('touchMove', [(90, 420)])
+    gesture('touchEnd', [])
+    phone.wait_for_function("document.querySelector('#studio-caption').textContent.includes('2 / 9')")
+    gesture('touchStart', [(150, 420), (240, 420)])
+    gesture('touchMove', [(105, 420), (285, 420)])
+    gesture('touchEnd', [])
+    phone.wait_for_function("document.querySelector('[data-action=reset]').textContent !== '100%'")
+    before = phone.locator('.viewer-stage img').bounding_box()['x']
+    gesture('touchStart', [(150, 420)])
+    gesture('touchMove', [(210, 420)])
+    gesture('touchEnd', [])
+    assert phone.locator('.viewer-stage img').bounding_box()['x'] > before
+    phone.locator('[data-action=close]').tap()
+    phone.locator('.studio-viewer').wait_for(state='hidden')
+    phone.close()
     assert not errors, errors
     print('PASS: layout, navigation, images, internal links, search, workflow and technology overview')
