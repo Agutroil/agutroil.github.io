@@ -41,7 +41,7 @@ def build_outputs():
                'name': 'Anton Deister | Agutroil – Entwickler, Linux, Games & Web',
                'mainEntity': {'@id': person['@id']},
                'isPartOf': {'@id': 'https://agutroil.github.io/#website'}}]}
-    from build_news import build_outputs as build_news, render_home_news
+    from build_news import build_outputs as build_news, news_item_list_node, render_home_news
     current_version = load_versions()['startingPoint']
     outputs = {ROOT / 'index.html': Template((templates / 'portfolio-home.html').read_text()).substitute(
         header=header.replace('<a href="/">Startseite</a>', '<a href="/" aria-current="page">Startseite</a>', 1),
@@ -49,6 +49,7 @@ def build_outputs():
         homepage_css_revision=homepage_css_revision,
         software_version=current_version,
         feature_list_json=json.dumps(feature_list('de'), ensure_ascii=False),
+        news_list_json=json.dumps(news_item_list_node('de'), ensure_ascii=False, indent=2),
         stats_bar=stats_bar('de'),
         news_home=render_home_news('de'),
         structured_data=json.dumps(schema, ensure_ascii=False, indent=2)),

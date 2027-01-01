@@ -123,6 +123,15 @@ def run_checks() -> list[str]:
                 features = app.get('featureList')
                 if not isinstance(features, list) or sorted(features) != sorted(feature_list(locale)):
                     fail(f'{relative}: structured data featureList does not match statistics.json')
+            item_lists = [node for node in graph if node.get('@type') == 'ItemList']
+            expected_items = [(entry[locale]['title'], 'https://agutroil.github.io' + news_url(entry['id'], locale))
+                              for entry in sorted_news()]
+            if len(item_lists) != 1:
+                fail(f'{relative}: expected one ItemList for news, found {len(item_lists)}')
+            else:
+                actual_items = [(item.get('name'), item.get('url')) for item in item_lists[0].get('itemListElement', [])]
+                if actual_items != expected_items:
+                    fail(f'{relative}: structured news ItemList does not match news.json')
         # Homepage shows exactly the three newest news entries with links.
         newest = sorted_news()
         section = re.search(r'<section[^>]+id="neuigkeiten".*?</section>', text, re.S)

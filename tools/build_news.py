@@ -270,6 +270,20 @@ def _detail(entry: dict, locale: str) -> str:
     return _shell(locale, title, description, path, counterpart, 'article', image, width, height, structured, main)
 
 
+def news_item_list_node(locale: str) -> dict:
+    german = locale == 'de'
+    return {
+        '@type': 'ItemList',
+        '@id': BASE + '/#neuigkeiten',
+        'name': 'Neuigkeiten aus meiner Entwicklung' if german else 'Latest news from my development',
+        'itemListElement': [
+            {'@type': 'ListItem', 'position': index, 'url': BASE + news_url(entry['id'], locale),
+             'name': entry[locale]['title']}
+            for index, entry in enumerate(sorted_news(), 1)
+        ],
+    }
+
+
 def news_paths() -> list[str]:
     paths = [archive_url('de'), archive_url('en')]
     for entry in sorted_news():
