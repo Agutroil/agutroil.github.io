@@ -14,7 +14,12 @@ with sync_playwright() as pw:
     page.route('https://api.github.com/**', lambda route: route.abort())
     anchors = {}
     links = set()
-    for path in ['/', '/en/', '/404.html']:
+    legal = {
+        '/': ['/impressum.html', '/datenschutz.html'],
+        '/en/': ['/legal-notice.html', '/privacy.html'],
+    }
+    homes = {url: home for home, pages in legal.items() for url in pages}
+    for path in ['/', '/en/', '/404.html', *homes]:
         assert page.goto(root + path).ok
         anchors[root + path] = set(page.locator('[id]').evaluate_all('els=>els.map(e=>e.id)'))
         links.update(page.locator('a').evaluate_all('els=>els.map(e=>e.href)'))
@@ -28,6 +33,16 @@ with sync_playwright() as pw:
         if os.getenv('AXE'):
             page.add_script_tag(path=os.environ['AXE'])
             print(path,page.evaluate("async()=> (await axe.run()).violations.map(v=>[v.id,v.nodes[0].target])"))
+        if path in homes:
+            assert page.locator('header a[href="' + homes[path] + '"]').count() >= 1
+            assert 'noindex' in page.locator('meta[name="robots"]').get_attribute('content')
+            assert page.locator('address[data-nosnippet]').count() == 1
+        if path in legal or path in homes:
+            for dest in legal[homes.get(path, path)]:
+                assert page.locator(f'footer a[href$="{dest[1:]}"]').count() == 1
+            for dest in homes:
+                assert page.locator(f'a[href$="{dest[1:]}"]:not(footer a)').count() == 0
+            assert page.locator('a[href^="mailto:"]').count() >= 1
         if path in ['/', '/en/']:
             graph = json.loads(page.locator('script[type="application/ld+json"]').text_content())['@graph']
             person = next(node for node in graph if node['@type'] == 'Person')
