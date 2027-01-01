@@ -200,3 +200,9 @@ html:has(.studio-viewer[open]) { overflow: hidden; }
   .studio-viewer:not(.wide) .viewer-shell:not(:fullscreen) .viewer-tools button { padding: 0 6px; }
   .studio-viewer:not(.wide) .viewer-shell:not(:fullscreen) .viewer-tools [data-action=reset] { min-width: 44px; font-size: .78rem; padding: 0; }
 }
+
+@media (max-width: 550px) {
+  .viewer-head small { font-size: .875rem; }
+  .viewer-head strong { font-size: .9rem; }
+  .studio-viewer button { min-height: 44px; font-size: .875rem; }
+}

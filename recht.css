@@ -27,3 +27,17 @@ footer .row {justify-content:center;gap:12px 24px}
 footer a {padding:10px 0}
 footer a[aria-current] {font-weight:bold;color:#132d50;text-decoration:none}
 @media(max-width:500px){header nav{gap:4px 12px}.brand{font-size:1.04rem}header img{width:38px;height:40px}header nav a:last-child{font-size:.91rem}h1{font-size:1.45rem}}
+
+@media (min-width: 641px) and (max-width: 960px) {
+  body { background-image: url(/assets/breeze-960.webp); }
+}
+@media (max-width: 640px) {
+  body { background-image: url(/assets/breeze-mobile.webp); }
+  header a { min-height: 44px; display: inline-flex; align-items: center; }
+  main p a, main li a { display: inline-block; min-height: 44px; padding-block: 8px; margin-block: -8px; line-height: 1.45; }
+  footer a { min-height: 44px; display: inline-flex; align-items: center; }
+}
+
+@media (max-width: 640px) {
+  address a[href^="mailto:"] { display: inline-flex; align-items: center; min-height: 44px; padding-block: 6px; margin-block: -6px; }
+}

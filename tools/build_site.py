@@ -79,6 +79,8 @@ def build_outputs():
         if not re.search(FOOTER_PATTERN, legal_text, re.S):
             raise ValueError(f'Shared footer markers missing from {name}')
         rendered = footer(language).rstrip() + '\n'
+        # Mark the current legal page in its own footer link.
+        rendered = rendered.replace(f'<a href="/{name}">', f'<a href="/{name}" aria-current="page">', 1)
         outputs[path] = re.sub(FOOTER_PATTERN, lambda _: rendered, legal_text, count=1, flags=re.S)
     from build_changelog import build_outputs as build_changelog
     from build_projects import build_outputs as build_projects

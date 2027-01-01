@@ -25,10 +25,10 @@ class ContentTests(unittest.TestCase):
                                         'portfolioHistory', 'projects'})
         self.assertEqual(content['versions']['startingPoint'], '1.29.0')
         self.assertEqual(content['versions']['historyFrom'], '1.27.0')
-        self.assertEqual(content['portfolioVersion']['version'], '1.05.0')
+        self.assertEqual(content['portfolioVersion']['version'], '1.06.0')
         self.assertEqual(content['portfolioVersion']['history'][0]['version'], '1.00.0')
         self.assertEqual(content['portfolioVersion']['history'][0]['package'], 'P-AW03')
-        self.assertEqual(content['portfolioVersion']['history'][-1]['package'], 'P-AW08')
+        self.assertEqual(content['portfolioVersion']['history'][-1]['package'], 'P-AW09')
         archive = content['portfolioHistory']
         self.assertIs(archive['published'], False)
         self.assertTrue(archive['note'])
@@ -58,7 +58,7 @@ class ContentTests(unittest.TestCase):
     def test_portfolio_version_bump_dry_run_and_double_protection(self):
         current = load_all()['portfolioVersion']
         data = json.loads(json.dumps(current))
-        data['history'] = data['history'][:-3]
+        data['history'] = data['history'][:-4]
         data['version'] = '1.02.0'
         self.assertEqual(bump.next_version('1.00.0'), '1.01.0')
         updated = bump.bump_data(data, 'P-AW06', 'Nächstes Paket', '2027-01-02',
@@ -91,7 +91,7 @@ class ContentTests(unittest.TestCase):
                     self.assertEqual(written['version'], '1.03.0')
                     self.assertEqual(written['history'][-1]['package'], 'P-AW06')
                     self.assertEqual(written['history'][-1]['benefit']['de'], 'Nutzen DE')
-        self.assertEqual(portfolio_version(), '1.05.0')
+        self.assertEqual(portfolio_version(), '1.06.0')
         self.assertEqual(bump.main(['--package', 'P-AW06', '--summary', 'x', '--benefit-de', 'x',
                                     '--benefit-en', 'x', '--dry-run', '--apply']), 2)
 
@@ -145,7 +145,7 @@ class ContentTests(unittest.TestCase):
                 self.assertEqual(item.findtext('description'), content['summary'])
                 self.assertEqual(item.findtext('category'), entry['category'])
                 self.assertTrue(item.findtext('pubDate'))
-        self.assertEqual(portfolio_version(), '1.05.0')
+        self.assertEqual(portfolio_version(), '1.06.0')
         self.assertEqual(feed_url('de'), '/neuigkeiten/feed.xml')
         self.assertEqual(feed_url('en'), '/en/news/feed.xml')
 
@@ -348,6 +348,24 @@ class ProjectContentTests(unittest.TestCase):
                     app = next(node for node in graph if node.get('@type') == 'SoftwareApplication')
                     self.assertEqual(app['softwareVersion'], '1.29.0')
                     self.assertEqual(app['dateModified'], '2027-01-01')
+
+    def test_responsive_images_have_srcset_and_variants(self):
+        from site_assets import responsive_srcset
+        projects = load_all()['projects']['projects']
+        for project in projects:
+            for locale in ('de', 'en'):
+                html = build_projects._overview(locale)
+                self.assertIn('srcset=', html)
+            src = project['image']['de']
+            srcset = responsive_srcset(src, (640, 960, 1280))
+            self.assertIn(srcset.split(',')[0].split()[-1], ('640w',))
+        for shot in projects[0]['gallery']['de']:
+            srcset = responsive_srcset(shot['src'], (640, 1280))
+            self.assertIn('-640.webp 640w', srcset)
+            self.assertIn('-1280.webp 1280w', srcset)
+            path = Path(__file__).resolve().parents[1] / shot['src'].lstrip('/')
+            self.assertTrue(Path(str(path.with_suffix('')) + '-640.webp').is_file())
+            self.assertTrue(Path(str(path.with_suffix('')) + '-1280.webp').is_file())
 
 
 class BuiltContentTests(unittest.TestCase):

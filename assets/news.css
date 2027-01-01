@@ -145,3 +145,7 @@
   .timeline-entry::before { left: -25px; }
   .news-detail h1 { font-size: clamp(1.55rem, 5.5vw, 2.85rem); overflow-wrap: break-word; hyphens: auto; }
 }
+
+@media (max-width: 960px) {
+  .news-filter-field input, .news-filter-field select, .news-filter-actions button { min-height: 44px; }
+}
