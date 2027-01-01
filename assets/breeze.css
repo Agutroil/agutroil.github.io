@@ -219,3 +219,6 @@ body.sky header, body.sky footer {
 @media (hover:none) {
   .sky details:hover, .sky .primary:hover { transform: none; }
 }
+
+.sky .bio-more { margin-top: .8em; text-wrap: pretty; }
+.sky .bio-copy a { color: #005b50; font-weight: 750; text-decoration: underline; text-underline-offset: .17em; }
