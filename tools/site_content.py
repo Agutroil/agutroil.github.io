@@ -17,10 +17,14 @@ from site_assets import ROOT
 
 CONTENT = ROOT / 'tools/content'
 FILES = ('versions.json', 'statistics.json', 'features.json', 'news.json',
-         'changelog.json', 'milestones.json', 'roadmap.json')
+         'changelog.json', 'milestones.json', 'roadmap.json',
+         'portfolio-version.json')
 SEMVER = re.compile(r'^\d+\.\d+\.\d+$')
+PORTFOLIO_VERSION = re.compile(r'^\d+\.\d{2}\.0$')
 PACKAGE_ID = re.compile(r'^faltora-\d{4}-\d{3}$')
+PORTFOLIO_PACKAGE = re.compile(r'^P-AW\d{2}$')
 NEWS_ID = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
+NEWS_CATEGORIES = ('Faltora', 'Portfolio', 'Infrastruktur')
 REQUIRED_STATISTICS = ('templates', 'industries', 'colorStyles', 'designFamilies', 'modules', 'languages')
 
 
@@ -160,9 +164,47 @@ def load_features() -> dict:
     return data
 
 
+def load_portfolio_version() -> dict:
+    file = 'portfolio-version.json'
+    data = _load(file)
+    version = _text(data.get('version'), file, 'version')
+    if not PORTFOLIO_VERSION.fullmatch(version):
+        _fail(file, f'version must look like 1.01.0: {version!r}')
+    history = data.get('history')
+    if not isinstance(history, list) or not history:
+        _fail(file, 'history must be a non-empty list')
+    seen_versions = set()
+    seen_packages = set()
+    for index, entry in enumerate(history):
+        if not isinstance(entry, dict):
+            _fail(file, f'history[{index}] must be an object')
+        entry_version = _text(entry.get('version'), file, f'history[{index}].version')
+        if not PORTFOLIO_VERSION.fullmatch(entry_version):
+            _fail(file, f'history[{index}].version must look like 1.01.0: {entry_version!r}')
+        if entry_version in seen_versions:
+            _fail(file, f'duplicate portfolio version: {entry_version}')
+        seen_versions.add(entry_version)
+        package = _text(entry.get('package'), file, f'history[{index}].package')
+        if not PORTFOLIO_PACKAGE.fullmatch(package):
+            _fail(file, f'history[{index}].package must look like P-AW04: {package!r}')
+        if package in seen_packages:
+            _fail(file, f'duplicate portfolio package: {package}')
+        seen_packages.add(package)
+        _iso_date(entry.get('date'), file, f'history[{index}].date')
+        _text(entry.get('summary'), file, f'history[{index}].summary')
+    if history[-1]['version'] != version:
+        _fail(file, 'version must equal the last history entry')
+    return data
+
+
 def load_news() -> dict:
     file = 'news.json'
     data = _load(file)
+    categories = data.get('categories')
+    if not isinstance(categories, list) or not categories:
+        _fail(file, 'categories must be a non-empty list')
+    if tuple(categories) != NEWS_CATEGORIES:
+        _fail(file, f'categories must be {list(NEWS_CATEGORIES)!r}')
     entries = data.get('entries')
     if not isinstance(entries, list) or not entries:
         _fail(file, 'entries must be a non-empty list')
@@ -178,6 +220,9 @@ def load_news() -> dict:
         seen.add(news_id)
         _iso_date(entry.get('date'), file, f'entries[{index}].date')
         _text(entry.get('project'), file, f'entries[{index}].project')
+        category = _text(entry.get('category'), file, f'entries[{index}].category')
+        if category not in categories:
+            _fail(file, f'entries[{index}].category is not listed in categories: {category!r}')
         if entry.get('version') is not None:
             version = _text(entry.get('version'), file, f'entries[{index}].version')
             if not SEMVER.fullmatch(version):
@@ -273,6 +318,7 @@ def load_all() -> dict:
         'changelog': load_changelog(),
         'milestones': load_milestones(),
         'roadmap': load_roadmap(),
+        'portfolioVersion': load_portfolio_version(),
     }
 
 
@@ -307,6 +353,18 @@ def archive_url(locale: str) -> str:
     return '/neuigkeiten/' if locale == 'de' else '/en/news/'
 
 
+def timeline_url(locale: str) -> str:
+    return '/neuigkeiten/verlauf/' if locale == 'de' else '/en/news/timeline/'
+
+
+def feed_url(locale: str) -> str:
+    return '/neuigkeiten/feed.xml' if locale == 'de' else '/en/news/feed.xml'
+
+
+def portfolio_version() -> str:
+    return load_portfolio_version()['version']
+
+
 def main() -> int:
     try:
         content = load_all()
@@ -314,7 +372,8 @@ def main() -> int:
         print(f'FEHLER: {error}', file=sys.stderr)
         return 1
     print('Inhalte gültig: ' + ', '.join(FILES) + f' ({len(content["news"]["entries"])} Meldungen, '
-          f'{len(content["versions"]["entries"])} Versionseinträge)')
+          f'{len(content["versions"]["entries"])} Versionseinträge, '
+          f'Portfolio {content["portfolioVersion"]["version"]})')
     return 0
 
 

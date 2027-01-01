@@ -8,7 +8,7 @@ import re
 from string import Template
 
 from site_assets import ROOT
-from site_content import feature_list, load_versions, stats_bar
+from site_content import feature_list, load_versions, portfolio_version, stats_bar
 from site_layout import database_book, footer, screenshot_dialog
 
 FOOTER_PATTERN = r'[ \t]*<!-- Shared footer:.*?[ \t]*<!-- End shared footer -->\n?'
@@ -48,6 +48,7 @@ def build_outputs():
         footer=footer('de'), database_book=database_book(), lightbox=screenshot_dialog('de'),
         homepage_css_revision=homepage_css_revision,
         software_version=current_version,
+        portfolio_version=portfolio_version(),
         feature_list_json=json.dumps(feature_list('de'), ensure_ascii=False),
         news_list_json=json.dumps(news_item_list_node('de'), ensure_ascii=False, indent=2),
         stats_bar=stats_bar('de'),

@@ -5,15 +5,22 @@ Fails with a non-zero exit code on any mismatch. Run after tools/build_site.py.
 """
 from __future__ import annotations
 
+from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
 import sys
+from urllib.parse import urlparse
+import xml.etree.ElementTree as ET
 
 from site_assets import ROOT
-from site_content import (archive_url, feature_list, load_all, load_statistics,
-                          news_url, sorted_news)
+from site_content import (archive_url, feature_list, feed_url, load_all,
+                          load_statistics, news_url, portfolio_version,
+                          sorted_news, timeline_url)
+
+BASE = 'https://agutroil.github.io'
+ATOM = '{http://www.w3.org/2005/Atom}'
 
 
 class Page(HTMLParser):
@@ -219,6 +226,139 @@ def run_checks() -> list[str]:
                 fail(f'{path.relative_to(ROOT)}: archive misses link {link}')
         if not page.jsonld:
             fail(f'{path.relative_to(ROOT)}: archive JSON-LD missing')
+
+    # Portfolio version display and structured data must match the central file.
+    pv = portfolio_version()
+    versioned_pages = {'index.html', 'en/index.html', '404.html', 'impressum.html',
+                       'datenschutz.html', 'legal-notice.html', 'privacy.html', 'Nythara/index.html'}
+    versioned_paths = {path.relative_to(ROOT).as_posix() for path in html_files}
+    for path in html_files:
+        relative = path.relative_to(ROOT).as_posix()
+        text = path.read_text(encoding='utf-8')
+        is_news = relative.startswith('neuigkeiten/') or relative.startswith('en/news/')
+        if 'class="site-footer"' in text or relative in versioned_pages or is_news:
+            if f'Portfolio {pv}' not in text or 'site-footer-version' not in text:
+                fail(f'{relative}: footer does not show Portfolio {pv}')
+        page = Page(text)
+        for block in page.jsonld:
+            try:
+                graph = json.loads(block).get('@graph', [])
+            except ValueError:
+                continue
+            for node in graph:
+                if node.get('@type') == 'WebSite' and 'version' in node and node['version'] != pv:
+                    fail(f'{relative}: WebSite structured data version {node["version"]!r} != {pv}')
+        if relative in {'index.html', 'en/index.html', '404.html'} and relative != '404.html':
+            graph = json.loads(page.jsonld[0])['@graph'] if page.jsonld else []
+            websites = [node for node in graph if node.get('@type') == 'WebSite']
+            if not websites or any(node.get('version') != pv for node in websites):
+                fail(f'{relative}: WebSite structured data must carry Portfolio {pv}')
+        if relative in versioned_pages and relative not in versioned_paths:
+            fail(f'{relative}: required page missing')
+
+    # News archive filters, timeline and RSS feeds.
+    for locale in ('de', 'en'):
+        archive_path = ROOT / archive_url(locale).lstrip('/') / 'index.html'
+        if not archive_path.is_file():
+            fail(f'missing news archive: {archive_path.relative_to(ROOT)}')
+        else:
+            relative = archive_path.relative_to(ROOT).as_posix()
+            text = archive_path.read_text(encoding='utf-8')
+            page = Page(text)
+            for marker in ('id="news-filters"', 'id="news-search"', 'id="news-category"',
+                           'id="news-project"', 'id="news-year"', 'id="news-reset"',
+                           'id="news-empty"', 'id="news-list"', 'id="news-count"',
+                           f'href="{feed_url(locale)}"', f'href="{timeline_url(locale)}"',
+                           f'rel="alternate" type="application/rss+xml"',
+                           f'href="{BASE + feed_url(locale)}"'):
+                if marker not in text:
+                    fail(f'{relative}: archive filter or navigation marker missing: {marker}')
+            for entry in sorted_news():
+                marker = (f'data-category="{entry["category"]}" data-project="{entry["project"]}" '
+                          f'data-year="{entry["date"][:4]}"')
+                if marker not in text:
+                    fail(f'{relative}: filter attributes missing for {entry["id"]}')
+            if not page.jsonld:
+                fail(f'{relative}: archive JSON-LD missing')
+
+        timeline_path = ROOT / timeline_url(locale).lstrip('/') / 'index.html'
+        if not timeline_path.is_file():
+            fail(f'missing timeline page: {timeline_path.relative_to(ROOT)}')
+            continue
+        relative = timeline_path.relative_to(ROOT).as_posix()
+        text = timeline_path.read_text(encoding='utf-8')
+        page = Page(text)
+        year_prefix = 'jahr' if locale == 'de' else 'year'
+        years = sorted({entry['date'][:4] for entry in sorted_news()}, reverse=True)
+        for year in years:
+            anchor = f'{year_prefix}-{year}'
+            if f'id="{anchor}"' not in text or f'href="#{anchor}"' not in text:
+                fail(f'{relative}: year jump link or anchor missing: {anchor}')
+        for entry in sorted_news():
+            link = news_url(entry['id'], locale)
+            if link not in page.links or entry[locale]['title'] not in text:
+                fail(f'{relative}: timeline misses entry {entry["id"]}')
+            if entry[locale]['summary'] not in text:
+                fail(f'{relative}: timeline misses summary for {entry["id"]}')
+        if not page.jsonld:
+            fail(f'{relative}: timeline JSON-LD missing')
+        if f'rel="alternate" type="application/rss+xml"' not in text:
+            fail(f'{relative}: RSS alternate link missing')
+
+        feed_path = ROOT / feed_url(locale).lstrip('/')
+        if not feed_path.is_file():
+            fail(f'missing RSS feed: {feed_path.relative_to(ROOT)}')
+            continue
+        relative = feed_path.relative_to(ROOT).as_posix()
+        try:
+            rss = ET.parse(feed_path).getroot()
+        except ET.ParseError as error:
+            fail(f'{relative}: invalid XML: {error}')
+            continue
+        if rss.tag != 'rss' or rss.get('version') != '2.0':
+            fail(f'{relative}: expected RSS 2.0 root')
+        channel = rss.find('channel')
+        if channel is None:
+            fail(f'{relative}: missing channel')
+            continue
+        if (channel.findtext('link') or '') != BASE + archive_url(locale):
+            fail(f'{relative}: channel link does not match archive URL')
+        self_link = channel.find(f'{ATOM}link')
+        if self_link is None or self_link.get('rel') != 'self' or self_link.get('href') != BASE + feed_url(locale):
+            fail(f'{relative}: atom:link self does not match feed URL')
+        if not channel.findtext('description') or not channel.findtext('title'):
+            fail(f'{relative}: channel title or description missing')
+        if not channel.findtext('lastBuildDate'):
+            fail(f'{relative}: channel lastBuildDate missing')
+        else:
+            try:
+                parsedate_to_datetime(channel.findtext('lastBuildDate'))
+            except (TypeError, ValueError):
+                fail(f'{relative}: invalid lastBuildDate')
+        items = channel.findall('item')
+        if len(items) != len(sorted_news()):
+            fail(f'{relative}: expected {len(sorted_news())} feed items, found {len(items)}')
+        for item, entry in zip(items, sorted_news()):
+            localized = entry[locale]
+            link = BASE + news_url(entry['id'], locale)
+            expected = {
+                'title': localized['title'], 'link': link, 'guid': link,
+                'description': localized['summary'], 'category': entry['category'],
+            }
+            for field, value in expected.items():
+                if (item.findtext(field) or '') != value:
+                    fail(f'{relative}: item {entry["id"]} field {field} does not match content')
+            guid = item.find('guid')
+            if guid is None or guid.get('isPermaLink') != 'true':
+                fail(f'{relative}: item {entry["id"]} guid is not a permalink')
+            if urlparse(link).scheme != 'https' or not link.startswith(BASE + '/'):
+                fail(f'{relative}: item {entry["id"]} link is not absolute')
+            try:
+                parsed = parsedate_to_datetime(item.findtext('pubDate') or '')
+                if parsed.date().isoformat() != entry['date']:
+                    fail(f'{relative}: item {entry["id"]} pubDate does not match date')
+            except (TypeError, ValueError):
+                fail(f'{relative}: item {entry["id"]} has invalid pubDate')
 
     # Changelog versions must exist in the version history.
     for entry in content['changelog']['entries']:

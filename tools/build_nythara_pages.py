@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 
 from site_assets import ROOT, image_size
 from site_layout import footer
-from build_news import news_paths
+from build_news import sitemap_entries
 
 BASE = 'https://agutroil.github.io'
 DATABASE = ROOT / 'Nythara/database'
@@ -94,7 +94,6 @@ def build_outputs() -> dict[Path, str]:
     aliases = {f'{e["type"]}/{e["id"]}': paths[entity_key(e['type'], e['id'])] for e in all_entries}
     template = Template((ROOT / 'tools/templates/codex.html').read_text())
     outputs = {}
-    urls = ['/', '/en/', *news_paths()]
 
     def links_markup(entries: list[dict]) -> str:
         links = ''.join(f'<li><a href="{escape(paths[entity_key(e["type"], e["id"])])}"><strong>{escape(e["name"])}</strong><span>{escape(TYPES[e["type"]])}</span></a></li>' for e in entries)
@@ -116,8 +115,6 @@ def build_outputs() -> dict[Path, str]:
             structured_data=json.dumps(structured, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c'),
             breadcrumbs=f'<nav class="static-crumbs" aria-label="Breadcrumb"><ol>{visual_crumbs}</ol></nav>', content=content, revision=escape(metadata['source_short_commit']), footer=footer())
         outputs[ROOT / path.lstrip('/') / 'index.html'] = '\n'.join(line.rstrip() for line in html.splitlines()) + '\n'
-        if not path.startswith('/Nythara/'):
-            urls.append(path)
 
     index_path = PREFIX + 'entries/'
     category_links = ''.join(f'<li><a href="{PREFIX}{c["type"]}/"><strong>{escape(c["label"])}</strong><span>{c["count"]} entries</span></a></li>' for c in metadata['categories'])
@@ -199,11 +196,20 @@ def build_outputs() -> dict[Path, str]:
     outputs[DATABASE / 'index.html'] = outputs[DATABASE / 'index.html'].replace('__CATALOGUE_REVISION__', catalogue_revision)
     outputs[DATA / 'permalinks.json'] = json.dumps(aliases, ensure_ascii=False, indent=2) + '\n'
     namespace = 'http://www.sitemaps.org/schemas/sitemap/0.9'
+    xhtml = 'http://www.w3.org/1999/xhtml'
     ET.register_namespace('', namespace)
+    ET.register_namespace('xhtml', xhtml)
     sitemap = ET.Element(f'{{{namespace}}}urlset')
-    for path in sorted(set(urls)):
+    for entry in sorted(sitemap_entries(), key=lambda item: item['loc']):
         url = ET.SubElement(sitemap, f'{{{namespace}}}url')
-        ET.SubElement(url, f'{{{namespace}}}loc').text = BASE + path
+        ET.SubElement(url, f'{{{namespace}}}loc').text = entry['loc']
+        if entry.get('lastmod'):
+            ET.SubElement(url, f'{{{namespace}}}lastmod').text = entry['lastmod']
+        for hreflang, href in entry['alternates'].items():
+            link = ET.SubElement(url, f'{{{xhtml}}}link')
+            link.set('rel', 'alternate')
+            link.set('hreflang', hreflang)
+            link.set('href', href)
     ET.indent(sitemap, space='  ')
     outputs[ROOT / 'sitemap.xml'] = '<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(sitemap, encoding='unicode') + '\n'
     outputs[DATA / 'static-pages.json'] = json.dumps(sorted(str(p.relative_to(ROOT)) for p in outputs if p.suffix == '.html'), indent=2) + '\n'

@@ -1,3 +1,15 @@
+/* Sticky footer: the footer sits at the bottom of short and long pages. */
+html { min-height: 100%; }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+body > header,
+body > footer { flex: 0 0 auto; }
+body > main { flex: 1 0 auto; width: 100%; }
+
 footer .portfolio-links {
   display: flex;
   flex-wrap: wrap;
@@ -49,6 +61,7 @@ footer .portfolio-links {
   margin-top: 14px; padding-top: 14px; border-top: 1px solid #c4d9e8;
   font-size: .8rem; color: #29415e; overflow-wrap: anywhere;
 }
+.site-footer-version { white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {
   .site-footer-row { flex-direction: column; align-items: flex-start; }
   .site-footer-links { gap: 0 16px; }

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "version": "1.01.0",
+  "history": [
+    {
+      "version": "1.00.0",
+      "package": "P-AW03",
+      "date": "2027-01-01",
+      "summary": "Versionsverwaltung und Bestandsaufnahme des Portfolios"
+    },
+    {
+      "version": "1.01.0",
+      "package": "P-AW04",
+      "date": "2027-01-01",
+      "summary": "Filter, Suche, Entwicklungsverlauf, RSS-Feeds, automatische Sitemap und Sticky Footer"
+    }
+  ]
+}
