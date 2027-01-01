@@ -119,6 +119,7 @@ with sync_playwright() as pw:
     gesture('touchMove', [(210, 420)])
     gesture('touchEnd', [])
     assert phone.locator('.viewer-stage img').bounding_box()['x'] > before
+    assert phone.evaluate("document.documentElement.scrollWidth <= innerWidth")
     phone.locator('[data-action=close]').tap()
     phone.locator('.studio-viewer').wait_for(state='hidden')
     phone.close()

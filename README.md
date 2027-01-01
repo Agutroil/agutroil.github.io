@@ -1,12 +1,15 @@
 <a name="profil"></a>
 <p align="center">
-  <a name="profil-banner"><picture><img src="./agutroil-banner.webp" width="100%" alt="Agutroil – Code, Linux &amp; Magic"></picture></a>
+  <a name="profil-banner"><picture><img src="./assets/breeze.webp" width="100%" alt="Illustration mit pastellfarbenen Wolken am blauen Himmel"></picture></a>
 </p>
 
+<h1 align="center">Anton Deister · Agutroil</h1>
+<p align="center"><em>Code. Linux. Magic.</em></p>
 <p align="center"><strong>Softwareentwicklung · Linux · Web &amp; Apps · Game Development</strong></p>
 
 <p align="center">
   <a href="#über-mich"><strong>Über&nbsp;mich</strong></a> &nbsp;✦&nbsp;
+  <a href="#faltora"><strong>Faltora 1.27.0</strong></a> &nbsp;✦&nbsp;
   <a href="#ki-im-entwicklungsprozess"><strong>KI&nbsp;im&nbsp;Einsatz</strong></a> &nbsp;✦&nbsp;
   <a href="#technologien"><strong>Technologien</strong></a>
 </p>

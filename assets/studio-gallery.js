@@ -66,7 +66,7 @@
   new ResizeObserver(draw).observe(stage);
 
   async function close() {
-    if (dialog.classList.contains("closing")) return;
+    if (!dialog.open || dialog.classList.contains("closing")) return;
     dialog.classList.add("closing");
     if (expanded()) await fullscreen();
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -89,6 +89,14 @@
   const actions = {full: fullscreen, close, prev: () => show(index - 1), next: () => show(index + 1),
     in: () => zoom(scale * 1.4), out: () => zoom(scale / 1.4), reset: () => zoom(1)};
   for (const [name, action] of Object.entries(actions)) button(name).onclick = action;
+  // A pinch can suppress the next synthetic click on some touch devices.
+  const dismiss = button("close");
+  dismiss.addEventListener("pointerup", event => {
+    if (event.pointerType !== "touch") return;
+    const rect = dismiss.getBoundingClientRect();
+    if (event.clientX >= rect.left && event.clientX <= rect.right &&
+        event.clientY >= rect.top && event.clientY <= rect.bottom) close();
+  });
   dialog.onclick = e => { if (e.target === dialog) close(); };
   dialog.oncancel = e => { e.preventDefault(); expanded() ? fullscreen() : close(); };
   dialog.onkeydown = e => {
