@@ -10,8 +10,9 @@ import xml.etree.ElementTree as ET
 
 from site_assets import ROOT, image_size, responsive_srcset
 from site_content import (archive_url, changelog_anchor, changelog_current_url, changelog_url, load_projects,
-                          portfolio_version)
+                          portfolio_version, seo_for)
 from site_layout import footer
+from site_structured import faltora_application, organization, person, website
 
 BASE = 'https://agutroil.github.io'
 PREVIEW = '/assets/preview.jpg'
@@ -63,20 +64,11 @@ def _status_label(project: dict, locale: str) -> str:
 
 def _project_node(project: dict, locale: str, path: str, description: str) -> dict:
     if project['slug'] == 'faltora':
-        return {
-            '@type': 'SoftwareApplication',
-            '@id': BASE + path + '#project',
-            'name': project['name'],
-            'description': description,
-            'url': BASE + path,
-            'softwareVersion': project['version'],
-            'dateModified': project['lastModified'],
-            'applicationCategory': 'Content Management System',
-            'operatingSystem': 'PHP-Webhosting' if locale == 'de' else 'PHP web hosting',
-            'inLanguage': locale,
-            'isAccessibleForFree': True,
-            'author': {'@type': 'Person', 'name': 'Anton Deister', 'alternateName': 'Agutroil', 'url': BASE + '/'},
-        }
+        app = faltora_application(
+            locale, description, version=project['version'], page_url=BASE + path,
+            node_id=BASE + path + '#project', date_modified=project['lastModified'],
+            operating_system='PHP-Webhosting' if locale == 'de' else 'PHP web hosting')
+        return app
     return {
         '@type': 'CreativeWork',
         '@id': BASE + path + '#project',
@@ -86,8 +78,11 @@ def _project_node(project: dict, locale: str, path: str, description: str) -> di
         'version': project['version'],
         'dateModified': project['lastModified'],
         'inLanguage': locale,
-        'creator': {'@type': 'Person', 'name': 'Anton Deister', 'alternateName': 'Agutroil', 'url': BASE + '/'},
-        'isPartOf': {'@type': 'WebSite', 'name': 'Agutroil', 'url': BASE + '/', 'version': portfolio_version()},
+        'creator': {'@id': BASE + '/#person'},
+        'publisher': {'@id': BASE + '/#organization'},
+        'isPartOf': {'@type': 'WebSite', '@id': BASE + '/#website', 'name': 'Agutroil',
+                     'url': BASE + '/', 'version': portfolio_version(),
+                     'author': {'@id': BASE + '/#person'}, 'publisher': {'@id': BASE + '/#organization'}},
     }
 
 
@@ -194,11 +189,9 @@ def _overview(locale: str) -> str:
     projects = _sorted_projects(load_projects()['projects'])
     path = projects_index_url(locale)
     counterpart = projects_index_url('en' if german else 'de')
-    title = 'Projekte · Agutroil' if german else 'Projects · Agutroil'
-    description = (
-        'Projekte von Anton Deister (Agutroil): Faltora und das Portfolio mit Beschreibung, Stand, Bild, Statusfilter und Sortierung nach letzter Änderung.'
-        if german else
-        'Projects by Anton Deister (Agutroil): Faltora and the portfolio with descriptions, state, image, status filter and sorting by last change.')
+    metadata = seo_for(path)
+    title = metadata['title']
+    description = metadata['description']
     heading = 'Projekte' if german else 'Projects'
     intro = (
         'Öffentlich belegte Projekte von Anton Deister (Agutroil). Filtere nach Status, sortiere nach letzter Änderung oder suche nach einem Projekt.'
@@ -290,8 +283,10 @@ def _overview(locale: str) -> str:
     structured = {
         '@context': 'https://schema.org',
         '@graph': [
+            organization(), person(), website(locale),
             {
                 '@type': 'CollectionPage',
+                '@id': BASE + path + '#collection',
                 'name': title,
                 'url': BASE + path,
                 'description': description,
@@ -332,8 +327,9 @@ def _detail(project: dict, locale: str) -> str:
     german = locale == 'de'
     path = project_url(project['slug'], locale)
     counterpart = project_url(project['slug'], 'en' if german else 'de')
-    title = f'{project["name"]} · Agutroil'
-    description = project['summary'][locale]
+    metadata = seo_for(path)
+    title = metadata['title']
+    description = metadata['description']
     image = project['image'][locale]
     width, height = image_size(ROOT / image.lstrip('/'))
     hero_alt = escape(project['imageAlt'][locale], quote=True)
@@ -431,6 +427,7 @@ def _detail(project: dict, locale: str) -> str:
     structured = {
         '@context': 'https://schema.org',
         '@graph': [
+            organization(), person(), website(locale),
             _project_node(project, locale, path, description),
             {
                 '@type': 'BreadcrumbList',

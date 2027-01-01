@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.06.0",
+  "version": "1.07.0",
   "history": [
     {
       "version": "1.00.0",
@@ -70,6 +70,16 @@
       "benefit": {
         "de": "Auf Telefon und Tablet sind Menü, Texte, Ziele und Galerien sauber bedienbar; kleinere Bildfassungen sparen Daten.",
         "en": "On phone and tablet, menus, text, targets and galleries are easy to use; smaller image versions save data."
+      }
+    },
+    {
+      "version": "1.07.0",
+      "package": "P-AW10",
+      "date": "2027-01-01",
+      "summary": "Auffindbarkeit bei Suchmaschinen: eindeutige Metadaten, Sprachverweise, strukturierte Daten, Sitemap und Prüfungen",
+      "benefit": {
+        "de": "Suchmaschinen finden jede Seite mit eigenem Titel, eigener Beschreibung, klaren Sprachverweisen und belegten strukturierten Daten; Sitemap, robots.txt und lokale Prüfungen sind abgeglichen.",
+        "en": "Search engines can identify every page by its own title, description, language alternates and documented structured data; sitemap, robots.txt and local checks are aligned."
       }
     }
   ]
