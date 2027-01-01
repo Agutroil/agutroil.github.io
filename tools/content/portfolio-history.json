@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "published": false,
+  "note": "Interne Sammlung der früheren Portfolio-Versionen; diese Texte werden nicht auf der Website veröffentlicht.",
+  "entries": [
+    {
+      "version": "1.00.0",
+      "package": "P-AW03",
+      "date": "2027-01-01",
+      "summary": "Versionsverwaltung und Bestandsaufnahme des Portfolios",
+      "benefit": {
+        "de": "Eigene Versionsquelle und geordnete Bestandsaufnahme für das Portfolio.",
+        "en": "Dedicated version source and an organised inventory for the portfolio."
+      }
+    },
+    {
+      "version": "1.01.0",
+      "package": "P-AW04",
+      "date": "2027-01-01",
+      "summary": "Filter, Suche, Entwicklungsverlauf, RSS-Feeds, automatische Sitemap und Sticky Footer",
+      "benefit": {
+        "de": "Neuigkeiten lassen sich filtern und suchen; Verlauf, RSS-Feeds, automatische Sitemap und ein Fuß am unteren Fensterrand machen die Seite nutzbarer.",
+        "en": "News can be filtered and searched; timeline, RSS feeds, automatic sitemap and a footer at the bottom of the window make the site easier to use."
+      }
+    },
+    {
+      "version": "1.02.0",
+      "package": "P-AW05",
+      "date": "2027-01-01",
+      "summary": "Changelog und Archiv",
+      "benefit": {
+        "de": "Alle belegten Faltora-Versionen und die Portfolio-Versionen sind an einem Ort nachlesbar, mit Filtern, Suche, Ankern und RSS-Feed.",
+        "en": "Every documented Faltora version and all portfolio versions can be read in one place, with filters, search, anchors and an RSS feed."
+      }
+    },
+    {
+      "version": "1.03.0",
+      "package": "P-AW06",
+      "date": "2027-01-01",
+      "summary": "Automatischer Faltora-Abgleich und korrigierter Nythara-Fuß",
+      "benefit": {
+        "de": "Ein wiederholbarer Abgleich hält den belegten Faltora-Stand und die Portfolio-Inhalte ohne Doppelpflege aktuell; redaktionell geprüfte Texte bleiben erhalten und der Nythara-Fuß spricht Deutsch.",
+        "en": "A repeatable sync keeps the documented Faltora state and portfolio content current without duplicate maintenance; editorial texts stay intact and the Nythara footer is German."
+      }
+    },
+    {
+      "version": "1.04.0",
+      "package": "P-AW07",
+      "date": "2027-01-01",
+      "summary": "Projektseiten, Projektübersicht und Faltora 1.29.0",
+      "benefit": {
+        "de": "Projekte sind zweisprachig mit Statusfilter, Sortierung, Suche und RSS-Feed beschrieben; der Faltora-Stand 1.29.0 ist redaktionell geprüft im Changelog.",
+        "en": "Projects are described bilingually with status filter, sorting, search and RSS feed; the editorial Faltora 1.29.0 entry is documented in the changelog."
+      }
+    }
+  ]
+}

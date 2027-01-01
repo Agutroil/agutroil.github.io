@@ -171,7 +171,7 @@ def _header(locale: str, de_url: str, en_url: str) -> str:
           ><a href="{projects_index_url(locale)}">{'Projekte' if german else 'Projects'}</a
           ><a href="{home}#technologien">{'Technologien' if german else 'Tech stack'}</a
           ><a href="{home}#faq">FAQ</a
-          ><a href="{changelog_url(locale)}">Changelog</a
+          ><a href="{changelog_current_url(locale)}">Changelog</a
           ><a class="outline" href="https://github.com/Agutroil">GitHub ↗︎</a>
         </nav>
       </div>

@@ -9,7 +9,7 @@ import json
 import xml.etree.ElementTree as ET
 
 from site_assets import ROOT, image_size
-from site_content import (archive_url, changelog_anchor, changelog_url, load_projects,
+from site_content import (archive_url, changelog_anchor, changelog_current_url, changelog_url, load_projects,
                           portfolio_version)
 from site_layout import footer
 
@@ -167,7 +167,7 @@ def _header(locale: str, de_url: str, en_url: str) -> str:
           ><a href="{projects}" aria-current="page">{'Projekte' if german else 'Projects'}</a
           ><a href="{home}#technologien">{'Technologien' if german else 'Tech stack'}</a
           ><a href="{home}#faq">FAQ</a
-          ><a href="{changelog_url(locale)}">Changelog</a
+          ><a href="{changelog_current_url(locale)}">Changelog</a
           ><a class="outline" href="https://github.com/Agutroil">GitHub ↗︎</a>
         </nav>
       </div>
@@ -232,13 +232,16 @@ def _overview(locale: str) -> str:
         link = project_url(project['slug'], locale)
         name = escape(project['name'])
         status = escape(_status_label(project, locale))
-        search_text = ' '.join([
-            project['name'], project['summary'][locale], project['what'][locale],
-            _status_label(project, locale), project['version'], *project['capabilities'][locale],
-        ]).lower()
+        show_version = project['slug'] != 'agutroil'
+        search_parts = [project['name'], project['summary'][locale], project['what'][locale],
+                        _status_label(project, locale), *project['capabilities'][locale]]
+        if show_version:
+            search_parts.append(project['version'])
+        search_text = ' '.join(search_parts).lower()
+        version_meta = f' · <span>Version {escape(project["version"])}</span>' if show_version else ''
         cards.append(f'''        <article class="news-card project-card" data-status="{escape(project['status'], quote=True)}" data-modified="{escape(project['lastModified'], quote=True)}" data-name="{escape(project['name'], quote=True)}" data-search="{escape(search_text, quote=True)}">
           <a class="news-image project-card-image" href="{link}"><img src="{escape(src)}" width="{width}" height="{height}" decoding="async" alt="{alt}" /></a>
-          <p class="news-meta"><span class="news-category project-status status-{escape(project['status'])}">{status}</span> · <span>Version {escape(project['version'])}</span> · <time datetime="{escape(project['lastModified'])}">{escape(project['lastModified'])}</time></p>
+          <p class="news-meta"><span class="news-category project-status status-{escape(project['status'])}">{status}</span>{version_meta} · <time datetime="{escape(project['lastModified'])}">{escape(project['lastModified'])}</time></p>
           <h2><a href="{link}">{name}</a></h2>
           <p>{escape(project['summary'][locale])}</p>
           <a class="news-more" href="{link}">{'Projekt ansehen' if german else 'View project'}<span class="visually-hidden">: {name}</span> →</a>
@@ -276,7 +279,7 @@ def _overview(locale: str) -> str:
         <nav class="news-nav" aria-label="{'Projektverweise' if german else 'Project links'}">
           <a class="outline" href="{projects_feed_url(locale)}">{feed_label}</a>
           <a class="outline" href="{archive_url(locale)}">{news_label}</a>
-          <a class="outline" href="{changelog_url(locale)}">Changelog</a>
+          <a class="outline" href="{changelog_current_url(locale)}">Changelog</a>
         </nav>
       </section>'''
 
@@ -333,6 +336,8 @@ def _detail(project: dict, locale: str) -> str:
     width, height = image_size(ROOT / image.lstrip('/'))
     hero_alt = escape(project['imageAlt'][locale], quote=True)
     status = escape(_status_label(project, locale))
+    show_version = project['slug'] != 'agutroil'
+    version_meta = f' · <span>Version {escape(project["version"])}</span>' if show_version else ''
     capabilities = '\n'.join(f'            <li>{escape(item)}</li>' for item in project['capabilities'][locale])
     gallery = ''
     if project['gallery'][locale]:
@@ -358,7 +363,7 @@ def _detail(project: dict, locale: str) -> str:
         <p class="label">Agutroil · {'Projekt' if german else 'Project'}</p>
         <h1 id="project-title">{escape(project['name'])}</h1>
         <p class="lead">{escape(project['summary'][locale])}</p>
-        <p class="news-meta project-meta"><span class="news-category project-status status-{escape(project['status'])}">{status}</span> · <span>Version {escape(project['version'])}</span> · <time datetime="{escape(project['date'])}">{escape(project['date'])}</time></p>
+        <p class="news-meta project-meta"><span class="news-category project-status status-{escape(project['status'])}">{status}</span>{version_meta} · <time datetime="{escape(project['date'])}">{escape(project['date'])}</time></p>
         <figure class="news-figure project-hero"><img src="{escape(image)}" width="{width}" height="{height}" decoding="async" alt="{hero_alt}" /></figure>
         <div class="project-detail-body">
           <section aria-labelledby="what-title">

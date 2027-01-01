@@ -195,7 +195,7 @@
       "slug": "agutroil",
       "name": "Agutroil",
       "status": "active",
-      "version": "1.04.0",
+      "version": "1.05.0",
       "date": "2027-01-01",
       "lastModified": "2027-01-01",
       "image": {
@@ -223,20 +223,20 @@
           "Profil, Projekte, Technologien, KI-Workflow und FAQ auf Deutsch und Englisch.",
           "Projektübersicht mit Statusfilter, Sortierung nach letzter Änderung und Suche.",
           "Neuigkeiten mit Suche und Filtern sowie Entwicklungsverlauf nach Jahr.",
-          "Faltora-Changelog und Portfolio-Versionen mit Suche, Filtern und Ankern.",
+          "Faltora-Changelog mit Suche, Filtern und Ankern.",
           "RSS-Feeds für Neuigkeiten, Changelog und Projekte; XML-Sitemap mit Sprachalternativen."
         ],
         "en": [
           "Profile, projects, technologies, AI workflow and FAQ in German and English.",
           "Project overview with status filter, sorting by last change and search.",
           "News with search and filters, plus a development timeline by year.",
-          "Faltora changelog and portfolio versions with search, filters and anchors.",
+          "Faltora changelog with search, filters and anchors.",
           "RSS feeds for news, changelog and projects; XML sitemap with language alternates."
         ]
       },
       "statusText": {
-        "de": "Portfolio 1.04.0, Stand 01.01.2027. Die Seite wird laufend gepflegt; der Quelltext und die Build-Werkzeuge liegen öffentlich auf GitHub.",
-        "en": "Portfolio 1.04.0, as of 2027-01-01. The site is actively maintained; the source code and build tools are public on GitHub."
+        "de": "Stand 01.01.2027. Die Seite wird laufend gepflegt; der Quelltext und die Build-Werkzeuge liegen öffentlich auf GitHub.",
+        "en": "As of 2027-01-01. The site is actively maintained; the source code and build tools are public on GitHub."
       },
       "tech": {
         "de": "Die Seiten sind statisches HTML, CSS und JavaScript. Python-Werkzeuge erzeugen wiederkehrende Teile wie Neuigkeiten, Changelog, Projektseiten, Sitemap und Feeds. Automatische Prüfungen laufen bei GitHub Actions; veröffentlicht wird über GitHub Pages.",
@@ -245,8 +245,8 @@
       "links": {
         "de": [
           {
-            "label": "Changelog: Portfolio 1.04.0",
-            "href": "/changelog/#portfolio-1-04-0"
+            "label": "Changelog zu Faltora 1.29.0",
+            "href": "/changelog/#v1-29-0"
           },
           {
             "label": "Neuigkeiten aus dem Portfolio",
@@ -259,8 +259,8 @@
         ],
         "en": [
           {
-            "label": "Changelog: Portfolio 1.04.0",
-            "href": "/en/changelog/#portfolio-1-04-0"
+            "label": "Changelog for Faltora 1.29.0",
+            "href": "/en/changelog/#v1-29-0"
           },
           {
             "label": "Portfolio news",

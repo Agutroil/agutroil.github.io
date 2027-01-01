@@ -4,7 +4,7 @@
     <title>Agutroil – Faltora changelog</title>
     <link>https://agutroil.github.io/en/changelog/</link>
     <atom:link href="https://agutroil.github.io/en/changelog/changelog.xml" rel="self" type="application/rss+xml" />
-    <description>Faltora changelog with 47 documented versions and the portfolio versions.</description>
+    <description>Faltora changelog with 47 documented versions.</description>
     <language>en</language>
     <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
     <item>
@@ -429,46 +429,6 @@
       <description>Pilot version of the CMS. A one-page CMS offers 20 industry styles and three layout families. The studio shows a live preview; setup finishes with a confirmation file. Sessions and forms are protected; content is stored atomically. A content security policy and first tests secure the start.</description>
       <category>Faltora</category>
       <category>Enhancement</category>
-    </item>
-    <item>
-      <title>Portfolio 1.04.0</title>
-      <link>https://agutroil.github.io/en/changelog/#portfolio-1-04-0</link>
-      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#portfolio-1-04-0</guid>
-      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
-      <description>Projects are described bilingually with status filter, sorting, search and RSS feed; the editorial Faltora 1.29.0 entry is documented in the changelog.</description>
-      <category>Portfolio</category>
-    </item>
-    <item>
-      <title>Portfolio 1.03.0</title>
-      <link>https://agutroil.github.io/en/changelog/#portfolio-1-03-0</link>
-      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#portfolio-1-03-0</guid>
-      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
-      <description>A repeatable sync keeps the documented Faltora state and portfolio content current without duplicate maintenance; editorial texts stay intact and the Nythara footer is German.</description>
-      <category>Portfolio</category>
-    </item>
-    <item>
-      <title>Portfolio 1.02.0</title>
-      <link>https://agutroil.github.io/en/changelog/#portfolio-1-02-0</link>
-      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#portfolio-1-02-0</guid>
-      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
-      <description>Every documented Faltora version and all portfolio versions can be read in one place, with filters, search, anchors and an RSS feed.</description>
-      <category>Portfolio</category>
-    </item>
-    <item>
-      <title>Portfolio 1.01.0</title>
-      <link>https://agutroil.github.io/en/changelog/#portfolio-1-01-0</link>
-      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#portfolio-1-01-0</guid>
-      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
-      <description>News can be filtered and searched; timeline, RSS feeds, automatic sitemap and a footer at the bottom of the window make the site easier to use.</description>
-      <category>Portfolio</category>
-    </item>
-    <item>
-      <title>Portfolio 1.00.0</title>
-      <link>https://agutroil.github.io/en/changelog/#portfolio-1-00-0</link>
-      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#portfolio-1-00-0</guid>
-      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
-      <description>Dedicated version source and an organised inventory for the portfolio.</description>
-      <category>Portfolio</category>
     </item>
   </channel>
 </rss>
