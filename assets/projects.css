@@ -80,3 +80,45 @@
   border-radius: 10px;
 }
 .studio-gallery a:is(:hover, :focus-visible) img { outline: 2px solid currentColor; }
+
+html:has(.studio-viewer[open]) { overflow: hidden; }
+.studio-viewer {
+  margin: auto;
+  padding: 0;
+  width: min(96vw, 1920px);
+  max-width: 96vw;
+  max-height: 96dvh;
+  background: #091934;
+  color: white;
+  border: 1px solid #83d8d64a;
+  border-radius: 14px;
+}
+.studio-viewer::backdrop { background: rgb(2 8 20 / 88%); }
+.studio-viewer > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+}
+.studio-viewer button {
+  flex: none;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  color: #071629;
+  background: #97f5dc;
+  font: inherit;
+  font-weight: 650;
+}
+.studio-viewer img {
+  display: block;
+  width: 100%;
+  max-height: calc(96vh - 76px);
+  max-height: calc(96dvh - 76px);
+  object-fit: contain;
+  cursor: zoom-out;
+}
