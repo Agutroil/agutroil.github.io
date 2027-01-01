@@ -64,3 +64,19 @@
 #projekte .setup-list li::marker { color: var(--tint); font-weight: 700; }
 #projekte .setup-list code { color: white; font-size: .92em; }
 #projekte .project-body .setup-note { color: #ffe0aa; margin: 0 0 16px; }
+
+.studio-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 24px 18px;
+  margin-top: 20px;
+}
+.studio-gallery a { color: var(--mint); font-weight: 600; }
+.studio-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 8px;
+  border-radius: 10px;
+}
+.studio-gallery a:is(:hover, :focus-visible) img { outline: 2px solid currentColor; }
