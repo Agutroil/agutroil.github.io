@@ -3,7 +3,7 @@ from html import escape
 import re
 from string import Template
 from site_assets import ROOT
-from site_content import portfolio_version
+from site_content import changelog_current_url, portfolio_version
 
 
 def database_book() -> str:
@@ -26,6 +26,8 @@ def footer(language: str = 'en', revision: str = '', de_url: str | None = None,
         home_label='Startseite' if german else 'Home',
         news_url='/neuigkeiten/' if german else '/en/news/',
         news_label='Neuigkeiten' if german else 'News',
+        changelog_url=changelog_current_url('de' if german else 'en'),
+        changelog_label='Changelog',
         legal_1_url='/impressum.html' if german else '/legal-notice.html',
         legal_1_label='Impressum' if german else 'Legal notice',
         legal_2_url='/datenschutz.html' if german else '/privacy.html',

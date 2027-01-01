@@ -223,6 +223,7 @@ def audit() -> tuple[dict, list[str]]:
                 if label == 'personal email' and (relative_posix in {
                     'index.html', 'en/index.html', '404.html', 'impressum.html', 'datenschutz.html',
                     'legal-notice.html', 'privacy.html', 'Nythara/index.html',
+                    'changelog/index.html', 'en/changelog/index.html',
                 } or relative_posix.startswith('neuigkeiten/') or relative_posix.startswith('en/news/')):
                     # Only the public contact mailbox is permitted on these pages.
                     if any(m.group() != 'kontakt@agutroil.de' for m in re.finditer(pattern, text, re.I)):

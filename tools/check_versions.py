@@ -15,7 +15,10 @@ from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 
 from site_assets import ROOT
-from site_content import (archive_url, feature_list, feed_url, load_all,
+from site_content import (archive_url, changelog_anchor, changelog_current_url,
+                          changelog_feed_url, changelog_latest_version,
+                          changelog_url, feature_list, feed_url, load_all,
+                          load_changelog, load_portfolio_version,
                           load_statistics, news_url, portfolio_version,
                           sorted_news, timeline_url)
 
@@ -157,6 +160,8 @@ def run_checks() -> list[str]:
                     fail(f'{relative}: missing summary for news {entry["id"]}')
             if f'href="{archive_url(locale)}"' not in block:
                 fail(f'{relative}: missing archive link {archive_url(locale)}')
+            if f'href="{changelog_current_url(locale)}"' not in block:
+                fail(f'{relative}: missing changelog link {changelog_current_url(locale)}')
             if len(newest) > 3 and news_url(newest[-1]['id'], locale) in block:
                 fail(f'{relative}: oldest news entry must not appear in the homepage section')
 
@@ -248,6 +253,12 @@ def run_checks() -> list[str]:
             for node in graph:
                 if node.get('@type') == 'WebSite' and 'version' in node and node['version'] != pv:
                     fail(f'{relative}: WebSite structured data version {node["version"]!r} != {pv}')
+        if 'class="site-footer"' in text:
+            page_locale = 'en' if '<html lang="en"' in text[:400] else 'de'
+            expected_changelog = f'href="{changelog_current_url(page_locale)}"'
+            alternate_changelog = f'href="{changelog_current_url("de" if page_locale == "en" else "en")}"'
+            if expected_changelog not in text and alternate_changelog not in text:
+                fail(f'{relative}: footer misses changelog link {expected_changelog}')
         if relative in {'index.html', 'en/index.html', '404.html'} and relative != '404.html':
             graph = json.loads(page.jsonld[0])['@graph'] if page.jsonld else []
             websites = [node for node in graph if node.get('@type') == 'WebSite']
@@ -269,6 +280,7 @@ def run_checks() -> list[str]:
                            'id="news-project"', 'id="news-year"', 'id="news-reset"',
                            'id="news-empty"', 'id="news-list"', 'id="news-count"',
                            f'href="{feed_url(locale)}"', f'href="{timeline_url(locale)}"',
+                           f'href="{changelog_current_url(locale)}"',
                            f'rel="alternate" type="application/rss+xml"',
                            f'href="{BASE + feed_url(locale)}"'):
                 if marker not in text:
@@ -304,6 +316,8 @@ def run_checks() -> list[str]:
             fail(f'{relative}: timeline JSON-LD missing')
         if f'rel="alternate" type="application/rss+xml"' not in text:
             fail(f'{relative}: RSS alternate link missing')
+        if f'href="{changelog_current_url(locale)}"' not in text:
+            fail(f'{relative}: timeline misses changelog link {changelog_current_url(locale)}')
 
         feed_path = ROOT / feed_url(locale).lstrip('/')
         if not feed_path.is_file():
@@ -360,10 +374,190 @@ def run_checks() -> list[str]:
             except (TypeError, ValueError):
                 fail(f'{relative}: item {entry["id"]} has invalid pubDate')
 
-    # Changelog versions must exist in the version history.
-    for entry in content['changelog']['entries']:
-        if entry['version'] not in known_versions:
-            fail(f'changelog.json: version {entry["version"]} not in versions.json')
+    # Changelog archive: content, pages, feeds, portfolio section and structured data.
+    changelog = load_changelog()['entries']
+    portfolio_history = load_portfolio_version()['history']
+    latest = changelog_latest_version()
+    if len(changelog) != 46:
+        fail(f'changelog.json: expected 46 entries, found {len(changelog)}')
+    if latest != starting:
+        fail(f'changelog.json: latest entry {latest} != Faltora {starting}')
+    if any(entry['version'] == '0.7.0' for entry in changelog):
+        fail('changelog.json: undocumented 0.7.0 must not be listed')
+    forbidden_in_content = [
+        re.compile(r'\b(?:core|admin|site|docs|tests|themes|scripts|tools|storage|lang|components)/'),
+        re.compile(r'\.(?:php|json|md|css|js)\b'),
+        re.compile(r'\b(?:P-AW|F-|E-)\d+\b'),
+    ]
+    for entry in changelog:
+        for locale in ('de', 'en'):
+            visible = ' '.join([entry['summary'][locale], *entry['changes'][locale]])
+            for pattern in forbidden_in_content:
+                if pattern.search(visible):
+                    fail(f'changelog.json: entry {entry["version"]} {locale} contains forbidden detail: {pattern.pattern}')
+    for item in portfolio_history:
+        for locale in ('de', 'en'):
+            for pattern in forbidden_in_content:
+                if pattern.search(item['benefit'][locale]):
+                    fail(f'portfolio-version.json: {item["version"]} benefit.{locale} contains forbidden detail: {pattern.pattern}')
+    type_labels = {'feature': {'de': 'Erweiterung', 'en': 'Enhancement'},
+                   'fix': {'de': 'Fehlerbehebung', 'en': 'Bug fix'}}
+    majors = []
+    for entry in changelog:
+        major = entry['version'].split('.')[0]
+        if major not in majors:
+            majors.append(major)
+    for locale in ('de', 'en'):
+        page_path = ROOT / changelog_url(locale).lstrip('/') / 'index.html'
+        if not page_path.is_file():
+            fail(f'missing changelog page: {page_path.relative_to(ROOT)}')
+        else:
+            relative = page_path.relative_to(ROOT).as_posix()
+            text = page_path.read_text(encoding='utf-8')
+            page = Page(text)
+            for marker in ('id="changelog-filters"', 'id="changelog-search"', 'id="changelog-type"',
+                           'id="changelog-year"', 'id="changelog-reset"', 'id="changelog-count"',
+                           'id="changelog-empty"', 'id="changelog-list"', 'id="portfolio-versionen"',
+                           f'href="{changelog_feed_url(locale)}"',
+                           f'href="{BASE + changelog_feed_url(locale)}"',
+                           f'href="{changelog_url(locale)}"',
+                           'rel="alternate" type="application/rss+xml"'):
+                if marker not in text:
+                    fail(f'{relative}: changelog marker missing: {marker}')
+            if f'href="#{changelog_anchor(latest)}"' not in text and changelog_anchor(latest) not in page.ids:
+                fail(f'{relative}: latest anchor {changelog_anchor(latest)} missing')
+            for major in majors:
+                if f'major-{major}' not in page.ids or f'href="#major-{major}"' not in text:
+                    fail(f'{relative}: major jump link or anchor missing: major-{major}')
+            if 'href="#portfolio-versionen"' not in text:
+                fail(f'{relative}: portfolio jump link missing')
+            if text.count('class="changelog-entry"') != len(changelog):
+                fail(f'{relative}: expected {len(changelog)} changelog entries, found {text.count("class=\"changelog-entry\"")}')
+            for index, entry in enumerate(changelog):
+                anchor = changelog_anchor(entry['version'])
+                open_attr = ' open=""' if index == 0 else ''
+                if f'<details class="changelog-details" id="{anchor}"{open_attr}>' not in text:
+                    fail(f'{relative}: details tag, anchor or open state wrong for {entry["version"]}')
+                if f'data-type="{entry["type"]}" data-year="{entry["date"][:4]}"' not in text:
+                    fail(f'{relative}: filter attributes missing for {entry["version"]}')
+                if f'Faltora {entry["version"]}' not in text or entry['summary'][locale] not in text:
+                    fail(f'{relative}: version or summary missing for {entry["version"]}')
+                if type_labels[entry['type']][locale] not in text:
+                    fail(f'{relative}: type label missing for {entry["version"]}')
+                for change in entry['changes'][locale]:
+                    escaped_change = change.replace('&', '&amp;').replace('"', '&quot;').replace("'", '&#x27;')
+                    if change not in text and escaped_change not in text:
+                        fail(f'{relative}: change missing for {entry["version"]}: {change[:40]}')
+                for news_id in entry.get('news', []):
+                    if news_url(news_id, locale) not in page.links:
+                        fail(f'{relative}: news link missing for {entry["version"]}: {news_id}')
+            for item in portfolio_history:
+                anchor = 'portfolio-' + item['version'].replace('.', '-')
+                if anchor not in page.ids:
+                    fail(f'{relative}: portfolio anchor missing: {anchor}')
+                if f'Portfolio {item["version"]}' not in text or item['benefit'][locale] not in text:
+                    fail(f'{relative}: portfolio version or benefit missing: {item["version"]}')
+            if not page.jsonld:
+                fail(f'{relative}: changelog JSON-LD missing')
+            else:
+                graph = json.loads(page.jsonld[0]).get('@graph', [])
+                collections = [node for node in graph if node.get('@type') == 'CollectionPage']
+                if len(collections) != 1:
+                    fail(f'{relative}: expected one CollectionPage, found {len(collections)}')
+                else:
+                    collection = collections[0]
+                    if collection.get('inLanguage') != locale:
+                        fail(f'{relative}: CollectionPage inLanguage mismatch')
+                    is_part = collection.get('isPartOf', {})
+                    if is_part.get('@type') != 'WebSite' or is_part.get('version') != pv:
+                        fail(f'{relative}: WebSite version in changelog structured data != {pv}')
+                    about = collection.get('about', {})
+                    if about.get('name') != 'Faltora' or about.get('softwareVersion') != latest:
+                        fail(f'{relative}: Faltora softwareVersion in changelog structured data != {latest}')
+                    item_list = collection.get('mainEntity', {})
+                    expected_items = [(f'Faltora {entry["version"]}',
+                                       BASE + changelog_url(locale) + '#' + changelog_anchor(entry['version']))
+                                      for entry in changelog]
+                    actual_items = [(item.get('name'), item.get('url'))
+                                    for item in item_list.get('itemListElement', [])]
+                    if item_list.get('@type') != 'ItemList' or item_list.get('numberOfItems') != len(changelog):
+                        fail(f'{relative}: changelog ItemList metadata mismatch')
+                    if actual_items != expected_items:
+                        fail(f'{relative}: changelog ItemList does not match changelog.json')
+                if not any(node.get('@type') == 'BreadcrumbList' for node in graph):
+                    fail(f'{relative}: changelog BreadcrumbList missing')
+
+        feed_path = ROOT / changelog_feed_url(locale).lstrip('/')
+        if not feed_path.is_file():
+            fail(f'missing changelog feed: {feed_path.relative_to(ROOT)}')
+            continue
+        relative = feed_path.relative_to(ROOT).as_posix()
+        try:
+            rss = ET.parse(feed_path).getroot()
+        except ET.ParseError as error:
+            fail(f'{relative}: invalid XML: {error}')
+            continue
+        if rss.tag != 'rss' or rss.get('version') != '2.0':
+            fail(f'{relative}: expected RSS 2.0 root')
+        channel = rss.find('channel')
+        if channel is None:
+            fail(f'{relative}: missing channel')
+            continue
+        if (channel.findtext('link') or '') != BASE + changelog_url(locale):
+            fail(f'{relative}: channel link does not match changelog URL')
+        self_link = channel.find(f'{ATOM}link')
+        if self_link is None or self_link.get('rel') != 'self' or self_link.get('href') != BASE + changelog_feed_url(locale):
+            fail(f'{relative}: atom:link self does not match feed URL')
+        if not channel.findtext('description') or not channel.findtext('title'):
+            fail(f'{relative}: channel title or description missing')
+        try:
+            parsedate_to_datetime(channel.findtext('lastBuildDate') or '')
+        except (TypeError, ValueError):
+            fail(f'{relative}: invalid lastBuildDate')
+        items = channel.findall('item')
+        expected_count = len(changelog) + len(portfolio_history)
+        if len(items) != expected_count:
+            fail(f'{relative}: expected {expected_count} feed items, found {len(items)}')
+        for item, entry in zip(items[:len(changelog)], changelog):
+            link = BASE + changelog_url(locale) + '#' + changelog_anchor(entry['version'])
+            expected_title = f'Faltora {entry["version"]} – {entry["summary"][locale]}'
+            expected_description = entry['summary'][locale] + ' ' + ' '.join(entry['changes'][locale])
+            categories = [node.text for node in item.findall('category')]
+            if (item.findtext('title') or '') != expected_title or (item.findtext('link') or '') != link:
+                fail(f'{relative}: feed item title/link mismatch for {entry["version"]}')
+            if (item.findtext('guid') or '') != link or (item.findtext('description') or '') != expected_description:
+                fail(f'{relative}: feed item guid/description mismatch for {entry["version"]}')
+            if categories != ['Faltora', type_labels[entry['type']][locale]]:
+                fail(f'{relative}: feed item categories mismatch for {entry["version"]}')
+            guid = item.find('guid')
+            if guid is None or guid.get('isPermaLink') != 'true':
+                fail(f'{relative}: feed item {entry["version"]} guid is not a permalink')
+            try:
+                parsed = parsedate_to_datetime(item.findtext('pubDate') or '')
+                if parsed.date().isoformat() != entry['date']:
+                    fail(f'{relative}: feed item {entry["version"]} pubDate does not match date')
+            except (TypeError, ValueError):
+                fail(f'{relative}: feed item {entry["version"]} has invalid pubDate')
+        for item, entry in zip(items[len(changelog):], reversed(portfolio_history)):
+            link = BASE + changelog_url(locale) + '#portfolio-' + entry['version'].replace('.', '-')
+            if (item.findtext('title') or '') != f'Portfolio {entry["version"]}':
+                fail(f'{relative}: feed item title mismatch for portfolio {entry["version"]}')
+            if (item.findtext('link') or '') != link or (item.findtext('guid') or '') != link:
+                fail(f'{relative}: feed item link/guid mismatch for portfolio {entry["version"]}')
+            if (item.findtext('description') or '') != entry['benefit'][locale]:
+                fail(f'{relative}: feed item description mismatch for portfolio {entry["version"]}')
+            categories = [node.text for node in item.findall('category')]
+            if categories != ['Portfolio']:
+                fail(f'{relative}: feed item categories mismatch for portfolio {entry["version"]}')
+            guid = item.find('guid')
+            if guid is None or guid.get('isPermaLink') != 'true':
+                fail(f'{relative}: feed item portfolio {entry["version"]} guid is not a permalink')
+            try:
+                parsed = parsedate_to_datetime(item.findtext('pubDate') or '')
+                if parsed.date().isoformat() != entry['date']:
+                    fail(f'{relative}: feed item portfolio {entry["version"]} pubDate does not match date')
+            except (TypeError, ValueError):
+                fail(f'{relative}: feed item portfolio {entry["version"]} has invalid pubDate')
     return errors
 
 

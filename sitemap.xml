@@ -7,10 +7,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/" />
   </url>
   <url>
+    <loc>https://agutroil.github.io/changelog/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://agutroil.github.io/changelog/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/changelog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/changelog/" />
+  </url>
+  <url>
     <loc>https://agutroil.github.io/en/</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://agutroil.github.io/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/" />
+  </url>
+  <url>
+    <loc>https://agutroil.github.io/en/changelog/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://agutroil.github.io/changelog/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/changelog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/changelog/" />
   </url>
   <url>
     <loc>https://agutroil.github.io/en/news/</loc>

@@ -7,6 +7,7 @@ from unittest import mock
 
 import bump_portfolio_version as bump
 import check_versions
+import build_changelog
 import build_news
 import site_content
 from build_news import archive_url, news_paths, render_home_news, sitemap_entries
@@ -21,10 +22,18 @@ class ContentTests(unittest.TestCase):
                                         'changelog', 'milestones', 'roadmap', 'portfolioVersion'})
         self.assertEqual(content['versions']['startingPoint'], '1.28.1')
         self.assertEqual(content['versions']['historyFrom'], '1.27.0')
-        self.assertEqual(content['portfolioVersion']['version'], '1.01.0')
+        self.assertEqual(content['portfolioVersion']['version'], '1.02.0')
         self.assertEqual(content['portfolioVersion']['history'][0]['version'], '1.00.0')
         self.assertEqual(content['portfolioVersion']['history'][0]['package'], 'P-AW03')
-        self.assertEqual(content['portfolioVersion']['history'][-1]['package'], 'P-AW04')
+        self.assertEqual(content['portfolioVersion']['history'][-1]['package'], 'P-AW05')
+        for entry in content['portfolioVersion']['history']:
+            self.assertTrue(entry['benefit']['de'])
+            self.assertTrue(entry['benefit']['en'])
+        self.assertEqual(len(content['changelog']['entries']), 46)
+        self.assertEqual(content['changelog']['entries'][0]['version'], '1.28.1')
+        self.assertEqual(content['changelog']['entries'][-1]['version'], '0.1')
+        self.assertNotIn('0.7.0', {entry['version'] for entry in content['changelog']['entries']})
+        self.assertEqual({entry['type'] for entry in content['changelog']['entries']}, {'feature', 'fix'})
 
     def test_news_categories_are_valid_and_assigned(self):
         news = load_all()['news']
@@ -33,18 +42,25 @@ class ContentTests(unittest.TestCase):
                          {'Faltora', 'Portfolio', 'Infrastruktur'})
 
     def test_portfolio_version_bump_dry_run_and_double_protection(self):
-        data = load_all()['portfolioVersion']
+        current = load_all()['portfolioVersion']
+        data = json.loads(json.dumps(current))
+        data['history'] = data['history'][:-1]
+        data['version'] = '1.01.0'
         self.assertEqual(bump.next_version('1.00.0'), '1.01.0')
-        updated = bump.bump_data(data, 'P-AW05', 'Nächstes Paket', '2027-01-02')
+        updated = bump.bump_data(data, 'P-AW05', 'Nächstes Paket', '2027-01-02',
+                                 benefit_de='Nutzen auf Deutsch', benefit_en='Benefit in English')
         self.assertEqual(updated['version'], '1.02.0')
         self.assertEqual(updated['history'][-1]['package'], 'P-AW05')
+        self.assertEqual(updated['history'][-1]['benefit'], {'de': 'Nutzen auf Deutsch', 'en': 'Benefit in English'})
         self.assertEqual(data['version'], '1.01.0')
         with self.assertRaises(ContentError):
-            bump.bump_data(data, 'P-AW04', 'Doppelt', '2027-01-02')
+            bump.bump_data(data, 'P-AW04', 'Doppelt', '2027-01-02', benefit_de='x', benefit_en='y')
         duplicate_version = json.loads(json.dumps(data))
         duplicate_version['history'][-1]['version'] = '1.02.0'
         with self.assertRaises(ContentError):
-            bump.bump_data(duplicate_version, 'P-AW05', 'Doppelt', '2027-01-02')
+            bump.bump_data(duplicate_version, 'P-AW06', 'Doppelt', '2027-01-02', benefit_de='x', benefit_en='y')
+        with self.assertRaises(ContentError):
+            bump.bump_data(data, 'P-AW06', 'Ohne Nutzen', '2027-01-02')
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'portfolio-version.json'
             path.write_text(json.dumps(data))
@@ -52,20 +68,26 @@ class ContentTests(unittest.TestCase):
             with mock.patch.object(site_content, 'CONTENT', Path(directory)), \
                     mock.patch.object(bump, 'VERSION_FILE', path):
                 with mock.patch.object(bump, 'load_portfolio_version', return_value=data):
-                    self.assertEqual(bump.main(['--package', 'P-AW05', '--summary', 'Test', '--date', '2027-01-02', '--dry-run']), 0)
+                    args = ['--package', 'P-AW05', '--summary', 'Test', '--date', '2027-01-02',
+                            '--benefit-de', 'Nutzen DE', '--benefit-en', 'Benefit EN']
+                    self.assertEqual(bump.main([*args, '--dry-run']), 0)
                     self.assertEqual(path.read_text(), before)
-                    self.assertEqual(bump.main(['--package', 'P-AW05', '--summary', 'Test', '--date', '2027-01-02', '--apply']), 0)
+                    self.assertEqual(bump.main([*args, '--apply']), 0)
                     written = json.loads(path.read_text())
                     self.assertEqual(written['version'], '1.02.0')
                     self.assertEqual(written['history'][-1]['package'], 'P-AW05')
-        self.assertEqual(portfolio_version(), '1.01.0')
-        self.assertEqual(bump.main(['--package', 'P-AW05', '--summary', 'x', '--dry-run', '--apply']), 2)
+                    self.assertEqual(written['history'][-1]['benefit']['de'], 'Nutzen DE')
+        self.assertEqual(portfolio_version(), '1.02.0')
+        self.assertEqual(bump.main(['--package', 'P-AW05', '--summary', 'x', '--benefit-de', 'x',
+                                    '--benefit-en', 'x', '--dry-run', '--apply']), 2)
 
-    def test_sitemap_entries_include_news_timeline_and_language_alternates(self):
-        entries = sitemap_entries()
+    def test_sitemap_entries_include_news_changelog_timeline_and_language_alternates(self):
+        entries = sitemap_entries() + build_changelog.sitemap_entries()
         locs = [entry['loc'] for entry in entries]
         self.assertEqual(len(locs), len(set(locs)))
         for path in news_paths():
+            self.assertIn('https://agutroil.github.io' + path, locs)
+        for path in build_changelog.changelog_paths():
             self.assertIn('https://agutroil.github.io' + path, locs)
         self.assertIn('https://agutroil.github.io' + timeline_url('de'), locs)
         self.assertIn('https://agutroil.github.io' + timeline_url('en'), locs)
@@ -107,7 +129,7 @@ class ContentTests(unittest.TestCase):
                 self.assertEqual(item.findtext('description'), content['summary'])
                 self.assertEqual(item.findtext('category'), entry['category'])
                 self.assertTrue(item.findtext('pubDate'))
-        self.assertEqual(portfolio_version(), '1.01.0')
+        self.assertEqual(portfolio_version(), '1.02.0')
         self.assertEqual(feed_url('de'), '/neuigkeiten/feed.xml')
         self.assertEqual(feed_url('en'), '/en/news/feed.xml')
 
@@ -152,6 +174,43 @@ class ContentTests(unittest.TestCase):
         with mock.patch.object(site_content, 'CONTENT', Path('/nonexistent-content-dir')):
             with self.assertRaises(ContentError):
                 site_content.load_versions()
+
+    def test_changelog_content_has_confirmed_versions_and_news_links(self):
+        entries = load_all()['changelog']['entries']
+        versions = [entry['version'] for entry in entries]
+        self.assertEqual(len(versions), 46)
+        self.assertEqual(versions[0], '1.28.1')
+        self.assertEqual(versions[-1], '0.1')
+        self.assertIn('1.22.0', versions)
+        self.assertNotIn('0.7.0', versions)
+        self.assertNotIn('1.29.0', versions)
+        by_version = {entry['version']: entry for entry in entries}
+        self.assertIn('faltora-1-28-1-darstellung', by_version['1.28.1']['news'])
+        self.assertIn('faltora-zentrale-versionsverwaltung', by_version['1.28.1']['news'])
+        for entry in entries:
+            self.assertIn(entry['type'], ('feature', 'fix'))
+            self.assertRegex(entry['date'], r'^\d{4}-\d{2}-\d{2}$')
+            for locale in ('de', 'en'):
+                self.assertTrue(entry['summary'][locale])
+                self.assertTrue(entry['changes'][locale])
+
+    def test_changelog_pages_anchors_portfolio_section_and_feed(self):
+        for locale in ('de', 'en'):
+            html = build_changelog._page(locale)
+            self.assertEqual(html.count('class="changelog-entry"'), 46)
+            self.assertIn('id="v1-28-1" open=""', html)
+            self.assertIn('id="v0-1"', html)
+            self.assertIn('href="#major-1"', html)
+            self.assertIn('href="#major-0"', html)
+            self.assertIn('id="portfolio-versionen"', html)
+            for version in ('1.00.0', '1.01.0', '1.02.0'):
+                self.assertIn(f'Portfolio {version}', html)
+            self.assertIn(build_changelog.changelog_feed_url(locale), html)
+            feed = build_changelog._feed(locale)
+            self.assertIn('<rss', feed)
+            self.assertEqual(feed.count('<item>'), 49)
+        self.assertIn('Eigene Versionen dieses Portfolios', build_changelog._page('de'))
+        self.assertIn('Dedicated versions of this portfolio', build_changelog._page('en'))
 
     def test_homepage_shows_three_newest_and_archive_paths(self):
         for locale in ('de', 'en'):

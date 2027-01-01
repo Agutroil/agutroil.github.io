@@ -9,8 +9,9 @@ import json
 import xml.etree.ElementTree as ET
 
 from site_assets import ROOT, image_size
-from site_content import (archive_url, feed_url, load_all, load_news,
-                          news_url, portfolio_version, sorted_news, timeline_url)
+from site_content import (archive_url, changelog_current_url, changelog_latest_version,
+                          changelog_url, feed_url, load_all, load_news, news_url,
+                          portfolio_version, sorted_news, timeline_url)
 from site_layout import footer
 
 BASE = 'https://agutroil.github.io'
@@ -81,13 +82,17 @@ def render_home_news(locale: str) -> str:
     archive = archive_url(locale)
     cards = [_card(entry, locale, level='h3') for entry in entries]
     archive_label = 'Alle Meldungen im Archiv' if german else 'All news in the archive'
+    current_faltora = changelog_latest_version()
+    changelog_label = (f'Changelog zu Faltora {current_faltora}' if german else
+                       f'Changelog for Faltora {current_faltora}')
     return _clean(f'''      <section class="wrap news-home" id="neuigkeiten" tabindex="-1">
         <p class="label">{label}</p>
         <h2>{heading}</h2>
         <div class="news-grid">
 {chr(10).join(cards)}
         </div>
-        <p class="news-archive"><a class="outline" href="{archive}">{archive_label} →</a></p>
+        <p class="news-archive"><a class="outline" href="{archive}">{archive_label} →</a>
+          <a class="outline" href="{changelog_current_url(locale)}">{changelog_label} →</a></p>
       </section>''')
 
 
@@ -165,6 +170,7 @@ def _header(locale: str, de_url: str, en_url: str) -> str:
           ><a href="{home}#projekte">{'Meine Projekte' if german else 'My projects'}</a
           ><a href="{home}#technologien">{'Technologien' if german else 'Tech stack'}</a
           ><a href="{home}#faq">FAQ</a
+          ><a href="{changelog_url(locale)}">Changelog</a
           ><a class="outline" href="https://github.com/Agutroil">GitHub ↗︎</a>
         </nav>
       </div>
@@ -194,6 +200,7 @@ def _news_nav(locale: str, current: str) -> str:
         items.append(f'<a class="outline" href="{archive}">{"Archiv" if german else "Archive"}</a>')
     if current != 'timeline':
         items.append(f'<a class="outline" href="{timeline}">{"Entwicklungsverlauf" if german else "Development timeline"}</a>')
+    items.append(f'<a class="outline" href="{changelog_current_url(locale)}">{"Changelog" if german else "Changelog"}</a>')
     items.append(f'<a class="outline" href="{feed}">{"RSS-Feed" if german else "RSS feed"}</a>')
     label = 'Neuigkeiten-Navigation' if german else 'News navigation'
     return f'        <nav class="news-nav" aria-label="{label}">\n          ' + '\n          '.join(items) + '\n        </nav>'
