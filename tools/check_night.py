@@ -18,13 +18,46 @@ with sync_playwright() as pw:
         anchors[root + path] = set(page.locator('[id]').evaluate_all('els=>els.map(e=>e.id)'))
         links.update(page.locator('a').evaluate_all('els=>els.map(e=>e.href)'))
         assert page.evaluate('Array.from(document.images).every(i=>i.naturalWidth>0)')
-        for width in [320,375,640,741,960,980,1100,1440]:
-            page.set_viewport_size(dict(width=width,height=890))
+        sizes = [(320,568),(360,800),(390,844),(430,932),(568,320),(640,360),
+                 (740,412),(741,960),(768,1024),(844,390),(960,600),(961,640),
+                 (1024,768),(1100,820),(1440,900),(1920,1080),(2560,1440)]
+        for width,height in sizes:
+            page.set_viewport_size(dict(width=width,height=height))
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width,path)
         if os.getenv('AXE'):
             page.add_script_tag(path=os.environ['AXE'])
             print(path,page.evaluate("async()=> (await axe.run()).violations.map(v=>[v.id,v.nodes[0].target])"))
         if path in ['/', '/en/']:
+            # Measure open panels and rotated dialogs, not just the collapsed page.
+            page.locator('#faltora-studio summary').click()
+            page.locator('#faltora-features summary').click()
+            page.click('#all')
+            for width,height in sizes:
+                page.set_viewport_size(dict(width=width,height=height))
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width,path)
+                assert page.evaluate("""() => [...document.querySelectorAll(
+                    'summary, .studio-gallery img, .focus details, .stack details, #steps button, #filters'
+                )].every(el => el.scrollWidth <= el.clientWidth + 2)"""), (path,width)
+            page.locator('.studio-gallery a').first.click()
+            for width,height in sizes:
+                page.set_viewport_size(dict(width=width,height=height))
+                assert page.evaluate("""() => {
+                    const d = document.querySelector('dialog[open]');
+                    const controls = [...d.querySelectorAll('button')];
+                    const stage = d.querySelector('.viewer-stage').getBoundingClientRect();
+                    return stage.width > 200 && stage.height > 150 && controls.every(b => {
+                        const r = b.getBoundingClientRect();
+                        return r.width >= 44 && r.height >= 44 && r.left >= 0 &&
+                            r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight &&
+                            b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+                    });
+                }"""), (path,width,height)
+            page.keyboard.press('Escape')
+            page.locator('.studio-viewer').wait_for(state='hidden')
+            page.locator('#faltora-studio summary').click()
+            page.locator('#faltora-features summary').click()
+            page.click('#all')
+            page.set_viewport_size(dict(width=1440,height=900))
             assert page.locator('.stack details:visible').count()==12
             assert page.locator('#terminal,#github,#repos,a[href*="/lab"]').count()==0
             assert page.locator('.stack li').count() >= 120

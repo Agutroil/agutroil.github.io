@@ -119,3 +119,103 @@ body.sky header, body.sky footer {
   .sky #projekte summary svg { display: none; }
   .sky .recommendation { padding: 16px; }
 }
+
+/* Keep the layout fluid as text size and available screen space change. */
+.sky main, .sky footer, .sky nav { overflow-wrap: anywhere; }
+.sky :is(.bio-copy,.project-intro > div,.stack details,.focus details,.row > *) { min-width: 0; }
+.sky .languages a, .sky nav a, .sky footer a, .sky #filters #all {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sky :is(#filters input,#filters select) { font-size: 1rem; }
+.sky .studio-gallery { grid-template-columns: repeat(auto-fit,minmax(min(100%,252px),1fr)); }
+.sky main.hero { width: min(94%, 960px); margin-inline: auto; }
+.sky .recommendation .outline { text-align: center; }
+.sky :is(h1,h2,h3,summary strong) { hyphens: auto; }
+@media (min-width: 1600px) {
+  .sky .wrap { width: min(82%, 1320px); }
+  .sky .bio-copy, .sky .project-body, .sky .copy, .sky #notes { font-size: 1.1rem; }
+  .sky .portrait { width: 292px; }
+  .sky .studio-gallery { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 1080px) {
+  .sky .wrap { width: 94%; }
+  .sky #filters { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .sky #filters #all { justify-self: end; }
+  .sky .bio { gap: 24px; padding: 32px; }
+  .sky .bio h1 { font-size: clamp(2.1rem,5.3vw,3.8rem); }
+  .sky .portrait { max-width: 95%; }
+}
+@media (max-width: 960px) {
+  .sky #nav-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,130px),1fr));
+    gap: 8px;
+    padding: 0 0 6px;
+  }
+  .sky #nav-links a { text-align: center; padding: 8px; border-radius: 14px; }
+  .sky #nav-links a:not(.outline) { background: #eaf3fb; }
+  .sky .bar { gap: 8px; }
+  .sky #ueber-mich { padding-block: 24px 0; }
+  .sky #projekte,.sky #technologien,.sky .band .wrap { margin-block: 20px; }
+  .sky .studio-gallery { gap: 14px; }
+  .sky .recommendation { gap: 12px; }
+}
+@media (max-width: 740px) {
+  .sky .bio { padding: 26px 18px; gap: 20px; }
+  .sky .bio h1 { font-size: clamp(1.75rem,8.5vw,3rem); }
+  .sky .bio .lead { margin: 16px 0 20px; }
+  .sky .bio .lead,.sky .bio h2 + p { font-size: 1rem; }
+  .sky .focus.grid { margin-top: 16px; gap: 10px; }
+  .sky #projekte article { margin-top: 16px; }
+  .sky .project-intro { gap: 14px; }
+  .sky .project-intro img { width: min(100%,220px); }
+  .sky .project-intro h3 { margin-bottom: 10px; }
+  .sky #projekte .project-body { padding: 0 10px 14px; }
+  .sky #projekte .studio-stats { gap: 6px; margin: 14px 0; }
+  .sky #projekte .studio-stats span { padding: 6px 9px; font-size: .88rem; }
+  .sky #projekte details { margin-top: 12px; }
+  .sky #projekte summary { padding-block: 14px; }
+  .sky #projekte summary::after { right: 12px; }
+  .sky h2 { font-size: clamp(1.55rem,6.6vw,2.1rem); line-height: 1.18; }
+  .sky #notes { padding: 16px; }
+  .sky #steps { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .sky #steps button { padding: 9px 5px; font-size: .9rem; }
+  .sky #steps button:last-child { grid-column: 1 / -1; }
+  .sky .recommendation .outline { width: 100%; }
+  .sky .stack summary { min-height: 0; padding: 16px; }
+  .sky .stack summary strong { margin-top: 12px; }
+  .sky .stack .logos img { width: 29px; height: 29px; }
+  .sky .stack ul.row { padding: 0 14px 14px; }
+  .sky .stack details p { margin-inline: 14px; }
+  .sky .stack summary::after { top: 14px; right: 12px; }
+}
+@media (max-width: 640px) {
+  .sky #filters { grid-template-columns: minmax(0,1fr) auto; padding: 8px; margin-block: 16px; }
+  .sky #filters :is(input,select) { grid-column: 1 / -1; }
+  .sky #filters output { overflow-wrap: anywhere; }
+  .sky #filters #all { white-space: normal; }
+}
+@media (max-width: 480px) {
+  .sky #menu-toggle { padding-inline: 12px; }
+  .sky .languages a { font-size: .84rem; padding-inline: 9px; }
+  .sky .focus summary { grid-template-columns: 36px minmax(0,1fr); gap: 2px 12px; padding: 12px 14px; }
+  .sky .focus summary svg { grid-row: 1 / 3; }
+  .sky .focus summary small { grid-column: 2; padding-right: 22px; font-size: .8rem; }
+  .sky .focus summary::after { right: 13px; top: 16px; }
+  .sky .focus summary strong { font-size: 1rem; }
+  .sky #projekte article { padding: 10px; }
+  .sky .studio-gallery { gap: 12px; }
+  .sky #projekte .studio-gallery a { padding: 4px 4px 10px; }
+  .sky .stack .logos { gap: 4px; }
+}
+@media (max-width: 369px) {
+  .sky #filters,.sky #steps { grid-template-columns: minmax(0,1fr); }
+  .sky #filters #all { justify-self: stretch; }
+  .sky #nav-links { grid-template-columns: minmax(0,1fr); }
+}
+@media (hover:none) {
+  .sky details:hover, .sky .primary:hover { transform: none; }
+}

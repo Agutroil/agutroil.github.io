@@ -161,3 +161,42 @@ html:has(.studio-viewer[open]) { overflow: hidden; }
   .studio-viewer[open]:not(.closing) { animation: reveal .22s ease-out; }
   @keyframes reveal { from { opacity: 0; transform: translateY(14px) scale(.98); } }
 }
+
+/* Use the visual viewport, including when browser controls change height. */
+.viewer-shell { grid-template-columns: minmax(0,1fr); }
+.viewer-shell :is(.viewer-head,.viewer-tools) {
+  padding-left: max(8px,env(safe-area-inset-left));
+  padding-right: max(8px,env(safe-area-inset-right));
+}
+.viewer-shell button { touch-action: manipulation; flex-shrink: 0; }
+.viewer-head strong { line-height: 1.2; }
+.viewer-head small { display: block; line-height: 1.4; }
+.viewer-tools [data-action=reset] { font-variant-numeric: tabular-nums; min-width: 60px; }
+@media (max-width: 740px) {
+  .studio-viewer:not(.wide) { width: 98vw; height: min(94dvh, max(66dvh, 85vw)); border-radius: 16px; }
+  .viewer-tools { justify-content: space-evenly; }
+  .viewer-head button[data-action=full] { white-space: normal; }
+}
+@media (max-width: 340px) {
+  .viewer-tools { gap: 2px; padding-inline: 4px; }
+  .viewer-head { flex-wrap: wrap; }
+  .viewer-head > div { flex: 1 1 94px; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .studio-viewer { width: 99vw; height: 98dvh; border-radius: 12px; }
+  .studio-viewer:not(.wide) .viewer-shell:not(:fullscreen) {
+    grid-template-columns: minmax(0,1fr) clamp(158px,23vw,192px);
+    grid-template-rows: minmax(0,1fr);
+  }
+  .studio-viewer:not(.wide) .viewer-shell:not(:fullscreen) .viewer-stage { grid-area: 1 / 1; min-height: 0; }
+  .studio-viewer:not(.wide) .viewer-shell:not(:fullscreen) :is(.viewer-head,.viewer-tools) {
+    grid-area: 1 / 2; flex-wrap: wrap; padding: 6px; gap: 5px;
+  }
+  .studio-viewer:not(.wide) .viewer-shell:not(:fullscreen) .viewer-head { align-self: start; }
+  .studio-viewer:not(.wide) .viewer-shell:not(:fullscreen) .viewer-tools { align-self: end; }
+  .studio-viewer:not(.wide) .viewer-shell:not(:fullscreen) .viewer-head > div { flex-basis: 100%; text-align: center; }
+  .studio-viewer:not(.wide) .viewer-shell:not(:fullscreen) .viewer-head strong { font-size: .82rem; }
+  .studio-viewer:not(.wide) .viewer-shell:not(:fullscreen) .viewer-head button[data-action=full] { max-width: 80px; padding: 0 4px; font-size: .78rem; }
+  .studio-viewer:not(.wide) .viewer-shell:not(:fullscreen) .viewer-tools button { padding: 0 6px; }
+  .studio-viewer:not(.wide) .viewer-shell:not(:fullscreen) .viewer-tools [data-action=reset] { min-width: 44px; font-size: .78rem; padding: 0; }
+}
