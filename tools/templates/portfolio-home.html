@@ -76,7 +76,8 @@
                 "@id": "https://agutroil.github.io/#person"
               },
               "@id": "https://agutroil.github.io/#faltora",
-              "softwareVersion": "1.28.1",
+              "softwareVersion": "$software_version",
+              "featureList": $feature_list_json,
               "creativeWorkStatus": "Prototype",
               "inLanguage": [
                 "de",
@@ -160,6 +161,7 @@
       content="Anton Deister (Agutroil) entwickelt seit 2007 Websites. Sein aktuelles Projekt ist Faltora, ein kostenloses CMS für eigenes PHP-Webhosting."
     />
     <link rel="stylesheet" href="/assets/footer-links.css" />
+    <link rel="stylesheet" href="/assets/news.css" />
   </head>
   <body id="top" class="sky">
     <a class="skip" href="#main">Zum Inhalt</a>
@@ -310,7 +312,7 @@
               <p>Faltora ist ein CMS für kleine Unternehmen, Selbstständige und Vereine. Du betreibst es auf deinem eigenen PHP-Webhosting.</p>
             </div>
           </div>
-          <div class="studio-stats"><span><b>20</b> Branchenvorlagen</span><span><b>20</b> Farbstile</span><span><b>3</b> Layouts</span></div>
+          $stats_bar
           <details id="faltora-studio">
             <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 3 2 5-6 5 6"/></svg><span>Faltora Studio 1.28.1<small>9 Screenshots ansehen</small></span></summary>
             <div class="project-body">
@@ -366,9 +368,11 @@
                   <h4>Was der Prototyp schon kann</h4>
                   <dl>
                     <dt>Branchenwahl</dt>
-                    <dd>20 Branchenvorlagen mit passenden Beispieltexten und Symbolen.</dd>
+                    <dd>60 Vorlagen aus 20 Branchen mit passenden Beispieltexten und Symbolen.</dd>
                     <dt>Gestaltung</dt>
-                    <dd>20 Farbstile und drei Layouts lassen sich unabhängig von der Branche wählen.</dd>
+                    <dd>20 Farbstile und 15 Designfamilien lassen sich unabhängig von der Branche wählen.</dd>
+                    <dt>Module und Sprachen</dt>
+                    <dd>16 Module und 2 Sprachen stehen im Studio bereit.</dd>
                     <dt>Bearbeitung</dt>
                     <dd>Du kannst Firmennamen, Leistungen, Preise, Öffnungszeiten und Kontaktangaben ändern.</dd>
                     <dt>Vorschau</dt>
@@ -394,13 +398,14 @@
               <p><strong>2. Website sichern.</strong> Vor der Installation soll Faltora deine Website samt Inhalten und Einstellungen sichern.</p>
               <p><strong>3. Aktualisieren und prüfen.</strong> Du entscheidest, wann du das Update startest. Falls etwas schiefgeht, sollst du den gesicherten Stand wiederherstellen können.</p>
               <h4>Was kostet Faltora?</h4>
-              <p>Faltora soll für alle kostenlos sein. Das gilt auch für die Branchenvorlagen, Designs und künftigen Updates. Ein Abo oder kostenpflichtige Zusatzfunktionen sind nicht vorgesehen. Domain und Webhosting wählst und bezahlst du selbst.</p>
+              <p>Faltora soll für alle kostenlos sein. Das gilt auch für die Vorlagen, Designs und künftigen Updates. Ein Abo oder kostenpflichtige Zusatzfunktionen sind nicht vorgesehen. Domain und Webhosting wählst und bezahlst du selbst.</p>
               <p>Entwicklung und Pflege von <a href="https://github.com/Agutroil">Anton Deister · Agutroil</a> · <a href="/">Portfolio</a></p>
             </div>
           </details>
           <p>Es gibt noch keine öffentliche Version, keinen Installationsdownload und keine freigegebenen Updates. Ein Starttermin steht noch nicht fest. Nach der ersten Freigabe findest du Installationspakete und Versionshinweise auf <a href="https://github.com/Agutroil/Faltora-Releases/">Faltora Releases ↗</a>.</p>
         </article>
       </section>
+$news_home
       <section class="wrap" id="technologien" tabindex="-1">
         <p class="label">Tech stack</p>
         <h2>Technologien &amp; Werkzeuge</h2>
@@ -919,24 +924,7 @@
         </details>
       </section>
     </main>
-    <footer>
-      <div class="wrap bar">
-        <a class="brand" href="/"
-          ><img
-            src="/assets/tux-sitzend.webp"
-            alt=""
-            width="70"
-            height="70"
-          />Agutroil</a
-        ><span>© 2027 Anton Deister</span><code>Code. Linux. Magic.</code
-        ><a href="#top">↑ Nach oben</a>
-      </div>
-      <div class="wrap portfolio-links">
-        <a href="mailto:kontakt@agutroil.de">kontakt@agutroil.de</a>
-        <a href="/impressum.html">Impressum</a>
-        <a href="/datenschutz.html">Datenschutz</a>
-      </div>
-    </footer>
+$footer
     <dialog class="studio-viewer" aria-labelledby="studio-caption">
       <div class="viewer-shell">
         <div class="viewer-stage">

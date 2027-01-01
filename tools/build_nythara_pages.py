@@ -17,6 +17,7 @@ import xml.etree.ElementTree as ET
 
 from site_assets import ROOT, image_size
 from site_layout import footer
+from build_news import news_paths
 
 BASE = 'https://agutroil.github.io'
 DATABASE = ROOT / 'Nythara/database'
@@ -93,7 +94,7 @@ def build_outputs() -> dict[Path, str]:
     aliases = {f'{e["type"]}/{e["id"]}': paths[entity_key(e['type'], e['id'])] for e in all_entries}
     template = Template((ROOT / 'tools/templates/codex.html').read_text())
     outputs = {}
-    urls = ['/', '/en/']
+    urls = ['/', '/en/', *news_paths()]
 
     def links_markup(entries: list[dict]) -> str:
         links = ''.join(f'<li><a href="{escape(paths[entity_key(e["type"], e["id"])])}"><strong>{escape(e["name"])}</strong><span>{escape(TYPES[e["type"]])}</span></a></li>' for e in entries)

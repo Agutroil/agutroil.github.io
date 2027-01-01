@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {"key": "setup", "status": "geplant", "de": "Einrichtungsassistent prüft das PHP-Webhosting und führt durch die Einrichtung.", "en": "Setup assistant checks PHP hosting and guides through setup."},
+    {"key": "editor-media", "status": "in Arbeit", "de": "Bearbeitung auf dem Smartphone und Zuschneiden von Fotos und Logos.", "en": "Editing on phones and cropping photos and logos."},
+    {"key": "updates", "status": "geplant", "de": "Sicherung vor einer Aktualisierung und Wiederherstellung des vorherigen Stands.", "en": "Backup before an update and restore of the previous state."}
+  ]
+}

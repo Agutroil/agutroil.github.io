@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "startingPoint": "1.28.1",
+  "historyFrom": "1.27.0",
+  "entries": [
+    {
+      "version": "1.28.1",
+      "type": "tooling",
+      "date": "2027-01-01",
+      "packageId": "faltora-2027-004",
+      "summary": "Zentrale Versionsverwaltung nach neuer Richtlinie; Build-Nummern entfernt.",
+      "source": "Faltora core/version.php; docs/PROJECT_STATUS.md Abschnitt P19"
+    },
+    {
+      "version": "1.28.1",
+      "type": "fix",
+      "date": "2027-01-01",
+      "packageId": "faltora-2027-003",
+      "summary": "Feinschliff Oberfläche: vier Darstellungsfehler in Verlauf, Fußzeile, Öffnungszeiten und Studio behoben.",
+      "source": "Faltora docs/CHANGELOG.md; Commit 6485226"
+    },
+    {
+      "version": "1.28.0",
+      "type": "feature",
+      "date": "2027-01-01",
+      "packageId": "faltora-2027-002",
+      "summary": "Englisch vollständig: Oberflächentexte DE/EN und EN-Beispieldaten.",
+      "source": "Faltora docs/CHANGELOG.md; Commit 411856c"
+    },
+    {
+      "version": "1.27.0",
+      "type": "baseline",
+      "date": "2027-01-01",
+      "packageId": "faltora-2027-001",
+      "summary": "Ausgangsversion v1.27.0 der Prüfhistorie (P16B Kundenprobe Teil 2).",
+      "source": "Faltora core/version.php; docs/CHANGELOG.md"
+    }
+  ],
+  "gaps": [
+    {
+      "from": "1.27.0",
+      "to": "1.28.1",
+      "note": "Zwischenversionen außer 1.28.0 sind nicht belegt und werden nicht erfunden."
+    }
+  ]
+}

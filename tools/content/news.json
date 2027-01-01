@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "faltora-1-28-1-darstellung",
+      "date": "2027-01-01",
+      "project": "Faltora",
+      "version": "1.28.1",
+      "image": {
+        "de": "/assets/faltora-studio/1.28.1/de/01-dashboard.webp",
+        "en": "/assets/faltora-studio/1.28.1/en/01-dashboard.webp",
+        "alt": {
+          "de": "Dashboard von Faltora Studio 1.28.1 mit Schnellstart, letzter Sicherung, Entwürfen und Telefonnummer von Salon Lotte",
+          "en": "Faltora Studio 1.28.1 dashboard with quick start, last backup, drafts and phone number for Salon Lotte"
+        }
+      },
+      "de": {
+        "title": "Faltora 1.28.1 behebt vier Darstellungsfehler",
+        "summary": "Version 1.28.1 behebt vier Darstellungsfehler in Verlauf, Fußzeile, Öffnungszeiten und Studio.",
+        "body": [
+          "In Faltora 1.28.1 sind vier Darstellungsfehler behoben: ein doppeltes „UTC“ in der Verlaufsvorschau, ein fehlender Abstand in der klassischen Fußzeile, die Öffnungszeiten-Auswahl in voller Breite sowie Studio-Panels und Tabellen auf großen Bildschirmen.",
+          "Die Version 1.28.1 ist der aktuelle Entwicklungsstand des Prototyps. Es gibt noch keinen öffentlichen Download."
+        ]
+      },
+      "en": {
+        "title": "Faltora 1.28.1 fixes four display issues",
+        "summary": "Version 1.28.1 fixes four display issues in the revision history, footer, opening hours and studio.",
+        "body": [
+          "Faltora 1.28.1 fixes four display issues: a duplicated “UTC” in the revision preview, missing spacing in the classic footer, the opening hours selector in full width, and studio panels and tables on large screens.",
+          "Version 1.28.1 is the current state of the prototype. There is no public download yet."
+        ]
+      }
+    },
+    {
+      "id": "faltora-zentrale-versionsverwaltung",
+      "date": "2027-01-01",
+      "project": "Faltora",
+      "version": "1.28.1",
+      "image": null,
+      "de": {
+        "title": "Zentrale Versionsverwaltung im Faltora-CMS",
+        "summary": "Faltora nutzt jetzt eine zentrale Versionsquelle. Build-Nummern sind aus der Anzeige entfernt.",
+        "body": [
+          "Mit P19 ist core/version.php die einzige verbindliche Versionsquelle für Faltora. Version, Prüfhistorie und Paket-IDs stehen zentral an einer Stelle.",
+          "Ein Werkzeug prüft und synchronisiert alle abhängigen Angaben. Build-Nummern-Anzeigen entfallen; die Version bleibt bei 1.28.1, weil es eine Werkzeugänderung ist."
+        ]
+      },
+      "en": {
+        "title": "Central version management in the Faltora CMS",
+        "summary": "Faltora now uses a central version source. Build numbers are removed from the display.",
+        "body": [
+          "With P19, core/version.php is the single binding version source for Faltora. The version, review history and package IDs live in one place.",
+          "A tool checks and synchronises all dependent values. Build number displays are gone; the version stays at 1.28.1 because this is a tooling change."
+        ]
+      }
+    },
+    {
+      "id": "portfolio-designbibliothek",
+      "date": "2027-01-01",
+      "project": "Portfolio",
+      "version": null,
+      "image": null,
+      "de": {
+        "title": "Designbibliothek des Portfolios erweitert",
+        "summary": "Das Portfolio zeigt jetzt 60 Vorlagen aus 20 Branchen, 20 Farbstile und 15 Designfamilien.",
+        "body": [
+          "Die Designbibliothek des Portfolios umfasst 60 Vorlagen aus 20 Branchen. Dazu kommen 20 Farbstile und 15 Designfamilien.",
+          "Faltora bestätigt diese Zahlen. Zum aktuellen Stand gehören außerdem 16 Module und 2 Sprachen."
+        ]
+      },
+      "en": {
+        "title": "Portfolio design library expanded",
+        "summary": "The portfolio now shows 60 templates from 20 industries, 20 colour schemes and 15 design families.",
+        "body": [
+          "The portfolio design library covers 60 templates from 20 industries. It also includes 20 colour schemes and 15 design families.",
+          "Faltora confirms these numbers. The current state also includes 16 modules and 2 languages."
+        ]
+      }
+    },
+    {
+      "id": "update-architekturkonzept",
+      "date": "2027-01-01",
+      "project": "Faltora",
+      "version": null,
+      "image": null,
+      "de": {
+        "title": "Architekturkonzept für das Faltora-Update-System",
+        "summary": "Ein Architekturkonzept beschreibt, wie sich Faltora künftig aktualisieren soll.",
+        "body": [
+          "Das Architekturkonzept für das Faltora-Update-System beschreibt den Ablauf einer Aktualisierung: Änderungen ansehen, Website sichern, aktualisieren und prüfen.",
+          "Die aktive Speicherart wechselt nie automatisch. Vor einem Update wird eine vollständige Sicherung außerhalb des Webroots abgelegt; bei einem Abbruch wird der vorherige Stand wiederhergestellt. Der Austausch der Programmdateien bleibt derzeit manuell."
+        ]
+      },
+      "en": {
+        "title": "Architecture concept for the Faltora update system",
+        "summary": "An architecture concept describes how Faltora should update in future.",
+        "body": [
+          "The architecture concept for the Faltora update system describes the update flow: review changes, back up the website, update and verify.",
+          "The active storage type never changes automatically. Before an update, a complete backup is stored outside the web root; if an update fails, the previous state is restored. Replacing program files remains manual for now."
+        ]
+      }
+    }
+  ]
+}

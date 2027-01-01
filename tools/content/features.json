@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "features": [
+    {"key": "templates", "de": "Vorlagen aus Branchen", "en": "Industry templates", "statistics": ["templates", "industries"]},
+    {"key": "colorStyles", "de": "Farbstile", "en": "Colour schemes", "statistics": ["colorStyles"]},
+    {"key": "designFamilies", "de": "Designfamilien", "en": "Design families", "statistics": ["designFamilies"]},
+    {"key": "modules", "de": "Module", "en": "Modules", "statistics": ["modules"]},
+    {"key": "languages", "de": "Sprachen", "en": "Languages", "statistics": ["languages"]},
+    {"key": "media", "de": "Medienverwaltung mit WebP-Optimierung", "en": "Media library with WebP optimisation", "statistics": []}
+  ]
+}

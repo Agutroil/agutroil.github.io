@@ -1,0 +1,76 @@
+/* News section and bilingual news pages for the portfolio. */
+.sky .news-home,
+.sky .news-page {
+  background: var(--paper);
+  padding: clamp(20px, 4vw, 52px);
+  border: 1px solid white;
+  border-radius: 32px;
+  box-shadow: var(--shadow);
+  margin-block: 28px;
+}
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: clamp(16px, 2.4vw, 26px);
+  margin-top: 24px;
+}
+.news-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(16px, 2.4vw, 24px);
+  background: #fff;
+  border: 1px solid #d7e6f1;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.news-card h2,
+.news-card h3 { margin: 0; line-height: 1.25; }
+.news-card h2 { font-size: clamp(1.2rem, 2.2vw, 1.45rem); }
+.news-card h3 { font-size: clamp(1.1rem, 2vw, 1.3rem); }
+.news-card h2 a,
+.news-card h3 a { color: var(--white); text-decoration: none; }
+.news-card h2 a:hover,
+.news-card h3 a:hover { color: var(--violet); text-decoration: underline; text-underline-offset: .2em; }
+.news-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+  color: #155578;
+  font-size: .84rem;
+  font-weight: 650;
+}
+.news-card p { margin: 0; }
+.news-image { display: block; overflow: hidden; border-radius: 16px; }
+.news-image img,
+.news-figure img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.news-figure { margin: 22px 0; }
+.news-more { margin-top: auto; font-weight: 700; color: #155578; text-underline-offset: .25em; }
+.news-more:hover { color: var(--violet); }
+.news-archive,
+.news-back { margin: 26px 0 0; }
+.news-page .lead { margin-top: 8px; max-width: 70ch; color: var(--text); }
+.news-detail { max-width: 980px; }
+.news-body { max-width: 78ch; font-size: clamp(1rem, 1.4vw, 1.08rem); }
+.news-body p { margin: .9em 0; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.studio-stats { flex-wrap: wrap; }
+@media (max-width: 600px) {
+  .news-home,
+  .news-page { padding: 18px 14px; border-radius: 22px; }
+  .news-card { padding: 14px; border-radius: 18px; }
+  .news-detail h1 { font-size: clamp(1.55rem, 5.5vw, 2.85rem); overflow-wrap: break-word; hyphens: auto; }
+}

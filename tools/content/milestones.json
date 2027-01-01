@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "milestones": [
+    {"date": "2007", "de": "Beginn mit der Webentwicklung", "en": "Started building websites"},
+    {"date": "2026-12-30", "de": "Faltora-Update-System mit versionierten Migrationen und Sicherungen", "en": "Faltora update system with versioned migrations and backups"},
+    {"date": "2027-01-01", "de": "Faltora 1.28.1 und zentrale Versionsverwaltung", "en": "Faltora 1.28.1 and central version management"}
+  ]
+}
