@@ -123,6 +123,11 @@ with sync_playwright() as pw:
                     if section == 'studio':
                         items = panel.locator('.studio-gallery a')
                         assert items.count() == 9
+                        locale = 'en' if path == '/en/' else 'de'
+                        for number, item in enumerate(items.all(), 1):
+                            expected = f'/assets/faltora-studio/1.28.1/{locale}/{number:02d}-'
+                            assert item.get_attribute('href').startswith(expected)
+                            assert item.locator('img').get_attribute('src') == item.get_attribute('href')
                         modal = page.locator('.studio-viewer')
                         for i in range(9):
                             items.nth(i).click()
@@ -154,7 +159,7 @@ with sync_playwright() as pw:
     for href in links:
         if href.startswith(root):
             if '/assets/faltora-studio/' in href:
-                assert href.startswith(root + '/assets/faltora-studio/1.27.0/')
+                assert href.startswith(tuple(root + '/assets/faltora-studio/1.28.1/' + lang + '/' for lang in ('de', 'en')))
                 assert page.request.get(href).ok
                 continue
             key, _, anchor = href.partition('#')

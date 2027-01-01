@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="#über-mich"><strong>Über mich</strong></a>  ✦ 
-  <a href="#faltora"><strong>Faltora 1.27.0</strong></a>  ✦ 
+  <a href="#faltora"><strong>Faltora 1.28.1</strong></a>  ✦ 
   <a href="#ki-im-entwicklungsprozess"><strong>KI im Einsatz</strong></a>  ✦ 
   <a href="#technologien"><strong>Technologien</strong></a>
 </p>
@@ -44,77 +44,77 @@ Mein Hauptprojekt ist [**Faltora**](https://github.com/Agutroil/Faltora-Releases
 
 **20** Branchenvorlagen · **20** Farbstile · **3** Layouts
 
-### Ein Rundgang durch Salon Morgenrot
+### Ein Rundgang durch Salon Lotte
 
-An Neujahr ist der Salon geschlossen. Auf der Startseite erfahren Gäste, wann er wieder öffnet. Eine Terminanfrage für Freitag landet im Postfach. Das Team bestätigt den Termin, hinterlegt eine interne Notiz und markiert die Anfrage als erledigt.
+Gäste können auf der Startseite einen Termin anfragen. Das Team bearbeitet die Nachricht im Postfach, ändert den Status und kann eine interne Notiz hinterlegen.
 
 Im Studio kannst du Abschnitte verschieben, Bilder mit deutschen und englischen Alternativtexten versehen und verschiedene Designs vergleichen. Eine frühere Fassung lässt sich als Entwurf zurückholen, während die veröffentlichte Website unverändert bleibt.
 
 <details>
-<summary><strong>Faltora Studio 1.27.0 · 9 Screenshots</strong></summary>
+<summary><strong>Faltora Studio 1.28.1 · 9 Screenshots</strong></summary>
 
 Wähle einen Bildtitel zum Öffnen und Schließen.
 
 <details>
 <summary>1 · Dashboard</summary>
 
-![Übersicht mit Schnellzugriff, Entwürfen und Sicherungsstatus](./assets/faltora-studio/1.27.0/01-dashboard.webp)
+![Schnellstart, letzte Sicherung, Entwürfe und Telefonnummer von Salon Lotte](./assets/faltora-studio/1.28.1/de/01-dashboard.webp)
 
 </details>
 
 <details>
 <summary>2 · Seiteneditor</summary>
 
-![Werkzeuge zum Verschieben und Duplizieren des Kopfbereichs](./assets/faltora-studio/1.27.0/02-editor.webp)
+![Werkzeuge zum Verschieben, Duplizieren und Ausblenden des Kopfbereichs](./assets/faltora-studio/1.28.1/de/02-editor.webp)
 
 </details>
 
 <details>
 <summary>3 · Live-Vorschau</summary>
 
-![Textfelder neben der Vorschau der Salon-Website](./assets/faltora-studio/1.27.0/03-live-vorschau.webp)
+![Firmenname und Überschrift neben der Live-Vorschau von Salon Lotte](./assets/faltora-studio/1.28.1/de/03-live-vorschau.webp)
 
 </details>
 
 <details>
 <summary>4 · Medienverwaltung</summary>
 
-![Bild-Upload mit Fokuspunkt und zweisprachigen Alternativtexten](./assets/faltora-studio/1.27.0/04-medienverwaltung.webp)
+![Bild mit zweisprachigem Alternativtext, Fokuspunkt und Zuschnitt](./assets/faltora-studio/1.28.1/de/04-medienverwaltung.webp)
 
 </details>
 
 <details>
 <summary>5 · Designauswahl</summary>
 
-![Die Salonvorlagen Strähne, Urban Cut und Naturlicht im Vergleich](./assets/faltora-studio/1.27.0/05-designauswahl.webp)
+![Auswahl von Layout, Farbwelt und Sprache für Salon Lotte](./assets/faltora-studio/1.28.1/de/05-designauswahl.webp)
 
 </details>
 
 <details>
 <summary>6 · Module</summary>
 
-![Konfiguration und Export von Leistungen und Preisen](./assets/faltora-studio/1.27.0/06-module.webp)
+![16 aktive Module und Einstellungen für Leistungen und Preise](./assets/faltora-studio/1.28.1/de/06-module.webp)
 
 </details>
 
 <details>
 <summary>7 · Startseite</summary>
 
-![Kontakt, Öffnungszeiten und Feiertage auf der Website von Salon Morgenrot](./assets/faltora-studio/1.27.0/07-startseite.webp)
+![Startseite von Salon Lotte mit Titelbild und der Schaltfläche „Termin anfragen“](./assets/faltora-studio/1.28.1/de/07-startseite.webp)
 
 </details>
 
 <details>
 <summary>8 · Anfrage-Postfach</summary>
 
-![Terminanfrage mit Bearbeitungsstatus und interner Notiz](./assets/faltora-studio/1.27.0/08-anfrage-postfach.webp)
+![Terminanfrage mit Statusfeld und Platz für eine interne Notiz](./assets/faltora-studio/1.28.1/de/08-anfrage-postfach.webp)
 
 </details>
 
 <details>
 <summary>9 · Versionsverlauf</summary>
 
-![Eine frühere Version als Entwurf wiederherstellen](./assets/faltora-studio/1.27.0/09-verlauf.webp)
+![Veröffentlichte Änderungen der Telefonnummer im Versionsverlauf](./assets/faltora-studio/1.28.1/de/09-verlauf.webp)
 
 </details>
 
@@ -133,7 +133,7 @@ Wähle einen Bildtitel zum Öffnen und Schließen.
 
 </details>
 
-> **Entwicklungsstand 1.27.0** · Der Prototyp ist noch nicht öffentlich verfügbar. Es gibt noch keinen Download und keinen festen Veröffentlichungstermin.
+> **Entwicklungsstand 1.28.1** · Der Prototyp ist noch nicht öffentlich verfügbar. Es gibt noch keinen Download und keinen festen Veröffentlichungstermin.
 
 [Projektinformationen und künftige Releases ↗](https://github.com/Agutroil/Faltora-Releases)
 
