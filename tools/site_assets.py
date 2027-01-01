@@ -8,6 +8,21 @@ ROOT = Path(__file__).resolve().parents[1]
 IMAGE_EXTENSIONS = {'.png', '.jpg', '.jpeg', '.webp', '.avif', '.svg'}
 
 
+def responsive_srcset(src: str, widths: tuple[int, ...] = (640, 1280)) -> str:
+    """Return a srcset for existing width variants plus the original image."""
+    path = ROOT / src.lstrip('/')
+    original_width, _ = image_size(path)
+    base = src.rsplit('.', 1)[0]
+    ext = path.suffix
+    parts = []
+    for width in widths:
+        candidate = base + f'-{width}' + ext
+        if (ROOT / candidate.lstrip('/')).is_file():
+            parts.append(f'{candidate} {width}w')
+    parts.append(f'{src} {original_width}w')
+    return ', '.join(parts)
+
+
 def image_size(path: Path) -> tuple[int, int]:
     data = path.read_bytes()
     if path.suffix == '.svg':

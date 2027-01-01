@@ -1,7 +1,7 @@
 (() => {
   const dialog = document.querySelector(".studio-viewer");
   if (!dialog?.showModal) return;
-  const links = [...document.querySelectorAll(".studio-gallery a")];
+  const links = [...document.querySelectorAll(".studio-gallery a, .project-shot a")];
   const shell = dialog.querySelector(".viewer-shell");
   const stage = dialog.querySelector(".viewer-stage");
   const image = stage.querySelector("img");
@@ -9,7 +9,7 @@
   const button = name => dialog.querySelector('[data-action="' + name + '"]');
   const en = document.documentElement.lang.startsWith("en");
   const pointers = new Map();
-  let index, scale = 1, x = 0, y = 0, start, timer;
+  let index, scale = 1, x = 0, y = 0, start, timer, opener;
   const clamp = (v, max) => Math.min(max, Math.max(-max, v));
   const expanded = () => document.fullscreenElement === shell || dialog.classList.contains("wide");
 
@@ -34,9 +34,12 @@
   function show(n) {
     index = (n + links.length) % links.length;
     const link = links[index];
+    image.removeAttribute("srcset");
+    image.removeAttribute("sizes");
     image.src = link.href;
     image.alt = link.querySelector("img").alt;
-    caption.textContent = (index + 1) + " / " + links.length + " · " + link.textContent.trim();
+    const label = link.dataset.caption || link.getAttribute("aria-label") || link.textContent.trim() || link.querySelector("img")?.alt || "";
+    caption.textContent = (index + 1) + " / " + links.length + " · " + label;
     zoom(1);
   }
 
@@ -82,6 +85,7 @@
     link.addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      opener = link;
       dialog.showModal();
       show(i);
     });
@@ -98,6 +102,10 @@
         event.clientY >= rect.top && event.clientY <= rect.bottom) close();
   });
   dialog.onclick = e => { if (e.target === dialog) close(); };
+  dialog.addEventListener("close", () => {
+    if (opener) opener.focus({ preventScroll: true });
+    opener = null;
+  });
   dialog.oncancel = e => { e.preventDefault(); expanded() ? fullscreen() : close(); };
   dialog.onkeydown = e => {
     wake();

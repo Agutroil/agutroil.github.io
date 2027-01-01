@@ -8,7 +8,7 @@ from html import escape
 import json
 import xml.etree.ElementTree as ET
 
-from site_assets import ROOT, image_size
+from site_assets import ROOT, image_size, responsive_srcset
 from site_content import (archive_url, changelog_anchor, changelog_current_url, changelog_url, load_projects,
                           portfolio_version)
 from site_layout import footer
@@ -139,6 +139,7 @@ def _head(locale: str, title: str, description: str, path: str, counterpart: str
     <link rel="stylesheet" href="/assets/footer-links.css" />
     <link rel="stylesheet" href="/assets/news.css" />
     <link rel="stylesheet" href="/assets/projects-catalog.css" />
+    <script defer src="/assets/studio-gallery.js?v=12814"></script>
     <script defer src="/assets/portfolio.js?v=sections1"></script>
     <script defer src="/assets/projects-catalog.js"></script>
   </head>'''
@@ -229,6 +230,7 @@ def _overview(locale: str) -> str:
         src = project['image'][locale]
         width, height = image_size(ROOT / src.lstrip('/'))
         alt = escape(project['imageAlt'][locale], quote=True)
+        image_srcset = escape(responsive_srcset(src, (640, 960, 1280)), quote=True)
         link = project_url(project['slug'], locale)
         name = escape(project['name'])
         status = escape(_status_label(project, locale))
@@ -240,7 +242,7 @@ def _overview(locale: str) -> str:
         search_text = ' '.join(search_parts).lower()
         version_meta = f' · <span>Version {escape(project["version"])}</span>' if show_version else ''
         cards.append(f'''        <article class="news-card project-card" data-status="{escape(project['status'], quote=True)}" data-modified="{escape(project['lastModified'], quote=True)}" data-name="{escape(project['name'], quote=True)}" data-search="{escape(search_text, quote=True)}">
-          <a class="news-image project-card-image" href="{link}"><img src="{escape(src)}" width="{width}" height="{height}" decoding="async" alt="{alt}" /></a>
+          <a class="news-image project-card-image" href="{link}"><img src="{escape(src)}" srcset="{image_srcset}" sizes="(max-width: 640px) calc(100vw - 84px), (max-width: 900px) 44vw, 420px" width="{width}" height="{height}" decoding="async" alt="{alt}" /></a>
           <p class="news-meta"><span class="news-category project-status status-{escape(project['status'])}">{status}</span>{version_meta} · <time datetime="{escape(project['lastModified'])}">{escape(project['lastModified'])}</time></p>
           <h2><a href="{link}">{name}</a></h2>
           <p>{escape(project['summary'][locale])}</p>
@@ -335,6 +337,7 @@ def _detail(project: dict, locale: str) -> str:
     image = project['image'][locale]
     width, height = image_size(ROOT / image.lstrip('/'))
     hero_alt = escape(project['imageAlt'][locale], quote=True)
+    hero_srcset = escape(responsive_srcset(image, (640, 960, 1280)), quote=True)
     status = escape(_status_label(project, locale))
     show_version = project['slug'] != 'agutroil'
     version_meta = f' · <span>Version {escape(project["version"])}</span>' if show_version else ''
@@ -345,8 +348,10 @@ def _detail(project: dict, locale: str) -> str:
         for shot in project['gallery'][locale]:
             src = shot['src']
             img_w, img_h = image_size(ROOT / src.lstrip('/'))
+            srcset = escape(responsive_srcset(src, (640, 1280)), quote=True)
+            caption = escape(shot['caption'], quote=True)
             shots.append(f'''            <figure class="project-shot">
-              <a href="{escape(src)}"><img src="{escape(src)}" width="{img_w}" height="{img_h}" decoding="async" alt="{escape(shot['alt'], quote=True)}" /></a>
+              <a href="{escape(src)}" data-caption="{caption}" aria-label="{caption} – {'in voller Größe öffnen' if german else 'open full size'}"><img src="{escape(src)}" srcset="{srcset}" sizes="(max-width: 640px) calc(100vw - 60px), (max-width: 900px) 42vw, 320px" width="{img_w}" height="{img_h}" decoding="async" alt="{escape(shot['alt'], quote=True)}" /></a>
               <figcaption>{escape(shot['caption'])}</figcaption>
             </figure>''')
         gallery = f'''        <section class="project-gallery-section" aria-labelledby="screenshots-title">
@@ -356,6 +361,30 @@ def _detail(project: dict, locale: str) -> str:
 {chr(10).join(shots)}
           </div>
         </section>'''
+    viewer = ''
+    if project['gallery'][locale]:
+        first_shot = project['gallery'][locale][0]['src']
+        first_shot_small = responsive_srcset(first_shot).split(',')[0].split()[0]
+        viewer = f'''    <dialog class="studio-viewer" aria-labelledby="studio-caption">
+      <div class="viewer-shell">
+        <div class="viewer-stage">
+          <img src="{escape(first_shot_small)}" alt="{escape(project['gallery'][locale][0]['alt'], quote=True)}" width="1920" height="1080" loading="lazy" decoding="async" draggable="false" />
+        </div>
+        <div class="viewer-head">
+          <div aria-live="polite"><small>{'Faltora Studio 1.28.1' if german else 'Faltora Studio 1.28.1'}</small><strong id="studio-caption"></strong></div>
+          <button type="button" data-action="full">{'Vollbild' if german else 'Full screen'}</button>
+          <button type="button" data-action="close" autofocus aria-label="{'Schließen' if german else 'Close'}"><span aria-hidden="true">×</span></button>
+        </div>
+        <div class="viewer-tools">
+          <button type="button" data-action="prev" aria-label="{'Voriges Bild' if german else 'Previous image'}">←</button>
+          <button type="button" data-action="out" aria-label="{'Verkleinern' if german else 'Zoom out'}">−</button>
+          <button type="button" data-action="reset" aria-label="{'Zoom zurücksetzen' if german else 'Reset zoom'}">100%</button>
+          <button type="button" data-action="in" aria-label="{'Vergrößern' if german else 'Zoom in'}">+</button>
+          <button type="button" data-action="next" aria-label="{'Nächstes Bild' if german else 'Next image'}">→</button>
+        </div>
+      </div>
+    </dialog>
+'''
     links = '\n'.join(
         f'            <li><a href="{escape(item["href"], quote=True)}">{escape(item["label"])}</a></li>'
         for item in project['links'][locale])
@@ -364,7 +393,7 @@ def _detail(project: dict, locale: str) -> str:
         <h1 id="project-title">{escape(project['name'])}</h1>
         <p class="lead">{escape(project['summary'][locale])}</p>
         <p class="news-meta project-meta"><span class="news-category project-status status-{escape(project['status'])}">{status}</span>{version_meta} · <time datetime="{escape(project['date'])}">{escape(project['date'])}</time></p>
-        <figure class="news-figure project-hero"><img src="{escape(image)}" width="{width}" height="{height}" decoding="async" alt="{hero_alt}" /></figure>
+        <figure class="news-figure project-hero"><img src="{escape(image)}" srcset="{hero_srcset}" sizes="(max-width: 760px) calc(100vw - 64px), 900px" width="{width}" height="{height}" decoding="async" alt="{hero_alt}" /></figure>
         <div class="project-detail-body">
           <section aria-labelledby="what-title">
             <h2 id="what-title">{'Was es ist' if german else 'What it is'}</h2>
@@ -389,7 +418,7 @@ def _detail(project: dict, locale: str) -> str:
             <p>{escape(project['tech'][locale])}</p>
           </section>
         </div>
-{gallery + chr(10) if gallery else ''}        <section class="project-links-section" aria-labelledby="links-title">
+{gallery + chr(10) if gallery else ''}        {viewer if gallery else ''}        <section class="project-links-section" aria-labelledby="links-title">
           <h2 id="links-title">{'Verweise' if german else 'Links'}</h2>
           <ul class="project-links">
 {links}

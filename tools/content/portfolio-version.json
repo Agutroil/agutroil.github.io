@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.05.0",
+  "version": "1.06.0",
   "history": [
     {
       "version": "1.00.0",
@@ -60,6 +60,16 @@
       "benefit": {
         "de": "Der Changelog zeigt nur die Faltora-Entwicklung; Portfolio-Versionsnummern sind aus der sichtbaren Website und dem Fuß entfernt.",
         "en": "The changelog shows only Faltora development; portfolio version numbers are removed from the visible website and footer."
+      }
+    },
+    {
+      "version": "1.06.0",
+      "package": "P-AW09",
+      "date": "2027-01-01",
+      "summary": "Mobile und Tablet: Menü, Lesbarkeit, Trefferflächen und responsive Bilder",
+      "benefit": {
+        "de": "Auf Telefon und Tablet sind Menü, Texte, Ziele und Galerien sauber bedienbar; kleinere Bildfassungen sparen Daten.",
+        "en": "On phone and tablet, menus, text, targets and galleries are easy to use; smaller image versions save data."
       }
     }
   ]

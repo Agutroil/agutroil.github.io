@@ -39,7 +39,7 @@
       "name": "Agutroil",
       "description": "Personal developer website of Anton Deister (Agutroil): projects, technologies, workflow, news and changelog.",
       "url": "https://agutroil.github.io/en/projects/agutroil/",
-      "version": "1.05.0",
+      "version": "1.06.0",
       "dateModified": "2027-01-01",
       "inLanguage": "en",
       "creator": {
@@ -52,7 +52,7 @@
         "@type": "WebSite",
         "name": "Agutroil",
         "url": "https://agutroil.github.io/",
-        "version": "1.05.0"
+        "version": "1.06.0"
       }
     },
     {
@@ -87,6 +87,7 @@
     <link rel="stylesheet" href="/assets/footer-links.css" />
     <link rel="stylesheet" href="/assets/news.css" />
     <link rel="stylesheet" href="/assets/projects-catalog.css" />
+    <script defer src="/assets/studio-gallery.js?v=12814"></script>
     <script defer src="/assets/portfolio.js?v=sections1"></script>
     <script defer src="/assets/projects-catalog.js"></script>
   </head>
@@ -115,7 +116,7 @@
         <h1 id="project-title">Agutroil</h1>
         <p class="lead">Personal developer website of Anton Deister (Agutroil): projects, technologies, workflow, news and changelog.</p>
         <p class="news-meta project-meta"><span class="news-category project-status status-active">Active</span> · <time datetime="2027-01-01">2027-01-01</time></p>
-        <figure class="news-figure project-hero"><img src="/assets/agutroil-banner-profile.webp" width="1280" height="480" decoding="async" alt="Agutroil – Code, Linux, Magic" /></figure>
+        <figure class="news-figure project-hero"><img src="/assets/agutroil-banner-profile.webp" srcset="/assets/agutroil-banner-profile-640.webp 640w, /assets/agutroil-banner-profile-960.webp 960w, /assets/agutroil-banner-profile.webp 1280w" sizes="(max-width: 760px) calc(100vw - 64px), 900px" width="1280" height="480" decoding="async" alt="Agutroil – Code, Linux, Magic" /></figure>
         <div class="project-detail-body">
           <section aria-labelledby="what-title">
             <h2 id="what-title">What it is</h2>
@@ -144,7 +145,7 @@
             <p>The pages are static HTML, CSS and JavaScript. Python tools generate recurring parts such as news, changelog, project pages, sitemap and feeds. Automated checks run on GitHub Actions; the site is published with GitHub Pages.</p>
           </section>
         </div>
-        <section class="project-links-section" aria-labelledby="links-title">
+                <section class="project-links-section" aria-labelledby="links-title">
           <h2 id="links-title">Links</h2>
           <ul class="project-links">
             <li><a href="/en/changelog/#v1-29-0">Changelog for Faltora 1.29.0</a></li>

@@ -67,3 +67,43 @@ footer .portfolio-links {
   .site-footer-links { gap: 0 16px; }
   .site-footer-meta { flex-direction: column; }
 }
+
+/* Mobile readability, touch targets and spacing for all public pages. */
+@media (max-width: 960px) {
+  a, button, summary, input, select, textarea { touch-action: manipulation; }
+  body.sky main :is(p, li, dd):not(.label):not(.motto):not(.lead):not(.project-intro) {
+    font-size: 1rem !important;
+    line-height: 1.65;
+  }
+  body.sky main .label { font-size: .875rem !important; line-height: 1.5; }
+  body.sky main .news-meta,
+  body.sky main .changelog-details time { font-size: .875rem !important; line-height: 1.5; }
+  body.sky main p, body.sky main li, body.sky main dd { max-width: 72ch; }
+  main p a, main li a, main dd a, article p a, article li a {
+    display: inline-block; min-height: 44px; padding-block: 8px; margin-block: -8px;
+    line-height: 1.45;
+  }
+  .project-links a, .news-more, .news-back a, .news-nav a, .timeline-nav a {
+    display: inline-flex; align-items: center; min-height: 44px; min-width: 44px;
+  }
+  .news-card h2 a, .news-card h3 a, .timeline-entry h3 a {
+    display: inline-flex; align-items: center; min-height: 44px; padding-block: 6px; margin-block: -6px;
+  }
+  header a, header button, footer a, button, .outline, .primary,
+  .site-footer-links a, .site-footer-languages a { min-width: 44px; min-height: 44px; }
+  .site-footer-links a { display: inline-flex; align-items: center; }
+  .site-footer-links { gap: 4px 16px; }
+  .site-footer-languages { gap: 4px; }
+  .news-filter-field input, .news-filter-field select, .news-filter-actions button { min-height: 44px; }
+  .news-filter-field input, .news-filter-field select { font-size: 1rem; }
+  .site-footer-brand p, .site-footer-meta { font-size: .875rem; }
+  .site-footer-languages a { font-size: .9rem; }
+  .site-footer-links a[aria-current="page"] { color: #62449e; text-decoration: none; font-weight: 750; }
+}
+
+@media (max-width: 960px) {
+  main a[href^="mailto:"] {
+    display: inline-flex; align-items: center; min-height: 44px;
+    padding-block: 6px; margin-block: -6px;
+  }
+}

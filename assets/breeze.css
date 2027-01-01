@@ -230,3 +230,41 @@ body.sky header, body.sky footer {
 #faq summary::after { top: 16px; }
 #faq details p { padding: 0 18px 18px; max-width: 76ch; font-size: 1rem; }
 #faq a { text-decoration: underline; text-underline-offset: .15em; }
+
+@media (max-width: 640px) {
+  body.sky::before { background: #b7e5ff url("breeze-mobile.webp") center center / cover no-repeat; }
+}
+@media (min-width: 641px) and (max-width: 960px) {
+  body.sky::before { background: #b7e5ff url("breeze-960.webp") center center / cover no-repeat; }
+}
+@media (max-width: 960px) {
+  body.sky #nav-links.is-open {
+    position: fixed;
+    top: var(--menu-top, 80px);
+    left: var(--menu-left, 16px);
+    width: var(--menu-width, calc(100% - 32px));
+    z-index: 120;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 12px;
+    max-height: calc(100dvh - var(--menu-top, 80px) - 16px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #fff;
+    border: 1px solid #aac3d7;
+    border-radius: 18px;
+    box-shadow: 0 18px 40px #0b234433;
+  }
+  body.sky #nav-links.is-open a {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 10px 12px; text-align: center;
+    border-radius: 12px; background: #eaf3fb; color: #132d50;
+  }
+  body.sky #nav-links.is-open a.outline { background: #203d68; color: #fff; }
+  body.sky #nav-links.is-open a[aria-current="page"] {
+    background: #d7eaf8; box-shadow: inset 0 0 0 2px #155578; font-weight: 750;
+  }
+  body.sky #nav-links.is-open a.outline[aria-current="page"] { box-shadow: inset 0 0 0 2px #fff; }
+}

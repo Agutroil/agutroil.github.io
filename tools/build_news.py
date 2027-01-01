@@ -8,7 +8,7 @@ from html import escape
 import json
 import xml.etree.ElementTree as ET
 
-from site_assets import ROOT, image_size
+from site_assets import ROOT, image_size, responsive_srcset
 from site_content import (archive_url, changelog_current_url, changelog_latest_version,
                           changelog_url, feed_url, load_all, load_news, news_url,
                           portfolio_version, sorted_news, timeline_url)
@@ -57,8 +57,10 @@ def _card(entry: dict, locale: str, level: str = 'h2', filterable: bool = False)
         src = entry['image'][locale]
         width, height = image_size(ROOT / src.lstrip('/'))
         alt = escape(entry['image']['alt'][locale], quote=True)
-        image = (f'<a class="news-image" href="{link}"><img src="{escape(src)}" width="{width}" '
-                 f'height="{height}" decoding="async" alt="{alt}" /></a>')
+        srcset = escape(responsive_srcset(src, (640, 1280)), quote=True)
+        image = (f'<a class="news-image" href="{link}"><img src="{escape(src)}" srcset="{srcset}" '
+                 f'sizes="(max-width: 600px) calc(100vw - 64px), (max-width: 900px) 45vw, 300px" '
+                 f'width="{width}" height="{height}" decoding="async" alt="{alt}" /></a>')
     more = 'Weiterlesen' if german else 'Read more'
     attrs = ''
     if filterable:
@@ -401,8 +403,10 @@ def _detail(entry: dict, locale: str) -> str:
         src = entry['image'][locale]
         img_w, img_h = image_size(ROOT / src.lstrip('/'))
         alt = escape(entry['image']['alt'][locale], quote=True)
-        image_markup = (f'      <figure class="news-figure"><img src="{escape(src)}" width="{img_w}" '
-                        f'height="{img_h}" decoding="async" alt="{alt}" /></figure>\n')
+        srcset = escape(responsive_srcset(src, (640, 1280)), quote=True)
+        image_markup = (f'      <figure class="news-figure"><img src="{escape(src)}" srcset="{srcset}" '
+                        f'sizes="(max-width: 760px) calc(100vw - 72px), 900px" '
+                        f'width="{img_w}" height="{img_h}" decoding="async" alt="{alt}" /></figure>\n')
     paragraphs = '\n'.join(f'        <p>{escape(paragraph)}</p>' for paragraph in content['body'])
     archive = archive_url(locale)
     back = '← Alle Meldungen' if german else '← All news'
