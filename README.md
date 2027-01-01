@@ -42,10 +42,7 @@ Ich begleite meine Projekte von der ersten Skizze bis zum Release. Besonders ger
 [Projekt auf Deutsch](https://agutroil.github.io/#faltora-studio) · [Project in English](https://agutroil.github.io/en/#faltora-studio) · [Faltora-Releases](https://github.com/Agutroil/Faltora-Releases)
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Agutroil/Faltora-Releases/main/assets/logo-hell.svg">
-    <img src="https://raw.githubusercontent.com/Agutroil/Faltora-Releases/main/assets/logo.svg" alt="Faltora" width="280">
-  </picture>
+  <img src="https://raw.githubusercontent.com/Agutroil/Faltora-Releases/main/assets/faltora-studio-banner.webp" alt="Faltora – der Website-Editor und die mobile Ansicht von Salon Morgenrot" width="100%">
 </p>
 
 **Deine Website. Deine Freiheit.** Mit Faltora kannst du als Selbstständiger, im Verein oder im Unternehmen deine Website auf eigenem PHP-Webhosting pflegen. Das CMS soll kostenlos bleiben. Domain und Hosting wählst und bezahlst du selbst.
