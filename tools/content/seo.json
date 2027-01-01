@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/": {
+      "title": "Anton Deister (Agutroil) – Web- und Spieleentwickler",
+      "description": "Anton Deister (Agutroil) entwickelt seit 2007 Websites und Spiele. Sein aktuelles Projekt ist Faltora, ein kostenloses CMS für eigenes PHP-Webhosting."
+    },
+    "/en/": {
+      "title": "Anton Deister (Agutroil) – Web and Game Developer, Linux",
+      "description": "Anton Deister (Agutroil) has been building websites and games since 2007. His current project is Faltora, a free CMS for self-hosted PHP websites."
+    },
+    "/404.html": {
+      "title": "Seite nicht gefunden – 404 · Anton Deister (Agutroil)",
+      "description": "Diese Seite konnte nicht gefunden werden. Zurück zum Portfolio von Anton Deister (Agutroil) mit Projekten, Neuigkeiten, Changelog und Kontakt."
+    },
+    "/Nythara/": {
+      "title": "Weiterleitung · Anton Deister (Agutroil) – Startseite",
+      "description": "Diese Adresse wurde aktualisiert. Die Weiterleitung führt zur Startseite des Portfolios von Anton Deister (Agutroil) mit Projekten und Neuigkeiten."
+    },
+    "/impressum.html": {
+      "title": "Impressum · Anton Deister (Agutroil) – Anbieter und Kontakt",
+      "description": "Impressum des Portfolios von Anton Deister (Agutroil): Anbieter, Kontakt und Hinweise zu Inhalten der persönlichen Entwicklerseite in Deutschland."
+    },
+    "/datenschutz.html": {
+      "title": "Datenschutzerklärung · Anton Deister (Agutroil) Portfolio",
+      "description": "Datenschutzerklärung für das Portfolio von Anton Deister (Agutroil): Hinweise zur Verarbeitung personenbezogener Daten ohne Werbe-Cookies und ohne Tracking."
+    },
+    "/legal-notice.html": {
+      "title": "Legal notice · Anton Deister (Agutroil) – Provider",
+      "description": "Legal notice for the portfolio of Anton Deister (Agutroil): provider, contact details and notes on the content of the personal developer website in Germany."
+    },
+    "/privacy.html": {
+      "title": "Privacy notice · Anton Deister (Agutroil) – Data controller",
+      "description": "Privacy notice for the portfolio of Anton Deister (Agutroil): how personal data is processed, who is responsible and which rights visitors have under the GDPR."
+    },
+    "/neuigkeiten/": {
+      "title": "Neuigkeiten von Anton Deister (Agutroil) – Überblick",
+      "description": "Meldungen aus der Entwicklung von Anton Deister (Agutroil) zu Faltora, Portfolio und offener Arbeit, mit Filtern nach Kategorie, Projekt, Jahr und Suche."
+    },
+    "/en/news/": {
+      "title": "News from Anton Deister (Agutroil) – Latest updates",
+      "description": "News from the development of Anton Deister (Agutroil) about Faltora, the portfolio and open work, with filters for category, project, year and search."
+    },
+    "/neuigkeiten/verlauf/": {
+      "title": "Entwicklungsverlauf · Anton Deister (Agutroil) – Zeitleiste",
+      "description": "Chronologischer Entwicklungsverlauf von Anton Deister (Agutroil): alle Meldungen nach Jahr und Datum sortiert, neueste zuerst und ohne JavaScript lesbar."
+    },
+    "/en/news/timeline/": {
+      "title": "Development timeline · Anton Deister (Agutroil) – All news",
+      "description": "Chronological development timeline of Anton Deister (Agutroil): all news sorted by year and date, newest first and readable without JavaScript."
+    },
+    "/neuigkeiten/faltora-1-28-1-darstellung/": {
+      "title": "Faltora 1.28.1 behebt vier Darstellungsfehler – Nachricht",
+      "description": "Version 1.28.1 behebt vier Darstellungsfehler in Verlauf, Fußzeile, Öffnungszeiten und Studio. Der Prototyp hat noch keinen öffentlichen Download."
+    },
+    "/en/news/faltora-1-28-1-darstellung/": {
+      "title": "Faltora 1.28.1 fixes four display issues – Agutroil News",
+      "description": "Version 1.28.1 fixes four display issues in the revision history, footer, opening hours and studio. The prototype has no public download yet."
+    },
+    "/neuigkeiten/faltora-zentrale-versionsverwaltung/": {
+      "title": "Zentrale Versionsverwaltung im Faltora-CMS – Nachricht",
+      "description": "Faltora nutzt jetzt eine zentrale Versionsquelle. Build-Nummern sind aus der Anzeige entfernt. Die Version bleibt bei 1.28.1, weil es eine Werkzeugänderung ist."
+    },
+    "/en/news/faltora-zentrale-versionsverwaltung/": {
+      "title": "Central version management in the Faltora CMS – News",
+      "description": "Faltora now uses a central version source. Build numbers are removed from the display. The version stays at 1.28.1 because this is a tooling change."
+    },
+    "/neuigkeiten/portfolio-designbibliothek/": {
+      "title": "Designbibliothek des Portfolios erweitert – Nachricht",
+      "description": "Das Portfolio zeigt jetzt 60 Vorlagen aus 20 Branchen, 20 Farbstile und 15 Designfamilien. Faltora bestätigt diese Zahlen und nennt 16 Module und 2 Sprachen."
+    },
+    "/en/news/portfolio-designbibliothek/": {
+      "title": "Portfolio design library expanded – Agutroil update",
+      "description": "The portfolio now shows 60 templates from 20 industries, 20 colour schemes and 15 design families. Faltora confirms these numbers, 16 modules and 2 languages."
+    },
+    "/neuigkeiten/update-architekturkonzept/": {
+      "title": "Architekturkonzept für das Faltora-Update-System – News",
+      "description": "Ein Architekturkonzept zeigt, wie sich Faltora künftig aktualisieren soll: Änderungen prüfen, Website sichern, aktualisieren und bei Bedarf wiederherstellen."
+    },
+    "/en/news/update-architekturkonzept/": {
+      "title": "Architecture concept for the Faltora update system – News",
+      "description": "An architecture concept describes how Faltora should update in future: review changes, back up the website, update and restore the previous state if needed."
+    },
+    "/changelog/": {
+      "title": "Faltora-Changelog · Anton Deister (Agutroil) – 47 Versionen",
+      "description": "Belegter Faltora-Changelog mit 47 Versionen von 0.1 bis 1.29.0: Neueste zuerst, mit Filtern nach Typ und Jahr, Suche und aufklappbaren Änderungen."
+    },
+    "/en/changelog/": {
+      "title": "Faltora changelog · Anton Deister (Agutroil) – 47 versions",
+      "description": "Documented Faltora changelog with 47 versions from 0.1 to 1.29.0: newest first, with filters by type and year, search and expandable changes."
+    },
+    "/projekte/": {
+      "title": "Projekte von Anton Deister (Agutroil) – Projektübersicht",
+      "description": "Projekte von Anton Deister (Agutroil): Faltora und das Portfolio mit Beschreibung, Stand, Bild, Statusfilter und Sortierung nach letzter Änderung."
+    },
+    "/en/projects/": {
+      "title": "Projects by Anton Deister (Agutroil) – All Projects",
+      "description": "Projects by Anton Deister (Agutroil): Faltora and the portfolio with descriptions, state, image, status filter and sorting by the last change."
+    },
+    "/projekte/faltora/": {
+      "title": "Faltora – kostenloses CMS von Anton Deister (Agutroil)",
+      "description": "Faltora ist ein kostenloses CMS für kleine Unternehmen, Selbstständige und Vereine auf eigenem PHP-Webhosting. Prototyp mit 60 Vorlagen und 16 Modulen."
+    },
+    "/en/projects/faltora/": {
+      "title": "Faltora – free PHP CMS by Anton Deister (Agutroil)",
+      "description": "Faltora is a free CMS for small businesses, freelancers and clubs on their own PHP hosting. Prototype with 60 templates and 16 modules, no download yet."
+    },
+    "/projekte/agutroil/": {
+      "title": "Agutroil – Portfolio-Projekt von Anton Deister (Entwickler)",
+      "description": "Agutroil ist die persönliche Entwicklerseite von Anton Deister: Projekte, Technologien, Arbeitsweise, Neuigkeiten und Changelog in zwei Sprachen."
+    },
+    "/en/projects/agutroil/": {
+      "title": "Agutroil – portfolio project by Anton Deister (developer)",
+      "description": "Agutroil is the personal developer website of Anton Deister: an overview of projects, technologies, workflow, news and changelog in German and English."
+    }
+  }
+}

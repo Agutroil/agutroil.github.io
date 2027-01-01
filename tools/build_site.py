@@ -8,8 +8,10 @@ import re
 from string import Template
 
 from site_assets import ROOT
-from site_content import feature_list, load_versions, portfolio_version, stats_bar
+from site_content import feature_list, load_versions, portfolio_version, seo_for, stats_bar
 from site_layout import database_book, footer, screenshot_dialog
+from site_structured import (faltora_properties, organization as organization_node,
+                             person as person_node, website as website_node)
 
 FOOTER_PATTERN = r'[ \t]*<!-- Shared footer:.*?[ \t]*<!-- End shared footer -->\n?'
 EN_NEWS_PATTERN = r'[ \t]*<!-- news-home:start -->.*?[ \t]*<!-- news-home:end -->'
@@ -43,6 +45,13 @@ def build_outputs():
                'isPartOf': {'@id': 'https://agutroil.github.io/#website'}}]}
     from build_news import build_outputs as build_news, news_item_list_node, render_home_news
     current_version = load_versions()['startingPoint']
+    missing = {'@type': 'WebPage', '@id': 'https://agutroil.github.io/404.html',
+               'name': seo_for('/404.html')['title'], 'url': 'https://agutroil.github.io/404.html',
+               'inLanguage': 'de', 'isPartOf': website_node('de')}
+    missing_crumbs = {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Startseite', 'item': 'https://agutroil.github.io/'},
+        {'@type': 'ListItem', 'position': 2, 'name': '404', 'item': 'https://agutroil.github.io/404.html'}]}
+    missing_graph = {'@context': 'https://schema.org', '@graph': [organization_node(), person_node(), missing, missing_crumbs]}
     outputs = {ROOT / 'index.html': Template((templates / 'portfolio-home.html').read_text()).substitute(
         header=header.replace('<a href="/">Startseite</a>', '<a href="/" aria-current="page">Startseite</a>', 1),
         footer=footer('de'), database_book=database_book(), lightbox=screenshot_dialog('de'),
@@ -50,12 +59,14 @@ def build_outputs():
         software_version=current_version,
         portfolio_version=portfolio_version(),
         feature_list_json=json.dumps(feature_list('de'), ensure_ascii=False),
+        faltora_properties_json=json.dumps(faltora_properties('de'), ensure_ascii=False, indent=2),
         news_list_json=json.dumps(news_item_list_node('de'), ensure_ascii=False, indent=2),
         stats_bar=stats_bar('de'),
         news_home=render_home_news('de'),
         structured_data=json.dumps(schema, ensure_ascii=False, indent=2)),
         ROOT / '404.html': Template((templates / '404.html').read_text()).substitute(
-            header=header, footer=footer('de'))}
+            header=header, footer=footer('de'),
+            structured_data=json.dumps(missing_graph, ensure_ascii=False, indent=2))}
     # Only synchronize this marked fragment; the hand-authored game page stays editable.
     game = ROOT / 'Nythara/index.html'
     text = game.read_text()

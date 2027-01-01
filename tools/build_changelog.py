@@ -10,8 +10,9 @@ import xml.etree.ElementTree as ET
 
 from site_assets import ROOT, image_size
 from site_content import (changelog_anchor, changelog_feed_url, changelog_url,
-                          load_changelog, news_url, portfolio_version, sorted_news)
+                          load_changelog, news_url, portfolio_version, seo_for, sorted_news)
 from site_layout import footer
+from site_structured import faltora_application, organization, person, website
 from build_projects import projects_index_url
 
 BASE = 'https://agutroil.github.io'
@@ -189,10 +190,9 @@ def _page(locale: str) -> str:
     path = changelog_url(locale)
     counterpart = changelog_url('en' if german else 'de')
     latest = entries[0]
-    title = 'Changelog · Agutroil' if german else 'Changelog · Agutroil'
-    description = (
-        f'Faltora-Changelog mit {len(entries)} belegten Versionen von 0.1 bis {latest["version"]}.' if german else
-        f'Faltora changelog with {len(entries)} documented versions from 0.1 to {latest["version"]}.')
+    metadata = seo_for(path)
+    title = metadata['title']
+    description = metadata['description']
     heading = 'Changelog'
     intro = (
         'Alle belegten Faltora-Versionen im Überblick. '
@@ -286,12 +286,15 @@ def _page(locale: str) -> str:
     structured = {
         '@context': 'https://schema.org',
         '@graph': [
+            organization(), person(), website(locale),
             {'@type': 'CollectionPage', 'name': title, 'url': BASE + path, 'description': description,
              'inLanguage': locale,
-             'isPartOf': {'@type': 'WebSite', 'name': 'Agutroil', 'url': BASE + '/',
-                          'version': portfolio_version()},
-             'about': {'@type': 'SoftwareApplication', 'name': 'Faltora',
-                       'softwareVersion': latest['version'], 'releaseNotes': BASE + path},
+             'isPartOf': {'@type': 'WebSite', '@id': BASE + '/#website', 'name': 'Agutroil',
+                          'url': BASE + '/', 'version': portfolio_version(),
+                          'author': {'@id': BASE + '/#person'},
+                          'publisher': {'@id': BASE + '/#organization'}},
+             'about': faltora_application(locale, description, version=latest['version'],
+                                          release_notes=BASE + path),
              'mainEntity': item_list},
             {'@type': 'BreadcrumbList', 'itemListElement': [
                 {'@type': 'ListItem', 'position': 1, 'name': 'Startseite' if german else 'Home',

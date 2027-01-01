@@ -10,9 +10,10 @@ import xml.etree.ElementTree as ET
 
 from site_assets import ROOT, image_size, responsive_srcset
 from site_content import (archive_url, changelog_current_url, changelog_latest_version,
-                          changelog_url, feed_url, load_all, load_news, news_url,
+                          changelog_url, feed_url, load_all, load_news, news_url, seo_for,
                           portfolio_version, sorted_news, timeline_url)
 from site_layout import footer
+from site_structured import organization, person, website
 from build_projects import projects_index_url
 
 BASE = 'https://agutroil.github.io'
@@ -218,10 +219,9 @@ def _archive(locale: str) -> str:
     german = locale == 'de'
     path = archive_url(locale)
     counterpart = archive_url('en' if german else 'de')
-    title = 'Neuigkeiten · Agutroil' if german else 'News · Agutroil'
-    description = ('Neuigkeiten aus der Entwicklung von Anton Deister (Agutroil): Faltora, Portfolio und offene Arbeiten.'
-                   if german else
-                   'News from the development of Anton Deister (Agutroil): Faltora, portfolio and open work.')
+    metadata = seo_for(path)
+    title = metadata['title']
+    description = metadata['description']
     heading = 'Neuigkeiten' if german else 'News'
     intro = ('Meldungen aus meiner Entwicklung, neueste zuerst. Filtere nach Kategorie, Projekt, Jahr oder Suche.'
              if german else
@@ -295,6 +295,7 @@ def _archive(locale: str) -> str:
     structured = {
         '@context': 'https://schema.org',
         '@graph': [
+            organization(), person(), website(locale),
             {'@type': 'CollectionPage', 'name': title, 'url': BASE + path, 'description': description,
              'inLanguage': locale, 'isPartOf': _websites_node(),
              'hasPart': [
@@ -317,10 +318,9 @@ def _timeline(locale: str) -> str:
     german = locale == 'de'
     path = timeline_url(locale)
     counterpart = timeline_url('en' if german else 'de')
-    title = 'Entwicklungsverlauf · Agutroil' if german else 'Development timeline · Agutroil'
-    description = ('Chronologischer Entwicklungsverlauf von Anton Deister (Agutroil) mit allen Meldungen nach Jahr sortiert.'
-                   if german else
-                   'Chronological development timeline of Anton Deister (Agutroil) with all news sorted by year.')
+    metadata = seo_for(path)
+    title = metadata['title']
+    description = metadata['description']
     heading = 'Entwicklungsverlauf' if german else 'Development timeline'
     intro = ('Alle Meldungen nach Datum als Zeitlinie, neueste zuerst, ohne JavaScript lesbar.'
              if german else
@@ -371,6 +371,7 @@ def _timeline(locale: str) -> str:
     structured = {
         '@context': 'https://schema.org',
         '@graph': [
+            organization(), person(), website(locale),
             {'@type': 'CollectionPage', 'name': title, 'url': BASE + path, 'description': description,
              'inLanguage': locale, 'isPartOf': _websites_node(),
              'hasPart': [
@@ -395,8 +396,9 @@ def _detail(entry: dict, locale: str) -> str:
     content = entry[locale]
     path = news_url(entry['id'], locale)
     counterpart = news_url(entry['id'], 'en' if german else 'de')
-    title = f'{content["title"]} · Agutroil'
-    description = content['summary']
+    metadata = seo_for(path)
+    title = metadata['title']
+    description = metadata['description']
     image, width, height = _image_meta(entry, locale)
     image_markup = ''
     if entry.get('image'):
@@ -425,13 +427,14 @@ def _detail(entry: dict, locale: str) -> str:
     structured = {
         '@context': 'https://schema.org',
         '@graph': [
+            organization(), person(), website(locale),
             {'@type': 'NewsArticle', 'headline': content['title'], 'description': description,
              'datePublished': entry['date'], 'inLanguage': locale, 'url': BASE + path,
              'mainEntityOfPage': {'@id': BASE + path},
              'articleSection': entry['category'],
              'isPartOf': _websites_node(),
-             'author': {'@type': 'Person', 'name': 'Anton Deister', 'alternateName': 'Agutroil'},
-             'publisher': {'@type': 'Organization', 'name': 'Agutroil', 'url': BASE + '/'},
+             'author': {'@id': BASE + '/#person'},
+             'publisher': {'@id': BASE + '/#organization'},
              'about': about,
              **({'image': [BASE + image]} if entry.get('image') else {})},
             {'@type': 'BreadcrumbList', 'itemListElement': [

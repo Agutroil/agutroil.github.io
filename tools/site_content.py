@@ -18,7 +18,7 @@ from site_assets import ROOT
 CONTENT = ROOT / 'tools/content'
 FILES = ('versions.json', 'statistics.json', 'features.json', 'news.json',
          'changelog.json', 'milestones.json', 'roadmap.json',
-         'portfolio-version.json', 'portfolio-history.json', 'projects.json')
+         'portfolio-version.json', 'portfolio-history.json', 'projects.json', 'seo.json')
 SEMVER = re.compile(r'^\d+\.\d+\.\d+$')
 PORTFOLIO_VERSION = re.compile(r'^\d+\.\d{2}\.0$')
 PACKAGE_ID = re.compile(r'^faltora-\d{4}-\d{3}$')
@@ -237,6 +237,41 @@ def load_portfolio_history() -> dict:
         for locale in ('de', 'en'):
             _text(benefit.get(locale), file, f'entries[{index}].benefit.{locale}')
     return data
+
+
+def load_seo() -> dict:
+    file = 'seo.json'
+    data = _load(file)
+    pages = data.get('pages')
+    if not isinstance(pages, dict) or not pages:
+        _fail(file, 'pages must be a non-empty object')
+    titles = set()
+    descriptions = set()
+    for path, metadata in pages.items():
+        if not isinstance(path, str) or not path.startswith('/'):
+            _fail(file, f'page path must start with /: {path!r}')
+        if not isinstance(metadata, dict):
+            _fail(file, f'pages[{path!r}] must be an object')
+        title = _text(metadata.get('title'), file, f'pages[{path!r}].title')
+        description = _text(metadata.get('description'), file, f'pages[{path!r}].description')
+        if not 50 <= len(title) <= 60:
+            _fail(file, f'pages[{path!r}].title must have 50 to 60 characters: {len(title)}')
+        if not 140 <= len(description) <= 160:
+            _fail(file, f'pages[{path!r}].description must have 140 to 160 characters: {len(description)}')
+        if title in titles:
+            _fail(file, f'duplicate title: {title!r}')
+        if description in descriptions:
+            _fail(file, f'duplicate description: {description!r}')
+        titles.add(title)
+        descriptions.add(description)
+    return data
+
+
+def seo_for(path: str) -> dict:
+    pages = load_seo()['pages']
+    if path not in pages:
+        _fail('seo.json', f'no metadata for page path {path!r}')
+    return pages[path]
 
 
 def load_news() -> dict:
@@ -462,6 +497,7 @@ def load_all() -> dict:
         'portfolioVersion': load_portfolio_version(),
         'portfolioHistory': load_portfolio_history(),
         'projects': load_projects(),
+        'seo': load_seo(),
     }
 
 
