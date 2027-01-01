@@ -18,13 +18,19 @@
 <a name="portraet"></a>
 <img align="right" width="23%" src="https://agutroil.github.io/assets/anton-deister-profile.webp" alt="Porträtfoto von Anton Deister">
 
-Hallo! Ich bin **Anton Deister**, online bekannt als **Agutroil**.
+Ich bin **Anton Deister**, auf GitHub als **Agutroil** bekannt. Seit 2007 entwickle ich Websites. Heute arbeite ich unter Linux an Webanwendungen, mobilen Apps und Spielen.
 
-Ich entwickle Webanwendungen, mobile Apps und Spiele. Unter Linux schreibe ich Werkzeuge, die Builds und Tests automatisieren. Bei Multiplayer-Spielen beschäftige ich mich besonders mit der Synchronisation zwischen Client und Server.
-
-Ich begleite meine Projekte von der ersten Skizze bis zum Release. Besonders gern tüftle ich daran, wie Spiele auch auf älterer Hardware flüssig laufen.
+Mein Hauptprojekt ist [**Faltora**](https://github.com/Agutroil/Faltora-Releases), ein kostenloses CMS für kleine Unternehmen, Selbstständige und Vereine. Ich entwickle den Editor und die PHP-Anwendung für den Betrieb auf eigenem Webhosting. Der Prototyp ist noch nicht öffentlich verfügbar.
 
 <br clear="all">
+
+### Meine Schwerpunkte
+
+- **Full-Stack-Webentwicklung** – Ich baue responsive Oberflächen mit React und Next.js, entwickle die Serverlogik mit PHP oder Django und nutze WebSockets für Echtzeitdaten.
+- **Software und Linux** – Unter Debian und Ubuntu administriere ich Server und schreibe Werkzeuge, die Builds und Tests automatisieren.
+- **Spieleentwicklung** – Bei 2D- und 3D-Spielen prüfe ich die Synchronisation zwischen Client und Server und optimiere die Bildrate auf älterer Hardware.
+
+[Fragen zu meiner Arbeit](https://agutroil.github.io/#faq) · [FAQ in English](https://agutroil.github.io/en/#faq)
 
 ## Faltora
 

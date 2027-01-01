@@ -6,7 +6,7 @@
     <title>Anton Deister (Agutroil) – Web and Game Developer</title>
     <meta
       name="description"
-      content="Anton Deister (Agutroil) develops web applications and games on Linux. Explore Faltora, his free PHP CMS for small businesses, freelancers and clubs."
+      content="Anton Deister (Agutroil) has been building websites since 2007. His current project is Faltora, a free CMS for self-hosted PHP websites."
     />
     <meta name="author" content="Anton Deister" />
     <meta name="theme-color" content="#c9edff" />
@@ -25,7 +25,7 @@
     />
     <meta
       property="og:description"
-      content="Anton Deister (Agutroil) develops web applications and games on Linux. Explore Faltora, his free PHP CMS for small businesses, freelancers and clubs."
+      content="Anton Deister (Agutroil) has been building websites since 2007. His current project is Faltora, a free CMS for self-hosted PHP websites."
     />
     <meta property="og:url" content="https://agutroil.github.io/en/" />
     <meta
@@ -50,25 +50,44 @@
             "name": "Agutroil",
             "alternateName": "Anton Deister",
             "url": "https://agutroil.github.io/",
-            "inLanguage": ["de", "en"],
-            "author": { "@id": "https://agutroil.github.io/#person" }
+            "inLanguage": [
+              "de",
+              "en"
+            ],
+            "author": {
+              "@id": "https://agutroil.github.io/#person"
+            }
           },
           {
             "@type": "ProfilePage",
             "@id": "https://agutroil.github.io/en/#profile",
             "name": "Anton Deister (Agutroil) – Web and Game Developer",
             "url": "https://agutroil.github.io/en/",
-            "description": "Anton Deister (Agutroil) develops web applications and games on Linux. Explore Faltora, his free PHP CMS for small businesses, freelancers and clubs.",
+            "description": "Anton Deister (Agutroil) has been building websites since 2007. His current project is Faltora, a free CMS for self-hosted PHP websites.",
             "mentions": {
               "@type": "SoftwareApplication",
               "name": "Faltora",
               "applicationCategory": "Content Management System",
               "description": "Free, self-hosted PHP CMS for small businesses, freelancers and clubs, currently in development.",
               "url": "https://github.com/Agutroil/Faltora-Releases/",
-              "author": { "@id": "https://agutroil.github.io/#person" }
+              "author": {
+                "@id": "https://agutroil.github.io/#person"
+              },
+              "@id": "https://agutroil.github.io/#faltora",
+              "softwareVersion": "1.27.0",
+              "creativeWorkStatus": "Prototype",
+              "inLanguage": [
+                "de",
+                "en"
+              ],
+              "isAccessibleForFree": true
             },
-            "mainEntity": { "@id": "https://agutroil.github.io/#person" },
-            "isPartOf": { "@id": "https://agutroil.github.io/#website" },
+            "mainEntity": {
+              "@id": "https://agutroil.github.io/#person"
+            },
+            "isPartOf": {
+              "@id": "https://agutroil.github.io/#website"
+            },
             "inLanguage": "en"
           },
           {
@@ -78,9 +97,11 @@
             "alternateName": "Agutroil",
             "url": "https://agutroil.github.io/",
             "image": "https://agutroil.github.io/assets/anton-deister-profile.webp",
-            "jobTitle": "Web and game developer",
-            "description": "Anton Deister (Agutroil) develops web applications and games on Linux. Explore Faltora, his free PHP CMS for small businesses, freelancers and clubs.",
-            "sameAs": ["https://github.com/Agutroil"],
+            "jobTitle": "Full-stack web developer and game developer",
+            "description": "Anton Deister (Agutroil) has been building websites since 2007. His current project is Faltora, a free CMS for self-hosted PHP websites.",
+            "sameAs": [
+              "https://github.com/Agutroil"
+            ],
             "knowsAbout": [
               "C++",
               "Python",
@@ -103,17 +124,27 @@
               "GitHub",
               "GitHub Actions",
               "Node.js",
-              "Webentwicklung",
               "Game Development",
-              "Softwareentwicklung"
-            ]
+              "TypeScript",
+              "React",
+              "Next.js",
+              "WebSockets",
+              "SQL",
+              "Full-stack web development",
+              "Software development",
+              "Test automation",
+              "AI-assisted development"
+            ],
+            "mainEntityOfPage": {
+              "@id": "https://agutroil.github.io/en/#profile"
+            }
           }
         ]
       }
     </script>
     <link rel="stylesheet" href="/assets/night.css?v=stack2" />
     <link rel="stylesheet" href="/assets/projects.css?v=responsive1" />
-    <link rel="stylesheet" href="/assets/breeze.css?v=responsive1" />
+    <link rel="stylesheet" href="/assets/breeze.css?v=profile2" />
     <script defer src="/assets/studio-gallery.js?v=127"></script>
     <script defer="" src="/assets/portfolio.js?v=sections1"></script>
     <script defer="" src="/assets/night.js?v=stack2"></script>
@@ -124,7 +155,7 @@
     />
     <meta
       name="twitter:description"
-      content="Anton Deister (Agutroil) develops web applications and games on Linux. Explore Faltora, his free PHP CMS for small businesses, freelancers and clubs."
+      content="Anton Deister (Agutroil) has been building websites since 2007. His current project is Faltora, a free CMS for self-hosted PHP websites."
     />
   </head>
   <body id="top" class="sky">
@@ -148,6 +179,7 @@
           ><a href="/en/#projekte">My projects</a
           ><a href="/en/#technologien">Tech stack</a
           ><a href="/en/#arbeitsweise">AI workflow</a
+          ><a href="/en/#faq">FAQ</a
           ><a class="outline" href="https://github.com/Agutroil">GitHub ↗︎</a>
         </nav>
       </div>
@@ -159,10 +191,10 @@
             <p class="label">Agutroil · About me</p>
             <h1 id="profil">Anton Deister<span>.</span></h1>
             <p class="motto">Code. <b>Linux.</b> <em>Magic.</em></p>
-            <p class="lead">I’m Anton Deister, also known as <b>Agutroil</b>. I build web applications and games on Linux.</p>
-            <h2>My current project</h2>
-            <p>I’m currently building <a href="#projekte">Faltora</a>, a free CMS for small businesses, freelancers and clubs. The prototype runs on your own PHP hosting. You can edit opening hours, update prices and manage appointment requests.</p>
-            <p class="bio-more">I take projects from the first sketch to release. When I build games, I focus on making them run smoothly on older hardware.</p>
+            <p class="lead">I’ve been building websites since 2007. Today I work across the full stack on Linux and build software and games. On GitHub I go by <b>Agutroil</b>.</p>
+            <h2>My main project is Faltora</h2>
+            <p>I’m building <a href="#projekte">Faltora</a>, a free CMS for small businesses, freelancers and clubs. The prototype runs on your own PHP hosting. Its editor lets you update prices, change opening hours and manage appointment requests.</p>
+            <p class="bio-more">I take projects from the first sketch to release and build tools to automate testing along the way. In game development, I focus on keeping games smooth on older hardware.</p>
           </div>
 
           <div class="portrait">
@@ -234,12 +266,9 @@
                 <path
                   d="M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20M2 12h20M12 2q-9 10 0 20 9-10 0-20"
                 ></path></svg
-              ><strong>Web</strong><small>React · Django · WordPress</small>
+              ><strong>Web</strong><small>React · PHP · Django</small>
             </summary>
-            <p>
-              I make responsive sites and deliver real-time updates over
-              WebSockets.
-            </p>
+            <p>I build responsive interfaces with React and Next.js, write server logic in PHP or Django and use WebSockets for live updates.</p>
           </details>
           <details>
             <summary>
@@ -257,10 +286,7 @@
                 <path d="M3 4h18v16H3zM6 9l3 3-3 3m6 0h5"></path></svg
               ><strong>Linux</strong><small>Debian · SSH · Git</small>
             </summary>
-            <p>
-              I automate recurring tasks and verify deployments with repeatable
-              tests.
-            </p>
+            <p>I administer servers on Debian and Ubuntu, automate builds and run repeatable tests to check each new version.</p>
           </details>
         </div>
       </section>
@@ -817,6 +843,34 @@
             <a class="outline" href="https://chatgpt.com/">Open ChatGPT ↗</a>
           </aside>
         </div>
+      </section>
+      <section class="wrap" id="faq" aria-labelledby="faq-title" tabindex="-1">
+        <p class="label">FAQ</p>
+        <h2 id="faq-title">Questions about Faltora and my work</h2>
+        <details>
+          <summary><strong>When did you start building websites?</strong></summary>
+          <p>I started in 2007. Today I work across the full stack, from the interface in the browser to the server logic and data storage. You can find me on GitHub as <a href="https://github.com/Agutroil">Agutroil</a>.</p>
+        </details>
+        <details>
+          <summary><strong>Who is Faltora for?</strong></summary>
+          <p>I’m building it for small businesses, freelancers and clubs that want to manage their own websites. A salon owner, for example, can change the opening hours for a public holiday, preview the page and publish the update.</p>
+        </details>
+        <details>
+          <summary><strong>Does Faltora require a database?</strong></summary>
+          <p>The prototype can run a simple website on PHP hosting and save its content in files. You don’t need to set up a separate database for that. You choose and pay for your own domain and hosting.</p>
+        </details>
+        <details>
+          <summary><strong>Where can I try Faltora?</strong></summary>
+          <p>There’s no public download yet. The <a href="#faltora-studio">nine screenshots of Faltora Studio 1.27.0</a> show the current prototype. I plan to publish the first free version on <a href="https://github.com/Agutroil/Faltora-Releases">Faltora-Releases</a>.</p>
+        </details>
+        <details>
+          <summary><strong>How do you test games on older hardware?</strong></summary>
+          <p>For a driving game, I drive the same route before and after a change. Comparing frame rates and visuals helps me spot where the game stutters. In multiplayer games I also check that the client and server agree on the game state.</p>
+        </details>
+        <details>
+          <summary><strong>What do Buffy and Freebuff do?</strong></summary>
+          <p>I set the goal and define what a successful test looks like. Buffy plans the work. Freebuff edits the code and runs tests. I review the results and decide what to release. You can follow the steps in my <a href="#arbeitsweise">AI workflow</a>.</p>
+        </details>
       </section>
     </main>
     <footer>

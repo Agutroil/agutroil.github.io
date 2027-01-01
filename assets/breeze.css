@@ -84,7 +84,7 @@ body.sky header, body.sky footer {
 .sky .stack li, .sky .stack .logos b { background: white; color: var(--white); }
 .sky .stack li.match { background: var(--mint); color: white; }
 .sky .stack details[open] summary::after { color: white; }
-.sky #projekte, .sky #technologien, .sky .band .wrap, .sky main.hero {
+.sky #faq, .sky #projekte, .sky #technologien, .sky .band .wrap, .sky main.hero {
   background: var(--paper);
   padding: clamp(20px,4vw,52px);
   border: 1px solid white;
@@ -113,7 +113,7 @@ body.sky header, body.sky footer {
   body.sky::before { background-position: 16% center; }
   .sky .bio { padding: 28px 18px; border-radius: 24px; background: #ffffffed; }
   .sky .bio h1 { font-size: clamp(1.85rem,9vw,3rem); }
-  .sky #projekte, .sky #technologien, .sky .band .wrap { padding: 18px 12px; border-radius: 24px; }
+  .sky #faq, .sky #projekte, .sky #technologien, .sky .band .wrap { padding: 18px 12px; border-radius: 24px; }
   .sky #projekte article { padding: 14px; }
   .sky #projekte summary { gap: 8px; padding-left: 10px; padding-right: 36px; }
   .sky #projekte summary svg { display: none; }
@@ -159,7 +159,7 @@ body.sky header, body.sky footer {
   .sky #nav-links a:not(.outline) { background: #eaf3fb; }
   .sky .bar { gap: 8px; }
   .sky #ueber-mich { padding-block: 24px 0; }
-  .sky #projekte,.sky #technologien,.sky .band .wrap { margin-block: 20px; }
+  .sky #faq, .sky #projekte,.sky #technologien,.sky .band .wrap { margin-block: 20px; }
   .sky .studio-gallery { gap: 14px; }
   .sky .recommendation { gap: 12px; }
 }
@@ -222,3 +222,11 @@ body.sky header, body.sky footer {
 
 .sky .bio-more { margin-top: .8em; text-wrap: pretty; }
 .sky .bio-copy a { color: #005b50; font-weight: 750; text-decoration: underline; text-underline-offset: .17em; }
+
+.sky #faq details { background: #f3f8fd; border: 1px solid var(--line); margin-top: 10px; }
+.sky #faq details[open] { background: #effaf7; border-color: #75b8ab; }
+#faq summary { padding: 18px 48px 18px 18px; line-height: 1.4; }
+#faq summary strong { margin: 0; font-size: 1.05rem; }
+#faq summary::after { top: 16px; }
+#faq details p { padding: 0 18px 18px; max-width: 76ch; font-size: 1rem; }
+#faq a { text-decoration: underline; text-underline-offset: .15em; }
