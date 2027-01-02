@@ -49,6 +49,31 @@ class ContentTests(unittest.TestCase):
         for entry in content['versions']['entries']:
             self.assertIs(entry['reviewed'], True)
 
+    def test_changelog_versions_are_unique_ordered_and_language_balanced(self):
+        entries = load_all()['changelog']['entries']
+        versions = [entry['version'] for entry in entries]
+        self.assertEqual(len(versions), len(set(versions)))
+        self.assertEqual(versions[:2], ['1.35.0', '1.34.0'])
+        self.assertEqual(versions[0], '1.35.0')
+        self.assertEqual(entries[0]['date'], '2027-01-02')
+        for entry in entries:
+            self.assertEqual(len(entry['changes']['de']), len(entry['changes']['en']))
+        for entry in load_all()['news']['entries']:
+            self.assertEqual(len(entry['de']['body']), len(entry['en']['body']))
+
+    def test_statistic_consistency_detects_wrong_counts(self):
+        stats = load_all()['statistics']['statistics']
+        good_de = ('<dd>60 Vorlagen aus 20 Branchen, 20 Farbstile und 15 Designfamilien, '
+                   '16 Module und 2 Sprachen.</dd>')
+        self.assertEqual(check_versions.statistic_mismatches(good_de, 'de', stats), [])
+        bad_de = '<p>60 Vorlagen, 21 Branchen, 19 Farbstile, 14 Designfamilien, 15 Module, 3 Sprachen</p>'
+        self.assertEqual(len(check_versions.statistic_mismatches(bad_de, 'de', stats)), 5)
+        good_en = ('<p>60 templates from 20 industries, 20 colour schemes, '
+                   '15 design families, 16 modules and 2 languages.</p>')
+        self.assertEqual(check_versions.statistic_mismatches(good_en, 'en', stats), [])
+        bad_en = '<p>60 templates from 20 industries, 20 colour schemes, 15 design families, 15 modules, 2 languages</p>'
+        self.assertEqual(len(check_versions.statistic_mismatches(bad_en, 'en', stats)), 1)
+
     def test_news_categories_are_valid_and_assigned(self):
         news = load_all()['news']
         self.assertEqual(news['categories'], ['Faltora', 'Portfolio', 'Infrastruktur'])

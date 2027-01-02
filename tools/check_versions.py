@@ -6,6 +6,7 @@ Fails with a non-zero exit code on any mismatch. Run after tools/build_site.py.
 from __future__ import annotations
 
 from email.utils import parsedate_to_datetime
+import html as html_lib
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -69,6 +70,22 @@ def _html_files() -> list[Path]:
                   and p.name != 'google13e11fd3f22aedac.html')
 
 
+def statistic_mismatches(text: str, locale: str, stats: list[dict]) -> list[str]:
+    """Return conflicting visible "<number> <label>" pairs for one language."""
+    expected = {item[locale].lower(): item['value'] for item in stats}
+    labels = sorted(expected, key=len, reverse=True)
+    pattern = re.compile(r'(?<!\d)(\d+)\s+(' + '|'.join(re.escape(label) for label in labels) + r')\b', re.I)
+    visible = html_lib.unescape(re.sub(r'<[^>]+>', ' ', text))
+    visible = re.sub(r'\s+', ' ', visible)
+    mismatches = []
+    for match in pattern.finditer(visible):
+        label = match.group(2).lower()
+        value = int(match.group(1))
+        if value != expected[label]:
+            mismatches.append(f'{value} {match.group(2)} != {expected[label]} {match.group(2)}')
+    return mismatches
+
+
 def run_checks() -> list[str]:
     errors: list[str] = []
     content = load_all()
@@ -110,6 +127,9 @@ def run_checks() -> list[str]:
     for path in html_files:
         text = path.read_text(encoding='utf-8')
         relative = path.relative_to(ROOT).as_posix()
+        for locale in ('de', 'en'):
+            for mismatch in statistic_mismatches(text, locale, stats):
+                fail(f'{relative}: statistic mismatch ({locale}): {mismatch}')
         if re.search(r'Portfolio\s+1\.', text, re.I):
             fail(f'{relative}: visible portfolio version text found')
         for pattern in old_wrong:
@@ -159,6 +179,12 @@ def run_checks() -> list[str]:
                 features = app.get('featureList')
                 if not isinstance(features, list) or sorted(features) != sorted(feature_list(locale)):
                     fail(f'{relative}: structured data featureList does not match statistics.json')
+                expected_props = {item[locale]: item['value'] for item in stats}
+                actual_props = {prop.get('name'): prop.get('value')
+                                for prop in app.get('additionalProperty', [])
+                                if isinstance(prop, dict) and prop.get('@type') == 'PropertyValue'}
+                if actual_props != expected_props:
+                    fail(f'{relative}: structured data additionalProperty does not match statistics.json')
             item_lists = [node for node in graph if node.get('@type') == 'ItemList']
             expected_items = [(entry[locale]['title'], 'https://agutroil.github.io' + news_url(entry['id'], locale))
                               for entry in sorted_news()]
@@ -190,6 +216,41 @@ def run_checks() -> list[str]:
                 fail(f'{relative}: missing changelog link {changelog_current_url(locale)}')
             if len(newest) > 2 and news_url(newest[-1]['id'], locale) in block:
                 fail(f'{relative}: oldest news entry must not appear in the homepage section')
+
+    # Faltora project pages: capabilities, visible version and structured counts.
+    for locale, url in (('de', '/projekte/faltora/'), ('en', '/en/projects/faltora/')):
+        path = ROOT / url.strip('/') / 'index.html'
+        if not path.is_file():
+            fail(f'missing project page: {path.relative_to(ROOT)}')
+            continue
+        relative = path.relative_to(ROOT).as_posix()
+        text = path.read_text(encoding='utf-8')
+        if f'Version {starting}' not in text:
+            fail(f'{relative}: visible version {starting} missing')
+        capabilities = re.search(r'<ul class="project-capabilities">(.*?)</ul>', text, re.S)
+        block = capabilities.group(1) if capabilities else ''
+        for item in stats:
+            marker = f'{item["value"]} {item[locale]}'
+            if marker not in block:
+                fail(f'{relative}: capability statistic missing: {marker}')
+        parser = Page(text)
+        if not parser.jsonld:
+            fail(f'{relative}: no JSON-LD found')
+        else:
+            graph = json.loads(parser.jsonld[0]).get('@graph', [])
+            app = next((node for node in graph if node.get('@type') == 'SoftwareApplication'
+                        and node.get('name') == 'Faltora'), None)
+            if not app:
+                fail(f'{relative}: Faltora SoftwareApplication missing')
+            else:
+                if app.get('softwareVersion') != starting:
+                    fail(f'{relative}: structured data softwareVersion != {starting}')
+                expected_props = {item[locale]: item['value'] for item in stats}
+                actual_props = {prop.get('name'): prop.get('value')
+                                for prop in app.get('additionalProperty', [])
+                                if isinstance(prop, dict) and prop.get('@type') == 'PropertyValue'}
+                if actual_props != expected_props:
+                    fail(f'{relative}: structured data additionalProperty does not match statistics.json')
 
     # Structured/news consistency: versions and package IDs are never invented.
     for entry in sorted_news():
@@ -409,6 +470,18 @@ def run_checks() -> list[str]:
     latest = changelog_latest_version()
     if len(changelog) != 53:
         fail(f'changelog.json: expected 53 entries, found {len(changelog)}')
+    versions_seen = [entry['version'] for entry in changelog]
+    if len(versions_seen) != len(set(versions_seen)):
+        duplicates = sorted({version for version in versions_seen if versions_seen.count(version) > 1})
+        fail(f'changelog.json: duplicate versions: {", ".join(duplicates)}')
+    for required_version in ('1.35.0', '1.34.0'):
+        if versions_seen.count(required_version) != 1:
+            fail(f'changelog.json: expected version {required_version} exactly once')
+    if versions_seen[:2] != ['1.35.0', '1.34.0']:
+        fail('changelog.json: expected 1.35.0 first and 1.34.0 second')
+    for entry in changelog:
+        if len(entry['changes']['de']) != len(entry['changes']['en']):
+            fail(f'changelog.json: entry {entry["version"]} has different DE/EN change counts')
     if latest != starting:
         fail(f'changelog.json: latest entry {latest} != Faltora {starting}')
     if any(entry['version'] == '0.7.0' for entry in changelog):
