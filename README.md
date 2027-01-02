@@ -2,7 +2,7 @@
 
 Persönliches Portfolio von **Anton Deister (Agutroil)**: Web- und Spieleentwicklung, Linux und das CMS-Projekt **Faltora**. Die Website wird als statische Seite für GitHub Pages aus diesem Repository gebaut.
 
-**Aktuelle Version:** Portfolio 1.15.0 · Faltora 1.32.0 (Prototyp)
+**Aktuelle Version:** Portfolio 1.16.0 · Faltora 1.32.0 (Prototyp)
 
 ## Bereiche
 
@@ -32,6 +32,8 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 
 Aufbau, Indexfelder, Normalisierung, Obergrenzen und die Prüfung der Suche stehen in [docs/website-search.md](docs/website-search.md).
+
+Messberichte: `--json` (Suche) und `--report` (Leistung) schreiben JSON und HTML; Artefakt `paw-messwerte-<laufnummer>` 14 Tage im Workflow `Portfolio checks`, auch bei Fehlschlag. Felder in [docs/website-search.md](docs/website-search.md).
 
 ## Leistung, Bilder und Layoutstabilität
 

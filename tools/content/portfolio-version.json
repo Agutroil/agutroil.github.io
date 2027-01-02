@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.15.0",
+  "version": "1.16.0",
   "history": [
     {
       "version": "1.00.0",
@@ -160,6 +160,16 @@
       "benefit": {
         "de": "Die Suchseite ist auch in Firefox geprüft; eine sichtbare Tastaturhilfe zeigt die vorhandenen Kürzel, und getrennte Filterzähler lesen sich für Vorlesehilfen klar, z. B. „Deutsch, 83 Treffer“.",
         "en": "The search page is also checked in Firefox; a visible keyboard help lists the existing shortcuts, and separated filter counts read clearly for screen readers, e.g. \"German, 83 results\"."
+      }
+    },
+    {
+      "version": "1.16.0",
+      "package": "P-AW19",
+      "date": "2027-01-02",
+      "summary": "Messergebnisse als CI-Artefakt mit JSON und HTML",
+      "benefit": {
+        "de": "Jeder CI-Lauf legt Such- und Ladezeitmessungen als herunterladbare JSON- und HTML-Dateien mit Browser-Version und Grenzwerten ab; Ausreißer lassen sich auch bei fehlgeschlagenem Lauf nachvollziehen.",
+        "en": "Every CI run stores search and performance measurements as downloadable JSON and HTML files with browser version and limits; outliers remain traceable even when a run fails."
       }
     }
   ]

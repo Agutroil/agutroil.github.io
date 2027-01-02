@@ -1,8 +1,7 @@
 # Website search (P-AW13, 1.10.0; filters/keyboard P-AW17, 1.14.0; browser and screen-reader structure P-AW18, 1.15.0)
 
 The public portfolio has a site-wide search in German and English. It stays
-usable without JavaScript and needs no server, database, tracking or third-party
-service.
+usable without JavaScript and needs no server, database or tracking.
 
 ## Pages and data flow
 
@@ -61,16 +60,16 @@ anchors exist on both language pages.
 
 ## Footer, SEO and sitemap
 
-The shared footer template includes a search link on every public page in the
-page language and marks the current page on the search pages. Both search pages
+The shared footer links the search on every public page in its language and
+marks the current search page. Both search pages
 have their own SEO metadata, language alternates, JSON-LD (`SearchResultsPage`
 plus organization, person and breadcrumbs) and sitemap entries with `de`, `en`
 and `x-default`.
 
 ## Checks and ceilings
 
-`tools/check_search.py` checks the static index and both pages (including the
-keyboard help and separated filter labels), then uses Playwright to test eight
+`tools/check_search.py` checks the static index and both pages (keyboard help
+and separated filter labels included), then uses Playwright to test eight
 German and eight English terms plus normalized queries (`uber`, `grosse`,
 `strasse`), all 512 filter combinations per language, filter counts, URL state
 and Back, keyboard shortcuts and arrows, keyboard help open/close, accessible
@@ -89,8 +88,8 @@ external requests, overflow and targets below 44 pixels. Ceilings live in
 - search CSS at most 10,000 bytes;
 - result time median at most 250 ms, average of medians at most 80 ms; the worst single sample is reported without failing alone.
 
-The `Portfolio checks` workflow installs Chromium and Firefox and runs this check
-before the performance budgets.
+`Portfolio checks` installs Chromium and Firefox and runs this check before the
+performance budgets.
 
 ## Browser- und Vorlesehilfe-Protokoll (P-AW18, 2027-01-02)
 
@@ -98,8 +97,8 @@ before the performance budgets.
   je 512 Filterkombinationen, `/`, `Strg+K`/`Ctrl+K`, Pfeile, `Enter`, `Esc`,
   Trefferansage, Tastaturhilfe per Enter auf/zu, URL/Back, getrennte Filter-Labels
   und mobile Filteröffnung (390 px) bestanden.
-- **Firefox 162.0.1** (Playwright, lokal; System-Firefox 153.9.0esr lässt sich
-  nicht mit Playwright starten): Kernabläufe (Filter, Tastaturkürzel,
+- **Firefox 162.0.1** (Playwright, lokal; System-Firefox 153.9.0esr startet
+  nicht per Playwright): Kernabläufe (Filter, Tastaturkürzel,
   Tastaturhilfe, Trefferansage, `Esc`, URL/Back, mobile Filteröffnung)
   bestanden; die 512 Kombinationen prüft Chromium; eigener Abschnitt `firefox`
   mit Exitcode 0.
@@ -118,3 +117,11 @@ before the performance budgets.
 - **Ungeprüft:** echte Vorlesehilfe (NVDA, JAWS, VoiceOver, Orca), manuelles
   Mobilgerät und Safari. Fehlt Firefox, meldet `check_search.py` den Lauf als
   `unverified` statt Ersatz.
+
+## Messartefakte in CI
+
+`Portfolio checks` erzeugt per `--json` (Suche) und `--report` (Leistung) JSON
+und HTML (eingebettetes CSS, keine externen Schriften/Skripte).
+Artefakt `paw-messwerte-<laufnummer>`, 14 Tage, auch bei Fehlschlag. Felder:
+Werkzeug, Version, Datum, Browser samt Version, Route/Begriff, Median, bester /
+schlechtester Wert, Anzahl, Grenzwert, Ergebnis; fehlende Werte `null`.
