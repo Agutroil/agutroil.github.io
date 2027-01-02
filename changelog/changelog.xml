@@ -4,9 +4,18 @@
     <title>Agutroil – Faltora-Changelog</title>
     <link>https://agutroil.github.io/changelog/</link>
     <atom:link href="https://agutroil.github.io/changelog/changelog.xml" rel="self" type="application/rss+xml" />
-    <description>Faltora-Changelog mit 50 belegten Versionen.</description>
+    <description>Faltora-Changelog mit 51 belegten Versionen.</description>
     <language>de-DE</language>
     <lastBuildDate>Sat, 02 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Faltora 1.33.0 – Erste Schritte</title>
+      <link>https://agutroil.github.io/changelog/#v1-33-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/changelog/#v1-33-0</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Erste Schritte Neue Seite „Erste Schritte“ im Studio unter System und als Karte auf dem Dashboard. Sie prüft den tatsächlichen Stand aus vorhandenen Daten und führt bei jedem Punkt direkt zum passenden Formular. Sieben Schritte: Betriebsdaten und Kontakt, Design gewählt, erste Seite angelegt, Startseite festgelegt, Impressum und Datenschutz, Vorschau einmal geöffnet, veröffentlicht. Jeder offene Schritt nennt in einem Satz, was fehlt; erledigte Schritte zeigen den belegten Wert. Fortschritt als Text und Zahl („3 von 7 erledigt“) ohne erfundene Prozentwerte. Sind alle Schritte erledigt, erscheint eine kurze Bestätigung mit Knopf zur öffentlichen Seite. Nach der ersten Anmeldung erscheint die Liste einmal automatisch auf der Übersicht; der Abschluss der Einrichtung verweist auf sie. Fehlende Rechtstexte sind ein Hinweis und sperren weder Speichern noch Veröffentlichen. Die Seite funktioniert ohne JavaScript, mit Tastaturbedienung, sichtbarem Fokus, klaren Kontrasten und geordneten Überschriften; Texte in Deutsch und Englisch gleich.</description>
+      <category>Faltora</category>
+      <category>Erweiterung</category>
+    </item>
     <item>
       <title>Faltora 1.32.0 – Webspace-Schutz</title>
       <link>https://agutroil.github.io/changelog/#v1-32-0</link>

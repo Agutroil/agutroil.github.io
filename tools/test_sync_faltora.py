@@ -20,11 +20,11 @@ def copy_sample(tmp: Path, duplicate=False, bad_history=False, gap=False) -> tup
     shutil.copytree(SAMPLE, faltora)
     content.mkdir()
     versions = json.loads((CONTENT / 'versions.json').read_text())
-    versions['entries'] = [entry for entry in versions['entries'] if entry['version'] not in ('1.29.0', '1.30.0', '1.31.0', '1.32.0')]
+    versions['entries'] = [entry for entry in versions['entries'] if entry['version'] not in ('1.29.0', '1.30.0', '1.31.0', '1.32.0', '1.33.0')]
     versions['startingPoint'] = '1.28.1'
     (content / 'versions.json').write_text(json.dumps(versions, ensure_ascii=False, indent=2) + '\n')
     changelog = json.loads((CONTENT / 'changelog.json').read_text())
-    changelog['entries'] = [entry for entry in changelog['entries'] if entry['version'] not in ('1.29.0', '1.30.0', '1.31.0', '1.32.0')]
+    changelog['entries'] = [entry for entry in changelog['entries'] if entry['version'] not in ('1.29.0', '1.30.0', '1.31.0', '1.32.0', '1.33.0')]
     (content / 'changelog.json').write_text(json.dumps(changelog, ensure_ascii=False, indent=2) + '\n')
     if duplicate:
         changelog = faltora / 'docs/CHANGELOG.md'
@@ -210,22 +210,28 @@ class SyncFaltoraTests(unittest.TestCase):
 
     def test_release_file_has_expected_ceiling(self):
         data = sync_faltora.load_release_limit()
-        self.assertEqual(data, {'abgenommen_bis': '1.32.0', 'stand': '2027-01-02',
+        self.assertEqual(data, {'abgenommen_bis': '1.33.0', 'stand': '2027-01-02',
                                 'quelle': '/home/deister/Faltora'})
 
-    def test_release_limit_cuts_source_versions_above_ceiling(self):
+    def test_release_limit_rejects_source_versions_above_ceiling(self):
         with tempfile.TemporaryDirectory() as directory:
             tmp = Path(directory)
             faltora, content = copy_sample(tmp)
             release = tmp / 'freigabe.json'
             release.write_text(json.dumps({'abgenommen_bis': '1.28.1', 'stand': '2027-01-02',
                                            'quelle': str(faltora)}) + '\n')
-            code, plan, out, _ = call(sync_faltora.run_check, faltora, content, release_file=release)
-            self.assertEqual(code, 0)
+            before = {path.name: path.read_bytes() for path in content.iterdir()}
+            code, plan, out, err = call(sync_faltora.run_check, faltora, content, release_file=release)
+            self.assertEqual(code, 1)
             self.assertEqual(plan['release_limit']['abgenommen_bis'], '1.28.1')
             self.assertEqual(plan['new_changelog'], [])
-            self.assertIn('1.29.0', plan['cut_versions'])
-            self.assertIn('Nicht freigegebene Versionen oberhalb der Grenze ignoriert', out)
+            self.assertIn('1.29.0', plan['source_above_limit'])
+            self.assertIn('abgelehnt', err)
+            self.assertEqual(plan['changed'], {})
+            code, plan, out, err = call(sync_faltora.run_apply, faltora, content, release_file=release)
+            self.assertEqual(code, 1)
+            self.assertIn('abgelehnt', err)
+            self.assertEqual({path.name: path.read_bytes() for path in content.iterdir()}, before)
 
     def test_content_above_release_limit_fails_without_writing(self):
         with tempfile.TemporaryDirectory() as directory:

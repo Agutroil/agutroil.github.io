@@ -1,14 +1,16 @@
 # Faltora-Freigabegrenze
 
 Die Datei `tools/faltora-freigabe.json` hält den freigegebenen Faltora-Stand fest:
-`abgenommen_bis`, `stand` und `quelle`. Der aktuelle Eintrag lautet 1.32.0 mit Stand
-2027-01-02. Die Quelle in `/home/deister/Faltora` wird vom Portfolio nur lesend
-gelesen und nie verändert.
+`abgenommen_bis`, `stand` und `quelle`. Der aktuelle Eintrag steht ausschließlich dort
+und wird nicht in README oder Dokumentation abgeschrieben. Die Quelle in
+`/home/deister/Faltora` wird vom Portfolio nur lesend gelesen und nie verändert.
 
-`tools/sync_faltora.py` liest die Grenze und schneidet alle Versionen oberhalb davon ab:
-Changelog, Versionen, Anzeigen, Faltora-Projektseite, strukturierte Daten, Feeds und
-Suchindex. Wenn vorhandene Portfolio-Inhalte die Grenze überschreiten, bricht der
-Sync mit Exitcode 1 ab und schreibt nichts.
+`tools/sync_faltora.py` liest die Grenze. Liegt die Faltora-Quelle mit ihrer Version
+oder ihrem Changelog oberhalb der Grenze, bricht der Sync mit Exitcode 1 ab, nennt die
+betroffenen Versionen und schreibt nichts. Ebenso bricht er mit Exitcode 1 ab, wenn
+vorhandene Portfolio-Inhalte die Grenze überschreiten. Faltora- und Portfolio-Anzeigen
+auf den Seiten, in Projektseiten, strukturierten Daten, Feeds, Suchindex und Sitemap
+werden aus den zentralen Inhalten erzeugt.
 
 ## Wer die Grenze hebt
 
@@ -25,14 +27,21 @@ geändert, die neue Version redaktionell auf Deutsch und Englisch geprüft und a
 3. Neue Einträge in `tools/content/changelog.json` und `tools/content/versions.json`
    auf Deutsch und Englisch prüfen, `reviewed` setzen und Projektversion sowie
    Changelog-Texte in `tools/content/projects.json` und `tools/content/seo.json`
-   angleichen.
+   aus dem zentralen Stand angleichen. Keine Version, Screenshot-Angabe oder
+   Zusammenfassung von Hand in erzeugte Seiten eintragen.
 4. `python3 tools/build_site.py` und `python3 tools/build_search.py` neu bauen.
 5. `build_site.py --check`, `build_search.py --check`, alle Unit-Tests,
    `check_website.py`, `check_seo.py`, `check_versions.py`,
-   `check_accessibility.py`, `check_night.py`, `check_performance.py`,
-   `check_search.py`, `check_acceptance.py` und `sync_faltora.py --check` prüfen.
+   `check_version_literals.py`, `check_accessibility.py`, `check_night.py`,
+   `check_performance.py`, `check_search.py`, `check_acceptance.py` und
+   `sync_faltora.py --check` prüfen. `tools/check_version_literals.py` verbietet
+   fest geschriebene Portfolio-Versionsnummern außerhalb der klaren Ausnahmen
+   (Changelog-/Produkthistorie, Testdateien, Messartefakte) und läuft zusätzlich in
+   `check_versions.py` sowie im Workflow „Portfolio checks“ mit.
 6. Die Gesamtabnahme über alle Seiten und Größen ausführen, committen und auf
-   `main` pushen.
+   `main` pushen. Vorlesehilfen, echte Geräte und Safari bleiben manuelle Prüfpunkte
+   nach [PRUEFPROTOKOLL.md](PRUEFPROTOKOLL.md); sie werden nicht als automatisch
+   bestanden gemeldet.
 
 Keine Suchmaschinen-Einreichung und keine DNS- oder Domain-Änderung ohne
 ausdrückliche Freigabe.

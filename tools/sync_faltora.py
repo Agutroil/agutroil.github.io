@@ -537,6 +537,23 @@ def compute_plan(content_dir: str | Path, sources: dict[str, str],
         cut_versions.add(raw_version_data['version'])
     cut_versions.update(item['version'] for item in raw_source_changelog
                         if _version_key(item['version']) > limit_key)
+    source_above = sorted(cut_versions, key=_version_key, reverse=True)
+    if source_above:
+        message = (f'Faltora-Quelle enthält Version(en) oberhalb der Freigabegrenze {limit}: '
+                   f'{", ".join(source_above)}; abgelehnt.')
+        return {
+            'changed': {},
+            'open_points': [message],
+            'new_changelog': [],
+            'missing_proof': False,
+            'blocking_issue': True,
+            'source_above_limit': source_above,
+            'source': source_meta,
+            'source_versions': len(raw_source_changelog),
+            'planned_entries': len(changelog_data.get('entries', [])),
+            'release_limit': release,
+            'cut_versions': source_above,
+        }
     version_data = cap_version_data(raw_version_data, limit)
     source_changelog = [item for item in raw_source_changelog
                         if _version_key(item['version']) <= limit_key]
@@ -702,8 +719,11 @@ def run_check(faltora_root: str | Path = DEFAULT_FALTORA, content_dir: str | Pat
         return 1, {}
     print(f'Faltora-Quelle: {meta["root"]} ({meta["short"]})')
     print(f'Freigabegrenze: {plan["release_limit"]["abgenommen_bis"]} (Stand {plan["release_limit"]["stand"]})')
-    if plan['cut_versions']:
-        print(f'Nicht freigegebene Versionen oberhalb der Grenze ignoriert: {len(plan["cut_versions"])}')
+    if plan.get('source_above_limit'):
+        print(f'FEHLER: Faltora-Quelle enthält Version(en) oberhalb der Freigabegrenze '
+              f'{plan["release_limit"]["abgenommen_bis"]}: {", ".join(plan["source_above_limit"])}; abgelehnt.',
+              file=sys.stderr)
+        return 1, plan
     print(f'Changelog-Versionen in der Quelle: {plan["source_versions"]}; Portfolio-Einträge geplant: {plan["planned_entries"]}')
     if plan['new_changelog']:
         print('Neue Versionen: ' + ', '.join(plan['new_changelog']))
@@ -743,8 +763,11 @@ def run_apply(faltora_root: str | Path = DEFAULT_FALTORA, content_dir: str | Pat
         return 1, {}
     print(f'Faltora-Quelle: {meta["root"]} ({meta["short"]})')
     print(f'Freigabegrenze: {plan["release_limit"]["abgenommen_bis"]} (Stand {plan["release_limit"]["stand"]})')
-    if plan['cut_versions']:
-        print(f'Nicht freigegebene Versionen oberhalb der Grenze ignoriert: {len(plan["cut_versions"])}')
+    if plan.get('source_above_limit'):
+        print(f'FEHLER: Faltora-Quelle enthält Version(en) oberhalb der Freigabegrenze '
+              f'{plan["release_limit"]["abgenommen_bis"]}: {", ".join(plan["source_above_limit"])}; abgelehnt.',
+              file=sys.stderr)
+        return 1, plan
     if plan['new_changelog']:
         print('Neue Versionen: ' + ', '.join(plan['new_changelog']))
     if plan['open_points']:

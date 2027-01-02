@@ -21,6 +21,8 @@ jobs:
       - run: |
           pip install playwright==1.51.0
           python -m playwright install --with-deps chromium firefox
+      - name: Check version literals
+        run: python tools/check_version_literals.py
       - name: Test links, layout and technology filters
         run: |
           python -m http.server 8112 --bind 127.0.0.1 &

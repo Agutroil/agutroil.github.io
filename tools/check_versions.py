@@ -407,8 +407,8 @@ def run_checks() -> list[str]:
     changelog = load_changelog()['entries']
     portfolio_history = load_portfolio_version()['history']
     latest = changelog_latest_version()
-    if len(changelog) != 50:
-        fail(f'changelog.json: expected 50 entries, found {len(changelog)}')
+    if len(changelog) != 51:
+        fail(f'changelog.json: expected 51 entries, found {len(changelog)}')
     if latest != starting:
         fail(f'changelog.json: latest entry {latest} != Faltora {starting}')
     if any(entry['version'] == '0.7.0' for entry in changelog):
@@ -569,6 +569,8 @@ def run_checks() -> list[str]:
                     fail(f'{relative}: feed item {entry["version"]} pubDate does not match date')
             except (TypeError, ValueError):
                 fail(f'{relative}: feed item {entry["version"]} has invalid pubDate')
+    from check_version_literals import run_checks as literal_checks
+    errors.extend(literal_checks())
     return errors
 
 
