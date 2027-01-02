@@ -18,6 +18,7 @@ from site_content import (changelog_current_url, feed_url, load_portfolio_versio
                           portfolio_version, seo_for)
 from site_layout import footer
 from site_structured import organization, person, website
+from search_scope import load_scope, page_in_scope, selected_document_paths
 
 BASE = 'https://agutroil.github.io'
 SEARCH_PAGES = {'de': '/suche/', 'en': '/en/search/'}
@@ -26,7 +27,7 @@ CSS_PATH = '/assets/search.min.css'
 JS_PATH = '/assets/search.js'
 PREVIEW = '/assets/preview.jpg'
 GITHUB_DOCS = 'https://github.com/Agutroil/agutroil.github.io/blob/main/'
-PUBLIC_ROUTES = {'/', '/en/', '/impressum.html', '/datenschutz.html', '/legal-notice.html', '/privacy.html'}
+SEARCH_SCOPE = load_scope()
 SKIP_TAGS = {'script', 'style', 'svg', 'noscript', 'template', 'form', 'dialog'}
 FILTER_LANGUAGES = ('de', 'en')
 FILTER_AREAS = ('projects', 'changelog', 'news', 'pages')
@@ -246,15 +247,7 @@ def route_for(relative: str) -> str:
 
 
 def include_route(route: str) -> bool:
-    if route in PUBLIC_ROUTES:
-        return True
-    if route.startswith('/projekte/') or route.startswith('/en/projects/'):
-        return True
-    if route in ('/changelog/', '/en/changelog/'):
-        return True
-    if route.startswith('/neuigkeiten/') or route.startswith('/en/news/'):
-        return True
-    return False
+    return page_in_scope(SEARCH_SCOPE, route)
 
 
 def language_for(route: str) -> str:
@@ -448,14 +441,9 @@ def markdown_text(value: str) -> str:
 
 def extract_docs() -> list[dict]:
     entries = []
-    # The manual test protocol is an internal working document, not a public site page.
-    files = [ROOT / 'README.md', *sorted(path for path in (ROOT / 'docs').glob('*.md')
-                                          if path.name != 'PRUEFPROTOKOLL.md')]
-    for path in files:
-        if not path.exists():
-            continue
+    for relative in selected_document_paths(SEARCH_SCOPE):
+        path = ROOT / relative
         raw = path.read_text(encoding='utf-8')
-        relative = path.relative_to(ROOT).as_posix()
         heading_match = re.search(r'^\s*#\s+(.+?)\s*$', raw, flags=re.M)
         title = heading_match.group(1).strip() if heading_match else path.stem
         description = ''

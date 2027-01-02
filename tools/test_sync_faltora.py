@@ -26,6 +26,17 @@ def copy_sample(tmp: Path, duplicate=False, bad_history=False, gap=False) -> tup
     changelog = json.loads((CONTENT / 'changelog.json').read_text())
     changelog['entries'] = [entry for entry in changelog['entries'] if entry['version'] not in ('1.29.0', '1.30.0', '1.31.0', '1.32.0', '1.33.0')]
     (content / 'changelog.json').write_text(json.dumps(changelog, ensure_ascii=False, indent=2) + '\n')
+    for name in ('projects.json', 'seo.json'):
+        shutil.copy2(CONTENT / name, content / name)
+    # Bring the copied projects/seo baseline down to the sample's 1.28.1 state.
+    project_text = (content / 'projects.json').read_text(encoding='utf-8')
+    project_text = (project_text.replace('1.33.0', '1.28.1').replace('#v1-33-0', '#v1-28-1')
+                    .replace('2027-01-02', '2027-01-01'))
+    (content / 'projects.json').write_text(project_text, encoding='utf-8')
+    seo_text = (content / 'seo.json').read_text(encoding='utf-8')
+    seo_text = (seo_text.replace('51 Versionen', '46 Versionen').replace('51 versions', '46 versions')
+                .replace('1.33.0', '1.28.1'))
+    (content / 'seo.json').write_text(seo_text, encoding='utf-8')
     if duplicate:
         changelog = faltora / 'docs/CHANGELOG.md'
         text = changelog.read_text()
@@ -108,15 +119,17 @@ class SyncFaltoraTests(unittest.TestCase):
             self.assertEqual(code, 0)
             first_versions = (content / 'versions.json').read_bytes()
             first_changelog = (content / 'changelog.json').read_bytes()
+            first_files = {path.name: path.read_bytes() for path in content.iterdir()}
             code, plan, out, _ = call(sync_faltora.run_apply, faltora, content)
             self.assertEqual(code, 0)
             self.assertEqual(plan['changed'], {})
             self.assertIn('Keine Änderungen.', out)
-            self.assertEqual((content / 'versions.json').read_bytes(), first_versions)
-            self.assertEqual((content / 'changelog.json').read_bytes(), first_changelog)
-            code, _, out, _ = call(sync_faltora.run_check, faltora, content)
+            self.assertEqual({path.name: path.read_bytes() for path in content.iterdir()}, first_files)
+            code, plan, out, _ = call(sync_faltora.run_check, faltora, content)
             self.assertEqual(code, 0)
+            self.assertEqual(plan['changed'], {})
             self.assertIn('Keine Unterschiede.', out)
+            self.assertEqual({path.name: path.read_bytes() for path in content.iterdir()}, first_files)
             # Change the source text of an editorial entry; it must stay untouched.
             changelog_file = faltora / 'docs/CHANGELOG.md'
             changelog_file.write_text(changelog_file.read_text().replace(
@@ -207,6 +220,61 @@ class SyncFaltoraTests(unittest.TestCase):
                                                     '--content-dir', str(content)]), 0)
             self.assertIn('Keine Änderungen.', out_text.getvalue())
             self.assertEqual({path.name: path.read_bytes() for path in content.iterdir()}, written)
+
+    def test_projects_and_seo_sourced_fields_updated_and_editorial_text_preserved(self):
+        with tempfile.TemporaryDirectory() as directory:
+            faltora, content = copy_sample(Path(directory))
+            before_projects = json.loads((content / 'projects.json').read_text())
+            before_seo = json.loads((content / 'seo.json').read_text())
+            code, plan, _, err = call(sync_faltora.run_apply, faltora, content)
+            self.assertEqual(code, 0, err)
+            projects = json.loads((content / 'projects.json').read_text())
+            seo = json.loads((content / 'seo.json').read_text())
+            faltora_project = next(p for p in projects['projects'] if p['id'] == 'faltora')
+            self.assertEqual(faltora_project['version'], '1.29.0')
+            self.assertEqual(faltora_project['date'], '2027-01-01')
+            self.assertEqual(faltora_project['lastModified'], '2027-01-01')
+            self.assertIn('1.29.0', faltora_project['statusText']['de'])
+            self.assertIn('Es gibt noch keinen öffentlichen Download', faltora_project['statusText']['de'])
+            self.assertIn('Faltora Studio 1.28.1', faltora_project['statusText']['de'])
+            self.assertIn('18 WebP-Dateien', faltora_project['statusText']['de'])
+            self.assertIn('1.29.0', faltora_project['statusText']['en'])
+            self.assertIn('There is no public download yet', faltora_project['statusText']['en'])
+            for locale in ('de', 'en'):
+                self.assertTrue(faltora_project['links'][locale][0]['href'].endswith('#v1-29-0'))
+                self.assertIn('1.29.0', faltora_project['links'][locale][0]['label'])
+            agutroil = next(p for p in projects['projects'] if p['id'] == 'agutroil')
+            self.assertEqual(agutroil['statusText'], before_projects['projects'][1]['statusText'])
+            self.assertEqual(agutroil['links']['de'][0]['href'], '/changelog/#v1-29-0')
+            for key in ('/changelog/', '/en/changelog/'):
+                title = seo['pages'][key]['title']
+                description = seo['pages'][key]['description']
+                self.assertIn('1.29.0', description)
+                expected_count = str(len(json.loads((content / 'changelog.json').read_text())['entries']))
+                self.assertIn(expected_count, title)
+                self.assertIn(expected_count, description)
+            for key, page in before_seo['pages'].items():
+                if key not in ('/changelog/', '/en/changelog/'):
+                    self.assertEqual(seo['pages'][key], page)
+            self.assertNotIn('1.33.0', json.dumps(seo, ensure_ascii=False))
+            self.assertIsNotNone(plan['changed'])
+            self.assertTrue(any(path.name == 'projects.json' for path in plan['changed']))
+            self.assertTrue(any(path.name == 'seo.json' for path in plan['changed']))
+
+    def test_missing_source_file_fails_clearly_without_changing_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            faltora, content = copy_sample(Path(directory))
+            (faltora / 'docs/CHANGELOG.md').unlink()
+            before = {path.name: path.read_bytes() for path in content.iterdir()}
+            code, _, out, err = call(sync_faltora.run_check, faltora, content)
+            self.assertEqual(code, 1)
+            self.assertIn('CHANGELOG.md', err)
+            self.assertTrue(err.strip())
+            self.assertEqual({path.name: path.read_bytes() for path in content.iterdir()}, before)
+            code, _, _, err = call(sync_faltora.run_apply, faltora, content)
+            self.assertEqual(code, 1)
+            self.assertIn('CHANGELOG.md', err)
+            self.assertEqual({path.name: path.read_bytes() for path in content.iterdir()}, before)
 
     def test_release_file_has_expected_ceiling(self):
         data = sync_faltora.load_release_limit()

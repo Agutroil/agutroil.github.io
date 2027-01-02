@@ -20,6 +20,7 @@ Die Inhalte für Versionen, Kennzahlen, Funktionen, Neuigkeiten, Changelog, Meil
 ```sh
 python3 tools/build_site.py
 python3 tools/build_search.py --check
+python3 tools/check_search_budget.py
 python3 tools/sync_faltora.py --check
 python3 tools/check_versions.py
 python3 tools/check_version_literals.py
@@ -27,6 +28,7 @@ python3 tools/check_website.py
 python3 tools/check_seo.py
 python3 tools/check_accessibility.py
 python3 tools/check_search.py   # Chromium und Firefox, jeweils eigener Abschnitt/Exitcode
+python3 tools/check_release.py --json release.json --html release.html --wait-seconds 120
 TEST_CHROME=/usr/bin/google-chrome python3 tools/check_performance.py --json /tmp/performance.json
 TEST_CHROME=/usr/bin/google-chrome python3 tools/check_acceptance.py
 python3 -m unittest discover -s tools -p 'test_*.py'
@@ -34,7 +36,7 @@ python3 -m unittest discover -s tools -p 'test_*.py'
 
 Aufbau, Indexfelder, Normalisierung, Obergrenzen und die Prüfung der Suche stehen in [docs/website-search.md](docs/website-search.md). Manuelle Prüfschritte für Vorlesehilfen, Tastatur, echte Geräte und Safari stehen in [docs/PRUEFPROTOKOLL.md](docs/PRUEFPROTOKOLL.md); diese Punkte bleiben bis zur eigenen Durchführung UNGEPRÜFT.
 
-Messberichte: `--json` (Suche) und `--report` (Leistung) schreiben JSON und HTML; Artefakt `paw-messwerte-<laufnummer>` 14 Tage im Workflow `Portfolio checks`, auch bei Fehlschlag. Felder in [docs/website-search.md](docs/website-search.md).
+Messberichte: `--json` (Suche), `--report` (Leistung) und `--json/--html` (Live-Nachprüfung) schreiben JSON und HTML; Artefakt `paw-messwerte-<laufnummer>` 14 Tage im Workflow `Portfolio checks`, auch bei Fehlschlag. Felder in [docs/website-search.md](docs/website-search.md).
 
 ## Leistung, Bilder und Layoutstabilität
 
@@ -48,10 +50,10 @@ Startseiten- und Galeriebilder liefern AVIF/WebP mit Rückfall und vollständige
 
 ```sh
 python3 tools/sync_faltora.py --check      # Standard: nur Unterschiede, Exit 1 bei Änderungen oder fehlendem Pflichtbeleg
-python3 tools/sync_faltora.py --apply      # schreibt versions.json und changelog.json
+python3 tools/sync_faltora.py --apply      # schreibt versions/changelog und die Quellenfelder in projects/seo
 ```
 
-Der Abgleich startet nach einem abgenommenen Faltora-Schritt durch einen Entwickler oder Anton selbst. Die Freigabegrenze steht in `tools/faltora-freigabe.json`; der Sync liest sie nur und weist die Quelle oder Inhalte oberhalb der Grenze mit Exitcode 1 ab, ohne etwas zu schreiben. Wer die Grenze hebt und was danach neu gebaut und geprüft werden muss, steht in [docs/website-release.md](docs/website-release.md). Neue Versionen werden nur mit Changelog-Eintrag ergänzt; Lücken, doppelte Versionen und Versionen ohne Beleg werden als offene Punkte gemeldet und nicht erfunden. Vorhandene redaktionell geprüfte Einträge (`"reviewed": true`) werden nie überschrieben. Neue Einträge sind Entwürfe (`"reviewed": false`), Deutsch und Englisch werden lokal erzeugt; die englische Fassung wird vor Veröffentlichung geprüft und bei Bedarf redaktionell überarbeitet. Neuigkeiten werden weder erzeugt noch geändert. Danach `tools/build_site.py` ausführen, prüfen, committen und auf `main` pushen.
+Der Abgleich startet nach einem abgenommenen Faltora-Schritt durch einen Entwickler oder Anton selbst. Die Freigabegrenze steht in `tools/faltora-freigabe.json`; der Sync liest sie nur und weist die Quelle oder Inhalte oberhalb der Grenze mit Exitcode 1 ab, ohne etwas zu schreiben. Wer die Grenze hebt und was danach neu gebaut und geprüft werden muss, steht in [docs/website-release.md](docs/website-release.md). Neue Versionen werden nur mit Changelog-Eintrag ergänzt; Lücken, doppelte Versionen und Versionen ohne Beleg werden als offene Punkte gemeldet und nicht erfunden. Vorhandene redaktionell geprüfte Einträge (`"reviewed": true`) werden nie überschrieben. Neue Einträge sind Entwürfe (`"reviewed": false`), Deutsch und Englisch werden lokal erzeugt; die englische Fassung wird vor Veröffentlichung geprüft und bei Bedarf redaktionell überarbeitet. Neuigkeiten werden weder erzeugt noch geändert. Zusätzlich setzt der Abgleich in `tools/content/projects.json` und `tools/content/seo.json` nur Quellenfelder: Faltora-Version, Datum, `lastModified`, `Faltora <Version>`- und Datumsangaben in Status/Links, Changelog-Anker sowie Version/Anzahl im Changelog-SEO. Redaktionelle Texte, Screenshots, News und andere SEO-Seiten bleiben unverändert. `--check` meldet nach `--apply` „Keine Unterschiede.“; ein zweiter Lauf ändert nichts. Fehlt die Quelle, endet der Lauf mit klarer Fehlermeldung und Exitcode 1. Danach `tools/build_site.py` ausführen, prüfen, committen und auf `main` pushen.
 
 ## Screenshots
 

@@ -27,19 +27,24 @@ jobs:
         run: |
           python -m http.server 8112 --bind 127.0.0.1 &
           python tools/check_night.py
+      - name: Check search budget
+        run: python tools/check_search_budget.py
       - name: Check website search
         if: always()
         run: python tools/check_search.py --json search.json
       - name: Check performance budgets
         if: always()
         run: python tools/check_performance.py --report performance.json
+      - name: Check live release after deployment
+        if: always() && github.event_name != 'pull_request'
+        run: python tools/check_release.py --json release.json --html release.html --wait-seconds 120
       - name: Show actual browser versions in log
         if: always()
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          for name in ('search.json', 'performance.json'):
+          for name in ('search.json', 'performance.json', 'release.json'):
               path = Path(name)
               if not path.is_file():
                   print(f'{name}: keine Messdatei vorhanden')
@@ -58,6 +63,8 @@ jobs:
             search.html
             performance.json
             performance.html
+            release.json
+            release.html
           retention-days: 14
           if-no-files-found: warn
       - name: Measure mobile performance

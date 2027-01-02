@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.18.0",
+  "version": "1.19.0",
   "history": [
     {
       "version": "1.00.0",
@@ -190,6 +190,16 @@
       "benefit": {
         "de": "Die Website zeigt den Faltora-Stand 1.33.0 mit der geführten Ersteinrichtung; Versionsangaben entstehen aus zentralen Quellen und ein neues Prüfprotokoll hilft bei Vorlesehilfen, Mobilgeräten und Safari.",
         "en": "The website shows Faltora 1.33.0 with the guided first steps; version details come from central sources and a new test protocol helps with screen readers, mobile devices and Safari."
+      }
+    },
+    {
+      "version": "1.19.0",
+      "package": "P-AW22",
+      "date": "2027-01-02",
+      "summary": "Faltora-Abgleich bis in Projekte und SEO, sichtbares Suchbudget und automatische Live-Nachprüfung nach dem Veröffentlichen",
+      "benefit": {
+        "de": "Faltora-Angaben in Projekten und SEO-Daten entstehen aus der zentralen Quelle; das Suchbudget wird sichtbar überwacht und jede Veröffentlichung erhält einen festen Live-Nachweis.",
+        "en": "Faltora details in project and SEO data come from the central source; the search budget is visibly monitored and every release gets a repeatable live verification."
       }
     }
   ]
