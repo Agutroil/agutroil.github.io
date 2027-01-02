@@ -11,12 +11,11 @@ import json
 import xml.etree.ElementTree as ET
 
 from site_assets import ROOT, image_size
-from site_content import (changelog_anchor, changelog_feed_url, changelog_url,
+from site_content import (changelog_anchor, changelog_feed_preview_url, changelog_feed_url, changelog_url,
                           load_changelog, news_url, portfolio_version, seo_for, sorted_news)
 from site_layout import footer
 from site_structured import faltora_application, organization, person, website
 from build_projects import projects_index_url
-from feed_xsl import feed_stylesheet
 
 BASE = 'https://agutroil.github.io'
 PREVIEW = '/assets/anton-deister-social-1200x630.webp'
@@ -135,8 +134,6 @@ def _shell(locale: str, title: str, description: str, path: str, counterpart: st
     en_url = counterpart if german else path
     head = _head(locale, title, description, path, counterpart, og_type, image, image_width, image_height,
                  structured_data)
-    from rss_panel import rss_head
-    head = rss_head(head, main)
     foot = footer(locale)
     return _compact(head + '\n' + _header(locale, de_url, en_url, path) + '\n    <main id="main" tabindex="-1">\n' + main +
                     '\n    </main>\n' + foot.rstrip() + '\n  </body>\n</html>') + '\n'
@@ -272,7 +269,7 @@ def _page(locale: str) -> str:
         <h1>{heading}</h1>
         <p class="lead">{intro}</p>
         <nav class="news-nav" aria-label="Changelog-Navigation">
-          <a class="outline" href="{changelog_feed_url(locale)}">{feed_label}</a>
+          <a class="outline" href="{changelog_feed_preview_url(locale)}">{feed_label}</a>
           <a class="outline" href="{'/neuigkeiten/' if german else '/en/news/'}">{'Neuigkeiten' if german else 'News'}</a>
         </nav>
 {filters}
@@ -345,7 +342,7 @@ def _feed(locale: str) -> str:
         ET.SubElement(item, 'category').text = 'Faltora'
         ET.SubElement(item, 'category').text = _type_label(entry['type'], locale)
     ET.indent(rss, space='  ')
-    return feed_stylesheet('<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(rss, encoding='unicode') + '\n')
+    return '<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(rss, encoding='unicode') + '\n'
 
 
 def changelog_paths() -> list[str]:

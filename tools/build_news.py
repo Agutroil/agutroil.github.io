@@ -12,12 +12,11 @@ import xml.etree.ElementTree as ET
 
 from site_assets import ROOT, avif_srcset, image_size, responsive_srcset
 from site_content import (archive_url, changelog_current_url, changelog_latest_version,
-                          changelog_url, feed_url, load_all, load_news, news_url, seo_for,
+                          changelog_url, feed_preview_url, feed_url, load_all, load_news, news_url, seo_for,
                           portfolio_version, sorted_news, timeline_url)
 from site_layout import footer
 from site_structured import organization, person, website
 from build_projects import projects_index_url
-from feed_xsl import feed_stylesheet
 
 BASE = 'https://agutroil.github.io'
 PREVIEW = '/assets/anton-deister-social-1200x630.webp'
@@ -197,8 +196,6 @@ def _shell(locale: str, title: str, description: str, path: str, counterpart: st
     en_url = counterpart if german else path
     head = _head(locale, title, description, path, counterpart, og_type, image, image_width, image_height,
                  structured_data)
-    from rss_panel import rss_head
-    head = rss_head(head, main)
     foot = footer(locale)
     return _clean(head + '\n' + _header(locale, de_url, en_url) + '\n    <main id="main" tabindex="-1">\n' + main +
                    '\n    </main>\n' + foot.rstrip() + '\n  </body>\n</html>') + '\n'
@@ -208,7 +205,7 @@ def _news_nav(locale: str, current: str) -> str:
     german = locale == 'de'
     archive = archive_url(locale)
     timeline = timeline_url(locale)
-    feed = feed_url(locale)
+    feed = feed_preview_url(locale)
     items = []
     if current != 'archive':
         items.append(f'<a class="outline" href="{archive}">{"Archiv" if german else "Archive"}</a>')
@@ -492,7 +489,7 @@ def _feed(locale: str) -> str:
         ET.SubElement(item, 'description').text = content['summary']
         ET.SubElement(item, 'category').text = entry['category']
     ET.indent(rss, space='  ')
-    return feed_stylesheet('<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(rss, encoding='unicode') + '\n')
+    return '<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(rss, encoding='unicode') + '\n'
 
 
 def news_item_list_node(locale: str) -> dict:

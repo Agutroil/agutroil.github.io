@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.22.0",
+  "version": "1.23.0",
   "history": [
     {
       "version": "1.00.0",
@@ -230,6 +230,16 @@
       "benefit": {
         "de": "Die Website zeigt Faltora 1.34.0, Feeds sind im Browser lesbar, Vorschaukarten sind 1200×630, tote Dateien sind entfernt, die Startseite ist mit Medianwerten gemessen und Altpfade erklären den Wegfall auf einer statischen 410-Seite.",
         "en": "The website shows Faltora 1.34.0, feeds are readable in the browser, preview cards are 1200×630, dead files are removed, the homepage is measured with medians and old paths explain their removal on a static 410 page."
+      }
+    },
+    {
+      "version": "1.23.0",
+      "package": "P-AW27",
+      "date": "2027-01-02",
+      "summary": "RSS-Feeds als echte HTML-Vorschauseiten; XSL und RSS-Dialog entfernt",
+      "benefit": {
+        "de": "Jeder Feed lässt sich in jedem Browser als echte HTML-Seite mit Datum, Titel, Text, Link und kopierbarer Feed-Adresse lesen; die RSS-Adressen für Reader bleiben unverändert.",
+        "en": "Every feed is readable in every browser as a real HTML page with date, title, text, link and copyable feed address; the RSS addresses for readers stay unchanged."
       }
     }
   ]

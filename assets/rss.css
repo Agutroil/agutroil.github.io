@@ -1,9 +1,0 @@
-.sky .rss-panel{margin:auto;width:min(92vw,32rem);max-height:90dvh;padding:clamp(18px,4vw,32px);border:0;border-radius:24px;background:white;color:#142e49;box-shadow:0 14px 60px #10233f33;overflow-wrap:anywhere}
-.rss-panel::backdrop{background:#10233f80}
-.sky .rss-panel h2{font-size:1.5rem;margin:0 0 12px}
-.rss-panel label{display:block;margin:16px 0;font-weight:700}
-.rss-panel textarea{resize:vertical;overflow-wrap:anywhere;display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #627e98;border-radius:10px;color:#183852;background:#f3f8fd;font:1rem/1.5 monospace}
-.rss-panel form{display:flex;flex-wrap:wrap;gap:10px}
-.sky .rss-panel button{font:inherit;font-weight:700;padding:9px 16px;min-height:44px;background:white;color:#046358;border:1px solid #046358;border-radius:24px;cursor:pointer}
-.sky .rss-panel button:first-child,.sky .rss-panel button:hover{background:#046358;color:white}
-.rss-panel [role=status]:not(:empty){margin-top:12px}

@@ -540,6 +540,10 @@ def feed_url(locale: str) -> str:
     return '/neuigkeiten/feed.xml' if locale == 'de' else '/en/news/feed.xml'
 
 
+def feed_preview_url(locale: str) -> str:
+    return '/neuigkeiten/feed/' if locale == 'de' else '/en/news/feed/'
+
+
 def portfolio_version() -> str:
     return load_portfolio_version()['version']
 
@@ -550,6 +554,10 @@ def changelog_url(locale: str) -> str:
 
 def changelog_feed_url(locale: str) -> str:
     return changelog_url(locale) + 'changelog.xml'
+
+
+def changelog_feed_preview_url(locale: str) -> str:
+    return changelog_url(locale) + 'feed/'
 
 
 def changelog_anchor(version: str) -> str:

@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<?xml-stylesheet type="text/xsl" href="/assets/feed.xsl"?>
-<?xml-stylesheet type="text/css" href="/assets/feed.css"?>
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Agutroil – Projekte</title>
@@ -24,6 +22,14 @@
       <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
       <description>Persönliche Entwicklerseite von Anton Deister (Agutroil): Projekte, Technologien, Arbeitsweise, Neuigkeiten und Changelog.</description>
       <category>Aktiv</category>
+    </item>
+    <item>
+      <title>Projektübersicht</title>
+      <link>https://agutroil.github.io/projekte/</link>
+      <guid isPermaLink="true">https://agutroil.github.io/projekte/</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Alle öffentlich belegten Projekte von Anton Deister (Agutroil) mit Status, Sortierung und Suche.</description>
+      <category>Projekte</category>
     </item>
   </channel>
 </rss>

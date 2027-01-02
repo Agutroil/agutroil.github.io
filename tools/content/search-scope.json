@@ -50,9 +50,15 @@
         "/suche/",
         "/en/search/",
         "/404.html",
-        "/Nythara/"
+        "/Nythara/",
+        "/projekte/feed/",
+        "/en/projects/feed/",
+        "/neuigkeiten/feed/",
+        "/en/news/feed/",
+        "/changelog/feed/",
+        "/en/changelog/feed/"
       ],
-      "reason": "Suchseiten, Fehlerseite und Weiterleitung sind keine eigenen Suchinhalte."
+      "reason": "Suchseiten, Fehlerseite, Weiterleitung und HTML-Feed-Vorschauen duplizieren Inhalte und sind keine eigenen Suchinhalte."
     }
   ],
   "documents": [
@@ -68,6 +74,11 @@
     },
     {
       "path": "docs/ABNAHME-1.22.0.md",
+      "include": false,
+      "reason": "Interne Repository-Dokumentation; gehört nicht in die öffentliche Website-Suche."
+    },
+    {
+      "path": "docs/ABNAHME-1.23.0.md",
       "include": false,
       "reason": "Interne Repository-Dokumentation; gehört nicht in die öffentliche Website-Suche."
     },

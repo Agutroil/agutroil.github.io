@@ -15,7 +15,6 @@ from site_content import (archive_url, changelog_anchor, changelog_current_url, 
                           portfolio_version, seo_for)
 from site_layout import footer
 from site_structured import faltora_application, organization, person, website
-from feed_xsl import feed_stylesheet
 
 BASE = 'https://agutroil.github.io'
 PREVIEW = '/assets/anton-deister-social-1200x630.webp'
@@ -42,6 +41,10 @@ def projects_index_url(locale: str) -> str:
 
 def projects_feed_url(locale: str) -> str:
     return projects_index_url(locale) + 'feed.xml'
+
+
+def projects_feed_preview_url(locale: str) -> str:
+    return projects_index_url(locale) + 'feed/'
 
 
 def project_url(slug: str, locale: str) -> str:
@@ -190,8 +193,6 @@ def _shell(locale: str, title: str, description: str, path: str, counterpart: st
     head = _head(locale, title, description, path, counterpart, og_type, image, image_width,
                  image_height, structured_data, feed_title, catalog_js=catalog_js,
                  gallery=gallery)
-    from rss_panel import rss_head
-    head = rss_head(head, main)
     foot = footer(locale)
     return _clean(head + '\n' + _header(locale, de_url, en_url) + '\n    <main id="main" tabindex="-1">\n' + main +
                   '\n    </main>\n' + foot.rstrip() + '\n  </body>\n</html>') + '\n'
@@ -290,7 +291,7 @@ def _overview(locale: str) -> str:
 {chr(10).join(cards)}
         </div>
         <nav class="news-nav" aria-label="{'Projektverweise' if german else 'Project links'}">
-          <a class="outline" href="{projects_feed_url(locale)}">{feed_label}</a>
+          <a class="outline" href="{projects_feed_preview_url(locale)}">{feed_label}</a>
           <a class="outline" href="{archive_url(locale)}">{news_label}</a>
           <a class="outline" href="{changelog_current_url(locale)}">Changelog</a>
         </nav>
@@ -495,8 +496,20 @@ def _feed(locale: str) -> str:
         ET.SubElement(item, 'pubDate').text = _rfc822(project['lastModified'])
         ET.SubElement(item, 'description').text = project['summary'][locale]
         ET.SubElement(item, 'category').text = _status_label(project, locale)
+    overview_link = BASE + projects_index_url(locale)
+    overview = ET.SubElement(channel, 'item')
+    ET.SubElement(overview, 'title').text = 'Projektübersicht' if german else 'Projects overview'
+    ET.SubElement(overview, 'link').text = overview_link
+    guid = ET.SubElement(overview, 'guid', {'isPermaLink': 'true'})
+    guid.text = overview_link
+    ET.SubElement(overview, 'pubDate').text = _rfc822(projects[0]['lastModified'])
+    ET.SubElement(overview, 'description').text = (
+        'Alle öffentlich belegten Projekte von Anton Deister (Agutroil) mit Status, Sortierung und Suche.'
+        if german else
+        'All publicly documented projects by Anton Deister (Agutroil) with status, sorting and search.')
+    ET.SubElement(overview, 'category').text = 'Projekte' if german else 'Projects'
     ET.indent(rss, space='  ')
-    return feed_stylesheet('<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(rss, encoding='unicode') + '\n')
+    return '<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(rss, encoding='unicode') + '\n'
 
 
 def sitemap_entries() -> list[dict]:

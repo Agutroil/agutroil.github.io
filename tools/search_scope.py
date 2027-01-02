@@ -92,6 +92,9 @@ def load_scope(path: str | Path | None = None) -> dict:
 
 def page_in_scope(scope: dict, route: str) -> bool:
     for entry in scope.get('publicPages', []):
+        if not entry.get('include') and route in entry.get('paths', []):
+            return False
+    for entry in scope.get('publicPages', []):
         if not entry.get('include'):
             continue
         if route in entry.get('paths', []):

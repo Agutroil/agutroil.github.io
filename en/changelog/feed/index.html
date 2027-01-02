@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agutroil – Faltora changelog – Feed preview</title>
+    <meta name="description" content="Faltora changelog with 52 documented versions." />
+    <meta name="author" content="Anton Deister" />
+    <meta name="theme-color" content="#c9edff" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://agutroil.github.io/en/changelog/feed/" />
+    <link rel="alternate" hreflang="de" href="https://agutroil.github.io/changelog/feed/" />
+    <link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/changelog/feed/" />
+    <link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/changelog/feed/" />
+    <link rel="alternate" type="application/rss+xml" title="Agutroil – Faltora changelog" href="https://agutroil.github.io/en/changelog/changelog.xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/gold-star-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/gold-star-180.png" />
+    <link rel="stylesheet" href="/assets/night.min.css?v=898b262b3e26" />
+    <link rel="stylesheet" href="/assets/breeze.min.css?v=fbdcd6f02066" />
+    <link rel="stylesheet" href="/assets/footer-links.min.css?v=9d987a062b" />
+    <link rel="stylesheet" href="/assets/news.min.css?v=f7f8a3b4a1" />
+    <link rel="stylesheet" href="/assets/changelog.min.css?v=9246ebf4a7" />
+    <style>
+.feed-preview .feed-entries { display: grid; gap: 18px; margin-top: 18px; }
+.feed-preview .feed-entry { padding: 18px; border: 1px solid #5a6c8c; border-radius: 16px; background: #10172b; }
+.feed-preview .feed-entry h3 { margin: 0.2em 0 0.45em; }
+.feed-preview .feed-entry p { margin: 0.35em 0; }
+.feed-preview .feed-address { margin: 26px 0 0; padding: 18px; border: 1px solid #5a6c8c; border-radius: 16px; background: #10172b; }
+.feed-preview .feed-address pre { margin: 12px 0 0; padding: 12px; border-radius: 10px; background: #080c1c; overflow: hidden; }
+.feed-preview .feed-address code { display: block; color: #f6f7ff; font: 1rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+.sky a:focus-visible, .sky .skip:focus { outline: 3px solid #ffd45c; outline-offset: 3px; }
+    </style>
+  </head>
+  <body id="top" class="sky">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <div class="languages" role="group" aria-label="Language">
+          <a lang="de" hreflang="de" href="/changelog/feed/" aria-label="Deutsch">Deutsch</a>
+          <a lang="en" hreflang="en" href="/en/changelog/feed/" aria-label="English" aria-current="page">English</a>
+        </div>
+        <button id="menu-toggle" aria-expanded="false" aria-controls="nav-links" hidden="" type="button">Menu</button>
+        <nav id="nav-links" aria-label="Main navigation">
+          <a href="/en/">Home</a
+          ><a href="/en/projects/">Projects</a
+          ><a href="/en/#technologien">Tech stack</a
+          ><a href="/en/#faq">FAQ</a
+          ><a href="/en/changelog/" aria-current="page">Changelog</a
+          ><a class="outline" href="https://github.com/Agutroil">GitHub ↗︎</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="wrap news-page feed-preview">
+        <p class="label">Agutroil · Feed preview</p>
+        <h1>Agutroil – Faltora changelog</h1>
+        <p class="lead">Faltora changelog with 52 documented versions.</p>
+        <nav class="news-nav" aria-label="Section navigation">
+          <a class="outline" href="/en/changelog/">To changelog</a>
+        </nav>
+        <section class="feed-entries" aria-labelledby="feed-entries-title">
+          <h2 id="feed-entries-title">Entries</h2>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2027-01-02">2027-01-02</time></p>
+          <h3><a href="/en/changelog/#v1-34-0">Faltora 1.34.0 – Page tree in the studio</a></h3>
+          <p>Page tree in the studio Page list in the studio as a tree with parent/child levels (up to six levels), a stable order number per page and new pages at the end of the chosen level; order stays traceable after deletion. Form buttons without JavaScript: up, down, one level up, place under page, duplicate and delete. Collapsible help and plain-text tree preview in the studio; buttons at least 44 pixels, visible focus, keyboard use. Page types normal page, jump link (menu item without its own page), hidden page (reachable, not in the menu) and draft (not public); each type with an explanatory sentence and visible effect.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-34-0">Open page<span class="visually-hidden">: Faltora 1.34.0 – Page tree in the studio</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2027-01-02">2027-01-02</time></p>
+          <h3><a href="/en/changelog/#v1-33-0">Faltora 1.33.0 – First steps</a></h3>
+          <p>First steps “First steps” page in the studio under System and as a card on the dashboard. It checks the real state from existing data and leads directly to the matching form for every item. Seven steps: business details and contact, design chosen, first page created, start page set, imprint and privacy, preview opened once, published. Every open step states in one sentence what is missing; completed steps show the recorded value. Progress as text and number (“3 of 7 done”) without made-up percentages. When all steps are done, a short confirmation with a button to the public page appears. After the first sign-in, the list appears automatically once on the overview; the end of setup links to it. Missing legal texts are a hint and block neither saving nor publishing. The page works without JavaScript, with keyboard use, visible focus, clear contrasts and headings in order; texts are equal in German and English.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-33-0">Open page<span class="visually-hidden">: Faltora 1.33.0 – First steps</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2027-01-02">2027-01-02</time></p>
+          <h3><a href="/en/changelog/#v1-32-0">Faltora 1.32.0 – Webspace protection</a></h3>
+          <p>Webspace protection New setup step “Check protection” and a permanent panel under System → Webspace protection with a result list per private folder, a clear sentence and evidence (test file existed and removed, lock file, fallback page, HTTP status, reason). Protection without typing: missing web server locks for private folders are added, directory fallback pages are created and overly open permissions are corrected to 0644/0755 (never 0777); existing lock files stay unchanged. No SSH, no Composer, no server requirement. Test file in every private folder with an existence check through the file path and a real HTTP request; the test file is removed afterwards. A folder counts as protected only with its own effective lock and a blocked response without content; otherwise “not protected” or honestly “Protection unclear” with reason and a concrete next step in the hosting panel – no green tick by guesswork. Docs: Bilingual guide with an inventory from the code, both upload paths (FTP and ZIP in the file manager, with and without a subfolder), typical errors, an expected HTTP response table and cases only the host can clarify. Language: New texts and results in the wizard and studio are equal in German and English. Tests: New suite checks with real HTTP against a local web server: a correct lock protects, a missing lock is detected and not counted as success, restoring creates protection files, existing lock files are not overwritten, package ZIP with lock files, permissions 0644/0755 without 0777, an unclear server response yields “Protection unclear”, German and English equal.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-32-0">Open page<span class="visually-hidden">: Faltora 1.32.0 – Webspace protection</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2027-01-01">2027-01-01</time></p>
+          <h3><a href="/en/changelog/#v1-31-0">Faltora 1.31.0 – Setup on first start</a></h3>
+          <p>Setup on first start Prerequisite check on first start covers PHP 8.3+, required extensions (json, mbstring, session, fileinfo, openssl; zip for ZIP update and backup), write permissions, free space, execution time and upload limits. Every gap has a clear sentence and an exact remedy in the hosting panel. Storage choice between filesystem, SQLite and MySQL/MariaDB with two sentences each on difference, matching webspace and later switching; without a choice the filesystem stays, with no server requirement. Connection test checks the selected storage type with a test file, a test row or a database connection; the password is never returned or logged. Permission button checks permissions that are too strict or too open, sets folders to 0755 and protected files to 0600 (never 0777) and explains cases that cannot be fixed automatically with exact instructions. Skip detection: missing extensions or missing database access never cause a white screen; the database step is skipped with a clear label, switched to filesystem and remains available later in the studio under “Database &amp; storage”. Setup checklist with ticks and open points, plus a “Create first page” button for editorial; visible after completion and permanently available in the studio under System.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-31-0">Open page<span class="visually-hidden">: Faltora 1.31.0 – Setup on first start</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2027-01-01">2027-01-01</time></p>
+          <h3><a href="/en/changelog/#v1-30-0">Faltora 1.30.0 – Shared source for versions, changelog and news</a></h3>
+          <p>Shared source for versions, changelog and news Shared public data source for versions, changelog and news; Faltora generates the files from the central version source and the changelog. Public statistics for 60 templates, 20 industries, 20 colour styles, 15 design families, 16 modules and 2 languages are derived from the code. Admin area &quot;Public status&quot; shows the version, latest changes, statistics and news with a note for external places.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-30-0">Open page<span class="visually-hidden">: Faltora 1.30.0 – Shared source for versions, changelog and news</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2027-01-01">2027-01-01</time></p>
+          <h3><a href="/en/changelog/#v1-29-0">Faltora 1.29.0 – English design names and English number formats fixed.</a></h3>
+          <p>English design names and English number formats fixed. The English design selection shows readable names such as “Hair salon”, “Streak”, “Urban Cut” and “Natural Light” instead of “Friseur” or raw IDs. Contrast values, size figures, durations and module sums use a decimal point and thousands separators in English.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-29-0">Open page<span class="visually-hidden">: Faltora 1.29.0 – English design names and English number formats fixed.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2027-01-01">2027-01-01</time></p>
+          <h3><a href="/en/changelog/#v1-28-1">Faltora 1.28.1 – Interface polish: four display issues fixed and version display centralised.</a></h3>
+          <p>Interface polish: four display issues fixed and version display centralised. Revision history, footer, opening-hours selector and studio panels display cleanly on desktop and mobile. The version comes from one central source; build numbers are no longer shown. The interface shows the version consistently in two-part padded form.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-28-1">Open page<span class="visually-hidden">: Faltora 1.28.1 – Interface polish: four display issues fixed and version display centralised.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2027-01-01">2027-01-01</time></p>
+          <h3><a href="/en/changelog/#v1-28-0">Faltora 1.28.0 – The visible interface, sample data and form page are fully available in German and English.</a></h3>
+          <p>The visible interface, sample data and form page are fully available in German and English. All visible texts in the studio, setup and customer website are available in both languages. English sample data and a styled public form page added. Switching language keeps content, images and settings intact.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-28-0">Open page<span class="visually-hidden">: Faltora 1.28.0 – The visible interface, sample data and form page are fully available in German and English.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2027-01-01">2027-01-01</time></p>
+          <h3><a href="/en/changelog/#v1-27-0">Faltora 1.27.0 – Customer trial part 2: clearer guidance for restore and opening hours.</a></h3>
+          <p>Customer trial part 2: clearer guidance for restore and opening hours. The notice after restoring names the correct order: adopt the draft, then publish. Outdated free-text opening-hours notes are hidden when valid structured hours exist. Useful extra notes stay visible; damaged data still falls back safely to the note text.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-27-0">Open page<span class="visually-hidden">: Faltora 1.27.0 – Customer trial part 2: clearer guidance for restore and opening hours.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2027-01-01">2027-01-01</time></p>
+          <h3><a href="/en/changelog/#v1-26-0">Faltora 1.26.0 – Local catalog and updates without an internet connection.</a></h3>
+          <p>Local catalog and updates without an internet connection. A local catalog lists core, studio, templates and sample data with size and checksum. Sample data can be installed and cleanly removed through the interface. An update from 1.25.0 to 1.26.0 keeps customer data field by field and rolls back safely on errors. The update area reports missing or damaged catalog data clearly without disturbing the website.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-26-0">Open page<span class="visually-hidden">: Faltora 1.26.0 – Local catalog and updates without an internet connection.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-31">2026-12-31</time></p>
+          <h3><a href="/en/changelog/#v1-25-0">Faltora 1.25.0 – Performance and accessibility significantly improved.</a></h3>
+          <p>Performance and accessibility significantly improved. Database access, import and restore were accelerated for large content sets. Keyboard use, dialogs, form errors and zoom up to 400% were checked and improved systematically. Contrast, font sizes and reduced motion are covered for every template. The public homepage stays lightweight and works without custom JavaScript.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-25-0">Open page<span class="visually-hidden">: Faltora 1.25.0 – Performance and accessibility significantly improved.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-31">2026-12-31</time></p>
+          <h3><a href="/en/changelog/#v1-24-0">Faltora 1.24.0 – Hosting compatibility and access protection expanded.</a></h3>
+          <p>Hosting compatibility and access protection expanded. Faltora runs on ordinary PHP hosting with Apache or nginx, including subfolders and without SSH. Installation packages include protection rules for private folders and files. Roles, permissions, password change, two-factor sign-in and sessions were tested in real environments. A SQLite restore issue was fixed.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-24-0">Open page<span class="visually-hidden">: Faltora 1.24.0 – Hosting compatibility and access protection expanded.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-31">2026-12-31</time></p>
+          <h3><a href="/en/changelog/#v1-23-0">Faltora 1.23.0 – 16 modules and the complete industry catalog are available.</a></h3>
+          <p>16 modules and the complete industry catalog are available. All 16 modules can be enabled, configured, disabled, exported and, after confirmation, deleted in the studio. Inactive modules are rendered neither on the website nor through direct addresses. 20 requested industries with 60 template drafts and neutral image surfaces for new industries added. The local contact form with inbox, export and spam protection is included.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-23-0">Open page<span class="visually-hidden">: Faltora 1.23.0 – 16 modules and the complete industry catalog are available.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-31">2026-12-31</time></p>
+          <h3><a href="/en/changelog/#v1-22-0">Faltora 1.22.0 – Intermediate step: industry catalog aligned to 20 requested industries and first form module added.</a></h3>
+          <p>Intermediate step: industry catalog aligned to 20 requested industries and first form module added. Eight new industries and their content, layouts and image surfaces were prepared. A local form module with inbox, spam protection, export and confirmed deletion was added. The English footer was corrected when switching languages.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-22-0">Open page<span class="visually-hidden">: Faltora 1.22.0 – Intermediate step: industry catalog aligned to 20 requested industries and first form module added.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-31">2026-12-31</time></p>
+          <h3><a href="/en/changelog/#v1-21-0">Faltora 1.21.0 – Template follow-up, industry content and tables for menus and vehicles.</a></h3>
+          <p>Template follow-up, industry content and tables for menus and vehicles. Menu and vehicle lists support extended tables; older formats remain valid. Images load reliably on English pages and in subfolders with correct paths. All 20 industries received bilingual content, images with alt text and matching modules. 60 template drafts were checked individually in German and English on desktop and mobile.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-21-0">Open page<span class="visually-hidden">: Faltora 1.21.0 – Template follow-up, industry content and tables for menus and vehicles.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-31">2026-12-31</time></p>
+          <h3><a href="/en/changelog/#v1-20-0">Faltora 1.20.0 – 60 industry templates and a template switch that keeps content.</a></h3>
+          <p>60 industry templates and a template switch that keeps content. The catalog covers 60 templates from 20 industries; hair salon remains complete with three dedicated salon templates. A template switch saves the current state, creates a version and keeps texts, images and settings. Missing required fields are shown clearly before switching. A display issue in dark templates and a stray separator in service descriptions were fixed.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-20-0">Open page<span class="visually-hidden">: Faltora 1.20.0 – 60 industry templates and a template switch that keeps content.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-31">2026-12-31</time></p>
+          <h3><a href="/en/changelog/#v1-19-0">Faltora 1.19.0 – Media management with alt text per language, cropping and replacement.</a></h3>
+          <p>Media management with alt text per language, cropping and replacement. Images get alt text in German and English and a selectable crop area. Image usage is shown; images can be replaced individually or across several places. Customer images are protected against accidental overwriting. Editors can maintain alt text for each language.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-19-0">Open page<span class="visually-hidden">: Faltora 1.19.0 – Media management with alt text per language, cropping and replacement.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-31">2026-12-31</time></p>
+          <h3><a href="/en/changelog/#v1-18-0">Faltora 1.18.0 – Public search and safe control of publication status.</a></h3>
+          <p>Public search and safe control of publication status. A local search finds German and English content with umlaut handling, excerpts and paging. Pages can be withdrawn; withdrawn versions disappear from search, sitemap and direct addresses. Restored pages are published normally again. Search stays responsive even with more than 1,000 pages.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-18-0">Open page<span class="visually-hidden">: Faltora 1.18.0 – Public search and safe control of publication status.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-31">2026-12-31</time></p>
+          <h3><a href="/en/changelog/#v1-17-1">Faltora 1.17.1 – Corrections to language, preview and components.</a></h3>
+          <p>Corrections to language, preview and components. Remaining English setup texts and other language spots were cleaned up. The editor preview shows the selected output language correctly. Trash view, action buttons and tables display better. Component checks were extended to 297 individual checks.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-17-1">Open page<span class="visually-hidden">: Faltora 1.17.1 – Corrections to language, preview and components.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-31">2026-12-31</time></p>
+          <h3><a href="/en/changelog/#v1-17-0">Faltora 1.17.0 – Page tree, dashboard, roles and an editor with conflict handling.</a></h3>
+          <p>Page tree, dashboard, roles and an editor with conflict handling. Pages can be ordered as a tree, moved to trash, restored and redirected per language. A dashboard shows tiles, onboarding help and open issues. Roles with clear permissions control editing, publishing and user management. The editorial editor autosaves, detects conflicts and switches language without loss.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-17-0">Open page<span class="visually-hidden">: Faltora 1.17.0 – Page tree, dashboard, roles and an editor with conflict handling.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-31">2026-12-31</time></p>
+          <h3><a href="/en/changelog/#v1-16-0">Faltora 1.16.0 – Editorial pages, trash, redirects and user roles added.</a></h3>
+          <p>Editorial pages, trash, redirects and user roles added. Pages support hierarchy, order, trash and restore. Public addresses return clean redirects or a clear 404 page. A dashboard and user management with capabilities per role make getting started easier. The phone field in forms was fixed on small screens.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-16-0">Open page<span class="visually-hidden">: Faltora 1.16.0 – Editorial pages, trash, redirects and user roles added.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v1-15-0">Faltora 1.15.0 – Update system with backup, migration and load tests up to 100,000 entries.</a></h3>
+          <p>Update system with backup, migration and load tests up to 100,000 entries. Updates check compatibility, offer a dry run and create a complete backup outside the web root before installation. If a step fails, the previous state is restored automatically and the status remains verifiable. The interface shows status, backup state, time estimate, protocol and measurements. Load tests cover 100 to 100,000 entries for filesystem and SQLite.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-15-0">Open page<span class="visually-hidden">: Faltora 1.15.0 – Update system with backup, migration and load tests up to 100,000 entries.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v1-14-0">Faltora 1.14.0 – Database and storage switching with a guided assistant.</a></h3>
+          <p>Database and storage switching with a guided assistant. A studio area shows active storage type, schema version, records, size and status. An assistant guides through nine steps to the target storage, checks compatibility, backs up first and verifies completeness. A switch can be undone; an automatic fallback protects against errors. Backups and exports can be checked, restored and managed.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-14-0">Open page<span class="visually-hidden">: Faltora 1.14.0 – Database and storage switching with a guided assistant.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v1-13-0">Faltora 1.13.0 – MySQL/MariaDB as a third storage type and installation assistant.</a></h3>
+          <p>MySQL/MariaDB as a third storage type and installation assistant. MySQL and MariaDB are available alongside filesystem and SQLite. The installation assistant supports simple, automatic and advanced modes with a connection test. A summary before finishing and rollback on cancellation protect the setup. A diagnostic tool checks storage folders, extensions and reachability without writing.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-13-0">Open page<span class="visually-hidden">: Faltora 1.13.0 – MySQL/MariaDB as a third storage type and installation assistant.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v1-12-0">Faltora 1.12.0 – Shared storage interface and SQLite as a second storage type.</a></h3>
+          <p>Shared storage interface and SQLite as a second storage type. Filesystem and SQLite use the same interface; existing installations remain unchanged. SQLite stores content, settings, users, drafts, versions and module data with schema version and migrations. A command-line tool shows status, migrates with a dry run and runs a self-test. The diagnostics area names storage type, status, size, records and schema version.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-12-0">Open page<span class="visually-hidden">: Faltora 1.12.0 – Shared storage interface and SQLite as a second storage type.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v1-11-2">Faltora 1.11.2 – Real screenshots for dashboard, editor and sample website.</a></h3>
+          <p>Real screenshots for dashboard, editor and sample website. A reproducible demo salon creates real captures of dashboard, editor and website. Desktop and mobile images are available as PNG and WebP with identical dimensions. Test report and documentation describe the captures and the process.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-11-2">Open page<span class="visually-hidden">: Faltora 1.11.2 – Real screenshots for dashboard, editor and sample website.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v1-11-1">Faltora 1.11.1 – Visual editor completed: draft, spacing, backgrounds and context toolbar.</a></h3>
+          <p>Visual editor completed: draft, spacing, backgrounds and context toolbar. The editor automatically saves a draft and asks before restoring it. Spacing, alignment, text alignment, background palette and image background are selectable per section. Buttons and links validate their target and offer clear styles; free script input stays excluded. A context toolbar adapts to the selection; undo and redo cover all new actions.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-11-1">Open page<span class="visually-hidden">: Faltora 1.11.1 – Visual editor completed: draft, spacing, backgrounds and context toolbar.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v1-11-0">Faltora 1.11.0 – Visual editor for the website.</a></h3>
+          <p>Visual editor for the website. Sections can be edited, moved, duplicated, hidden or removed directly in the preview. Texts and images can be changed in place; undo and redo keep up to 50 steps. Phone, tablet and desktop views show the same content. A form-based path without JavaScript remains available; unsaved changes are reported.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-11-0">Open page<span class="visually-hidden">: Faltora 1.11.0 – Visual editor for the website.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v1-10-1">Faltora 1.10.1 – Installer preview improved.</a></h3>
+          <p>Installer preview improved. The preview beside the setup form shows industry, layout family and colour scheme live again. An error when rendering the preview during setup was fixed. Regression tests for preview and cancellation were added.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-10-1">Open page<span class="visually-hidden">: Faltora 1.10.1 – Installer preview improved.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v1-10-0">Faltora 1.10.0 – Component library with 33 building blocks.</a></h3>
+          <p>Component library with 33 building blocks. 33 standalone building blocks cover content, prices, team, gallery, opening hours and more. Building blocks can be inserted, moved, duplicated, hidden and extended with custom data. An industry filter shows only matching blocks; missing data is explained with jump links. Changes stay in the draft and become visible only when published.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-10-0">Open page<span class="visually-hidden">: Faltora 1.10.0 – Component library with 33 building blocks.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v1-9-0">Faltora 1.9.0 – Design suggestions and logo colours in the studio.</a></h3>
+          <p>Design suggestions and logo colours in the studio. Each industry receives three suitable design suggestions with family, palette, font pair and reasons. Colours from the logo are read locally and feed into suggestions. A suggestion can be adopted as a draft and discarded again without changing the published page. Previews are available only when signed in and show no editor marks.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-9-0">Open page<span class="visually-hidden">: Faltora 1.9.0 – Design suggestions and logo colours in the studio.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v1-8-1">Faltora 1.8.1 – English studio and setup improved.</a></h3>
+          <p>English studio and setup improved. Mixed language in studio, access, history, comparison, media, system check and setup was removed. Industry and palette names as well as error messages appear in English. Browser checks cover five widths, phone menu, form errors, setup and reduced motion. The German default without language choice remains unchanged.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-8-1">Open page<span class="visually-hidden">: Faltora 1.8.1 – English studio and setup improved.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v1-8-0">Faltora 1.8.0 – German and English multilingual support introduced.</a></h3>
+          <p>German and English multilingual support introduced. Studio and customer website can switch between German and English. The language is stored and restored in drafts, backups and versions. Setup is reachable through a safe language choice; dates and numbers follow the language. Error messages and page texts appear in the selected language.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-8-0">Open page<span class="visually-hidden">: Faltora 1.8.0 – German and English multilingual support introduced.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v1-7-0">Faltora 1.7.0 – Header and footer variants for all templates.</a></h3>
+          <p>Header and footer variants for all templates. Four header and three footer variants are available for all 15 families and three salon templates. The mobile menu works with the keyboard, shows visible text and returns focus cleanly. The active page is marked; required links stay visible in every footer. Variants can be adopted as a draft and discarded again in the studio.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-7-0">Open page<span class="visually-hidden">: Faltora 1.7.0 – Header and footer variants for all templates.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v1-6-0">Faltora 1.6.0 – Design engine with 15 design families.</a></h3>
+          <p>Design engine with 15 design families. Nine new design families complement the six existing families. Each family includes twelve palettes and two font pairs; contrast is checked visibly. A family comparison shows 15 real previews with a mood filter and draft adoption. Setup and legacy designs stay linked; missing motifs fall back to calm surfaces.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-6-0">Open page<span class="visually-hidden">: Faltora 1.6.0 – Design engine with 15 design families.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v1-5-0">Faltora 1.5.0 – Structured opening hours with special dates.</a></h3>
+          <p>Structured opening hours with special dates. All seven days can be maintained with up to three time windows, closed days and appointments. Up to 60 special dates override exactly their date and expire automatically. The website shows the current status such as open, opens later or closed. Opening hours are added to the page&#x27;s structured data; old free text remains as a note.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-5-0">Open page<span class="visually-hidden">: Faltora 1.5.0 – Structured opening hours with special dates.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v1-4-0">Faltora 1.4.0 – Versions and a time machine in the studio.</a></h3>
+          <p>Versions and a time machine in the studio. Versions are created on publish, on design and image changes and on manual saves. The history area lists versions by day, allows a read-only preview and restore. The current state is saved before restore; conflicts and damaged data are detected. The latest 30 versions and one older version per day are kept; storage space is monitored.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-4-0">Open page<span class="visually-hidden">: Faltora 1.4.0 – Versions and a time machine in the studio.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v1-3-0">Faltora 1.3.0 – Phone view and studio on the phone.</a></h3>
+          <p>Phone view and studio on the phone. On phones, a compact header with status and the most important actions stays visible. Tools collapse; a fixed navigation bar leads to all six areas. Content groups appear as collapsible sections with one field per row. Preview opens as a dedicated screen on phones and returns with state kept; dialogs are focusable.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-3-0">Open page<span class="visually-hidden">: Faltora 1.3.0 – Phone view and studio on the phone.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v1-2-0">Faltora 1.2.0 – Modern studio with live preview and clear areas.</a></h3>
+          <p>Modern studio with live preview and clear areas. The studio gets a header, a sidebar with six areas and a live preview. Content is grouped into company, contact, services and prices, opening hours and legal texts. A status bar shows published, saved, unsaved or failed; manual saving and undo/redo are available. All areas are reachable by link without JavaScript; interface elements work with keyboard and zoom.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-2-0">Open page<span class="visually-hidden">: Faltora 1.2.0 – Modern studio with live preview and clear areas.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v1-1-0">Faltora 1.1.0 – Design comparison for the three salon templates.</a></h3>
+          <p>Design comparison for the three salon templates. A comparison window shows Strähne, Urban Cut and Naturlicht with descriptions and a real preview of own content. A choice can be adopted as a draft; the published page stays unchanged until publishing. Cancelling writes nothing; focus trap and Escape work. Sample texts are inserted into empty fields only after confirmation.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-1-0">Open page<span class="visually-hidden">: Faltora 1.1.0 – Design comparison for the three salon templates.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v1-0-0">Faltora 1.0.0 – Three dedicated salon templates.</a></h3>
+          <p>Three dedicated salon templates. Strähne, Urban Cut and Naturlicht expand the templates as dedicated salon designs. A shared salon styling covers focus, reduced motion and widths down to 320 px. Images resolve in a fixed order: own image, industry image, fallback motif or no image. The studio shows cards with real previews and keeps data when switching templates.</p>
+          <p><a class="news-more" href="/en/changelog/#v1-0-0">Open page<span class="visually-hidden">: Faltora 1.0.0 – Three dedicated salon templates.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v0-9-0">Faltora 0.9.0 – Guided setup in five steps.</a></h3>
+          <p>Guided setup in five steps. Welcome, system check, storage and key, operation, access and summary guide through setup. Progress, going back without loss, resuming and clear permission hints are included. Password rules with strength indicator, optional 2FA with local QR code and ten recovery codes are available. A backup is created before first write; cancelling rolls the setup back.</p>
+          <p><a class="news-more" href="/en/changelog/#v0-9-0">Open page<span class="visually-hidden">: Faltora 0.9.0 – Guided setup in five steps.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-30">2026-12-30</time></p>
+          <h3><a href="/en/changelog/#v0-8-0">Faltora 0.8.0 – Backups, drafts and sensitive settings stored encrypted.</a></h3>
+          <p>Backups, drafts and sensitive settings stored encrypted. Sensitive settings, backups and drafts are stored encrypted; automatic migration upgrades existing data. A tool rotates the key with verification and safe fallback. Reduced motion is respected; an accessibility report lists strengths and open items. The hosting check inspects available modules and services without installing or starting anything.</p>
+          <p><a class="news-more" href="/en/changelog/#v0-8-0">Open page<span class="visually-hidden">: Faltora 0.8.0 – Backups, drafts and sensitive settings stored encrypted.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-29">2026-12-29</time></p>
+          <h3><a href="/en/changelog/#v0-6-0">Faltora 0.6.0 – Media management and flexible design with six families and 20 palettes.</a></h3>
+          <p>Media management and flexible design with six families and 20 palettes. Logo, favicon and section images can be uploaded, replaced, ordered and given alt text. Image focus can be set with mouse and keyboard; large images can be converted to WebP. Layout and palette are separate; three new families add elegant, minimal and playful designs. Media is validated, stored protected and rendered only when an image is set.</p>
+          <p><a class="news-more" href="/en/changelog/#v0-6-0">Open page<span class="visually-hidden">: Faltora 0.6.0 – Media management and flexible design with six families and 20 palettes.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-29">2026-12-29</time></p>
+          <h3><a href="/en/changelog/#v0-5-0">Faltora 0.5.0 – Solid structure, auto draft and design trial consolidated.</a></h3>
+          <p>Solid structure, auto draft and design trial consolidated. Core, admin and templates are permanently separated. The automatic draft saves after a short pause and offers to adopt or discard. A design trial tests new templates without publishing. The hosting matrix adds protection and access rules; 248 checks pass.</p>
+          <p><a class="news-more" href="/en/changelog/#v0-5-0">Open page<span class="visually-hidden">: Faltora 0.5.0 – Solid structure, auto draft and design trial consolidated.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-29">2026-12-29</time></p>
+          <h3><a href="/en/changelog/#v0-4-0">Faltora 0.4.0 – Separation, templates, auto draft and hosting matrix.</a></h3>
+          <p>Separation, templates, auto draft and hosting matrix. The application is split into core, admin and templates; the entry point stays short and protected. A declarative template registry allows new designs without rebuilding the application. Auto draft adds saving, adopting and discarding; saving resolves the draft. Protection rules and checks cover templates, drafts and hosting.</p>
+          <p><a class="news-more" href="/en/changelog/#v0-4-0">Open page<span class="visually-hidden">: Faltora 0.4.0 – Separation, templates, auto draft and hosting matrix.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-29">2026-12-29</time></p>
+          <h3><a href="/en/changelog/#v0-3-0">Faltora 0.3.0 – Access with password change, recovery, 2FA and sessions.</a></h3>
+          <p>Access with password change, recovery, 2FA and sessions. An access area combines password, two-factor sign-in and sessions. Password change ends other sessions; a one-time code allows recovery without a mail server. 2FA uses time-based codes and ten single-use recovery codes. Idle and absolute session times are limited; all sessions can be ended after confirmation.</p>
+          <p><a class="news-more" href="/en/changelog/#v0-3-0">Open page<span class="visually-hidden">: Faltora 0.3.0 – Access with password change, recovery, 2FA and sessions.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-29">2026-12-29</time></p>
+          <h3><a href="/en/changelog/#v0-2-2">Faltora 0.2.2 – Backup, restore, error handling and sign-in protection.</a></h3>
+          <p>Backup, restore, error handling and sign-in protection. Content and configuration are backed up before every save; retention by count and days is configurable. Restore shows a preview, verifies checksums, detects conflicts and saves the current state. A backup area allows saving, checking, restoring and exporting content. Errors show a code, calm text and next step; sign-in attempts are rate-limited.</p>
+          <p><a class="news-more" href="/en/changelog/#v0-2-2">Open page<span class="visually-hidden">: Faltora 0.2.2 – Backup, restore, error handling and sign-in protection.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-29">2026-12-29</time></p>
+          <h3><a href="/en/changelog/#v0-2-1">Faltora 0.2.1 – Architecture, data model, migration and separation of credentials.</a></h3>
+          <p>Architecture, data model, migration and separation of credentials. Content is stored as structured data with named fields; configuration and secrets are separate. Multiple administrators and roles with clear capabilities are supported. Legacy data migrates automatically with backup and is repeatable. Clear error pages, password rules and bound sessions improve stability.</p>
+          <p><a class="news-more" href="/en/changelog/#v0-2-1">Open page<span class="visually-hidden">: Faltora 0.2.1 – Architecture, data model, migration and separation of credentials.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-29">2026-12-29</time></p>
+          <h3><a href="/en/changelog/#v0-2-0">Faltora 0.2.0 – System check and storage protection.</a></h3>
+          <p>System check and storage protection. A system check covers 16 points around PHP, extensions, disk space, permissions, sessions and HTTPS. Setup shows green, yellow, red or grey with a solution hint and blocks on red items. Internal files and storage folders are protected from direct calls; external storage is supported. A test-server router and configuration templates ease local development and tests.</p>
+          <p><a class="news-more" href="/en/changelog/#v0-2-0">Open page<span class="visually-hidden">: Faltora 0.2.0 – System check and storage protection.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-29">2026-12-29</time></p>
+          <h3><a href="/en/changelog/#v0-1-1">Faltora 0.1.1 – Technical audit, foundation and documentation.</a></h3>
+          <p>Technical audit, foundation and documentation. A technical audit records features, gaps, severity and effort. Test tools automatically check many widths, combinations, zoom and long words. Security headers and protection rules for storage folders were added. A long-term documentation set describes planning, architecture, tests and handover.</p>
+          <p><a class="news-more" href="/en/changelog/#v0-1-1">Open page<span class="visually-hidden">: Faltora 0.1.1 – Technical audit, foundation and documentation.</span> →</a></p>
+        </article>
+        <article class="feed-entry">
+          <p class="news-meta"><time datetime="2026-12-29">2026-12-29</time></p>
+          <h3><a href="/en/changelog/#v0-1">Faltora 0.1 – Pilot version of the CMS.</a></h3>
+          <p>Pilot version of the CMS. A one-page CMS offers 20 industry styles and three layout families. The studio shows a live preview; setup finishes with a confirmation file. Sessions and forms are protected; content is stored atomically. A content security policy and first tests secure the start.</p>
+          <p><a class="news-more" href="/en/changelog/#v0-1">Open page<span class="visually-hidden">: Faltora 0.1 – Pilot version of the CMS.</span> →</a></p>
+        </article>
+        </section>
+        <section class="feed-address" aria-labelledby="feed-address-title">
+          <h2 id="feed-address-title">Feed address</h2>
+          <p>Copy this address into your RSS reader to receive new entries.</p>
+          <pre><code>https://agutroil.github.io/en/changelog/changelog.xml</code></pre>
+        </section>
+      </section>
+    </main>
+  <!-- Shared footer: tools/templates/site-footer.html -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-row">
+        <div class="site-footer-brand">
+          <strong>Agutroil</strong>
+          <p>Code. Linux. Magic.</p>
+        </div>
+        <nav class="site-footer-links" aria-label="Footer navigation">
+          <a href="/en/">Home</a>
+          <a href="/en/news/">News</a>
+          <a href="/en/projects/">Projects</a>
+          <a href="/en/changelog/#v1-34-0">Changelog</a>
+          <a href="/en/search/">Search</a>
+          <a href="https://github.com/Agutroil">GitHub @Agutroil</a>
+          <a href="/legal-notice.html">Legal notice</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="mailto:kontakt@agutroil.de">kontakt@agutroil.de</a>
+        </nav>
+        <nav class="site-footer-languages" aria-label="Language" role="group">
+          <a lang="de" hreflang="de" href="/">Deutsch</a>
+          <a lang="en" hreflang="en" href="/en/" aria-current="page">English</a>
+        </nav>
+      </div>
+      <div class="site-footer-meta">
+        <span>© 2027 Anton Deister · Agutroil · <span aria-hidden="true">🐧</span> Powered by Linux · Crafted by Agutroil</span>
+
+      </div>
+    </div>
+  </footer>
+  <!-- End shared footer -->
+  </body>
+</html>
