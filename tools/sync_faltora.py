@@ -7,6 +7,15 @@ committed HEAD state, so uncommitted work is not published by accident. The
 default is a dry run (--check); files are written only with --apply. Editorial
 entries marked with "reviewed": true are never overwritten, and news entries
 are never created or changed.
+
+Only sourced Faltora fields are updated in projects.json and seo.json:
+- project "faltora": version, date, lastModified;
+- exact old/new version and date tokens inside statusText and changelog link
+  labels (all other editorial wording stays byte-for-byte unchanged);
+- changelog link anchors (including the portfolio project's changelog link);
+- SEO changelog version and entry-count tokens in title and description.
+Summaries, capabilities, screenshots, news, other SEO pages and all other
+editorial text are never touched. Missing source files fail loudly.
 """
 from __future__ import annotations
 
@@ -133,6 +142,44 @@ def _iso_date(value: str) -> str | None:
         except ValueError:
             continue
     return None
+
+
+def _de_date(value: str) -> str:
+    try:
+        return date.fromisoformat(value).strftime('%d.%m.%Y')
+    except (TypeError, ValueError):
+        return value or ''
+
+
+def _replace_version_tokens(value: str, old_version: str, new_version: str,
+                            old_date: str = '', new_date: str = '') -> str:
+    """Replace only exact sourced version/date tokens; keep all wording intact."""
+    if not isinstance(value, str):
+        return value
+    if old_version and old_version != new_version:
+        value = re.sub(r'(?<![\d.])' + re.escape(old_version) + r'(?![\d])', new_version, value)
+    if old_date and new_date and old_date != new_date:
+        value = value.replace(old_date, new_date)
+        old_de, new_de = _de_date(old_date), _de_date(new_date)
+        if old_de and new_de and old_de != new_de:
+            value = value.replace(old_de, new_de)
+    return value
+
+
+def _replace_faltora_reference(value: str, old_version: str, new_version: str,
+                               old_date: str = '', new_date: str = '') -> str:
+    """Update only 'Faltora <version>' references and dates, never screenshot/other versions."""
+    if not isinstance(value, str):
+        return value
+    if old_version and new_version and old_version != new_version:
+        value = re.sub(r'(?<![\d.])Faltora\s+' + re.escape(old_version) + r'(?![\d])',
+                       lambda match: match.group(0)[:-len(old_version)] + new_version, value)
+    if old_date and new_date and old_date != new_date:
+        value = value.replace(old_date, new_date)
+        old_de, new_de = _de_date(old_date), _de_date(new_date)
+        if old_de and new_de and old_de != new_de:
+            value = value.replace(old_de, new_de)
+    return value
 
 
 def load_release_limit(path: str | Path | None = None) -> dict:
@@ -519,11 +566,16 @@ def compute_plan(content_dir: str | Path, sources: dict[str, str],
     content = Path(content_dir)
     versions_path = content / 'versions.json'
     changelog_path = content / 'changelog.json'
-    if not versions_path.is_file() or not changelog_path.is_file():
-        raise SyncError(f'Portfolio-Inhalte fehlen in {content}')
+    projects_path = content / 'projects.json'
+    seo_path = content / 'seo.json'
+    for required in (versions_path, changelog_path, projects_path, seo_path):
+        if not required.is_file():
+            raise SyncError(f'Portfolio-Inhalte fehlen in {content}: {required.name}')
     try:
         versions_data = json.loads(versions_path.read_text(encoding='utf-8'))
         changelog_data = json.loads(changelog_path.read_text(encoding='utf-8'))
+        projects_data = json.loads(projects_path.read_text(encoding='utf-8'))
+        seo_data = json.loads(seo_path.read_text(encoding='utf-8'))
     except ValueError as error:
         raise SyncError(f'Portfolio-Inhalte nicht lesbar: {error}') from error
     release = release_limit or load_release_limit()
@@ -671,15 +723,74 @@ def compute_plan(content_dir: str | Path, sources: dict[str, str],
         versions_data['startingPoint'] = newest['version']
     versions_data['entries'] = planned_versions_entries
 
+    # projects.json and seo.json: set only sourced Faltora fields. Editorial text,
+    # news, screenshots and all other fields stay byte-for-byte untouched.
+    target_version = versions_data.get('startingPoint') or version_data.get('version') or ''
+    target_entry = next((entry for entry in planned_changelog_entries
+                         if entry.get('version') == target_version), None)
+    if target_entry is None and planned_changelog_entries:
+        target_entry = max(planned_changelog_entries,
+                           key=lambda entry: _version_key(entry['version']))
+        target_version = target_entry.get('version', target_version)
+    target_date = target_entry.get('date', '') if target_entry else ''
+    target_anchor = 'v' + target_version.replace('.', '-') if target_version else ''
+
+    faltora_project = next((project for project in projects_data.get('projects', [])
+                            if project.get('id') == 'faltora' or project.get('slug') == 'faltora'), None)
+    old_project_version = faltora_project.get('version', '') if faltora_project else ''
+    old_project_date = faltora_project.get('date', '') if faltora_project else ''
+    if faltora_project is not None:
+        if target_version:
+            faltora_project['version'] = target_version
+        if target_date:
+            faltora_project['date'] = target_date
+            faltora_project['lastModified'] = target_date
+    for project in projects_data.get('projects', []):
+        for locale in ('de', 'en'):
+            status_text = project.get('statusText', {}).get(locale)
+            if isinstance(status_text, str):
+                project['statusText'][locale] = _replace_faltora_reference(
+                    status_text, old_project_version, target_version,
+                    old_project_date, target_date)
+            for link in project.get('links', {}).get(locale, []):
+                if not isinstance(link, dict):
+                    continue
+                href = link.get('href')
+                if isinstance(href, str) and target_anchor:
+                    match = re.match(r'^(.*?/(?:en/)?changelog/)#v[\d-]+$', href)
+                    if match:
+                        link['href'] = match.group(1) + '#' + target_anchor
+                if isinstance(link.get('label'), str):
+                    link['label'] = _replace_faltora_reference(
+                        link['label'], old_project_version, target_version)
+
+    planned_doc_count = len(planned_changelog_entries)
+    for key in ('/changelog/', '/en/changelog/'):
+        page = seo_data.get('pages', {}).get(key)
+        if not isinstance(page, dict):
+            continue
+        for field in ('title', 'description'):
+            if isinstance(page.get(field), str):
+                value = _replace_version_tokens(page[field], old_project_version, target_version)
+                value = re.sub(r'\b\d+ (Versionen|versions)\b',
+                               lambda match, count=planned_doc_count: f'{count} {match.group(1)}', value)
+                page[field] = value
+
     versions_payload = json.dumps(versions_data, ensure_ascii=False, indent=2) + '\n'
     changelog_payload = json.dumps({'schemaVersion': changelog_data.get('schemaVersion', 1),
                                     'entries': planned_changelog_entries},
                                    ensure_ascii=False, indent=2) + '\n'
+    projects_payload = json.dumps(projects_data, ensure_ascii=False, indent=2) + '\n'
+    seo_payload = json.dumps(seo_data, ensure_ascii=False, indent=2) + '\n'
     changed = {}
     if versions_payload != versions_path.read_text(encoding='utf-8'):
         changed[versions_path] = versions_payload
     if changelog_payload != changelog_path.read_text(encoding='utf-8'):
         changed[changelog_path] = changelog_payload
+    if projects_payload != projects_path.read_text(encoding='utf-8'):
+        changed[projects_path] = projects_payload
+    if seo_payload != seo_path.read_text(encoding='utf-8'):
+        changed[seo_path] = seo_payload
     return {
         'changed': changed,
         'open_points': open_points,

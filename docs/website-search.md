@@ -82,14 +82,29 @@ reported, not gated alone). It fails on console errors, failed network requests,
 external requests, overflow and targets below 44 pixels. Ceilings live in
 `BUDGETS` and are set just above the measured local build:
 
-- index size at most 260,000 bytes;
+- index size at most 260,000 bytes, read from `tools/content/search-scope.json`;
 - each search page HTML at most 280,000 bytes;
 - search page weight (HTML, CSS, JavaScript and index) at most 620,000 bytes;
 - search CSS at most 10,000 bytes;
 - result time median at most 250 ms, average of medians at most 80 ms; the worst single sample is reported without failing alone.
 
-`Portfolio checks` installs Chromium and Firefox and runs this check before the
-performance budgets.
+## Search scope and budget (P-AW22)
+
+`tools/content/search-scope.json` lists public page groups and every
+documentation file with `include` and a short `reason`. `docs/PRUEFPROTOKOLL.md`
+is listed with `include: false`; all `docs/*.md` and `README.md` must be listed.
+`tools/search_scope.py` validates it; `build_search.py` uses it for scope and
+budget. `tools/check_search_budget.py` reports actual size, limit and remaining
+bytes and exits 1 on excess; the budget is not raised.
+
+After deployment (push/manual, not pull requests) `Portfolio checks` runs
+`tools/check_release.py --wait-seconds 120 --json release.json --html
+release.html`: HTTP status and byte sizes for `/`, `/en/`, `/projekte/faltora/`,
+`/changelog/`, `/suche/`, `/en/search/`, `/assets/search-index.json` and a 404
+path; live portfolio/Faltora versions against central sources; 0 hits for the
+blocked next Faltora version; and `check_search.py --live`. Both files join the
+measurement artifact. Manual runs fail with exit code 1 without network or on
+mismatch.
 
 ## Browser- und Vorlesehilfe-Protokoll (P-AW18, 2027-01-02)
 

@@ -26,7 +26,9 @@ python3 tools/check_website.py --report
 python3 tools/sync_faltora.py --check
 python3 tools/check_seo.py
 python3 tools/check_accessibility.py
+python3 tools/check_search_budget.py
 python3 tools/check_search.py --json search.json
+python3 tools/check_release.py --json release.json --html release.html
 TEST_CHROME=/usr/bin/google-chrome python3 tools/check_performance.py --json performance.json
 ```
 

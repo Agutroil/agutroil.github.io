@@ -25,21 +25,27 @@ geändert, die neue Version redaktionell auf Deutsch und Englisch geprüft und a
 1. `tools/faltora-freigabe.json` auf die abgenommene Version und das Datum setzen.
 2. `python3 tools/sync_faltora.py --check` und danach `--apply` ausführen.
 3. Neue Einträge in `tools/content/changelog.json` und `tools/content/versions.json`
-   auf Deutsch und Englisch prüfen, `reviewed` setzen und Projektversion sowie
-   Changelog-Texte in `tools/content/projects.json` und `tools/content/seo.json`
-   aus dem zentralen Stand angleichen. Keine Version, Screenshot-Angabe oder
-   Zusammenfassung von Hand in erzeugte Seiten eintragen.
+   auf Deutsch und Englisch prüfen und `reviewed` setzen. `tools/sync_faltora.py --apply`
+   setzt aus derselben Quelle nur Quellenfelder in `projects.json` und `seo.json`:
+   Faltora-Version, Datum, `lastModified`, `Faltora <Version>`- und Datumsangaben
+   in Status/Links, Changelog-Anker sowie Version/Anzahl im Changelog-SEO.
+   Redaktionelle Texte, Screenshots, News und andere SEO-Seiten bleiben unverändert.
+   `--check` meldet „Keine Unterschiede.“; ein zweiter Lauf ändert nichts. Keine
+   Werte von Hand in erzeugte Seiten eintragen.
 4. `python3 tools/build_site.py` und `python3 tools/build_search.py` neu bauen.
-5. `build_site.py --check`, `build_search.py --check`, alle Unit-Tests,
-   `check_website.py`, `check_seo.py`, `check_versions.py`,
-   `check_version_literals.py`, `check_accessibility.py`, `check_night.py`,
+5. `build_site.py --check`, `build_search.py --check`, Unit-Tests, `check_website.py`,
+   `check_seo.py`, `check_versions.py`, `check_version_literals.py`,
+   `check_search_budget.py`, `check_accessibility.py`, `check_night.py`,
    `check_performance.py`, `check_search.py`, `check_acceptance.py` und
    `sync_faltora.py --check` prüfen. `tools/check_version_literals.py` verbietet
    fest geschriebene Portfolio-Versionsnummern außerhalb der klaren Ausnahmen
    (Changelog-/Produkthistorie, Testdateien, Messartefakte) und läuft zusätzlich in
    `check_versions.py` sowie im Workflow „Portfolio checks“ mit.
-6. Die Gesamtabnahme über alle Seiten und Größen ausführen, committen und auf
-   `main` pushen. Vorlesehilfen, echte Geräte und Safari bleiben manuelle Prüfpunkte
+6. Gesamtabnahme ausführen, committen und auf `main` pushen. Danach prüft
+   `python3 tools/check_release.py --wait-seconds 120 --json release.json --html release.html`
+   live HTTP-Status und Byte-Größen, den 404-Fall, Portfolio- und Faltora-Version,
+   0 Treffer der gesperrten Folgeversion und `check_search.py --live`; ohne Netz
+   Exitcode 1. Vorlesehilfen, echte Geräte und Safari bleiben manuelle Prüfpunkte
    nach [PRUEFPROTOKOLL.md](PRUEFPROTOKOLL.md); sie werden nicht als automatisch
    bestanden gemeldet.
 

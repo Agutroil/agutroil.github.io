@@ -26,6 +26,7 @@ from build_search import (FILTER_AREAS, FILTER_LANGUAGES, FILTER_LABELS, FILTER_
 from check_seo import PAIRS, file_for, is_english
 from check_website import Document
 from measurement_report import attach_measurement, write_report_files
+from search_scope import load_scope
 from site_assets import ROOT
 
 try:
@@ -41,7 +42,7 @@ NORMALIZED_TERMS = ['uber', 'grosse', 'strasse']
 
 # Ceilings are set just above the measured local build.
 BUDGETS = {
-    'index_max_bytes': 260000,
+    'index_max_bytes': load_scope()['budgetBytes'],
     'html_max_bytes': 280000,
     'page_max_bytes': 620000,
     'css_max_bytes': 10000,
