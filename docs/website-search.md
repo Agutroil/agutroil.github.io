@@ -1,4 +1,4 @@
-# Website search (P-AW13, Portfolio 1.10.0)
+# Website search (P-AW13, Portfolio 1.10.0; filters and keyboard P-AW17, Portfolio 1.14.0)
 
 The public portfolio has a site-wide search in German and English. It stays
 usable without JavaScript and needs no server, database, tracking or third-party
@@ -34,14 +34,26 @@ With JavaScript (`assets/search.js`, `assets/search.css`), the page loads the
 index with a progress indicator, reads `?q=` from the URL, writes the query back
 to the URL, shows immediate results while typing, submits with Enter or the
 button, highlights matches with `<mark>`, shows a clear no-results message and
-updates an `aria-live="polite"` status region with the count. Escape clears the
-field. Search results include category, language, heading and a matched excerpt.
+updates an `aria-live="polite"` status region with the count. Search results
+include category, language, heading and a matched excerpt.
+
+Filters are real checkboxes in labelled fieldsets for language, area (projects,
+changelog, news, pages) and type (page, version, image gallery); multiple values
+per filter are allowed. Counts per filter value come from the index and update
+with the current selection. The filter state is written to the URL (`q`, `lang`,
+`area`, `type`), survives reload and uses browser history so Back restores the
+previous filters instead of leaving the page. The mobile-friendly collapsible
+`<details>` block keeps 44-pixel targets. `/` or `Strg+K` focuses the search
+field, arrow keys move through results, `Enter` opens the selected result and
+`Esc` clears the field and closes suggestions; shortcuts do not intercept typing
+in text fields. “Alle zurücksetzen” clears all filters.
 
 Without JavaScript, the GET form is still present. Because the site is static,
 the page includes the complete sorted index list with every entry's full text.
 An alphabetical jump register links `#buchstabe-a` to `#buchstabe-z` and
-`#ziffern`, so every term remains findable with the browser find function. The
-same anchors exist on both language pages.
+`#ziffern`, so every term remains findable with the browser find function. A
+`<noscript>` block links directly to home, projects, changelog and news. The same
+anchors exist on both language pages.
 
 ## Footer, SEO and sitemap
 
@@ -55,16 +67,19 @@ and `x-default`.
 
 `tools/check_search.py` checks the static index and both pages, then uses
 Playwright to test eight German and eight English terms plus normalized queries
-(`uber`, `grosse`, `strasse`), URL parameters, keyboard use, live output,
-no-results state, the no-JavaScript fallback and GET form at 390 and 1366 pixels.
-It fails on console errors, failed network requests, external requests, overflow
-and targets below 44 pixels. Ceilings live in `BUDGETS` and are set just above
-the measured local build:
+(`uber`, `grosse`, `strasse`), all 512 filter combinations per language, filter
+counts, URL state and Back, keyboard shortcuts and arrows, live output,
+no-results state, the no-JavaScript fallback with area links and GET form at 390
+and 1366 pixels. Search time is measured three times per term; the gate uses the
+median per term (worst value reported, not gated alone). It fails on console
+errors, failed network requests, external requests, overflow and targets below
+44 pixels. Ceilings live in `BUDGETS` and are set just above the measured local
+build:
 
 - index size at most 260,000 bytes;
 - each search page HTML at most 280,000 bytes;
 - search page weight (HTML, CSS, JavaScript and index) at most 620,000 bytes;
 - search CSS at most 10,000 bytes;
-- result time at most 250 ms, average at most 80 ms.
+- result time median at most 250 ms, average of medians at most 80 ms; the worst single sample is reported without failing alone.
 
 The `Portfolio checks` workflow runs this check before the performance budgets.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.13.0",
+  "version": "1.14.0",
   "history": [
     {
       "version": "1.00.0",
@@ -140,6 +140,16 @@
       "benefit": {
         "de": "Das Portfolio zeigt den aktuellen Faltora-Stand 1.32.0 mit Webspace-Schutz auf Deutsch und Englisch.",
         "en": "The portfolio shows the current Faltora release 1.32.0 with webspace protection in German and English."
+      }
+    },
+    {
+      "version": "1.14.0",
+      "package": "P-AW17",
+      "date": "2027-01-02",
+      "summary": "Suche 2.0 mit Filtern und Tastaturkürzeln",
+      "benefit": {
+        "de": "Die Suche lässt sich nach Sprache, Bereich und Typ filtern, im Adressfeld teilen und vollständig per Tastatur bedienen; so finden Besucher schneller das Richtige.",
+        "en": "Search can be filtered by language, area and type, shared through the address, and used fully by keyboard, so visitors find the right content faster."
       }
     }
   ]

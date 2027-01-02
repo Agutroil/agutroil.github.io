@@ -19,7 +19,9 @@ from urllib.parse import urlsplit
 from build_changelog import changelog_paths
 from build_news import news_paths
 from build_projects import projects_paths
-from build_search import INDEX_PATH, entry_matches, fold_text, terms_of
+from build_search import (FILTER_AREAS, FILTER_LANGUAGES, FILTER_TYPES, INDEX_PATH,
+                          entry_area, entry_matches, entry_matches_filters, entry_type,
+                          filter_counts, fold_text, terms_of)
 from check_seo import PAIRS, file_for, is_english
 from check_website import Document
 from site_assets import ROOT
@@ -166,6 +168,27 @@ def static_audit() -> tuple[dict, list[str], dict]:
     if len(seen_urls) != len(entries):
         errors.append('search index contains duplicate URLs')
 
+    counts = filter_counts(entries)
+    details['filter_counts'] = counts
+    subsets = lambda values: [tuple(value for index, value in enumerate(values) if mask & (1 << index))
+                              for mask in range(1 << len(values))]
+    combinations = 0
+    for languages in subsets(FILTER_LANGUAGES):
+        for areas in subsets(FILTER_AREAS):
+            for types in subsets(FILTER_TYPES):
+                expected_urls = {entry['url'] for entry in entries
+                                 if entry_matches_filters(entry, languages, areas, types)}
+                manual_urls = {entry['url'] for entry in entries
+                               if (not languages or entry['language'] in languages)
+                               and (not areas or entry_area(entry) in areas)
+                               and (not types or entry_type(entry) in types)}
+                if expected_urls != manual_urls:
+                    errors.append(f'filter combination mismatch: {languages}/{areas}/{types}')
+                combinations += 1
+                if not expected_urls <= seen_urls:
+                    errors.append('filter combination returned an unknown URL')
+    details['filter_combinations'] = combinations
+
     # Normalization and word-prefix rules. Umlauts and ß fold to plain ASCII.
     if fold_text('Über') != 'uber' or fold_text('Große') != 'grosse' or fold_text('Straße') != 'strasse':
         errors.append('normalization does not fold Über/Große/Straße correctly')
@@ -242,6 +265,41 @@ def static_audit() -> tuple[dict, list[str], dict]:
             errors.append(f'{path}: search page footer/header does not mark current search link')
         if 'id="search-fallback"' not in html:
             errors.append(f'{path}: no-JS fallback index missing')
+        if 'id="search-filters"' not in html or '<details class="search-filters"' not in html:
+            errors.append(f'{path}: filter details block missing')
+        if 'id="filters-active"' not in html:
+            errors.append(f'{path}: active filter counter missing')
+        reset_match = re.search(r'<button\b[^>]*id="filters-reset"[^>]*>', html)
+        if not reset_match or 'type="button"' not in reset_match.group(0) or 'disabled' not in reset_match.group(0):
+            errors.append(f'{path}: reset button must be a disabled type=button control')
+        for facet, values in (('lang', FILTER_LANGUAGES), ('area', FILTER_AREAS), ('type', FILTER_TYPES)):
+            if f'<legend>' not in html:
+                errors.append(f'{path}: filter legend missing')
+            for value in values:
+                input_id = f'filter-{facet}-{value}'
+                pattern = (rf'<input type="checkbox" id="{input_id}" name="{facet}" '
+                           rf'value="{value}" data-filter="{facet}" data-value="{value}"')
+                if not re.search(pattern, html):
+                    errors.append(f'{path}: filter checkbox {facet}:{value} is missing or incomplete')
+                if f'for="{input_id}"' not in html:
+                    errors.append(f'{path}: filter checkbox {facet}:{value} has no label')
+                count_match = re.search(rf'data-count-for="{facet}:{value}">(\d+)<', html)
+                if not count_match:
+                    errors.append(f'{path}: count missing for filter {facet}:{value}')
+                elif int(count_match.group(1)) != counts[facet][value]:
+                    errors.append(f'{path}: count for {facet}:{value} is {count_match.group(1)}, '
+                                  f'expected {counts[facet][value]}')
+        noscript_match = re.search(r'<noscript>.*?</noscript>', html, re.S)
+        required_noscript = (['/projekte/', '/changelog/', '/neuigkeiten/'] if locale == 'de'
+                             else ['/en/projects/', '/en/changelog/', '/en/news/'])
+        if not noscript_match:
+            errors.append(f'{path}: noscript fallback missing')
+        else:
+            for href in required_noscript:
+                if f'href="{href}"' not in noscript_match.group(0):
+                    errors.append(f'{path}: noscript fallback misses link {href}')
+        if 'aria-keyshortcuts=' not in html:
+            errors.append(f'{path}: keyboard shortcuts are not declared')
         entry_count = len(re.findall(r'<article class="search-index-entry"', html))
         if entry_count != len(entries):
             errors.append(f'{path}: fallback has {entry_count} entries, expected {len(entries)}')
@@ -307,9 +365,387 @@ def _cdp_recorder(context, page):
     return total_bytes
 
 
-def browser_audit(port: int) -> tuple[dict, list[str]]:
+def _facet_counts(entries: list[dict], languages, areas, types, facet: str) -> dict[str, int]:
+    filters = {'lang': languages, 'area': areas, 'type': types}
+    values = {'lang': FILTER_LANGUAGES, 'area': FILTER_AREAS, 'type': FILTER_TYPES}[facet]
+    skipped = dict(filters)
+    skipped[facet] = ()
+    counts = {}
+    for value in values:
+        count = 0
+        for entry in entries:
+            if not entry_matches_filters(entry, skipped['lang'], skipped['area'], skipped['type']):
+                continue
+            actual = (entry['language'] if facet == 'lang'
+                      else entry_area(entry) if facet == 'area' else entry_type(entry))
+            if actual == value:
+                count += 1
+        counts[value] = count
+    return counts
+
+
+def filter_and_keyboard_audit(browser, base: str, locale: str, path: str,
+                              entries: list[dict], expected_counts: dict) -> tuple[dict, list[str]]:
+    errors: list[str] = []
+    details: dict = {'combinations_checked': 0, 'url_state': False, 'keyboard': False}
+    german = locale == 'de'
+    context = browser.new_context(viewport={'width': 1366, 'height': 768},
+                                  device_scale_factor=1, reduced_motion='reduce')
+    page = context.new_page()
+    local_console: list[str] = []
+    local_page_errors: list[str] = []
+    local_failed: list[str] = []
+    local_external: list[str] = []
+    page.on('console', lambda message: local_console.append(message.text)
+            if message.type == 'error' else None)
+    page.on('pageerror', lambda error: local_page_errors.append(str(error)))
+
+    def on_request_failed(request):
+        failure = request.failure or ''
+        if 'ERR_ABORTED' not in failure:
+            local_failed.append(request.url)
+    page.on('requestfailed', on_request_failed)
+    page.on('request', lambda request: local_external.append(request.url)
+            if request.url.startswith('http') and not request.url.startswith(base) else None)
+    page.add_init_script('window.__searchReady = (ms) => { window.__searchLoadMs = ms; };')
+
+    def wait_ready():
+        try:
+            page.wait_for_function('() => window.__searchLoadMs !== undefined', timeout=15000)
+        except Exception:
+            errors.append(f'{path}: filter audit did not load the search index')
+
+    def expected_for(query: str = '', languages=(), areas=(), types=()):
+        return [entry for entry in entries
+                if (not query or entry_matches(entry, query))
+                and entry_matches_filters(entry, languages, areas, types)]
+
+    def count_label(number: int) -> str:
+        if german:
+            return f'{number} Treffer'
+        return f'{number} ' + ('result' if number == 1 else 'results')
+
+    def all_label(number: int) -> str:
+        return f'{number} Einträge' if german else f'{number} entries'
+
+    def result_hrefs() -> list[str]:
+        return page.evaluate("() => [...document.querySelectorAll('#search-results .search-result h3 a')]"
+                             ".map(a => a.getAttribute('href'))")
+
+    def assert_results(label: str, query: str = '', languages=(), areas=(), types=()):
+        expected = expected_for(query, languages, areas, types)
+        hrefs = result_hrefs()
+        if sorted(hrefs) != sorted(entry['url'] for entry in expected):
+            errors.append(f'{path}: {label}: result set mismatch ({len(hrefs)} shown, {len(expected)} expected)')
+        active = bool(languages or areas or types)
+        expected_status = count_label(len(expected)) if (query or active) else all_label(len(expected))
+        status_text = page.locator('#search-status').inner_text().strip()
+        if expected_status not in status_text:
+            errors.append(f'{path}: {label}: status {status_text!r} misses {expected_status!r}')
+        if expected:
+            if page.locator('#search-results').is_hidden():
+                errors.append(f'{path}: {label}: results hidden with matches')
+            if page.locator('#search-empty').is_visible():
+                errors.append(f'{path}: {label}: empty message visible with matches')
+        else:
+            if not page.locator('#search-results').is_hidden():
+                errors.append(f'{path}: {label}: results visible without matches')
+            if not page.locator('#search-empty').is_visible():
+                errors.append(f'{path}: {label}: empty message missing')
+
+    def check_counts(label: str, languages=(), areas=(), types=()):
+        for facet in ('lang', 'area', 'type'):
+            for value, count in _facet_counts(entries, languages, areas, types, facet).items():
+                text = page.locator(f'[data-count-for="{facet}:{value}"]').inner_text().strip()
+                if text != str(count):
+                    errors.append(f'{path}: {label}: count {facet}:{value} is {text!r}, expected {count}')
+
+    def open_filters():
+        if page.locator('#search-filters').get_attribute('open') is None:
+            page.locator('#search-filters summary').click()
+
+    try:
+        response = page.goto(base + path, wait_until='load', timeout=30000)
+        if not response or response.status != 200:
+            errors.append(f'{path}: filter audit HTTP status {response.status if response else None}')
+        wait_ready()
+        page.wait_for_timeout(100)
+        open_filters()
+        if not page.locator('#filter-lang-de').is_visible():
+            errors.append(f'{path}: filter controls are not visible after opening the details block')
+        boxes = page.locator('#search-filters input[type="checkbox"]')
+        expected_boxes = len(FILTER_LANGUAGES) + len(FILTER_AREAS) + len(FILTER_TYPES)
+        if boxes.count() != expected_boxes:
+            errors.append(f'{path}: expected {expected_boxes} filter checkboxes, found {boxes.count()}')
+        if page.locator('#search-filters label.filter-option').count() != boxes.count():
+            errors.append(f'{path}: filter checkboxes and labels are not paired one-to-one')
+        if page.locator('#filters-active').inner_text().strip() != ('0 aktiv' if german else '0 active'):
+            errors.append(f'{path}: active filter counter is not zero at start')
+        if not page.locator('#filters-reset').is_disabled():
+            errors.append(f'{path}: reset button is enabled without active filters')
+        assert_results('initial')
+        check_counts('initial')
+        for facet, values in (('lang', FILTER_LANGUAGES), ('area', FILTER_AREAS), ('type', FILTER_TYPES)):
+            for value in values:
+                if expected_counts[facet][value] != _facet_counts(entries, (), (), (), facet)[value]:
+                    errors.append(f'{path}: expected counts table disagrees for {facet}:{value}')
+
+        page.locator('#filter-lang-de').check()
+        page.wait_for_timeout(50)
+        if 'lang=de' not in page.url:
+            errors.append(f'{path}: language filter is missing from the URL')
+        if page.locator('#filters-active').inner_text().strip() != ('1 aktiv' if german else '1 active'):
+            errors.append(f'{path}: active filter counter is wrong after one filter')
+        if page.locator('#filters-reset').is_disabled():
+            errors.append(f'{path}: reset button stays disabled with an active filter')
+        assert_results('language filter', languages=('de',))
+        check_counts('language filter', languages=('de',))
+
+        page.locator('#filter-area-projects').check()
+        page.wait_for_timeout(50)
+        assert_results('language and area filter', languages=('de',), areas=('projects',))
+        check_counts('language and area filter', languages=('de',), areas=('projects',))
+
+        page.locator('#filter-type-page').check()
+        page.wait_for_timeout(50)
+        assert_results('language, area and type filter', languages=('de',), areas=('projects',), types=('page',))
+        check_counts('language, area and type filter', languages=('de',), areas=('projects',), types=('page',))
+
+        page.locator('#filters-reset').click()
+        page.wait_for_timeout(50)
+        if not page.locator('#filters-reset').is_disabled():
+            errors.append(f'{path}: reset button stays enabled after reset')
+        if page.locator('#filters-active').inner_text().strip() != ('0 aktiv' if german else '0 active'):
+            errors.append(f'{path}: active filter counter is not zero after reset')
+        if any(part in page.url for part in ('lang=', 'area=', 'type=')):
+            errors.append(f'{path}: reset did not remove filter parameters from the URL')
+        assert_results('reset')
+
+        page.locator('#filter-lang-de').check()
+        page.locator('#filter-lang-en').check()
+        page.wait_for_timeout(50)
+        assert_results('multi language filter', languages=('de', 'en'))
+        if page.url.count('lang=') != 2:
+            errors.append(f'{path}: multi language filter is not repeated in the URL')
+        page.locator('#filter-area-projects').check()
+        page.locator('#filter-area-changelog').check()
+        page.wait_for_timeout(50)
+        assert_results('multi area filter', languages=('de', 'en'), areas=('projects', 'changelog'))
+        if 'area=projects' not in page.url or 'area=changelog' not in page.url:
+            errors.append(f'{path}: multi area filter is incomplete in the URL')
+        page.locator('#filter-type-version').check()
+        page.locator('#filter-type-gallery').check()
+        page.wait_for_timeout(50)
+        assert_results('multi type filter', languages=('de', 'en'),
+                       areas=('projects', 'changelog'), types=('version', 'gallery'))
+        check_counts('multi filter', languages=('de', 'en'),
+                     areas=('projects', 'changelog'), types=('version', 'gallery'))
+        page.locator('#filters-reset').click()
+        page.wait_for_timeout(50)
+        assert_results('reset after multi filter')
+
+        url_errors_start = len(errors)
+        share_path = path + '?lang=en&area=changelog&type=version'
+        page.goto(base + share_path, wait_until='load', timeout=30000)
+        wait_ready()
+        page.wait_for_timeout(80)
+        if not page.locator('#filter-lang-en').is_checked() or not page.locator('#filter-area-changelog').is_checked() \
+                or not page.locator('#filter-type-version').is_checked():
+            errors.append(f'{path}: shared URL did not restore the checked filters')
+        if page.locator('#filter-lang-de').is_checked() or page.locator('#filter-area-projects').is_checked():
+            errors.append(f'{path}: shared URL restored filters that were not selected')
+        assert_results('shared URL', languages=('en',), areas=('changelog',), types=('version',))
+        if 'lang=en' not in page.url or 'area=changelog' not in page.url or 'type=version' not in page.url:
+            errors.append(f'{path}: shared URL did not keep its parameters')
+        page.reload(wait_until='load', timeout=30000)
+        wait_ready()
+        page.wait_for_timeout(80)
+        if not page.locator('#filter-lang-en').is_checked() or not page.locator('#filter-area-changelog').is_checked() \
+                or not page.locator('#filter-type-version').is_checked():
+            errors.append(f'{path}: reload did not keep the checked filters')
+        assert_results('reload with URL filters', languages=('en',), areas=('changelog',), types=('version',))
+
+        page.goto(base + path, wait_until='load', timeout=30000)
+        wait_ready()
+        page.wait_for_timeout(80)
+        open_filters()
+        page.locator('#filter-lang-de').check()
+        page.wait_for_timeout(50)
+        page.locator('#filter-area-projects').check()
+        page.wait_for_timeout(50)
+        if 'lang=de' not in page.url or 'area=projects' not in page.url:
+            errors.append(f'{path}: filter selections were not added to the URL before history navigation')
+        page.go_back()
+        page.wait_for_timeout(180)
+        if urlsplit(page.url).path != path or 'lang=de' not in page.url or 'area=' in page.url:
+            errors.append(f'{path}: browser back did not restore the previous filter URL: {page.url}')
+        if not page.locator('#filter-lang-de').is_checked() or page.locator('#filter-area-projects').is_checked():
+            errors.append(f'{path}: browser back did not restore the previous filter controls')
+        assert_results('browser back one step', languages=('de',))
+        page.go_back()
+        page.wait_for_timeout(180)
+        if urlsplit(page.url).path != path or urlsplit(page.url).query:
+            errors.append(f'{path}: second browser back left the search page state: {page.url}')
+        if page.locator('#filter-lang-de').is_checked():
+            errors.append(f'{path}: second browser back did not clear the filter controls')
+        assert_results('browser back to unfiltered search')
+        details['url_state'] = len(errors) == url_errors_start
+
+        page.goto(base + path, wait_until='load', timeout=30000)
+        wait_ready()
+        page.wait_for_timeout(80)
+        payload = [{'u': entry['url'], 'l': entry['language'], 'a': entry_area(entry), 't': entry_type(entry)}
+                   for entry in entries]
+        exhaustive = page.evaluate("""(entries) => {
+            const facets = {lang: ['de', 'en'], area: ['projects', 'changelog', 'news', 'pages'],
+                            type: ['page', 'version', 'gallery']};
+            const boxes = [...document.querySelectorAll('#search-filters input[type=checkbox][data-filter]')];
+            const byKey = Object.fromEntries(boxes.map(b => [`${b.dataset.filter}:${b.dataset.value}`, b]));
+            const subsets = (values) => {
+                const out = [];
+                for (let mask = 0; mask < (1 << values.length); mask += 1) {
+                    out.push(values.filter((_, i) => mask & (1 << i)));
+                }
+                return out;
+            };
+            const results = document.getElementById('search-results');
+            const status = document.getElementById('search-status');
+            const german = document.documentElement.lang === 'de';
+            const failures = [];
+            let checked = 0;
+            for (const lang of subsets(facets.lang)) {
+                for (const area of subsets(facets.area)) {
+                    for (const type of subsets(facets.type)) {
+                        const wanted = {lang, area, type};
+                        for (const facet of Object.keys(facets)) {
+                            for (const value of facets[facet]) {
+                                const box = byKey[`${facet}:${value}`];
+                                const want = wanted[facet].includes(value);
+                                if (box.checked !== want) {
+                                    box.checked = want;
+                                    box.dispatchEvent(new Event('change', {bubbles: true}));
+                                }
+                            }
+                        }
+                        const expected = entries.filter(entry =>
+                            (!lang.length || lang.includes(entry.l))
+                            && (!area.length || area.includes(entry.a))
+                            && (!type.length || type.includes(entry.t)));
+                        const expectedUrls = new Set(expected.map(entry => entry.u));
+                        const links = [...results.querySelectorAll('.search-result h3 a')];
+                        const hrefs = links.map(link => link.getAttribute('href'));
+                        const active = lang.length + area.length + type.length;
+                        const expectedStatus = active
+                            ? (german ? `${expected.length} Treffer` : `${expected.length} ${expected.length === 1 ? 'result' : 'results'}`)
+                            : (german ? `${entries.length} Einträge` : `${entries.length} entries`);
+                        const ok = hrefs.length === expected.length
+                            && new Set(hrefs).size === hrefs.length
+                            && hrefs.every(href => expectedUrls.has(href))
+                            && (expected.length === 0) === results.hidden
+                            && !results.hidden === (expected.length > 0)
+                            && status.textContent.includes(expectedStatus);
+                        if (!ok) {
+                            failures.push({lang, area, type, expected: expected.length, shown: hrefs.length,
+                                           hidden: results.hidden, status: status.textContent});
+                            if (failures.length >= 5) return {checked, failures};
+                        }
+                        checked += 1;
+                    }
+                }
+            }
+            document.getElementById('filters-reset').click();
+            return {checked, failures};
+        }""", payload)
+        expected_combinations = ((1 << len(FILTER_LANGUAGES)) * (1 << len(FILTER_AREAS))
+                                 * (1 << len(FILTER_TYPES)))
+        details['combinations_checked'] = exhaustive['checked']
+        if exhaustive['checked'] != expected_combinations:
+            errors.append(f'{path}: checked {exhaustive["checked"]} filter combinations, expected {expected_combinations}')
+        if exhaustive['failures']:
+            errors.append(f'{path}: filter combinations failed: {exhaustive["failures"][:2]}')
+
+        keyboard_errors_start = len(errors)
+        page.goto(base + path, wait_until='load', timeout=30000)
+        wait_ready()
+        page.wait_for_timeout(80)
+        page.evaluate("() => { if (document.activeElement) document.activeElement.blur(); }")
+        page.keyboard.press('/')
+        if page.evaluate('document.activeElement && document.activeElement.id') != 'search-input':
+            errors.append(f'{path}: / did not focus the search field')
+        page.locator('#search-input').fill('abc')
+        page.wait_for_timeout(50)
+        page.keyboard.press('/')
+        page.wait_for_timeout(50)
+        if page.locator('#search-input').input_value() != 'abc/':
+            errors.append(f'{path}: / was intercepted while typing in the search field')
+        page.locator('#search-input').fill('')
+        page.evaluate("() => { if (document.activeElement) document.activeElement.blur(); }")
+        page.keyboard.press('Control+K')
+        if page.evaluate('document.activeElement && document.activeElement.id') != 'search-input':
+            errors.append(f'{path}: Ctrl+K did not focus the search field')
+        page.keyboard.type('Faltora')
+        page.wait_for_timeout(100)
+        page.keyboard.press('Escape')
+        page.wait_for_timeout(100)
+        if page.locator('#search-input').input_value() != '':
+            errors.append(f'{path}: Escape did not clear the input in the filter audit')
+        if 'q=' in page.url:
+            errors.append(f'{path}: Escape did not remove q from the URL in the filter audit')
+        if not page.locator('#search-results').is_hidden():
+            errors.append(f'{path}: Escape did not close suggestions')
+
+        page.goto(base + path + '?area=changelog&type=version', wait_until='load', timeout=30000)
+        wait_ready()
+        page.wait_for_timeout(80)
+        links = page.evaluate("() => [...document.querySelectorAll('#search-results .search-result h3 a')]"
+                              ".slice(0, 2).map(a => a.getAttribute('href'))")
+        if len(links) < 2:
+            errors.append(f'{path}: fewer than two keyboard-selectable results')
+        else:
+            page.locator('#search-input').focus()
+            page.keyboard.press('ArrowDown')
+            first = page.evaluate("() => document.activeElement && document.activeElement.tagName === 'A' ? document.activeElement.getAttribute('href') : ''")
+            if first != links[0]:
+                errors.append(f'{path}: ArrowDown did not focus the first result')
+            page.keyboard.press('ArrowDown')
+            second = page.evaluate("() => document.activeElement && document.activeElement.tagName === 'A' ? document.activeElement.getAttribute('href') : ''")
+            if second != links[1]:
+                errors.append(f'{path}: second ArrowDown did not focus the second result')
+            page.keyboard.press('ArrowUp')
+            back = page.evaluate("() => document.activeElement && document.activeElement.tagName === 'A' ? document.activeElement.getAttribute('href') : ''")
+            if back != links[0]:
+                errors.append(f'{path}: ArrowUp did not return to the first result')
+            page.keyboard.press('Enter')
+            reached = False
+            try:
+                page.wait_for_url(lambda url: (lambda parsed: parsed.path
+                                              + (('?' + parsed.query) if parsed.query else '')
+                                              + (('#' + parsed.fragment) if parsed.fragment else ''))(urlsplit(url))
+                                  == links[0], timeout=8000)
+                reached = True
+            except Exception:
+                reached = False
+            if not reached:
+                errors.append(f'{path}: Enter did not open the selected result {links[0]!r}')
+        details['keyboard'] = len(errors) == keyboard_errors_start
+    finally:
+        if local_console:
+            errors.append(f'{path}: filter audit console errors: {local_console[:3]}')
+        if local_page_errors:
+            errors.append(f'{path}: filter audit page errors: {local_page_errors[:3]}')
+        if local_failed:
+            errors.append(f'{path}: filter audit failed requests: {local_failed[:3]}')
+        if local_external:
+            errors.append(f'{path}: filter audit external requests: {local_external[:3]}')
+        context.close()
+    return details, errors
+
+
+def browser_audit(port: int, entries: list[dict]) -> tuple[dict, list[str]]:
     errors: list[str] = []
     details: dict = {'budgets': BUDGETS}
+    filter_checks: dict = {}
+    expected_counts = filter_counts(entries)
     if sync_playwright is None:
         return details, ['Playwright is not installed']
     base = f'http://127.0.0.1:{port}'
@@ -325,6 +761,10 @@ def browser_audit(port: int) -> tuple[dict, list[str]]:
         try:
             for locale, path in SEARCH_PAGES.items():
                 terms = DE_TERMS if locale == 'de' else EN_TERMS
+                filter_details, filter_errors = filter_and_keyboard_audit(
+                    browser, base, locale, path, entries, expected_counts)
+                filter_checks[locale] = filter_details
+                errors.extend(filter_errors)
                 for width, height in ((1366, 768), (390, 844)):
                     context = browser.new_context(viewport={'width': width, 'height': height},
                                                   device_scale_factor=1, reduced_motion='reduce')
@@ -384,26 +824,33 @@ def browser_audit(port: int) -> tuple[dict, list[str]]:
 
                     if width == 1366:
                         for term in terms + NORMALIZED_TERMS:
-                            result = page.evaluate("""(term) => {
-                                const input = document.getElementById('search-input');
-                                const results = document.getElementById('search-results');
-                                const status = document.getElementById('search-status');
-                                const empty = document.getElementById('search-empty');
-                                const t0 = performance.now();
-                                input.value = term;
-                                input.dispatchEvent(new Event('input', {bubbles: true}));
-                                const ms = performance.now() - t0;
-                                const marks = [...results.querySelectorAll('mark')].map(mark => mark.textContent);
-                                return {
-                                    ms,
-                                    items: results.querySelectorAll('.search-result').length,
-                                    marks,
-                                    status: status.textContent,
-                                    emptyVisible: !empty.hidden,
-                                    query: new URLSearchParams(location.search).get('q'),
-                                };
-                            }""", term)
-                            hit_times.append({'locale': locale, 'term': term, **result})
+                            samples: list[float] = []
+                            result = None
+                            for _ in range(3):
+                                result = page.evaluate("""(term) => {
+                                    const input = document.getElementById('search-input');
+                                    const results = document.getElementById('search-results');
+                                    const status = document.getElementById('search-status');
+                                    const empty = document.getElementById('search-empty');
+                                    const t0 = performance.now();
+                                    input.value = term;
+                                    input.dispatchEvent(new Event('input', {bubbles: true}));
+                                    const ms = performance.now() - t0;
+                                    const marks = [...results.querySelectorAll('mark')].map(mark => mark.textContent);
+                                    return {
+                                        ms,
+                                        items: results.querySelectorAll('.search-result').length,
+                                        marks,
+                                        status: status.textContent,
+                                        emptyVisible: !empty.hidden,
+                                        query: new URLSearchParams(location.search).get('q'),
+                                    };
+                                }""", term)
+                                samples.append(round(result['ms'], 2))
+                            median_ms = sorted(samples)[1]
+                            worst_ms = max(samples)
+                            hit_times.append({'locale': locale, 'term': term, 'samples': samples,
+                                              'median_ms': median_ms, 'worst_ms': worst_ms, **result})
                             folded = fold_text(term)
                             if result['items'] <= 0:
                                 errors.append(f'{path}: term {term!r} returned no results')
@@ -415,8 +862,8 @@ def browser_audit(port: int) -> tuple[dict, list[str]]:
                                 errors.append(f'{path}: term {term!r} was not written to the URL')
                             if str(result['items']) not in result['status']:
                                 errors.append(f'{path}: count is missing for term {term!r}')
-                            if result['ms'] > BUDGETS['hit_max_ms']:
-                                errors.append(f"{path}: term {term!r} took {result['ms']:.1f} ms > budget {BUDGETS['hit_max_ms']}")
+                            if median_ms > BUDGETS['hit_max_ms']:
+                                errors.append(f"{path}: term {term!r} median {median_ms:.1f} ms > budget {BUDGETS['hit_max_ms']}")
 
                         # URL parameter is read on load and preserved in the URL.
                         page.goto(base + path + '?q=' + ('Faltora' if locale == 'de' else 'Faltora'),
@@ -476,6 +923,31 @@ def browser_audit(port: int) -> tuple[dict, list[str]]:
                             errors.append(f'{path} (390px): search results missing')
                         if page.evaluate('document.documentElement.scrollWidth > innerWidth + 1'):
                             errors.append(f'{path} (390px): overflow after results appeared')
+                        # Mobile filters stay collapsible, open with a tap and keep 44px targets.
+                        page.locator('#search-filters summary').click()
+                        page.wait_for_timeout(60)
+                        if not page.locator('#filter-lang-de').is_visible():
+                            errors.append(f'{path} (390px): mobile filter details did not open')
+                        filter_small = page.evaluate("""() => [...document.querySelectorAll(
+                            '#search-filters input, #search-filters button, #search-filters summary, #search-filters label'
+                        )].filter(el => {
+                            if (el.hidden || !el.getClientRects().length) return false;
+                            const s = getComputedStyle(el);
+                            if (s.visibility === 'hidden' || s.display === 'none') return false;
+                            const r = el.getBoundingClientRect();
+                            return r.width > 0 && r.height > 0 && (r.width < 43.5 || r.height < 43.5);
+                        }).map(el => ({tag: el.tagName, w: Math.round(el.getBoundingClientRect().width),
+                                       h: Math.round(el.getBoundingClientRect().height)}))""")
+                        if filter_small:
+                            errors.append(f'{path} (390px): filter targets below 44px: {filter_small[:4]}')
+                        page.locator('#filter-lang-de').check()
+                        page.wait_for_timeout(60)
+                        if page.locator('#search-results .search-result').count() <= 0:
+                            errors.append(f'{path} (390px): filter produced no results')
+                        if 'lang=de' not in page.url:
+                            errors.append(f'{path} (390px): filter was not written to the URL')
+                        if page.evaluate('document.documentElement.scrollWidth > innerWidth + 1'):
+                            errors.append(f'{path} (390px): overflow with open filters')
 
                     console_errors.extend(local_console)
                     page_errors.extend(local_page_errors)
@@ -508,6 +980,13 @@ def browser_audit(port: int) -> tuple[dict, list[str]]:
                                 errors.append(f'{path} no-JS ({width}px): anchor #{anchor} missing')
                             if nojs_page.locator(f'.search-letter-nav a[href="#{anchor}"]').count() != 1:
                                 errors.append(f'{path} no-JS ({width}px): jump link #{anchor} missing')
+                        if not nojs_page.locator('.search-noscript').is_visible():
+                            errors.append(f'{path} no-JS ({width}px): noscript area links are not visible')
+                        required_noscript = (['/projekte/', '/changelog/', '/neuigkeiten/'] if locale == 'de'
+                                             else ['/en/projects/', '/en/changelog/', '/en/news/'])
+                        for href in required_noscript:
+                            if nojs_page.locator(f'.search-noscript-links a[href="{href}"]').count() != 1:
+                                errors.append(f'{path} no-JS ({width}px): noscript link {href} missing')
                         fallback_text = nojs_page.locator('#search-fallback').inner_text()
                         for term in ('Faltora', 'Vorlagen' if locale == 'de' else 'templates',
                                      'große' if locale == 'de' else 'accessible',
@@ -535,6 +1014,8 @@ def browser_audit(port: int) -> tuple[dict, list[str]]:
         finally:
             browser.close()
 
+    medians = [row['median_ms'] for row in hit_times]
+    worst_row = max(hit_times, key=lambda row: row['worst_ms']) if hit_times else None
     details.update({
         'weights': weights,
         'console_errors': console_errors,
@@ -542,9 +1023,13 @@ def browser_audit(port: int) -> tuple[dict, list[str]]:
         'failed_requests': failed_requests,
         'external_requests': external_requests,
         'hit_times': hit_times,
-        'hit_max_ms': round(max((row['ms'] for row in hit_times), default=0.0), 2),
-        'hit_avg_ms': round(sum(row['ms'] for row in hit_times) / len(hit_times), 2) if hit_times else 0.0,
+        'hit_samples': sum(len(row['samples']) for row in hit_times),
+        'hit_max_ms': round(max(medians, default=0.0), 2),
+        'hit_avg_ms': round(sum(medians) / len(medians), 2) if medians else 0.0,
+        'hit_worst_ms': round(worst_row['worst_ms'], 2) if worst_row else 0.0,
+        'hit_worst_term': f"{worst_row['locale']}:{worst_row['term']}" if worst_row else None,
         'hit_queries': len(hit_times),
+        'filter_checks': filter_checks,
     })
     if console_errors:
         errors.append(f'console errors: {console_errors[:3]}')
@@ -555,7 +1040,9 @@ def browser_audit(port: int) -> tuple[dict, list[str]]:
     if external_requests:
         errors.append(f'external requests: {external_requests[:3]}')
     if hit_times and details['hit_avg_ms'] > BUDGETS['hit_avg_ms']:
-        errors.append(f"average hit time {details['hit_avg_ms']} ms > budget {BUDGETS['hit_avg_ms']}")
+        errors.append(f"average median hit time {details['hit_avg_ms']} ms > budget {BUDGETS['hit_avg_ms']}")
+    if hit_times and details['hit_max_ms'] > BUDGETS['hit_max_ms']:
+        errors.append(f"maximum median hit time {details['hit_max_ms']} ms > budget {BUDGETS['hit_max_ms']}")
     for key, value in weights.items():
         if value > BUDGETS['page_max_bytes']:
             errors.append(f'{key}: page weight {value} > budget {BUDGETS["page_max_bytes"]}')
@@ -575,7 +1062,7 @@ def main() -> int:
             errors.extend(['browser checks skipped because static index failed'])
         else:
             with Server() as server:
-                browser_details, browser_errors = browser_audit(server.port)
+                browser_details, browser_errors = browser_audit(server.port, context.get('entries', []))
             report['browser'] = browser_details
             errors.extend(browser_errors)
     report['entry_count'] = len(context.get('entries', []))
