@@ -48,6 +48,18 @@ with sync_playwright() as pw:
             for dest in homes:
                 assert page.locator(f'a[href$="{dest[1:]}"]:not(footer a)').count() == 0
             assert page.locator('a[href^="mailto:"]').count() >= 1
+        if path in ('/impressum.html', '/datenschutz.html', '/legal-notice.html', '/privacy.html'):
+            pixel = page.evaluate("""() => {
+                const img = document.querySelector('header .brand img');
+                const canvas = document.createElement('canvas');
+                canvas.width = canvas.height = 1;
+                const ctx = canvas.getContext('2d');
+                ctx.imageSmoothingEnabled = false;
+                ctx.drawImage(img, 0, 0, 1, 1, 0, 0, 1, 1);
+                return {src: img.currentSrc, pixel: Array.from(ctx.getImageData(0, 0, 1, 1).data)};
+            }""")
+            assert pixel['src'].endswith('assets/tux-sitzend.webp'), (path, pixel)
+            assert pixel['pixel'] == [0, 0, 0, 0], (path, pixel)
         if path in ['/', '/en/']:
             graph = json.loads(page.locator('script[type="application/ld+json"]').text_content())['@graph']
             person = next(node for node in graph if node['@type'] == 'Person')

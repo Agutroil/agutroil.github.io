@@ -44,8 +44,9 @@ class SearchTests(unittest.TestCase):
                      '/en/news/', '/neuigkeiten/verlauf/', '/en/news/timeline/',
                      '/impressum.html', '/datenschutz.html', '/legal-notice.html', '/privacy.html'):
             self.assertIn(path, paths)
-        self.assertTrue(any(entry['category'] == 'Dokumentation' for entry in self.entries))
-        self.assertTrue(any(entry['category'] == 'Documentation' for entry in self.entries))
+        self.assertFalse(any(entry['category'] in ('Dokumentation', 'Documentation') for entry in self.entries))
+        for term in ('nythara', 'drakthar', 'mythara', 'autoabenteuer', 'sonnental'):
+            self.assertFalse(any(term in (entry['title'] + ' ' + entry['text']).casefold() for entry in self.entries), term)
 
     def test_normalized_queries_find_terms(self):
         for query in ('uber', 'grosse', 'strasse', 'barrierefrei', 'DSGVO', 'templates', 'GDPR'):

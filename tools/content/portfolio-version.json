@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.19.0",
+  "version": "1.20.0",
   "history": [
     {
       "version": "1.00.0",
@@ -200,6 +200,16 @@
       "benefit": {
         "de": "Faltora-Angaben in Projekten und SEO-Daten entstehen aus der zentralen Quelle; das Suchbudget wird sichtbar überwacht und jede Veröffentlichung erhält einen festen Live-Nachweis.",
         "en": "Faltora details in project and SEO data come from the central source; the search budget is visibly monitored and every release gets a repeatable live verification."
+      }
+    },
+    {
+      "version": "1.20.0",
+      "package": "P-AW23",
+      "date": "2027-01-02",
+      "summary": "Acht Fehlerbehebungen an Startseite, Rechtsseiten, Suche und Agutroil-Banner",
+      "benefit": {
+        "de": "Die Startseite ist wieder vollständig lesbar und mit Anton Deister als Bild auffindbar; alte interne Doku und Altprojekte sind aus der öffentlichen Suche entfernt.",
+        "en": "The homepage is readable again and discoverable with Anton Deister's image; old internal docs and retired projects are removed from public search."
       }
     }
   ]

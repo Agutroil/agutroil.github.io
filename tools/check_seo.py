@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
-from site_assets import ROOT
+from site_assets import ROOT, image_size
 from site_content import load_projects, load_seo, load_statistics, load_versions
 from check_website import Document
 
@@ -110,7 +110,10 @@ def audit() -> tuple[dict, list[str]]:
             errors.append(f'{url}: description does not match seo.json')
         if doc.headings.count(1) != 1:
             errors.append(f'{url}: expected one H1, found {doc.headings.count(1)}')
-        if doc.canonicals != [canonical]:
+        if url == '/Nythara/':
+            if doc.canonicals:
+                errors.append(f'{url}: archived redirect must not have a canonical, found {doc.canonicals}')
+        elif doc.canonicals != [canonical]:
             errors.append(f'{url}: canonical must be {canonical}, found {doc.canonicals}')
         robots = ' '.join(doc.meta.get('robots', []))
         if not robots:
@@ -303,6 +306,68 @@ def audit() -> tuple[dict, list[str]]:
             errors.append(f'Feed is not linked from any page: {feed}')
             continue
         valid_feeds += 1
+
+    # Homepage identity, meta image reachability and Person image reachability.
+    expected_person_image = BASE + '/assets/anton-deister-profile.webp'
+    expected_meta_image = BASE + '/assets/anton-deister-profile.webp'
+    for url in ('/', '/en/'):
+        doc = documents.get(url)
+        if not doc:
+            errors.append(f'{url}: homepage missing for identity check')
+            continue
+        title = meta.get(url, {}).get('title', '')
+        description = meta.get(url, {}).get('description', '')
+        if 'Anton Deister' not in title:
+            errors.append(f'{url}: title must name Anton Deister')
+        if 'Anton Deister' not in description:
+            errors.append(f'{url}: description must name Anton Deister')
+        for key in ('og:image', 'twitter:image'):
+            values = doc.meta.get(key, [])
+            if len(values) != 1:
+                errors.append(f'{url}: missing/duplicate {key}')
+                continue
+            ref = values[0]
+            if ref != expected_meta_image:
+                errors.append(f'{url}: {key} must use Anton Deister image {expected_meta_image}, found {ref}')
+            if not ref.startswith(BASE + '/'):
+                errors.append(f'{url}: {key} is not a local site URL: {ref}')
+                continue
+            path = ROOT / ref[len(BASE) + 1:]
+            if not path.is_file():
+                errors.append(f'{url}: {key} target missing: {ref}')
+        og_image = (doc.meta.get('og:image') or [''])[0]
+        if og_image.startswith(BASE + '/'):
+            path = ROOT / og_image[len(BASE) + 1:]
+            if path.is_file():
+                width, height = image_size(path)
+                if doc.meta.get('og:image:width') != [str(width)] or doc.meta.get('og:image:height') != [str(height)]:
+                    errors.append(f'{url}: og:image width/height does not match {og_image} ({width}x{height})')
+        if 'Anton Deister' not in ' '.join(doc.meta.get('og:image:alt', [])):
+            errors.append(f'{url}: og:image:alt must name Anton Deister')
+        graph = []
+        for script in doc.scripts:
+            if script.get('type') != 'application/ld+json':
+                continue
+            try:
+                graph.extend(walk_nodes(json.loads(script.get('text', ''))))
+            except ValueError:
+                continue
+        person = next((node for node in graph if node.get('@type') == 'Person' and node.get('name') == 'Anton Deister'), None)
+        if not person:
+            errors.append(f'{url}: Person Anton Deister missing for image check')
+        else:
+            image = person.get('image', '')
+            if isinstance(image, dict):
+                image = image.get('url', '')
+            if image != expected_person_image:
+                errors.append(f'{url}: Person.image must be {expected_person_image}, found {image}')
+            elif not (ROOT / image[len(BASE) + 1:]).is_file():
+                errors.append(f'{url}: Person.image target missing: {image}')
+            for key in ('jobTitle', 'sameAs'):
+                if not person.get(key):
+                    errors.append(f'{url}: Person.{key} missing')
+        if not any(node.get('@type') == 'ProfilePage' for node in graph):
+            errors.append(f'{url}: ProfilePage missing for identity check')
 
     summary = {
         'pages_checked': len(documents),

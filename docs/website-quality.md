@@ -39,7 +39,7 @@ syntax, privacy patterns and size budgets. It uses Python's standard library and
 Node's syntax checker; it makes no network requests.
 
 `tools/build_search.py` builds `/suche/` and `/en/search/` plus the static
-`assets/search-index.json` from the built pages and the repository documentation.
+`assets/search-index.json` from the built public pages only; repository documentation is excluded from public search.
 `tools/check_search.py` checks the index fields, anchors, required pages,
 normalization, filter controls and counts, all 512 filter combinations per
 language, URL history and reload, keyboard shortcuts and result selection,

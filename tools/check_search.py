@@ -37,7 +37,7 @@ except ImportError:  # pragma: no cover - exercised only without Playwright
 BASE = 'https://agutroil.github.io'
 SEARCH_PAGES = {'de': '/suche/', 'en': '/en/search/'}
 DE_TERMS = ['Faltora', 'Vorlagen', 'barrierefrei', 'Über', 'grosse', 'Update', 'Kontakt', 'DSGVO']
-EN_TERMS = ['Faltora', 'templates', 'accessible', 'About', 'large', 'Update', 'contact', 'GDPR']
+EN_TERMS = ['Faltora', 'templates', 'search', 'About', 'large', 'Update', 'contact', 'GDPR']
 NORMALIZED_TERMS = ['uber', 'grosse', 'strasse']
 
 # Ceilings are set just above the measured local build.
@@ -185,13 +185,29 @@ def static_audit() -> tuple[dict, list[str], dict]:
             errors.append(f"index anchor missing in target page: {entry['url']}")
     details['languages'] = languages
     details['docs_categories'] = docs_found
+    retired_terms = ('nythara', 'drakthar', 'mythara', 'autoabenteuer', 'sonnental')
+    retired_hits = {term: sum(1 for entry in entries if term in (entry['title'] + ' ' + entry['text']).casefold())
+                    for term in retired_terms}
+    details['retired_term_hits'] = retired_hits
+    for term, count in retired_hits.items():
+        if count:
+            errors.append(f'search index still mentions retired project term {term}: {count}')
+    public_pages = set(PAIRS) | {'/404.html', '/Nythara/'}
+    for url in sorted(public_pages):
+        page = file_for(url)
+        if not page.is_file():
+            continue
+        text = page.read_text(encoding='utf-8').casefold()
+        for term in retired_terms:
+            if term in text:
+                errors.append(f'{url}: retired project term {term} present')
     required = set(REQUIRED_PATHS) | set(news_paths()) | set(changelog_paths()) | set(projects_paths())
     missing_paths = sorted(path for path in required if path not in paths)
     if missing_paths:
         errors.append('index misses required pages: ' + ', '.join(missing_paths))
     for category, count in docs_found.items():
-        if not count:
-            errors.append(f'index has no documentation entries for {category}')
+        if count:
+            errors.append(f'index still has {count} documentation entries for {category}')
     if len(seen_urls) != len(entries):
         errors.append('search index contains duplicate URLs')
 
@@ -377,7 +393,7 @@ def static_audit() -> tuple[dict, list[str], dict]:
             errors.append(f'{path}: fallback text missing for {missing_text[:3]}')
         for term in ('Faltora', 'Vorlagen' if locale == 'de' else 'templates',
                      'große' if locale == 'de' else 'large',
-                     'Straße' if locale == 'de' else 'accessible',
+                     'Straße' if locale == 'de' else 'search',
                      'DSGVO' if locale == 'de' else 'GDPR'):
             if term not in plain_text:
                 errors.append(f'{path}: no-JS fallback text misses {term!r}')
@@ -1314,7 +1330,7 @@ def browser_audit(port: int, entries: list[dict]) -> tuple[dict, list[str]]:
                                 errors.append(f'{path} no-JS ({width}px): noscript link {href} missing')
                         fallback_text = nojs_page.locator('#search-fallback').inner_text()
                         for term in ('Faltora', 'Vorlagen' if locale == 'de' else 'templates',
-                                     'große' if locale == 'de' else 'accessible',
+                                     'große' if locale == 'de' else 'search',
                                      'Straße' if locale == 'de' else 'large',
                                      'DSGVO' if locale == 'de' else 'GDPR'):
                             if term not in fallback_text:

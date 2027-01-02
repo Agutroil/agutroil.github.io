@@ -91,11 +91,15 @@ external requests, overflow and targets below 44 pixels. Ceilings live in
 ## Search scope and budget (P-AW22)
 
 `tools/content/search-scope.json` lists public page groups and every
-documentation file with `include` and a short `reason`. `docs/PRUEFPROTOKOLL.md`
-is listed with `include: false`; all `docs/*.md` and `README.md` must be listed.
-`tools/search_scope.py` validates it; `build_search.py` uses it for scope and
-budget. `tools/check_search_budget.py` reports actual size, limit and remaining
-bytes and exits 1 on excess; the budget is not raised.
+documentation file with `include` and a short `reason`. All `docs/*.md` and
+`README.md` are listed with `include: false` because repository documentation is
+internal and must not appear in the public search. `tools/search_scope.py`
+validates it; `build_search.py` uses it for scope and budget. The public index
+therefore contains no documentation entries. Retired project terms are checked
+in the index, all HTML pages, both search pages and the sitemap. P-AW23 reports
+166 entries, 180,862 bytes, limit 260,000 bytes and 79,138 bytes remaining.
+`tools/check_search_budget.py` reports actual size, limit and remaining bytes and
+exits 1 on excess; the budget is not raised.
 
 After deployment (push/manual, not pull requests) `Portfolio checks` runs
 `tools/check_release.py --wait-seconds 120 --json release.json --html

@@ -112,7 +112,6 @@ def audit() -> tuple[dict, list[str]]:
             required_redirect = [
                 '<meta name="robots" content="noindex, follow">',
                 '<meta http-equiv="refresh" content="0;url=/">',
-                f'<link rel="canonical" href="{canonical}">',
                 '<a class="button" href="/">Zur persönlichen Website</a>',
             ]
             if any(value not in archived_html for value in required_redirect) or re.search(r'\bMITTERNACHT\b|\bMitternacht\b', archived_html, re.I):
@@ -151,10 +150,12 @@ def audit() -> tuple[dict, list[str]]:
     for path, doc in documents.items():
         if re.fullmatch(r'google[a-z0-9]+\.html', path.name): continue
         if len(doc.titles) != 1 or not doc.titles[0].strip(): fail(path, 'Expected one nonempty title')
-        if len(doc.canonicals) != 1: fail(path, 'Expected one canonical')
+        relative = str(path.relative_to(ROOT))
+        if relative.startswith('Nythara/'):
+            if doc.canonicals: fail(path, 'Unexpected canonical on archived redirect')
+        elif len(doc.canonicals) != 1: fail(path, 'Expected one canonical')
         else:
             canonicals.append(doc.canonicals[0])
-            relative = str(path.relative_to(ROOT))
             expected = '/' + (relative[:-10] if relative.endswith('index.html') else relative)
             if doc.canonicals[0] != 'https://agutroil.github.io' + expected: fail(path, 'Canonical does not match the public URL')
         for key in ['description', 'viewport', 'robots', 'theme-color']:
@@ -184,6 +185,14 @@ def audit() -> tuple[dict, list[str]]:
                 result = subprocess.run(['node', '--check'], input=script['text'], text=True, capture_output=True)
                 if result.returncode: fail(path, 'Invalid inline JavaScript')
 
+    retired_terms = ('nythara', 'drakthar', 'mythara', 'autoabenteuer', 'sonnental')
+    for path in files:
+        if path.suffix not in {'.html', '.xml'} and path.name != 'search-index.json':
+            continue
+        text = path.read_text(encoding='utf-8').casefold()
+        hits = [term for term in retired_terms if term in text]
+        if hits:
+            fail(path, 'Retired project term in public file: ' + ', '.join(hits))
     if len(canonicals) != len(set(canonicals)): errors.append('Duplicate canonical pages')
     for path in files:
         relative = str(path.relative_to(ROOT))

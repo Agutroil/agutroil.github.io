@@ -199,12 +199,12 @@
       "date": "2027-01-01",
       "lastModified": "2027-01-01",
       "image": {
-        "de": "/assets/agutroil-banner-profile.webp",
-        "en": "/assets/agutroil-banner-profile.webp"
+        "de": "/assets/agutroil-clouds.webp",
+        "en": "/assets/agutroil-clouds.webp"
       },
       "imageAlt": {
-        "de": "Agutroil – Code, Linux, Magic",
-        "en": "Agutroil – Code, Linux, Magic"
+        "de": "Agutroil-Schriftzug in Dunkelblau mit weißer Kontur auf blauem Himmel zwischen pastellfarbenen Wolken, darunter das Banner „Code, Linux and Magic“",
+        "en": "Dark blue Agutroil lettering with a white outline on a blue sky between pastel clouds, above a banner reading “Code, Linux and Magic”"
       },
       "summary": {
         "de": "Persönliche Entwicklerseite von Anton Deister (Agutroil): Projekte, Technologien, Arbeitsweise, Neuigkeiten und Changelog.",
