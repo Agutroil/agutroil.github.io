@@ -4,9 +4,18 @@
     <title>Agutroil – Faltora changelog</title>
     <link>https://agutroil.github.io/en/changelog/</link>
     <atom:link href="https://agutroil.github.io/en/changelog/changelog.xml" rel="self" type="application/rss+xml" />
-    <description>Faltora changelog with 52 documented versions.</description>
+    <description>Faltora changelog with 53 documented versions.</description>
     <language>en</language>
     <lastBuildDate>Sat, 02 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Faltora 1.35.0 – Editor: 33 blocks standardised</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-35-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-35-0</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Editor: 33 blocks standardised All 33 blocks in the studio area “Blocks” offer the same actions: insert, duplicate, up, down, remove and undo; every action is a normal form and works without JavaScript. Hide and show stay available. Duplicate places the copy directly below the original and marks it visibly as “New copy”; edge buttons are visibly inactive at the list edge, and moving beyond the list is not possible. Undo reverts exactly one step (insert, duplicate, move, remove or a text change in the additional data) and names the affected block; the published state stays unchanged. Remove asks once, names the block and points out lost contents for blocks with an image or a form; the details stay in the fields and additional data. Conflict handling: a conflict token per draft state detects two windows open at the same time, reports the conflict clearly and overwrites nothing; aborted saves leave no partial block. Usability: all buttons at least 44 × 44 pixels, visible 3-pixel focus, labels with the block name for screen readers, focus returns to the same place after an action with JavaScript, and keyboard shortcuts Alt + Arrow up/down work; all texts are equal in German and English.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
     <item>
       <title>Faltora 1.34.0 – Page tree in the studio</title>
       <link>https://agutroil.github.io/en/changelog/#v1-34-0</link>

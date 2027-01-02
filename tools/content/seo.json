@@ -82,12 +82,12 @@
       "description": "An architecture concept describes how Faltora should update in future: review changes, back up the website, update and restore the previous state if needed."
     },
     "/changelog/": {
-      "title": "Faltora-Changelog · Anton Deister (Agutroil) – 52 Versionen",
-      "description": "Belegter Faltora-Changelog mit 52 Versionen von 0.1 bis 1.34.0: Neueste zuerst, mit Filtern nach Typ und Jahr, Suche und aufklappbaren Änderungen."
+      "title": "Faltora-Changelog · Anton Deister (Agutroil) – 53 Versionen",
+      "description": "Belegter Faltora-Changelog mit 53 Versionen von 0.1 bis 1.35.0: Neueste zuerst, mit Filtern nach Typ und Jahr, Suche und aufklappbaren Änderungen."
     },
     "/en/changelog/": {
-      "title": "Faltora changelog · Anton Deister (Agutroil) – 52 versions",
-      "description": "Documented Faltora changelog with 52 versions from 0.1 to 1.34.0: newest first, with filters by type and year, search and expandable changes."
+      "title": "Faltora changelog · Anton Deister (Agutroil) – 53 versions",
+      "description": "Documented Faltora changelog with 53 versions from 0.1 to 1.35.0: newest first, with filters by type and year, search and expandable changes."
     },
     "/projekte/": {
       "title": "Projekte von Anton Deister (Agutroil) – Projektübersicht",

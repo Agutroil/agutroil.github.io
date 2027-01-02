@@ -6,7 +6,7 @@
       "slug": "faltora",
       "name": "Faltora",
       "status": "in-progress",
-      "version": "1.34.0",
+      "version": "1.35.0",
       "date": "2027-01-02",
       "lastModified": "2027-01-02",
       "image": {
@@ -52,8 +52,8 @@
         ]
       },
       "statusText": {
-        "de": "Faltora 1.34.0 ist der aktuelle Entwicklungsstand (02.01.2027). Es gibt noch keinen öffentlichen Download und keinen festen Starttermin. Die Screenshots stammen aus Faltora Studio 1.28.1; die 18 WebP-Dateien liegen in den Beständen des Portfolios (9 Deutsch, 9 Englisch).",
-        "en": "Faltora 1.34.0 is the current state of development (2027-01-02). There is no public download yet and no fixed launch date. The screenshots are from Faltora Studio 1.28.1; the 18 WebP files are in the portfolio collection (9 German, 9 English)."
+        "de": "Faltora 1.35.0 ist der aktuelle Entwicklungsstand (02.01.2027). Es gibt noch keinen öffentlichen Download und keinen festen Starttermin. Die Screenshots stammen aus Faltora Studio 1.28.1; die 18 WebP-Dateien liegen in den Beständen des Portfolios (9 Deutsch, 9 Englisch).",
+        "en": "Faltora 1.35.0 is the current state of development (2027-01-02). There is no public download yet and no fixed launch date. The screenshots are from Faltora Studio 1.28.1; the 18 WebP files are in the portfolio collection (9 German, 9 English)."
       },
       "tech": {
         "de": "Faltora ist eine PHP-Anwendung und läuft auf deinem eigenen PHP-Webhosting. Eine einfache Website speichert ihre Daten in Dateien auf diesem Hosting; bedient wird die Oberfläche im Browser. Domain und Webhosting bringst du selbst mit.",
@@ -62,8 +62,8 @@
       "links": {
         "de": [
           {
-            "label": "Changelog zu Faltora 1.34.0",
-            "href": "/changelog/#v1-34-0"
+            "label": "Changelog zu Faltora 1.35.0",
+            "href": "/changelog/#v1-35-0"
           },
           {
             "label": "Neuigkeiten rund um Faltora",
@@ -76,8 +76,8 @@
         ],
         "en": [
           {
-            "label": "Changelog for Faltora 1.34.0",
-            "href": "/en/changelog/#v1-34-0"
+            "label": "Changelog for Faltora 1.35.0",
+            "href": "/en/changelog/#v1-35-0"
           },
           {
             "label": "News about Faltora",
@@ -245,8 +245,8 @@
       "links": {
         "de": [
           {
-            "label": "Changelog zu Faltora 1.34.0",
-            "href": "/changelog/#v1-34-0"
+            "label": "Changelog zu Faltora 1.35.0",
+            "href": "/changelog/#v1-35-0"
           },
           {
             "label": "Neuigkeiten aus dem Portfolio",
@@ -259,8 +259,8 @@
         ],
         "en": [
           {
-            "label": "Changelog for Faltora 1.34.0",
-            "href": "/en/changelog/#v1-34-0"
+            "label": "Changelog for Faltora 1.35.0",
+            "href": "/en/changelog/#v1-35-0"
           },
           {
             "label": "Portfolio news",

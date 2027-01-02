@@ -2,6 +2,35 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "version": "1.35.0",
+      "date": "2027-01-02",
+      "type": "feature",
+      "summary": {
+        "de": "Editor: 33 Bausteine vereinheitlicht",
+        "en": "Editor: 33 blocks standardised"
+      },
+      "changes": {
+        "de": [
+          "Alle 33 Bausteine im Studio-Bereich „Bausteine“ bieten einheitliche Aktionen: Hinzufügen, Duplizieren, Nach oben, Nach unten, Entfernen und Rückgängig; jede Aktion ist ein normales Formular und funktioniert ohne JavaScript. Ausblenden und Einblenden bleiben erhalten.",
+          "Duplizieren setzt die Kopie direkt unter das Original und markiert sie sichtbar als „Neu kopiert“; Randknöpfe sind an der Listenkante sichtbar inaktiv, Verschieben über die Liste hinaus ist nicht möglich.",
+          "Rückgängig nimmt genau einen Schritt zurück (Hinzufügen, Duplizieren, Verschieben, Entfernen oder Textänderung in den Zusatzdaten) und nennt den betroffenen Baustein; der veröffentlichte Stand bleibt unverändert.",
+          "Entfernen fragt einmal nach, nennt den Baustein und weist bei Bausteinen mit Bild oder Formular auf verlorene Inhalte hin; die Angaben bleiben in den Feldern und Zusatzdaten erhalten.",
+          "Konfliktbehandlung: Ein Konflikttoken je Entwurfsstand erkennt zwei gleichzeitig geöffnete Fenster, meldet den Konflikt verständlich und überschreibt nichts; abgebrochene Speichervorgänge hinterlassen keinen halben Baustein.",
+          "Bedienung: alle Schaltflächen mindestens 44 × 44 Pixel, sichtbarer 3-Pixel-Fokus, Beschriftungen mit Bausteinname für Vorlesehilfen, Fokus-Rückgabe an dieselbe Stelle nach einer Aktion mit JavaScript sowie Tastaturkürzel Alt + Pfeil hoch/runter; alle Texte sind auf Deutsch und Englisch gleich."
+        ],
+        "en": [
+          "All 33 blocks in the studio area “Blocks” offer the same actions: insert, duplicate, up, down, remove and undo; every action is a normal form and works without JavaScript. Hide and show stay available.",
+          "Duplicate places the copy directly below the original and marks it visibly as “New copy”; edge buttons are visibly inactive at the list edge, and moving beyond the list is not possible.",
+          "Undo reverts exactly one step (insert, duplicate, move, remove or a text change in the additional data) and names the affected block; the published state stays unchanged.",
+          "Remove asks once, names the block and points out lost contents for blocks with an image or a form; the details stay in the fields and additional data.",
+          "Conflict handling: a conflict token per draft state detects two windows open at the same time, reports the conflict clearly and overwrites nothing; aborted saves leave no partial block.",
+          "Usability: all buttons at least 44 × 44 pixels, visible 3-pixel focus, labels with the block name for screen readers, focus returns to the same place after an action with JavaScript, and keyboard shortcuts Alt + Arrow up/down work; all texts are equal in German and English."
+        ]
+      },
+      "source": "Faltora docs/CHANGELOG.md; Faltora core/version.php; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md",
+      "reviewed": true
+    },
+    {
       "version": "1.34.0",
       "date": "2027-01-02",
       "type": "feature",
