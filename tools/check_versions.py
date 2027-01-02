@@ -16,8 +16,8 @@ import xml.etree.ElementTree as ET
 
 from site_assets import ROOT
 from site_content import (archive_url, changelog_anchor, changelog_current_url,
-                          changelog_feed_url, changelog_latest_version,
-                          changelog_url, feature_list, feed_url, load_all,
+                          changelog_feed_preview_url, changelog_feed_url, changelog_latest_version,
+                          changelog_url, feature_list, feed_preview_url, feed_url, load_all,
                           load_changelog, load_portfolio_history, load_portfolio_version,
                           load_statistics, news_url, portfolio_version,
                           sorted_news, timeline_url)
@@ -308,7 +308,7 @@ def run_checks() -> list[str]:
             for marker in ('id="news-filters"', 'id="news-search"', 'id="news-category"',
                            'id="news-project"', 'id="news-year"', 'id="news-reset"',
                            'id="news-empty"', 'id="news-list"', 'id="news-count"',
-                           f'href="{feed_url(locale)}"', f'href="{timeline_url(locale)}"',
+                           f'href="{feed_preview_url(locale)}"', f'href="{timeline_url(locale)}"',
                            f'href="{changelog_current_url(locale)}"',
                            f'rel="alternate" type="application/rss+xml"',
                            f'href="{BASE + feed_url(locale)}"'):
@@ -447,7 +447,7 @@ def run_checks() -> list[str]:
             for marker in ('id="changelog-filters"', 'id="changelog-search"', 'id="changelog-type"',
                            'id="changelog-year"', 'id="changelog-reset"', 'id="changelog-count"',
                            'id="changelog-empty"', 'id="changelog-list"',
-                           f'href="{changelog_feed_url(locale)}"',
+                           f'href="{changelog_feed_preview_url(locale)}"',
                            f'href="{BASE + changelog_feed_url(locale)}"',
                            f'href="{changelog_url(locale)}"',
                            'rel="alternate" type="application/rss+xml"'):

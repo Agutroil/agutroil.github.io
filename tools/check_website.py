@@ -204,31 +204,34 @@ def audit() -> tuple[dict, list[str]]:
     if home_revisions and (len(set(home_revisions.values())) != 1
                            or next(iter(home_revisions.values())) != home_css_revision):
         errors.append(f'home-overview.css revision mismatch: pages {home_revisions}, file {home_css_revision}')
-    for asset in ('assets/rss.css', 'assets/rss.js', 'assets/feed.xsl', 'assets/feed.css'):
-        if not (ROOT / asset).is_file():
-            errors.append(f'{asset}: required RSS asset missing')
-    if (ROOT / 'assets/feed.xsl').is_file():
-        try:
-            xsl_root = ET.parse(ROOT / 'assets/feed.xsl').getroot()
-            if xsl_root.tag != '{http://www.w3.org/1999/XSL/Transform}stylesheet':
-                errors.append('assets/feed.xsl: root is not an XSL stylesheet')
-        except ET.ParseError as exc:
-            errors.append(f'assets/feed.xsl: invalid XML: {exc}')
-        xsl_text = (ROOT / 'assets/feed.xsl').read_text(encoding='utf-8').lower()
-        if '<script' in xsl_text or 'http://fonts' in xsl_text or 'https://fonts' in xsl_text:
-            errors.append('assets/feed.xsl: scripts or external fonts are not allowed')
-    rss_expected = {path for path, doc in documents.items()
-                    if re.search(r'<a\b[^>]*href="[^"]*\.xml"[^>]*>\s*RSS', path.read_text(encoding='utf-8'))}
+    for asset in ('assets/rss.css', 'assets/rss.js', 'assets/feed.xsl', 'assets/feed.css',
+                  'tools/rss_panel.py', 'tools/feed_xsl.py'):
+        if (ROOT / asset).exists():
+            errors.append(f'{asset}: obsolete RSS/XSL asset still present')
     for path, doc in documents.items():
-        refs = set(doc.refs)
-        has_css = '/assets/rss.css' in refs
-        has_js = '/assets/rss.js' in refs
-        if path in rss_expected and not (has_css and has_js):
-            fail(path, 'RSS assets missing on page with visible RSS link')
-        elif path not in rss_expected and (has_css or has_js):
-            fail(path, 'RSS assets loaded on page without visible RSS link')
-        elif has_css != has_js:
-            fail(path, 'RSS stylesheet and script must be loaded together')
+        text = path.read_text(encoding='utf-8')
+        if re.search(r'<a\b[^>]*href="[^"]*\.xml"[^>]*>\s*RSS', text):
+            fail(path, 'Visible RSS link points to XML instead of the preview page')
+        if '/assets/rss.css' in set(doc.refs) or '/assets/rss.js' in set(doc.refs):
+            fail(path, 'Obsolete RSS dialog assets loaded')
+
+    preview_pages = (
+        'projekte/feed/index.html', 'en/projects/feed/index.html',
+        'neuigkeiten/feed/index.html', 'en/news/feed/index.html',
+        'changelog/feed/index.html', 'en/changelog/feed/index.html',
+    )
+    for preview in preview_pages:
+        target = ROOT / preview
+        if not target.is_file():
+            errors.append(f'{preview}: feed preview page missing')
+            continue
+        preview_text = target.read_text(encoding='utf-8')
+        if '<script' in preview_text:
+            fail(target, 'Feed preview page must not depend on JavaScript')
+        if 'type="application/rss+xml"' not in preview_text or 'feed.xml' not in preview_text and 'changelog.xml' not in preview_text:
+            fail(target, 'Feed preview page lacks the .xml auto-discovery address')
+        if 'feed-address' not in preview_text:
+            fail(target, 'Feed preview page lacks the feed address box')
     xml_refs = set()
     for doc in documents.values():
         for ref in doc.refs:
@@ -247,10 +250,8 @@ def audit() -> tuple[dict, list[str]]:
         if root.tag != 'rss' or root.find('channel') is None:
             errors.append(f'{xml_path}: XML reference is not valid RSS')
         feed_text = target.read_text(encoding='utf-8')
-        if '<?xml-stylesheet type="text/xsl" href="/assets/feed.xsl"?>' not in feed_text:
-            errors.append(f'{xml_path}: XSL stylesheet instruction missing')
-        if '<?xml-stylesheet type="text/css" href="/assets/feed.css"?>' not in feed_text:
-            errors.append(f'{xml_path}: CSS fallback instruction missing')
+        if '<?xml-stylesheet' in feed_text:
+            errors.append(f'{xml_path}: obsolete stylesheet processing instruction present')
 
     retired_terms = ('nythara', 'drakthar', 'mythara', 'autoabenteuer', 'sonnental')
     for path in files:
@@ -300,6 +301,7 @@ def audit() -> tuple[dict, list[str]]:
                     'index.html', 'en/index.html', '404.html', '410.html', 'impressum.html', 'datenschutz.html',
                     'legal-notice.html', 'privacy.html', 'Nythara/index.html',
                     'changelog/index.html', 'en/changelog/index.html',
+                    'changelog/feed/index.html', 'en/changelog/feed/index.html',
                     'suche/index.html', 'en/search/index.html',
                 } or relative_posix.startswith('neuigkeiten/') or relative_posix.startswith('en/news/')
                         or relative_posix.startswith('projekte/') or relative_posix.startswith('en/projects/')):
