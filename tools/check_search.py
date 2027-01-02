@@ -1,0 +1,600 @@
+#!/usr/bin/env python3
+"""Check the bilingual site search: static index, no-JS fallback, budgets and browser use."""
+from __future__ import annotations
+
+import argparse
+from functools import partial
+from hashlib import sha256
+from html import unescape
+import http.server
+import json
+import os
+from pathlib import Path
+import re
+import sys
+import threading
+import time
+from urllib.parse import urlsplit
+
+from build_changelog import changelog_paths
+from build_news import news_paths
+from build_projects import projects_paths
+from build_search import INDEX_PATH, entry_matches, fold_text, terms_of
+from check_seo import PAIRS, file_for, is_english
+from check_website import Document
+from site_assets import ROOT
+
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:  # pragma: no cover - exercised only without Playwright
+    sync_playwright = None
+
+BASE = 'https://agutroil.github.io'
+SEARCH_PAGES = {'de': '/suche/', 'en': '/en/search/'}
+DE_TERMS = ['Faltora', 'Vorlagen', 'barrierefrei', 'Über', 'grosse', 'Update', 'Kontakt', 'DSGVO']
+EN_TERMS = ['Faltora', 'templates', 'accessible', 'About', 'large', 'Update', 'contact', 'GDPR']
+NORMALIZED_TERMS = ['uber', 'grosse', 'strasse']
+
+# Ceilings are set just above the measured local build.
+BUDGETS = {
+    'index_max_bytes': 260000,
+    'html_max_bytes': 280000,
+    'page_max_bytes': 620000,
+    'css_max_bytes': 10000,
+    'hit_avg_ms': 80,
+    'hit_max_ms': 250,
+}
+
+REQUIRED_PATHS = {
+    '/', '/en/', '/projekte/', '/en/projects/', '/projekte/faltora/', '/en/projects/faltora/',
+    '/projekte/agutroil/', '/en/projects/agutroil/', '/changelog/', '/en/changelog/',
+    '/neuigkeiten/', '/en/news/', '/neuigkeiten/verlauf/', '/en/news/timeline/',
+    '/impressum.html', '/datenschutz.html', '/legal-notice.html', '/privacy.html',
+}
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):
+        return
+
+
+class Server:
+    def __enter__(self):
+        handler = partial(QuietHandler, directory=str(ROOT))
+        self.httpd = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
+        self.port = self.httpd.server_address[1]
+        self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
+        self.thread.start()
+        return self
+
+    def __exit__(self, *args):
+        self.httpd.shutdown()
+        self.httpd.server_close()
+
+
+def browser_path() -> str | None:
+    env = os.getenv('TEST_CHROME')
+    if env:
+        return env
+    candidate = Path('/usr/bin/google-chrome')
+    return str(candidate) if candidate.is_file() else None
+
+
+def page_file(path: str) -> Path:
+    return ROOT / (path.lstrip('/') + 'index.html' if path.endswith('/') else path.lstrip('/'))
+
+
+def static_audit() -> tuple[dict, list[str], dict]:
+    errors: list[str] = []
+    details: dict = {}
+    index_path = ROOT / INDEX_PATH.lstrip('/')
+    if not index_path.is_file():
+        return details, ['search index is missing'], {}
+    index_bytes = index_path.read_bytes()
+    details['index_bytes'] = len(index_bytes)
+    if len(index_bytes) > BUDGETS['index_max_bytes']:
+        errors.append(f"index size {len(index_bytes)} > budget {BUDGETS['index_max_bytes']}")
+    try:
+        payload = json.loads(index_bytes)
+    except ValueError as error:
+        return details, [f'search index is not valid JSON: {error}'], {}
+    if payload.get('schemaVersion') != 1:
+        errors.append('search index schemaVersion must be 1')
+    if payload.get('languages') != ['de', 'en']:
+        errors.append('search index languages must be de and en')
+    entries = payload.get('entries')
+    if not isinstance(entries, list) or not entries:
+        return details, ['search index has no entries'], {}
+    details['entries'] = len(entries)
+    required_keys = ('id', 'title', 'description', 'heading', 'excerpt', 'text',
+                     'category', 'language', 'url', 'anchor')
+    seen_urls: set[str] = set()
+    seen_ids: set[str] = set()
+    paths: set[str] = set()
+    languages = {'de': 0, 'en': 0}
+    docs_categories = {'Dokumentation', 'Documentation'}
+    docs_found = {category: 0 for category in docs_categories}
+    document_ids: dict[Path, set[str]] = {}
+    for entry in entries:
+        missing = [key for key in required_keys if not str(entry.get(key, '')).strip()]
+        if missing:
+            errors.append(f"entry missing fields {missing}: {entry.get('url', '?')}")
+            continue
+        if entry['language'] not in languages:
+            errors.append(f"entry language invalid: {entry['language']}")
+            continue
+        languages[entry['language']] += 1
+        if '#' not in entry['url']:
+            errors.append(f"entry URL has no anchor: {entry['url']}")
+            continue
+        parsed = urlsplit(entry['url'])
+        path = parsed.path or '/'
+        paths.add(path)
+        if parsed.fragment != entry['anchor']:
+            errors.append(f"anchor mismatch: {entry['url']} vs {entry['anchor']}")
+        if entry['url'] in seen_urls:
+            errors.append(f"duplicate entry URL: {entry['url']}")
+        seen_urls.add(entry['url'])
+        if entry['id'] in seen_ids:
+            errors.append(f"duplicate entry id: {entry['id']}")
+        seen_ids.add(entry['id'])
+        if path in ('/suche/', '/en/search/', '/404.html') or '404' == path.strip('/'):
+            errors.append(f'index contains excluded page: {entry["url"]}')
+        if entry['category'] in docs_categories:
+            docs_found[entry['category']] += 1
+        if parsed.netloc and parsed.netloc != 'agutroil.github.io':
+            if parsed.netloc != 'github.com':
+                errors.append(f"unexpected external index URL: {entry['url']}")
+            continue
+        target = page_file(path)
+        if not target.is_file():
+            errors.append(f"index URL target missing: {entry['url']}")
+            continue
+        if target not in document_ids:
+            document_ids[target] = set(Document(target.read_text(encoding='utf-8')).ids)
+        if entry['anchor'] not in document_ids[target]:
+            errors.append(f"index anchor missing in target page: {entry['url']}")
+    details['languages'] = languages
+    details['docs_categories'] = docs_found
+    required = set(REQUIRED_PATHS) | set(news_paths()) | set(changelog_paths()) | set(projects_paths())
+    missing_paths = sorted(path for path in required if path not in paths)
+    if missing_paths:
+        errors.append('index misses required pages: ' + ', '.join(missing_paths))
+    for category, count in docs_found.items():
+        if not count:
+            errors.append(f'index has no documentation entries for {category}')
+    if len(seen_urls) != len(entries):
+        errors.append('search index contains duplicate URLs')
+
+    # Normalization and word-prefix rules. Umlauts and ß fold to plain ASCII.
+    if fold_text('Über') != 'uber' or fold_text('Große') != 'grosse' or fold_text('Straße') != 'strasse':
+        errors.append('normalization does not fold Über/Große/Straße correctly')
+    if terms_of('Über') != ['uber']:
+        errors.append('query terms do not normalize Über to uber')
+    for query, expected in (('uber', 'über'), ('grosse', 'große'), ('strasse', 'straße')):
+        hits = [entry for entry in entries if entry_matches(entry, query)]
+        if not hits:
+            errors.append(f'normalized query {query!r} has no hits')
+        elif not any(expected in (entry['text'] + ' ' + entry['title']).lower() for entry in hits):
+            errors.append(f'normalized query {query!r} does not find {expected!r}')
+    sample_mid = {'title': 'Faltora', 'heading': '', 'description': '', 'excerpt': '', 'text': 'Ein Beispiel mit Straße', 'category': ''}
+    if not entry_matches(sample_mid, 'falt'):
+        errors.append('word prefix query falt does not match Faltora')
+    if entry_matches(sample_mid, 'ora'):
+        errors.append('query ora must not match inside Faltora')
+    if not entry_matches(sample_mid, 'strasse'):
+        errors.append('query strasse does not match Straße')
+    if entry_matches(sample_mid, 'strassestraße'):
+        errors.append('whole word boundary check failed')
+
+    for locale, language_terms in (('de', DE_TERMS), ('en', EN_TERMS)):
+        for term in language_terms:
+            if not any(entry_matches(entry, term) for entry in entries):
+                errors.append(f'{locale} search term {term!r} has no index hits')
+
+    # Search pages: static no-JS content, form, live region, anchors and weight.
+    index_revision = sha256(index_bytes).hexdigest()[:10]
+    css_path = ROOT / 'assets/search.min.css'
+    if not css_path.is_file():
+        errors.append('assets/search.min.css is missing')
+    elif css_path.stat().st_size > BUDGETS['css_max_bytes']:
+        errors.append(f"search CSS {css_path.stat().st_size} > budget {BUDGETS['css_max_bytes']}")
+    if not (ROOT / 'assets/search.js').is_file():
+        errors.append('assets/search.js is missing')
+    for locale, path in SEARCH_PAGES.items():
+        file = page_file(path)
+        if not file.is_file():
+            errors.append(f'search page missing: {path}')
+            continue
+        html = file.read_text(encoding='utf-8')
+        details[f'{locale}_html_bytes'] = len(html.encode())
+        if len(html.encode()) > BUDGETS['html_max_bytes']:
+            errors.append(f"{path}: HTML {len(html.encode())} > budget {BUDGETS['html_max_bytes']}")
+        document = Document(html)
+        if document.headings.count(1) != 1:
+            errors.append(f'{path}: expected one h1')
+        form = re.search(r'<form\b[^>]*id="search-form"[^>]*>', html)
+        if not form:
+            errors.append(f'{path}: search form missing')
+        else:
+            tag = form.group(0)
+            if not re.search(r'method="get"', tag):
+                errors.append(f'{path}: search form must use GET')
+            if f'action="{path}"' not in tag:
+                errors.append(f'{path}: search form action must point to {path}')
+            if f'data-index-url="{INDEX_PATH}?v={index_revision}"' not in tag:
+                errors.append(f'{path}: search form index revision is stale')
+        if not re.search(r'<input\b[^>]*id="search-input"[^>]*name="q"|<input\b[^>]*name="q"[^>]*id="search-input"', html):
+            errors.append(f'{path}: search input with name q missing')
+        if 'aria-live="polite"' not in html:
+            errors.append(f'{path}: aria-live polite region missing')
+        if 'id="search-progress"' not in html or '<progress' not in html:
+            errors.append(f'{path}: progress element missing')
+        if 'id="search-results"' not in html or 'id="search-empty"' not in html:
+            errors.append(f'{path}: result or empty-message element missing')
+        for letter in list('abcdefghijklmnopqrstuvwxyz') + ['ziffern']:
+            target_id = f'buchstabe-{letter}' if letter != 'ziffern' else 'ziffern'
+            if f'id="{target_id}"' not in html:
+                errors.append(f'{path}: missing index anchor #{target_id}')
+            if f'href="#{target_id}"' not in html:
+                errors.append(f'{path}: missing index jump link #{target_id}')
+        if f'href="{path}" aria-current="page"' not in html:
+            errors.append(f'{path}: search page footer/header does not mark current search link')
+        if 'id="search-fallback"' not in html:
+            errors.append(f'{path}: no-JS fallback index missing')
+        entry_count = len(re.findall(r'<article class="search-index-entry"', html))
+        if entry_count != len(entries):
+            errors.append(f'{path}: fallback has {entry_count} entries, expected {len(entries)}')
+        for entry in entries:
+            if f'id="eintrag-{entry["id"]}"' not in html:
+                errors.append(f'{path}: fallback misses entry {entry["id"]}')
+                break
+        plain_text = re.sub(r'\s+', ' ', unescape(re.sub(r'<[^>]+>', ' ', html)))
+        missing_text = [entry['url'] for entry in entries if entry['text'] not in plain_text]
+        if missing_text:
+            errors.append(f'{path}: fallback text missing for {missing_text[:3]}')
+        for term in ('Faltora', 'Vorlagen' if locale == 'de' else 'templates',
+                     'große' if locale == 'de' else 'large',
+                     'Straße' if locale == 'de' else 'accessible',
+                     'DSGVO' if locale == 'de' else 'GDPR'):
+            if term not in plain_text:
+                errors.append(f'{path}: no-JS fallback text misses {term!r}')
+
+    # Sitemap includes both search pages with language alternates.
+    sitemap_text = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
+    for path in SEARCH_PAGES.values():
+        loc = BASE + path
+        if loc not in sitemap_text:
+            errors.append(f'sitemap misses {loc}')
+        if f'hreflang="x-default" href="{BASE}/suche/"' not in sitemap_text:
+            errors.append('sitemap misses search x-default alternate')
+    # Every public page carries the search link in the footer, in its language.
+    public_pages = set(PAIRS) | {'/404.html', '/Nythara/'}
+    for url in sorted(public_pages):
+        file = page_file(url)
+        if not file.is_file():
+            errors.append(f'public page missing for footer check: {url}')
+            continue
+        html = file.read_text(encoding='utf-8')
+        footer_match = re.search(r'<footer class="site-footer".*?</footer>', html, re.S)
+        expected = SEARCH_PAGES['en' if is_english(url) else 'de']
+        if not footer_match:
+            errors.append(f'{url}: shared footer missing')
+        elif f'href="{expected}"' not in footer_match.group(0):
+            errors.append(f'{url}: footer misses search link {expected}')
+    return details, errors, {'index_revision': index_revision, 'entries': entries}
+
+
+def _cdp_recorder(context, page):
+    cdp = context.new_cdp_session(page)
+    cdp.send('Network.enable')
+    cdp.send('Network.setCacheDisabled', {'cacheDisabled': True})
+    resources: dict[str, str] = {}
+    sizes: dict[str, float] = {}
+
+    def on_response(params):
+        resources[params['requestId']] = params.get('response', {}).get('url', '')
+
+    def on_finished(params):
+        sizes[params['requestId']] = float(params.get('encodedDataLength', 0.0))
+
+    cdp.on('Network.responseReceived', on_response)
+    cdp.on('Network.loadingFinished', on_finished)
+
+    def total_bytes() -> int:
+        return int(round(sum(sizes.get(request_id, 0.0) for request_id, url in resources.items()
+                             if url.startswith('http'))))
+    return total_bytes
+
+
+def browser_audit(port: int) -> tuple[dict, list[str]]:
+    errors: list[str] = []
+    details: dict = {'budgets': BUDGETS}
+    if sync_playwright is None:
+        return details, ['Playwright is not installed']
+    base = f'http://127.0.0.1:{port}'
+    hit_times: list[dict] = []
+    weights: dict[str, int] = {}
+    console_errors: list[str] = []
+    page_errors: list[str] = []
+    failed_requests: list[str] = []
+    external_requests: list[str] = []
+
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=browser_path(), args=['--no-sandbox'])
+        try:
+            for locale, path in SEARCH_PAGES.items():
+                terms = DE_TERMS if locale == 'de' else EN_TERMS
+                for width, height in ((1366, 768), (390, 844)):
+                    context = browser.new_context(viewport={'width': width, 'height': height},
+                                                  device_scale_factor=1, reduced_motion='reduce')
+                    page = context.new_page()
+                    local_console: list[str] = []
+                    local_page_errors: list[str] = []
+                    local_failed: list[str] = []
+                    local_external: list[str] = []
+                    page.on('console', lambda message, out=local_console: out.append(message.text)
+                            if message.type == 'error' else None)
+                    page.on('pageerror', lambda error, out=local_page_errors: out.append(str(error)))
+                    def on_request_failed(request, out=local_failed):
+                        failure = request.failure or ''
+                        if 'ERR_ABORTED' not in failure:
+                            out.append(request.url)
+                    page.on('requestfailed', on_request_failed)
+                    page.on('request', lambda request, out=local_external: out.append(request.url)
+                            if request.url.startswith('http') and not request.url.startswith(base) else None)
+                    total_bytes = _cdp_recorder(context, page)
+                    page.add_init_script('window.__searchReady = (ms) => { window.__searchLoadMs = ms; };')
+                    response = page.goto(base + path, wait_until='load', timeout=30000)
+                    if not response or response.status != 200:
+                        errors.append(f'{path} ({width}px): HTTP status {response.status if response else None}')
+                        continue
+                    try:
+                        page.wait_for_function('() => window.__searchLoadMs !== undefined', timeout=15000)
+                    except Exception:
+                        errors.append(f'{path} ({width}px): search index did not finish loading')
+                        context.close()
+                        continue
+                    page.wait_for_load_state('networkidle', timeout=5000)
+                    page.wait_for_timeout(150)
+                    weights[f'{path}@{width}'] = total_bytes()
+                    if page.evaluate('document.documentElement.scrollWidth > innerWidth + 1'):
+                        errors.append(f'{path} ({width}px): horizontal overflow')
+                    if page.evaluate('document.body.scrollWidth > innerWidth + 1'):
+                        errors.append(f'{path} ({width}px): body horizontal overflow')
+                    if page.locator('#search-progress').get_attribute('value') in (None, '0'):
+                        # Progress is read from the DOM property, not a static attribute.
+                        if page.evaluate("document.getElementById('search-progress').value") < 100:
+                            errors.append(f'{path} ({width}px): progress did not reach 100')
+                    if page.locator('[aria-live="polite"]').count() < 1:
+                        errors.append(f'{path} ({width}px): live region missing')
+                    if page.locator('#search-fallback').is_visible():
+                        errors.append(f'{path} ({width}px): fallback index remained visible with JavaScript')
+                    small_targets = page.evaluate("""() => [...document.querySelectorAll(
+                        'a[href], button, summary, input:not([type=hidden]), select, textarea')].filter(el => {
+                        if (el.hidden || !el.getClientRects().length) return false;
+                        const s = getComputedStyle(el);
+                        if (s.visibility === 'hidden' || s.display === 'none') return false;
+                        const r = el.getBoundingClientRect();
+                        return r.width > 0 && r.height > 0 && (r.width < 43.5 || r.height < 43.5);
+                    }).map(el => ({tag: el.tagName, text: (el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 30),
+                                   w: Math.round(el.getBoundingClientRect().width), h: Math.round(el.getBoundingClientRect().height)}))""")
+                    if small_targets:
+                        errors.append(f'{path} ({width}px): targets below 44px: {small_targets[:5]}')
+
+                    if width == 1366:
+                        for term in terms + NORMALIZED_TERMS:
+                            result = page.evaluate("""(term) => {
+                                const input = document.getElementById('search-input');
+                                const results = document.getElementById('search-results');
+                                const status = document.getElementById('search-status');
+                                const empty = document.getElementById('search-empty');
+                                const t0 = performance.now();
+                                input.value = term;
+                                input.dispatchEvent(new Event('input', {bubbles: true}));
+                                const ms = performance.now() - t0;
+                                const marks = [...results.querySelectorAll('mark')].map(mark => mark.textContent);
+                                return {
+                                    ms,
+                                    items: results.querySelectorAll('.search-result').length,
+                                    marks,
+                                    status: status.textContent,
+                                    emptyVisible: !empty.hidden,
+                                    query: new URLSearchParams(location.search).get('q'),
+                                };
+                            }""", term)
+                            hit_times.append({'locale': locale, 'term': term, **result})
+                            folded = fold_text(term)
+                            if result['items'] <= 0:
+                                errors.append(f'{path}: term {term!r} returned no results')
+                            elif not any(fold_text(mark).startswith(folded) for mark in result['marks']):
+                                errors.append(f'{path}: term {term!r} has no highlighted match in results')
+                            if result['emptyVisible']:
+                                errors.append(f'{path}: term {term!r} shows empty message with results')
+                            if result['query'] != term:
+                                errors.append(f'{path}: term {term!r} was not written to the URL')
+                            if str(result['items']) not in result['status']:
+                                errors.append(f'{path}: count is missing for term {term!r}')
+                            if result['ms'] > BUDGETS['hit_max_ms']:
+                                errors.append(f"{path}: term {term!r} took {result['ms']:.1f} ms > budget {BUDGETS['hit_max_ms']}")
+
+                        # URL parameter is read on load and preserved in the URL.
+                        page.goto(base + path + '?q=' + ('Faltora' if locale == 'de' else 'Faltora'),
+                                  wait_until='load', timeout=30000)
+                        page.wait_for_function('() => window.__searchLoadMs !== undefined', timeout=15000)
+                        if page.locator('#search-input').input_value() != 'Faltora':
+                            errors.append(f'{path}: ?q= value was not copied into the search field')
+                        if page.locator('#search-results .search-result').count() <= 0:
+                            errors.append(f'{path}: ?q=Faltora produced no results')
+                        if page.locator('#search-results mark').count() <= 0:
+                            errors.append(f'{path}: ?q=Faltora has no highlighted matches')
+                        if 'q=Faltora' not in page.url:
+                            errors.append(f'{path}: ?q=Faltora was not kept in the URL')
+
+                        # Keyboard typing, Enter, Escape and the button.
+                        page.locator('#search-input').fill('')
+                        page.locator('#search-input').focus()
+                        page.keyboard.type('Faltora', delay=15)
+                        page.wait_for_timeout(80)
+                        if page.locator('#search-results .search-result').count() <= 0:
+                            errors.append(f'{path}: typing produced no immediate results')
+                        page.keyboard.press('Enter')
+                        page.wait_for_timeout(50)
+                        if 'q=Faltora' not in page.url:
+                            errors.append(f'{path}: Enter did not submit the query')
+                        page.keyboard.press('Escape')
+                        page.wait_for_timeout(80)
+                        if page.locator('#search-input').input_value() != '':
+                            errors.append(f'{path}: Escape did not clear the search field')
+                        if 'q=' in page.url:
+                            errors.append(f'{path}: Escape did not remove q from the URL')
+                        page.locator('#search-input').fill('Vorlagen' if locale == 'de' else 'templates')
+                        page.locator('#search-submit').click()
+                        page.wait_for_timeout(80)
+                        if page.locator('#search-results .search-result').count() <= 0:
+                            errors.append(f'{path}: search button produced no results')
+                        if page.locator('#menu-toggle').is_visible():
+                            page.locator('#menu-toggle').press('Enter')
+                        page.locator('#search-input').fill('xyzzykeinbegriff')
+                        page.wait_for_timeout(120)
+                        if not page.locator('#search-empty').is_visible():
+                            errors.append(f'{path}: no-results message is not visible for a nonsense query')
+                        empty_text = page.locator('#search-empty').inner_text()
+                        if ('Keine Treffer' if locale == 'de' else 'No results') not in empty_text:
+                            errors.append(f'{path}: no-results message is not clear: {empty_text!r}')
+                        if page.locator('#search-status').inner_text().strip() != ('0 Treffer' if locale == 'de' else '0 results'):
+                            errors.append(f'{path}: status does not show zero results')
+                        aria_live = page.locator('#search-status').get_attribute('aria-live')
+                        if aria_live != 'polite':
+                            errors.append(f'{path}: status is not an aria-live polite region')
+
+                    else:
+                        # Mobile: check a query with results and overflow too.
+                        page.locator('#search-input').fill('Faltora')
+                        page.wait_for_timeout(120)
+                        if page.locator('#search-results .search-result').count() <= 0:
+                            errors.append(f'{path} (390px): search results missing')
+                        if page.evaluate('document.documentElement.scrollWidth > innerWidth + 1'):
+                            errors.append(f'{path} (390px): overflow after results appeared')
+
+                    console_errors.extend(local_console)
+                    page_errors.extend(local_page_errors)
+                    failed_requests.extend(local_failed)
+                    external_requests.extend(local_external)
+                    context.close()
+
+                    # No-JavaScript fallback in a fresh context at this viewport.
+                    nojs = browser.new_context(viewport={'width': width, 'height': height},
+                                               java_script_enabled=False, reduced_motion='reduce')
+                    nojs_page = nojs.new_page()
+                    nojs_console: list[str] = []
+                    nojs_page.on('console', lambda message, out=nojs_console: out.append(message.text)
+                                 if message.type == 'error' else None)
+                    response = nojs_page.goto(base + path, wait_until='load', timeout=30000)
+                    if not response or response.status != 200:
+                        errors.append(f'{path} no-JS ({width}px): HTTP status {response.status if response else None}')
+                    else:
+                        if not nojs_page.locator('#search-fallback').is_visible():
+                            errors.append(f'{path} no-JS ({width}px): fallback index is not visible')
+                        if nojs_page.locator('#search-results').is_visible():
+                            errors.append(f'{path} no-JS ({width}px): JS result area should stay hidden')
+                        if nojs_page.locator('#search-form').get_attribute('method') != 'get':
+                            errors.append(f'{path} no-JS ({width}px): form is not GET')
+                        if nojs_page.locator('#search-input').get_attribute('name') != 'q':
+                            errors.append(f'{path} no-JS ({width}px): input is not named q')
+                        for letter in list('abcdefghijklmnopqrstuvwxyz') + ['ziffern']:
+                            anchor = f'buchstabe-{letter}' if letter != 'ziffern' else 'ziffern'
+                            if nojs_page.locator(f'#{anchor}').count() != 1:
+                                errors.append(f'{path} no-JS ({width}px): anchor #{anchor} missing')
+                            if nojs_page.locator(f'.search-letter-nav a[href="#{anchor}"]').count() != 1:
+                                errors.append(f'{path} no-JS ({width}px): jump link #{anchor} missing')
+                        fallback_text = nojs_page.locator('#search-fallback').inner_text()
+                        for term in ('Faltora', 'Vorlagen' if locale == 'de' else 'templates',
+                                     'große' if locale == 'de' else 'accessible',
+                                     'Straße' if locale == 'de' else 'large',
+                                     'DSGVO' if locale == 'de' else 'GDPR'):
+                            if term not in fallback_text:
+                                errors.append(f'{path} no-JS ({width}px): index text misses {term!r}')
+                        if nojs_page.evaluate('document.documentElement.scrollWidth > innerWidth + 1'):
+                            errors.append(f'{path} no-JS ({width}px): horizontal overflow')
+                        # Jump to the F anchor and submit the GET form.
+                        nojs_page.locator('.search-letter-nav a[href="#buchstabe-f"]').click()
+                        nojs_page.wait_for_timeout(80)
+                        if not nojs_page.url.endswith('#buchstabe-f'):
+                            errors.append(f'{path} no-JS ({width}px): jump link did not set the anchor')
+                        nojs_page.locator('#search-input').fill('Faltora')
+                        nojs_page.locator('#search-submit').click()
+                        nojs_page.wait_for_load_state('load', timeout=15000)
+                        if 'q=Faltora' not in nojs_page.url:
+                            errors.append(f'{path} no-JS ({width}px): GET form did not submit q')
+                        if not nojs_page.locator('#search-fallback').is_visible():
+                            errors.append(f'{path} no-JS ({width}px): fallback not visible after GET submit')
+                    if nojs_console:
+                        console_errors.extend(nojs_console)
+                    nojs.close()
+        finally:
+            browser.close()
+
+    details.update({
+        'weights': weights,
+        'console_errors': console_errors,
+        'page_errors': page_errors,
+        'failed_requests': failed_requests,
+        'external_requests': external_requests,
+        'hit_times': hit_times,
+        'hit_max_ms': round(max((row['ms'] for row in hit_times), default=0.0), 2),
+        'hit_avg_ms': round(sum(row['ms'] for row in hit_times) / len(hit_times), 2) if hit_times else 0.0,
+        'hit_queries': len(hit_times),
+    })
+    if console_errors:
+        errors.append(f'console errors: {console_errors[:3]}')
+    if page_errors:
+        errors.append(f'page errors: {page_errors[:3]}')
+    if failed_requests:
+        errors.append(f'failed requests: {failed_requests[:3]}')
+    if external_requests:
+        errors.append(f'external requests: {external_requests[:3]}')
+    if hit_times and details['hit_avg_ms'] > BUDGETS['hit_avg_ms']:
+        errors.append(f"average hit time {details['hit_avg_ms']} ms > budget {BUDGETS['hit_avg_ms']}")
+    for key, value in weights.items():
+        if value > BUDGETS['page_max_bytes']:
+            errors.append(f'{key}: page weight {value} > budget {BUDGETS["page_max_bytes"]}')
+    return details, errors
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--json', type=Path, help='write a JSON report')
+    parser.add_argument('--static-only', action='store_true', help='skip Playwright browser checks')
+    args = parser.parse_args()
+    static_details, static_errors, context = static_audit()
+    errors = list(static_errors)
+    report = {'budgets': BUDGETS, 'static': static_details, 'errors': errors}
+    if not args.static_only:
+        if static_errors and not static_details:
+            errors.extend(['browser checks skipped because static index failed'])
+        else:
+            with Server() as server:
+                browser_details, browser_errors = browser_audit(server.port)
+            report['browser'] = browser_details
+            errors.extend(browser_errors)
+    report['entry_count'] = len(context.get('entries', []))
+    report['errors'] = errors
+    print(json.dumps({
+        'budgets': BUDGETS,
+        'static': static_details,
+        'browser': {key: value for key, value in report.get('browser', {}).items()
+                    if key not in {'hit_times', 'budgets'}},
+        'errors': errors,
+    }, ensure_ascii=False, indent=2))
+    if args.json:
+        args.json.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    if errors:
+        print('\n'.join('FEHLER: ' + error for error in errors))
+        return 1
+    print('Suchprüfung bestanden.')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

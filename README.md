@@ -2,12 +2,13 @@
 
 Persönliches Portfolio von **Anton Deister (Agutroil)**: Web- und Spieleentwicklung, Linux und das CMS-Projekt **Faltora**. Die Website wird als statische Seite für GitHub Pages aus diesem Repository gebaut.
 
-**Aktuelle Version:** 1.28.1 (Faltora Studio)
+**Aktuelle Version:** Portfolio 1.10.0 · Faltora 1.30.0 (Prototyp)
 
 ## Bereiche
 
 - **Startseite** (`/` und `/en/`): Über mich, Projekte, Faltora mit Screenshots, Technologien, KI-Workflow und FAQ.
-- **Faltora**: aktueller Prototyp 1.28.1 mit 60 Vorlagen aus 20 Branchen, 20 Farbstilen, 15 Designfamilien, 16 Modulen und 2 Sprachen.
+- **Faltora**: aktueller Prototyp 1.30.0 mit 60 Vorlagen aus 20 Branchen, 20 Farbstilen, 15 Designfamilien, 16 Modulen und 2 Sprachen.
+- **Suche**: Website-Suche unter `/suche/` und `/en/search/` mit statischem Index, Umlaut- und ß-Normalisierung, JavaScript-Treffern und vollständigem Index ohne JavaScript; Verweis im Footer aller Seiten.
 - **Neuigkeiten**: Archiv unter `/neuigkeiten/` und `/en/news/` mit Meldungen auf Deutsch und Englisch.
 - **Rechtliches**: Impressum, Datenschutz, Legal notice und Privacy notice mit gemeinsamem Footer.
 - **Werkzeuge**: Generator, Inhalts- und Versionsprüfung unter `tools/` (`tools/content/` mit den gepflegten JSON-Dateien).
@@ -18,10 +19,16 @@ Die Inhalte für Versionen, Kennzahlen, Funktionen, Neuigkeiten, Changelog, Meil
 
 ```sh
 python3 tools/build_site.py
+python3 tools/build_search.py --check
 python3 tools/check_versions.py
 python3 tools/check_website.py
+python3 tools/check_seo.py
+python3 tools/check_accessibility.py
+python3 tools/check_search.py
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
+
+Aufbau, Indexfelder, Normalisierung, Obergrenzen und die Prüfung der Suche stehen in [docs/website-search.md](docs/website-search.md).
 
 ## Faltora-Abgleich
 

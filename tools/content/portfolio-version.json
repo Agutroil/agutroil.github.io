@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.09.0",
+  "version": "1.10.0",
   "history": [
     {
       "version": "1.00.0",
@@ -100,6 +100,16 @@
       "benefit": {
         "de": "Bilder laden in AVIF oder WebP passend zur Größe, unterhalb des ersten Bildschirms verzögert und mit festen Maßen; Stile sind auf das Nötige gekürzt und minifiziert, Schriften bleiben lokal. Die Werte werden vor und nach der Änderung unter 4-facher CPU-Drosselung und Slow 4G gemessen und von einem eigenen Prüfwerkzeug mit Obergrenzen gehalten.",
         "en": "Images load in AVIF or WebP at the right size, below the first screen with lazy loading and fixed dimensions; styles are trimmed to what each page needs and minified, fonts stay local. The values are measured before and after the change with 4x CPU throttling and Slow 4G and guarded by a dedicated check tool with limits."
+      }
+    },
+    {
+      "version": "1.10.0",
+      "package": "P-AW13",
+      "date": "2027-01-02",
+      "summary": "Suche über die ganze Website mit Index, Umlautnormalisierung und JS-freier Indexliste",
+      "benefit": {
+        "de": "Die Website lässt sich auf Deutsch und Englisch durchsuchen. Umlaute und ß werden angepasst, und der vollständige Index bleibt ohne JavaScript nutzbar.",
+        "en": "The website can be searched in German and English. Umlauts and ß are normalized, and the full index remains usable without JavaScript."
       }
     }
   ]

@@ -23,6 +23,9 @@ python3 tools/build_site.py --check
 python3 -m unittest discover -s tools -p 'test_*.py'
 python3 tools/nythara_previews.py
 python3 tools/check_website.py --report
+python3 tools/check_seo.py
+python3 tools/check_accessibility.py
+python3 tools/check_search.py --json search.json
 ```
 
 `check_website.py` checks generated output freshness, internal URLs and fragments,
@@ -30,6 +33,13 @@ assets, duplicate IDs, heading levels, image dimensions and alt attributes,
 canonical and social metadata, JSON-LD syntax, sitemap coverage, JavaScript
 syntax, privacy patterns and size budgets. It uses Python's standard library and
 Node's syntax checker; it makes no network requests.
+
+`tools/build_search.py` builds `/suche/` and `/en/search/` plus the static
+`assets/search-index.json` from the built pages and the repository documentation.
+`tools/check_search.py` checks the index fields, anchors, required pages,
+normalization, no-JavaScript fallback, all-footer search links, sitemap entries,
+index and page-size budgets, browser hit times and 44-pixel targets at 390 and
+1366 pixels. Details are in [website-search.md](website-search.md).
 
 The `Website checks` workflow runs these static checks and the existing Python
 tests on GitHub-hosted Ubuntu runners for pull requests and main updates. It has

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check search-engine metadata, language alternates, JSON-LD and sitemap locally.
 
-No network requests. Exit code 0 means all 28 pages, metadata pairs, structured
+No network requests. Exit code 0 means all 30 pages, metadata pairs, structured
 data requirements and sitemap references match the project rules.
 """
 from __future__ import annotations
@@ -38,6 +38,7 @@ PAIRS = {
     '/projekte/agutroil/': '/en/projects/agutroil/', '/en/projects/agutroil/': '/projekte/agutroil/',
     '/impressum.html': '/legal-notice.html', '/legal-notice.html': '/impressum.html',
     '/datenschutz.html': '/privacy.html', '/privacy.html': '/datenschutz.html',
+    '/suche/': '/en/search/', '/en/search/': '/suche/',
 }
 EXEMPT_LANGUAGES = {'/404.html', '/Nythara/'}
 
@@ -83,8 +84,8 @@ def audit() -> tuple[dict, list[str]]:
     errors: list[str] = []
     meta = load_seo()['pages']
     expected_pages = set(meta)
-    if len(expected_pages) != 28:
-        errors.append(f'seo.json: expected 28 pages, found {len(expected_pages)}')
+    if len(expected_pages) != 30:
+        errors.append(f'seo.json: expected 30 pages, found {len(expected_pages)}')
     versions = load_versions()['startingPoint']
     actual_titles: dict[str, str] = {}
     actual_descriptions: dict[str, str] = {}

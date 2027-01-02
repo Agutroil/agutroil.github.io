@@ -25,6 +25,8 @@ jobs:
         run: |
           python -m http.server 8112 --bind 127.0.0.1 &
           python tools/check_night.py
+      - name: Check website search
+        run: python tools/check_search.py --json search.json
       - name: Check performance budgets
         run: python tools/check_performance.py --json performance.json
       - name: Measure mobile performance
