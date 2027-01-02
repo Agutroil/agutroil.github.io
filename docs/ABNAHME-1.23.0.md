@@ -108,6 +108,7 @@ Geprüft wurden `assets/*.js`, Inline-Skripte in Templates und erzeugten Seiten 
 | `build_search.py --check` | 0 | 3 Dateien aktuell |
 | `build_nythara_pages.py --check` | 0 | 77 Seiten aktuell |
 | `nythara_previews.py` | 0 | bestanden |
+| `check_night.py` (lokaler Server 8112) | 0 | bestanden, inklusive 6 Feed-Vorschauseiten in der Link- und Layoutprüfung |
 | `sync_faltora.py --check --rev 4020c64` | 0 | keine Unterschiede |
 | `check_website.py` | 0 | bestanden, 0 privacy findings |
 | `check_accessibility.py` | 0 | bestanden |
