@@ -36,6 +36,12 @@ LEGAL = {
     '/': ['/impressum.html', '/datenschutz.html'],
     '/en/': ['/legal-notice.html', '/privacy.html'],
 }
+RSS_PAGES = {
+    '/projekte/': 'de', '/en/projects/': 'en',
+    '/neuigkeiten/': 'de', '/en/news/': 'en',
+    '/neuigkeiten/verlauf/': 'de', '/en/news/timeline/': 'en',
+    '/changelog/': 'de', '/en/changelog/': 'en',
+}
 
 
 def run() -> int:
@@ -228,6 +234,7 @@ def run() -> int:
         gallery_opens = 0
         search_queries = 0
         nojs_pages = 0
+        rss_dialogs = 0
         try:
             with sync_playwright() as pw:
                 browser = pw.chromium.launch(executable_path=os.getenv('TEST_CHROME'), headless=True)
@@ -400,6 +407,110 @@ def run() -> int:
                             page.close()
                 context.close()
 
+                # RSS dialogs on all eight pages with a visible RSS link.
+                context = browser.new_context(
+                    viewport={'width': 1366, 'height': 768},
+                    device_scale_factor=1, reduced_motion='reduce')
+                context.grant_permissions(['clipboard-read', 'clipboard-write'])
+                for route, lang in RSS_PAGES.items():
+                    label = f'{route}@rss'
+                    page = context.new_page()
+                    page.set_default_timeout(5000)
+                    local_errors: list[str] = []
+                    external: list[str] = []
+                    failed: list[str] = []
+                    bad_status: list[str] = []
+                    attach(page, label, local_errors, external, failed, bad_status)
+                    try:
+                        response = page.goto(base + route, wait_until='load', timeout=30000)
+                        if not response or response.status != 200:
+                            fail(f'{label}: HTTP status {response.status if response else None}')
+                            continue
+                        links = page.locator('.news-nav a[href$=".xml"]')
+                        if links.count() != 1:
+                            fail(f'{label}: expected 1 visible RSS link, got {links.count()}')
+                            continue
+                        link = links.first
+                        href = link.get_attribute('href') or ''
+                        absolute = link.evaluate('a => a.href')
+                        if not href.endswith('.xml'):
+                            fail(f'{label}: RSS link does not point to XML: {href}')
+                        link.click()
+                        page.wait_for_selector('dialog.rss-panel[open]', timeout=4000)
+                        data = page.evaluate("""() => {
+                            const d = document.querySelector('dialog.rss-panel[open]');
+                            if (!d) return null;
+                            const h2 = d.querySelector('h2');
+                            const p = d.querySelector('p');
+                            const field = d.querySelector('textarea');
+                            return {
+                                title: h2 ? h2.textContent.trim() : '',
+                                hint: p ? p.textContent.trim() : '',
+                                value: field ? field.value : '',
+                                buttons: [...d.querySelectorAll('button')].map(b => b.textContent.trim()),
+                                lang: document.documentElement.lang
+                            };
+                        }""")
+                        if not data:
+                            fail(f'{label}: RSS dialog missing after click')
+                            continue
+                        if not data['title']:
+                            fail(f'{label}: RSS dialog title empty')
+                        expected_hint = 'RSS-Reader' if lang == 'de' else 'RSS reader'
+                        if expected_hint not in data['hint']:
+                            fail(f'{label}: RSS hint does not match page language: {data["hint"]!r}')
+                        if data['value'] != absolute:
+                            fail(f'{label}: RSS feed address {data["value"]!r} != {absolute!r}')
+                        expected_buttons = (['Adresse kopieren', 'Schließen'] if lang == 'de'
+                                            else ['Copy address', 'Close'])
+                        if data['buttons'] != expected_buttons:
+                            fail(f'{label}: RSS dialog buttons {data["buttons"]} != {expected_buttons}')
+                        if not data['lang'].startswith(lang):
+                            fail(f'{label}: page language {data["lang"]} does not match {lang}')
+                        page.locator('dialog.rss-panel[open] button').first.click()
+                        page.wait_for_timeout(120)
+                        status = page.locator('dialog.rss-panel[open] [role=status]').inner_text().strip()
+                        if not status:
+                            fail(f'{label}: RSS copy button left status empty')
+                        page.keyboard.press('Escape')
+                        page.wait_for_function("() => !document.querySelector('dialog.rss-panel[open]')")
+                        focused = page.evaluate("() => document.activeElement === document.querySelector('.news-nav a[href$=\".xml\"]')")
+                        if not focused:
+                            fail(f'{label}: focus did not return to the RSS link after Escape')
+                        rss_dialogs += 1
+                    except Exception as exc:
+                        fail(f'{label}: {str(exc).splitlines()[0][:180]}')
+                    finally:
+                        errors.extend(local_errors + external + failed + bad_status)
+                        page.close()
+                context.close()
+
+                # Without JavaScript the RSS link must still reach the XML feed.
+                context = browser.new_context(viewport={'width': 1366, 'height': 768},
+                                              reduced_motion='reduce', java_script_enabled=False)
+                for route, lang in RSS_PAGES.items():
+                    label = f'{route}@nojs-rss'
+                    page = context.new_page()
+                    try:
+                        response = page.goto(base + route, wait_until='load', timeout=30000)
+                        if not response or response.status != 200:
+                            fail(f'{label}: HTTP status {response.status if response else None}')
+                            continue
+                        link = page.locator('.news-nav a[href$=".xml"]').first
+                        href = link.get_attribute('href') or ''
+                        target = urljoin(base + route, href)
+                        feed = page.request.get(target)
+                        body = feed.text()
+                        if feed.status != 200 or '<rss' not in body[:500]:
+                            fail(f'{label}: direct RSS link failed: HTTP {feed.status}')
+                        if page.locator('dialog.rss-panel').count() != 0:
+                            fail(f'{label}: RSS dialog exists without JavaScript')
+                    except Exception as exc:
+                        fail(f'{label}: {str(exc).splitlines()[0][:180]}')
+                    finally:
+                        page.close()
+                context.close()
+
                 # No-JS index list for both search pages at all five widths.
                 for width, height in WIDTHS:
                     context = browser.new_context(
@@ -438,6 +549,7 @@ def run() -> int:
             'gallery_dialog_opens': gallery_opens,
             'search_queries': search_queries,
             'nojs_search_pages': nojs_pages,
+            'rss_dialogs_checked': rss_dialogs,
         })
 
     print(json.dumps(summary, ensure_ascii=False, indent=2))

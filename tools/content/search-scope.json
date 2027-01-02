@@ -62,6 +62,11 @@
       "reason": "Interne Repository-Dokumentation; gehört nicht in die öffentliche Website-Suche."
     },
     {
+      "path": "docs/ABNAHME-1.21.0.md",
+      "include": false,
+      "reason": "Interne Repository-Dokumentation; gehört nicht in die öffentliche Website-Suche."
+    },
+    {
       "path": "docs/PRUEFPROTOKOLL.md",
       "include": false,
       "reason": "Interne Repository-Dokumentation; gehört nicht in die öffentliche Website-Suche."

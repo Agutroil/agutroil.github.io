@@ -209,6 +209,21 @@ The custom 404 uses absolute, local paths so it also works for missing nested
 URLs. It is `noindex` and omitted from the sitemap. Its normal `/404.html` URL is
 checked separately from an actually missing path, which must return HTTP 404.
 
+### External fixes and homepage details (P-AW25)
+
+`tools/check_website.py` requires `class="wrap faltora-detail"` on both homepages,
+the same `home-overview.css` revision in both language versions, RSS stylesheet and
+script only on the eight pages with a visible RSS link, and valid RSS XML at every
+linked `.xml` address. `tools/test_external_fixes.py` guards the `.faltora-detail`
+markup, the oval portrait rules, the RSS assets and the generator hooks, and
+requires an empty diff after an in-memory rebuild. `tools/check_accessibility.py`
+measures every homepage `details` element closed and open on `/` and `/en/` at
+1366x768 and 390x844, and checks the portrait radius, 7-pixel white ring, rounded
+corners and a project-link to Faltora-logo gap of at least 16 pixels.
+`tools/check_acceptance.py` opens the RSS dialog on all eight pages, checks its
+title, hint, feed address, copy and close buttons, Escape focus return and page
+language, and confirms the plain XML link works without JavaScript.
+
 ## Deployment
 
 The existing `pages-build-deployment` workflow publishes from `main` at the

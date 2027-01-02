@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.20.0",
+  "version": "1.21.0",
   "history": [
     {
       "version": "1.00.0",
@@ -210,6 +210,16 @@
       "benefit": {
         "de": "Die Startseite ist wieder vollständig lesbar und mit Anton Deister als Bild auffindbar; alte interne Doku und Altprojekte sind aus der öffentlichen Suche entfernt.",
         "en": "The homepage is readable again and discoverable with Anton Deister's image; old internal docs and retired projects are removed from public search."
+      }
+    },
+    {
+      "version": "1.21.0",
+      "package": "P-AW25",
+      "date": "2027-01-02",
+      "summary": "Externe Korrekturen absichern und mobile Abnahme",
+      "benefit": {
+        "de": "Helle Faltora-Details, ovales Porträt und zweisprachige RSS-Dialoge sind dauerhaft durch Prüfungen gesichert; die mobile Darstellung ist bei 390 Pixel Breite abgenommen.",
+        "en": "Light Faltora details, the oval portrait and bilingual RSS dialogs are permanently protected by checks; the mobile layout is approved at 390 pixels width."
       }
     }
   ]

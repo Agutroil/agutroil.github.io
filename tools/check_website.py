@@ -185,6 +185,58 @@ def audit() -> tuple[dict, list[str]]:
                 result = subprocess.run(['node', '--check'], input=script['text'], text=True, capture_output=True)
                 if result.returncode: fail(path, 'Invalid inline JavaScript')
 
+    # Guards for the external fixes from 2749cd3 (P-AW25).
+    home_css_revision = sha256((ROOT / 'assets/home-overview.css').read_bytes()).hexdigest()[:12]
+    home_revisions = {}
+    for name in ('index.html', 'en/index.html'):
+        path = ROOT / name
+        if not path.is_file():
+            errors.append(f'{name}: homepage missing')
+            continue
+        html = path.read_text(encoding='utf-8')
+        if 'class="wrap faltora-detail"' not in html:
+            errors.append(f'{name}: faltora-detail wrapper missing')
+        match = re.search(r'/assets/home-overview\.css\?v=([0-9a-f]+)', html)
+        if not match:
+            errors.append(f'{name}: home-overview.css revision missing')
+        else:
+            home_revisions[name] = match.group(1)
+    if home_revisions and (len(set(home_revisions.values())) != 1
+                           or next(iter(home_revisions.values())) != home_css_revision):
+        errors.append(f'home-overview.css revision mismatch: pages {home_revisions}, file {home_css_revision}')
+    for asset in ('assets/rss.css', 'assets/rss.js'):
+        if not (ROOT / asset).is_file():
+            errors.append(f'{asset}: required RSS asset missing')
+    rss_expected = {path for path, doc in documents.items()
+                    if re.search(r'<a\b[^>]*href="[^"]*\.xml"[^>]*>\s*RSS', path.read_text(encoding='utf-8'))}
+    for path, doc in documents.items():
+        refs = set(doc.refs)
+        has_css = '/assets/rss.css' in refs
+        has_js = '/assets/rss.js' in refs
+        if path in rss_expected and not (has_css and has_js):
+            fail(path, 'RSS assets missing on page with visible RSS link')
+        elif path not in rss_expected and (has_css or has_js):
+            fail(path, 'RSS assets loaded on page without visible RSS link')
+        elif has_css != has_js:
+            fail(path, 'RSS stylesheet and script must be loaded together')
+    xml_refs = set()
+    for doc in documents.values():
+        for ref in doc.refs:
+            xml_path = urlsplit(ref).path
+            if xml_path.endswith('.xml'):
+                xml_refs.add(xml_path)
+    for xml_path in sorted(xml_refs):
+        target = ROOT / xml_path.lstrip('/')
+        if not target.is_file():
+            continue  # check_ref already reports the missing target
+        try:
+            root = ET.parse(target).getroot()
+        except ET.ParseError as exc:
+            errors.append(f'{xml_path}: invalid XML: {exc}')
+            continue
+        if root.tag != 'rss' or root.find('channel') is None:
+            errors.append(f'{xml_path}: XML reference is not valid RSS')
+
     retired_terms = ('nythara', 'drakthar', 'mythara', 'autoabenteuer', 'sonnental')
     for path in files:
         if path.suffix not in {'.html', '.xml'} and path.name != 'search-index.json':
