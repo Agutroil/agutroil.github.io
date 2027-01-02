@@ -94,8 +94,8 @@ def audit() -> tuple[dict, list[str]]:
             retired_text = retired_page.read_text()
             body_match = re.search(r'<body\b[^>]*>(.*?)</body>', retired_text, re.I | re.S)
             visible_body = body_match.group(1) if body_match else retired_text
-            if 'content="0;url=/"' not in retired_text or re.search(r'MITTERNACHT|Mitternacht', visible_body, re.I):
-                errors.append(f'Retired project route must redirect to the personal homepage: {retired_page.relative_to(ROOT)}')
+            if 'content="0;url=/410.html"' not in retired_text or 'href="/410.html"' not in retired_text or re.search(r'MITTERNACHT|Mitternacht', visible_body, re.I):
+                errors.append(f'Retired project route must point to the static 410 page: {retired_page.relative_to(ROOT)}')
     from build_nythara_pages import build_outputs
     from build_site import build_outputs as build_portfolio
     generated_outputs = {**build_outputs(), **build_portfolio()}
@@ -111,8 +111,8 @@ def audit() -> tuple[dict, list[str]]:
             archived_html = generated.read_text()
             required_redirect = [
                 '<meta name="robots" content="noindex, follow">',
-                '<meta http-equiv="refresh" content="0;url=/">',
-                '<a class="button" href="/">Zur persönlichen Website</a>',
+                '<meta http-equiv="refresh" content="0;url=/410.html">',
+                '<a class="button" href="/410.html">Zur Erklärung (410 Gone)</a>',
             ]
             if any(value not in archived_html for value in required_redirect) or re.search(r'\bMITTERNACHT\b|\bMitternacht\b', archived_html, re.I):
                 errors.append(f'Invalid archived-route redirect: {generated.relative_to(ROOT)}')
@@ -204,9 +204,19 @@ def audit() -> tuple[dict, list[str]]:
     if home_revisions and (len(set(home_revisions.values())) != 1
                            or next(iter(home_revisions.values())) != home_css_revision):
         errors.append(f'home-overview.css revision mismatch: pages {home_revisions}, file {home_css_revision}')
-    for asset in ('assets/rss.css', 'assets/rss.js'):
+    for asset in ('assets/rss.css', 'assets/rss.js', 'assets/feed.xsl', 'assets/feed.css'):
         if not (ROOT / asset).is_file():
             errors.append(f'{asset}: required RSS asset missing')
+    if (ROOT / 'assets/feed.xsl').is_file():
+        try:
+            xsl_root = ET.parse(ROOT / 'assets/feed.xsl').getroot()
+            if xsl_root.tag != '{http://www.w3.org/1999/XSL/Transform}stylesheet':
+                errors.append('assets/feed.xsl: root is not an XSL stylesheet')
+        except ET.ParseError as exc:
+            errors.append(f'assets/feed.xsl: invalid XML: {exc}')
+        xsl_text = (ROOT / 'assets/feed.xsl').read_text(encoding='utf-8').lower()
+        if '<script' in xsl_text or 'http://fonts' in xsl_text or 'https://fonts' in xsl_text:
+            errors.append('assets/feed.xsl: scripts or external fonts are not allowed')
     rss_expected = {path for path, doc in documents.items()
                     if re.search(r'<a\b[^>]*href="[^"]*\.xml"[^>]*>\s*RSS', path.read_text(encoding='utf-8'))}
     for path, doc in documents.items():
@@ -236,6 +246,11 @@ def audit() -> tuple[dict, list[str]]:
             continue
         if root.tag != 'rss' or root.find('channel') is None:
             errors.append(f'{xml_path}: XML reference is not valid RSS')
+        feed_text = target.read_text(encoding='utf-8')
+        if '<?xml-stylesheet type="text/xsl" href="/assets/feed.xsl"?>' not in feed_text:
+            errors.append(f'{xml_path}: XSL stylesheet instruction missing')
+        if '<?xml-stylesheet type="text/css" href="/assets/feed.css"?>' not in feed_text:
+            errors.append(f'{xml_path}: CSS fallback instruction missing')
 
     retired_terms = ('nythara', 'drakthar', 'mythara', 'autoabenteuer', 'sonnental')
     for path in files:
@@ -282,7 +297,7 @@ def audit() -> tuple[dict, list[str]]:
             for label, pattern in patterns.items():
                 relative_posix = path.relative_to(ROOT).as_posix()
                 if label == 'personal email' and (relative_posix in {
-                    'index.html', 'en/index.html', '404.html', 'impressum.html', 'datenschutz.html',
+                    'index.html', 'en/index.html', '404.html', '410.html', 'impressum.html', 'datenschutz.html',
                     'legal-notice.html', 'privacy.html', 'Nythara/index.html',
                     'changelog/index.html', 'en/changelog/index.html',
                     'suche/index.html', 'en/search/index.html',

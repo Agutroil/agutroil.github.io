@@ -307,9 +307,53 @@ def audit() -> tuple[dict, list[str]]:
             continue
         valid_feeds += 1
 
-    # Homepage identity, meta image reachability and Person image reachability.
+    # Homepage identity, social preview card and Person image reachability.
     expected_person_image = BASE + '/assets/anton-deister-profile.webp'
-    expected_meta_image = BASE + '/assets/anton-deister-profile.webp'
+    expected_meta_image = BASE + '/assets/anton-deister-social-1200x630.webp'
+    social_card = ROOT / 'assets/anton-deister-social-1200x630.webp'
+    social_card_avif = ROOT / 'assets/anton-deister-social-1200x630.avif'
+    if not social_card.is_file():
+        errors.append(f'Social preview card missing: {social_card.relative_to(ROOT)}')
+    else:
+        if image_size(social_card) != (1200, 630):
+            errors.append(f'Social preview card must be 1200x630, found {image_size(social_card)}')
+        if social_card.stat().st_size <= 40000:
+            errors.append(f'Social preview card must be over 40000 bytes, found {social_card.stat().st_size}')
+    if not social_card_avif.is_file():
+        errors.append(f'Social preview AVIF missing: {social_card_avif.relative_to(ROOT)}')
+    else:
+        if image_size(social_card_avif) != (1200, 630):
+            errors.append(f'Social preview AVIF must be 1200x630, found {image_size(social_card_avif)}')
+        if social_card.is_file() and social_card.stat().st_size + social_card_avif.stat().st_size > 120000:
+            errors.append('Social preview WebP and AVIF must stay under 120000 bytes together')
+    image_types = {'.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+                   '.png': 'image/png', '.avif': 'image/avif'}
+    for url in sorted(expected_pages):
+        doc = documents.get(url)
+        if not doc:
+            continue
+        for key in ('og:image', 'twitter:image'):
+            values = doc.meta.get(key, [])
+            if len(values) != 1:
+                errors.append(f'{url}: missing/duplicate {key}')
+                continue
+            ref = values[0]
+            if not ref.startswith(BASE + '/assets/'):
+                errors.append(f'{url}: {key} is not an absolute local asset URL: {ref}')
+                continue
+            path = ROOT / ref[len(BASE) + 1:]
+            if not path.is_file():
+                errors.append(f'{url}: {key} target missing: {ref}')
+                continue
+            width, height = image_size(path)
+            if doc.meta.get('og:image:width') != [str(width)] or doc.meta.get('og:image:height') != [str(height)]:
+                errors.append(f'{url}: og:image width/height does not match {ref} ({width}x{height})')
+            expected_type = image_types.get(path.suffix.lower())
+            if expected_type and doc.meta.get('og:image:type') != [expected_type]:
+                errors.append(f'{url}: og:image:type must be {expected_type}')
+        if not ' '.join(doc.meta.get('og:image:alt', [])).strip():
+            errors.append(f'{url}: og:image:alt missing')
+
     for url in ('/', '/en/'):
         doc = documents.get(url)
         if not doc:

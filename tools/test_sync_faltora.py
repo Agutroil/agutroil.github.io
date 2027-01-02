@@ -20,22 +20,23 @@ def copy_sample(tmp: Path, duplicate=False, bad_history=False, gap=False) -> tup
     shutil.copytree(SAMPLE, faltora)
     content.mkdir()
     versions = json.loads((CONTENT / 'versions.json').read_text())
-    versions['entries'] = [entry for entry in versions['entries'] if entry['version'] not in ('1.29.0', '1.30.0', '1.31.0', '1.32.0', '1.33.0')]
+    versions['entries'] = [entry for entry in versions['entries'] if entry['version'] not in ('1.29.0', '1.30.0', '1.31.0', '1.32.0', '1.33.0', '1.34.0')]
     versions['startingPoint'] = '1.28.1'
     (content / 'versions.json').write_text(json.dumps(versions, ensure_ascii=False, indent=2) + '\n')
     changelog = json.loads((CONTENT / 'changelog.json').read_text())
-    changelog['entries'] = [entry for entry in changelog['entries'] if entry['version'] not in ('1.29.0', '1.30.0', '1.31.0', '1.32.0', '1.33.0')]
+    changelog['entries'] = [entry for entry in changelog['entries'] if entry['version'] not in ('1.29.0', '1.30.0', '1.31.0', '1.32.0', '1.33.0', '1.34.0')]
     (content / 'changelog.json').write_text(json.dumps(changelog, ensure_ascii=False, indent=2) + '\n')
     for name in ('projects.json', 'seo.json'):
         shutil.copy2(CONTENT / name, content / name)
     # Bring the copied projects/seo baseline down to the sample's 1.28.1 state.
     project_text = (content / 'projects.json').read_text(encoding='utf-8')
-    project_text = (project_text.replace('1.33.0', '1.28.1').replace('#v1-33-0', '#v1-28-1')
+    project_text = (project_text.replace('1.34.0', '1.28.1').replace('1.33.0', '1.28.1')
+                    .replace('#v1-34-0', '#v1-28-1').replace('#v1-33-0', '#v1-28-1')
                     .replace('2027-01-02', '2027-01-01'))
     (content / 'projects.json').write_text(project_text, encoding='utf-8')
     seo_text = (content / 'seo.json').read_text(encoding='utf-8')
-    seo_text = (seo_text.replace('51 Versionen', '46 Versionen').replace('51 versions', '46 versions')
-                .replace('1.33.0', '1.28.1'))
+    seo_text = (seo_text.replace('52 Versionen', '46 Versionen').replace('52 versions', '46 versions')
+                .replace('1.34.0', '1.28.1').replace('1.33.0', '1.28.1'))
     (content / 'seo.json').write_text(seo_text, encoding='utf-8')
     if duplicate:
         changelog = faltora / 'docs/CHANGELOG.md'
@@ -257,6 +258,7 @@ class SyncFaltoraTests(unittest.TestCase):
                 if key not in ('/changelog/', '/en/changelog/'):
                     self.assertEqual(seo['pages'][key], page)
             self.assertNotIn('1.33.0', json.dumps(seo, ensure_ascii=False))
+            self.assertNotIn('1.34.0', json.dumps(seo, ensure_ascii=False))
             self.assertIsNotNone(plan['changed'])
             self.assertTrue(any(path.name == 'projects.json' for path in plan['changed']))
             self.assertTrue(any(path.name == 'seo.json' for path in plan['changed']))
@@ -278,7 +280,7 @@ class SyncFaltoraTests(unittest.TestCase):
 
     def test_release_file_has_expected_ceiling(self):
         data = sync_faltora.load_release_limit()
-        self.assertEqual(data, {'abgenommen_bis': '1.33.0', 'stand': '2027-01-02',
+        self.assertEqual(data, {'abgenommen_bis': '1.34.0', 'stand': '2027-01-02',
                                 'quelle': '/home/deister/Faltora'})
 
     def test_release_limit_rejects_source_versions_above_ceiling(self):
@@ -318,6 +320,21 @@ class SyncFaltoraTests(unittest.TestCase):
             self.assertEqual(code, 1)
             self.assertTrue(plan['limit_errors'])
             self.assertIn('überschreiten die Freigabegrenze 1.28.1', err)
+            self.assertEqual({path.name: path.read_bytes() for path in content.iterdir()}, before)
+
+    def test_release_limit_rejects_source_below_portfolio_state(self):
+        with tempfile.TemporaryDirectory() as directory:
+            tmp = Path(directory)
+            faltora, content = copy_sample(tmp)
+            versions = json.loads((content / 'versions.json').read_text())
+            versions['startingPoint'] = '1.30.0'
+            (content / 'versions.json').write_text(json.dumps(versions, ensure_ascii=False, indent=2) + '\n')
+            before = {path.name: path.read_bytes() for path in content.iterdir()}
+            code, plan, out, err = call(sync_faltora.run_check, faltora, content)
+            self.assertEqual(code, 1)
+            self.assertEqual(plan['source_below_content'], ['1.29.0', '1.30.0'])
+            self.assertEqual(plan['changed'], {})
+            self.assertIn('Rückstufung', err)
             self.assertEqual({path.name: path.read_bytes() for path in content.iterdir()}, before)
 
     def test_version_mentions_ignore_arbitrary_numbers(self):

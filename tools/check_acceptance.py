@@ -125,7 +125,7 @@ def run() -> int:
     release_limit = json.loads((ROOT / 'tools/faltora-freigabe.json').read_text())['abgenommen_bis']
     major, minor, _patch = (int(part) for part in release_limit.split('.'))
     next_minor = f'{major}.{minor + 1:02d}'
-    forbidden = re.compile(r'(?<![\d.])' + re.escape(next_minor) + r'(?:\.0)?(?![\d])')
+    forbidden = re.compile(r'(?<![\d.])' + re.escape(next_minor) + r'\.\d+(?![\d])')
     import subprocess
     config = ROOT / '_config.yml'
     excluded = re.findall(r'^  - (.+)$', config.read_text(), re.M) if config.exists() else []
@@ -235,6 +235,7 @@ def run() -> int:
         search_queries = 0
         nojs_pages = 0
         rss_dialogs = 0
+        feed_browser_checked = 0
         try:
             with sync_playwright() as pw:
                 browser = pw.chromium.launch(executable_path=os.getenv('TEST_CHROME'), headless=True)
@@ -539,6 +540,44 @@ def run() -> int:
                         finally:
                             page.close()
                     context.close()
+                feed_context = browser.new_context(viewport={'width': 1366, 'height': 768}, reduced_motion='reduce')
+                for name in FEEDS:
+                    label = f'{name}@browser'
+                    page = feed_context.new_page()
+                    page.set_default_timeout(5000)
+                    local_errors: list[str] = []
+                    external: list[str] = []
+                    failed: list[str] = []
+                    bad_status: list[str] = []
+                    attach(page, label, local_errors, external, failed, bad_status)
+                    try:
+                        response = page.goto(base + '/' + name, wait_until='load', timeout=15000)
+                        if not response or response.status != 200:
+                            fail(f'{label}: HTTP status {response.status if response else None}')
+                            continue
+                        channel = ET.parse(ROOT / name).getroot().find('channel')
+                        items = channel.findall('item')
+                        title = channel.findtext('title') or ''
+                        item_title = items[0].findtext('title') or ''
+                        item_link = items[0].findtext('link') or ''
+                        item_desc = re.sub(r'<[^>]+>', '', items[0].findtext('description') or '')
+                        text = page.evaluate("() => document.documentElement ? document.documentElement.textContent : ''")
+                        for needle in (title, item_title, item_link, item_desc[:40]):
+                            if needle and needle not in text:
+                                fail(f'{label}: readable feed text missing {needle!r}')
+                        if page.evaluate("() => document.querySelectorAll('item').length") != len(items):
+                            fail(f'{label}: item count mismatch in browser')
+                        hint = page.evaluate("() => { const el = document.querySelector('channel'); return el ? getComputedStyle(el, '::before').content : ''; }")
+                        if 'RSS-Feed abonnieren' not in (hint or '') and 'Subscribe' not in (hint or ''):
+                            fail(f'{label}: subscription hint not rendered')
+                        if external or failed or bad_status:
+                            fail(f'{label}: ' + '; '.join((external + failed + bad_status)[:2]))
+                        feed_browser_checked += 1
+                    except Exception as exc:
+                        fail(f'{label}: {str(exc).splitlines()[0][:160]}')
+                    finally:
+                        page.close()
+                feed_context.close()
                 browser.close()
         finally:
             server.shutdown()
@@ -550,6 +589,7 @@ def run() -> int:
             'search_queries': search_queries,
             'nojs_search_pages': nojs_pages,
             'rss_dialogs_checked': rss_dialogs,
+            'feed_browser_checked': feed_browser_checked,
         })
 
     print(json.dumps(summary, ensure_ascii=False, indent=2))

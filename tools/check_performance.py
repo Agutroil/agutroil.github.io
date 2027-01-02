@@ -13,6 +13,7 @@ import functools
 import http.server
 import json
 import os
+import statistics
 import threading
 import time
 from pathlib import Path
@@ -35,6 +36,8 @@ URLS = [
 SLOW_4G = {'latency': 150, 'download': 1.6e6, 'upload': 750e3}
 CPU_RATE = 4
 HARD_CLS_LIMIT = 0.10
+MEASURED_RUNS = 3
+WARMUP_RUNS = 1
 
 PROFILES: dict[str, dict] = {
     'desktop': {'viewport': {'width': 1366, 'height': 768}, 'label': '1366x768'},
@@ -132,7 +135,7 @@ def browser_path() -> str | None:
     return str(candidate) if candidate.is_file() else None
 
 
-def measure_page(browser, base: str, path: str, profile: str = 'desktop') -> dict:
+def measure_page_once(browser, base: str, path: str, profile: str = 'desktop') -> dict:
     if profile not in PROFILES:
         raise ValueError(f'unknown profile: {profile}')
     context = browser.new_context(viewport=PROFILES[profile]['viewport'], device_scale_factor=1)
@@ -204,6 +207,33 @@ def measure_page(browser, base: str, path: str, profile: str = 'desktop') -> dic
     return result
 
 
+def measure_page(browser, base: str, path: str, profile: str = 'desktop') -> dict:
+    """Measure one page: discard one warm-up run, then take the median of three runs."""
+    for _ in range(WARMUP_RUNS):
+        measure_page_once(browser, base, path, profile=profile)
+    samples = [measure_page_once(browser, base, path, profile=profile) for _ in range(MEASURED_RUNS)]
+    result = dict(samples[0])
+    result['samples'] = samples
+    result['sample_count'] = len(samples)
+    result['discarded_warmup_runs'] = WARMUP_RUNS
+    for key in ('lcp_ms', 'cls', 'tbt_ms', 'bytes_total', 'requests', 'image_bytes', 'image_requests'):
+        values = [sample[key] for sample in samples]
+        median = statistics.median(values)
+        if key == 'cls':
+            result[key] = round(float(median), 4)
+        elif isinstance(values[0], float):
+            result[key] = round(float(median), 1)
+        else:
+            result[key] = int(round(float(median)))
+        result[key + '_min'] = min(values)
+        result[key + '_max'] = max(values)
+    result['wall_seconds'] = round(sum(sample['wall_seconds'] for sample in samples), 2)
+    result['median'] = {key: result[key] for key in ('lcp_ms', 'cls', 'tbt_ms', 'bytes_total')}
+    result['min'] = {'lcp_ms': result['lcp_ms_min'], 'cls': result['cls_min'], 'bytes_total': result['bytes_total_min']}
+    result['max'] = {'lcp_ms': result['lcp_ms_max'], 'cls': result['cls_max'], 'bytes_total': result['bytes_total_max']}
+    return result
+
+
 def run_with_version(urls: list[str], base_url: str | None = None,
                      profile: str = 'desktop') -> tuple[list[dict], str | None]:
     server = None
@@ -253,8 +283,10 @@ def build_performance_measurements(results_by_profile: dict[str, list[dict]],
                 if value is None:
                     median = best = worst = count = result = None
                 else:
-                    median = best = worst = value
-                    count = 1
+                    median = value
+                    best = measured.get(metric + '_min', value)
+                    worst = measured.get(metric + '_max', value)
+                    count = measured.get('sample_count', 1)
                     result = None if limit is None else ('pass' if value <= limit else 'fail')
                 rows.append({
                     'browser': browser_name,
@@ -289,9 +321,14 @@ def check_budgets(results: list[dict], budgets: dict[str, dict[str, float]]) -> 
 
 
 def print_table(results: list[dict]) -> None:
-    headers = ['Seite', 'LCP ms', 'CLS', 'TBT ms', 'Bytes', 'Anfragen', 'Bild-Bytes', 'Bild-Anfr.']
-    rows = [[r['path'], f"{r['lcp_ms']:.1f}", f"{r['cls']:.4f}", f"{r['tbt_ms']:.1f}",
-             str(r['bytes_total']), str(r['requests']), str(r['image_bytes']), str(r['image_requests'])]
+    headers = ['Seite', 'LCP Median', 'LCP min/max', 'CLS Median', 'CLS min/max', 'TBT Median',
+               'Bytes Median', 'Bytes min/max', 'Anfragen', 'Bild-Bytes', 'Bild-Anfr.']
+    rows = [[r['path'], f"{r['lcp_ms']:.1f}",
+             f"{r.get('lcp_ms_min', r['lcp_ms']):.1f}/{r.get('lcp_ms_max', r['lcp_ms']):.1f}",
+             f"{r['cls']:.4f}", f"{r.get('cls_min', r['cls']):.4f}/{r.get('cls_max', r['cls']):.4f}",
+             f"{r['tbt_ms']:.1f}", str(r['bytes_total']),
+             f"{r.get('bytes_total_min', r['bytes_total'])}/{r.get('bytes_total_max', r['bytes_total'])}",
+             str(r['requests']), str(r['image_bytes']), str(r['image_requests'])]
             for r in results]
     widths = [max(len(headers[i]), *(len(row[i]) for row in rows)) for i in range(len(headers))]
     def line(items):
@@ -339,6 +376,9 @@ def main(argv: list[str] | None = None) -> int:
             'server': args.base_url or 'local ThreadingHTTPServer, no compression',
             'cache': 'disabled',
             'hard_cls_limit': HARD_CLS_LIMIT,
+            'runs_per_page': MEASURED_RUNS,
+            'discarded_warmup_runs': WARMUP_RUNS,
+            'aggregation': 'median of 3 measured runs after 1 discarded warm-up run',
             'profiles': {name: PROFILES[name]['label'] for name in profiles},
         },
         'profiles': {name: {'results': all_results[name], 'budgets': all_budgets[name]} for name in profiles},
