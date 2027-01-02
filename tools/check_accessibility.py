@@ -189,8 +189,8 @@ class _QuietHandler(http.server.SimpleHTTPRequestHandler):
         return
 
 
-DETAILS_JS = r"""() => {
-  const scope = document.querySelector('#faltora-studio');
+DETAILS_JS = r"""(selector) => {
+  const scope = document.querySelector(selector);
   if (!scope) return null;
   const parse = c => {
     const m = String(c).match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/);
@@ -206,28 +206,69 @@ DETAILS_JS = r"""() => {
     return [255, 255, 255];
   };
   const records = [];
-  for (const el of [scope, ...scope.querySelectorAll('*')]) {
-    const direct = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
-    if (!direct) continue;
-    if (!scope.open && !el.closest('summary')) continue;
-    const rect = el.getBoundingClientRect();
-    if (!rect.width || !rect.height) continue;
-    const cs = getComputedStyle(el);
-    if (cs.visibility === 'hidden' || cs.display === 'none') continue;
-    const fg = parse(cs.color);
-    if (!fg) continue;
-    records.push({tag: el.tagName.toLowerCase(), cls: String(el.className || ''),
-                  text: direct.slice(0, 80), fg: fg.slice(0, 3), bg: background(el)});
+  const detailsList = [...scope.querySelectorAll('details')];
+  for (let index = 0; index < detailsList.length; index += 1) {
+    const detail = detailsList[index];
+    const key = detail.id || `details-${index}`;
+    const summary = detail.querySelector('summary');
+    const label = summary ? summary.innerText.replace(/\s+/g, ' ').trim().slice(0, 80) : '';
+    const elements = [detail, ...detail.querySelectorAll('*')];
+    for (const el of elements) {
+      const direct = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
+      if (!direct) continue;
+      if (!detail.open && !el.closest('summary')) continue;
+      const rect = el.getBoundingClientRect();
+      if (!rect.width || !rect.height) continue;
+      const cs = getComputedStyle(el);
+      if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+      const fg = parse(cs.color);
+      if (!fg) continue;
+      records.push({detailsKey: key, detailsId: detail.id || '', detailsLabel: label,
+                    state: detail.open ? 'open' : 'closed', tag: el.tagName.toLowerCase(),
+                    cls: String(el.className || ''), text: direct.slice(0, 80),
+                    fg: fg.slice(0, 3), bg: background(el)});
+    }
   }
-  return {open: scope.open, records};
+  return records;
+}"""
+
+LAYOUT_JS = r"""() => {
+  const port = document.querySelector('.portrait');
+  const pic = document.querySelector('.portrait picture');
+  const img = document.querySelector('.portrait img');
+  const link = [...document.querySelectorAll('.faltora-detail a')]
+    .find(a => /Alle Projekte ansehen|All projects/.test(a.textContent));
+  const logo = document.querySelector('.faltora-detail img[alt="Faltora"]');
+  const cs = el => el ? getComputedStyle(el) : null;
+  return {
+    portrait: port ? {
+      radius: cs(port).borderRadius, paddingTop: cs(port).paddingTop,
+      paddingRight: cs(port).paddingRight, paddingBottom: cs(port).paddingBottom,
+      paddingLeft: cs(port).paddingLeft, backgroundColor: cs(port).backgroundColor,
+      overflow: cs(port).overflow,
+      pictureRadius: cs(pic) ? cs(pic).borderRadius : null,
+      pictureOverflow: cs(pic) ? cs(pic).overflow : null,
+      imgRadius: cs(img) ? cs(img).borderRadius : null,
+      imgOverflow: cs(img) ? cs(img).overflow : null
+    } : null,
+    gap: link && logo ? logo.getBoundingClientRect().top - link.getBoundingClientRect().bottom : null,
+    linkText: link ? link.textContent.trim() : null
+  };
 }"""
 
 
 def check_details_contrast() -> tuple[dict, list[str]]:
-    """Measure computed colors inside #faltora-studio in Chromium, closed and open."""
+    """Measure homepage details contrast, portrait ring and button/logo gap in Chromium."""
     from playwright.sync_api import sync_playwright
+    import io
     errors: list[str] = []
     report: dict = {}
+    buckets: dict[tuple[str, str], list[dict]] = {
+        ('faltora', 'closed'): [], ('faltora', 'open'): [],
+        ('all', 'closed'): [], ('all', 'open'): [],
+    }
+    layout_report: dict = {}
+    rgb = lambda c: '#%02x%02x%02x' % tuple(c)
     handler = partial(_QuietHandler, directory=str(ROOT))
     httpd = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
     thread = threading.Thread(target=httpd.serve_forever, daemon=True)
@@ -237,38 +278,101 @@ def check_details_contrast() -> tuple[dict, list[str]]:
             executable = os.getenv('TEST_CHROME') or ('/usr/bin/google-chrome' if Path('/usr/bin/google-chrome').is_file() else None)
             browser = pw.chromium.launch(executable_path=executable) if executable else pw.chromium.launch()
             page = browser.new_page(viewport={'width': 1366, 'height': 768}, reduced_motion='reduce')
-            page.goto(f'http://127.0.0.1:{httpd.server_address[1]}/', wait_until='networkidle')
-            states = {}
-            for state in ('closed', 'open'):
-                if state == 'open':
-                    page.evaluate("() => { const d = document.querySelector('#faltora-studio'); if (d) d.open = true; }")
-                    page.wait_for_timeout(100)
-                result = page.evaluate(DETAILS_JS)
-                if not result:
-                    errors.append('Faltora-Kasten: #faltora-studio missing on homepage')
-                    states[state] = []
-                    break
-                rows = []
-                for record in result['records']:
-                    ratio = contrast_rgb(tuple(record['fg']), tuple(record['bg']))
-                    rows.append({**record, 'contrast': ratio})
-                    if ratio < 4.5:
-                        rgb = lambda c: '#%02x%02x%02x' % tuple(c)
-                        errors.append(f"Faltora-Kasten ({state}): {record['tag']}.{record['cls']} "
-                                      f"{record['text']!r} {ratio}:1 < 4.5:1 ({rgb(record['fg'])} on {rgb(record['bg'])})")
-                states[state] = rows
+            for lang, path in (('de', '/'), ('en', '/en/')):
+                for width, height in ((1366, 768), (390, 844)):
+                    page.set_viewport_size({'width': width, 'height': height})
+                    page.goto(f'http://127.0.0.1:{httpd.server_address[1]}{path}', wait_until='networkidle')
+                    for state in ('closed', 'open'):
+                        page.evaluate("""(state) => {
+                            document.querySelectorAll('details').forEach(d => { d.open = state === 'open'; });
+                        }""", state)
+                        page.wait_for_timeout(60)
+                        records = page.evaluate(DETAILS_JS, 'body')
+                        if not records:
+                            errors.append(f'Homepage-Details {lang}@{width}x{height} ({state}): no visible text found')
+                            continue
+                        keys = set()
+                        for record in records:
+                            keys.add(record['detailsKey'])
+                            ratio = contrast_rgb(tuple(record['fg']), tuple(record['bg']))
+                            row = {**record, 'lang': lang, 'viewport': f'{width}x{height}', 'contrast': ratio}
+                            buckets[('all', state)].append(row)
+                            if record['detailsId'] == 'faltora-studio':
+                                buckets[('faltora', state)].append(row)
+                            if ratio < 4.5:
+                                errors.append(f"Homepage-Details {lang}@{width}x{height} ({state}) "
+                                              f"[{record['detailsLabel']}] {record['tag']}.{record['cls']} "
+                                              f"{record['text']!r} {ratio}:1 < 4.5:1 "
+                                              f"({rgb(record['fg'])} on {rgb(record['bg'])})")
+                        if len(keys) != 24:
+                            errors.append(f'Homepage-Details {lang}@{width}x{height} ({state}): '
+                                          f'expected 24 details, got {len(keys)}')
+                    layout = page.evaluate(LAYOUT_JS)
+                    profile = f'{lang}@{width}x{height}'
+                    if not layout or not layout['portrait']:
+                        errors.append(f'Porträt {profile}: .portrait missing')
+                        continue
+                    p = layout['portrait']
+                    radii = {'portrait': p['radius'], 'picture': p['pictureRadius'], 'img': p['imgRadius']}
+                    for name, value in radii.items():
+                        nums = [float(num) for num in re.findall(r'-?[\d.]+', str(value or ''))]
+                        if not nums or all(num == 0 for num in nums):
+                            errors.append(f'Porträt {profile}: {name} border-radius is {value!r}')
+                    if p['backgroundColor'] != 'rgb(255, 255, 255)':
+                        errors.append(f'Porträt {profile}: background is {p["backgroundColor"]}, expected white')
+                    if any(p[side] != '7px' for side in ('paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft')):
+                        errors.append(f'Porträt {profile}: padding is not 7px on all sides')
+                    if p['overflow'] != 'hidden' or p['pictureOverflow'] != 'hidden' or p['imgOverflow'] != 'hidden':
+                        errors.append(f'Porträt {profile}: overflow is not hidden on frame, picture and img')
+                    entry = {'borderRadius': radii, 'padding': p['paddingTop'],
+                             'backgroundColor': p['backgroundColor'], 'overflow': p['overflow']}
+                    try:
+                        locator = page.locator('.portrait')
+                        locator.scroll_into_view_if_needed()
+                        box = locator.bounding_box()
+                        from PIL import Image
+                        image = Image.open(io.BytesIO(page.screenshot(clip=box))).convert('RGB')
+                        w, h = image.size
+                        ring = image.getpixel((w // 2, 2))
+                        corner = image.getpixel((0, 0))
+                        samples = [image.getpixel((w // 2, y)) for y in range(9, min(25, max(10, h // 4)))]
+                        ring_ratios = [contrast_rgb(ring, sample) for sample in samples]
+                        ring_contrast = round(max(ring_ratios, default=0), 2)
+                        if corner == ring:
+                            errors.append(f'Porträt {profile}: corner pixel matches ring, corners look rectangular')
+                        if ring_contrast < 2.0:
+                            errors.append(f'Porträt {profile}: ring contrast to image is {ring_contrast}:1 < 2:1')
+                        entry.update({'corner_rgb': list(corner), 'ring_rgb': list(ring),
+                                      'ring_contrast': ring_contrast})
+                    except Exception as exc:
+                        errors.append(f'Porträt {profile}: raster check failed: {exc}')
+                    if layout['gap'] is None:
+                        errors.append(f'Abstand {profile}: project link or Faltora logo missing')
+                    else:
+                        gap = round(layout['gap'], 2)
+                        entry['gap'] = gap
+                        if gap < 16:
+                            errors.append(f'Abstand {profile}: project link to Faltora logo is {gap}px < 16px')
+                    layout_report[profile] = entry
             browser.close()
     finally:
         httpd.shutdown()
         httpd.server_close()
-    for state in ('closed', 'open'):
-        rows = states.get(state, [])
-        report[state] = {
+    def summarize(rows: list[dict]) -> dict:
+        return {
             'texts_checked': len(rows),
+            'details_checked': len({(row['lang'], row['viewport'], row['detailsKey']) for row in rows}),
             'min_contrast': min((row['contrast'] for row in rows), default=None),
             'min_text': min(rows, key=lambda row: row['contrast'])['text'] if rows else None,
+            'min_details': min(rows, key=lambda row: row['contrast'])['detailsLabel'] if rows else None,
         }
-        if not rows:
+    report['closed'] = summarize(buckets[('faltora', 'closed')])
+    report['open'] = summarize(buckets[('faltora', 'open')])
+    report['homepage_closed'] = summarize(buckets[('all', 'closed')])
+    report['homepage_open'] = summarize(buckets[('all', 'open')])
+    report['layout'] = layout_report
+    for state in ('closed', 'open'):
+        if not buckets[('faltora', state)]:
             errors.append(f'Faltora-Kasten ({state}): no visible text found')
     return report, errors
 
@@ -544,6 +648,9 @@ def audit(check_browser: bool = False) -> tuple[dict, list[str], list[dict]]:
         'contrast_failures_before': sum(1 for row in table if row['before'] < row['threshold']),
         'faltora_details_closed': details_report.get('closed'),
         'faltora_details_open': details_report.get('open'),
+        'homepage_details_closed': details_report.get('homepage_closed'),
+        'homepage_details_open': details_report.get('homepage_open'),
+        'portrait_and_gap': details_report.get('layout'),
         'findings': len(errors),
     }
     return summary, errors, table
