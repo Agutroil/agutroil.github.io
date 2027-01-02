@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.24.0",
+  "version": "1.25.0",
   "history": [
     {
       "version": "1.00.0",
@@ -250,6 +250,16 @@
       "benefit": {
         "de": "Die Website zeigt Faltora 1.35.0 und einheitliche Zahlen auf allen Seiten.",
         "en": "The website shows Faltora 1.35.0 and consistent figures across all pages."
+      }
+    },
+    {
+      "version": "1.25.0",
+      "package": "P-AW30",
+      "date": "2027-01-02",
+      "summary": "Desktop-Ladezeit durch Inline-CSS, LCP-Preloads und Messbudgets ehrlich gesenkt.",
+      "benefit": {
+        "de": "Die vier wichtigsten Desktop-Seiten laden ohne blockierende Stylesheets deutlich schneller; die LCP-Budgets stammen aus wiederholbaren Messungen.",
+        "en": "The four main desktop pages load notably faster without blocking stylesheets; LCP budgets come from repeatable measurements."
       }
     }
   ]
