@@ -212,17 +212,42 @@ checked separately from an actually missing path, which must return HTTP 404.
 ### External fixes and homepage details (P-AW25)
 
 `tools/check_website.py` requires `class="wrap faltora-detail"` on both homepages,
-the same `home-overview.css` revision in both language versions, RSS stylesheet and
-script only on the eight pages with a visible RSS link, and valid RSS XML at every
-linked `.xml` address. `tools/test_external_fixes.py` guards the `.faltora-detail`
-markup, the oval portrait rules, the RSS assets and the generator hooks, and
-requires an empty diff after an in-memory rebuild. `tools/check_accessibility.py`
-measures every homepage `details` element closed and open on `/` and `/en/` at
-1366x768 and 390x844, and checks the portrait radius, 7-pixel white ring, rounded
-corners and a project-link to Faltora-logo gap of at least 16 pixels.
-`tools/check_acceptance.py` opens the RSS dialog on all eight pages, checks its
-title, hint, feed address, copy and close buttons, Escape focus return and page
-language, and confirms the plain XML link works without JavaScript.
+the same `home-overview.css` revision in both language versions, valid RSS XML at
+every `.xml` address and the six static HTML feed preview pages. Visible feed
+links on the eight news, timeline, changelog and project pages point to the
+preview pages; the `.xml` addresses remain auto-discovery targets. The obsolete
+XSL/CSS feed stylesheets and RSS dialog assets are rejected as dead files.
+`tools/test_external_fixes.py` guards the `.faltora-detail` markup, the oval
+portrait rules and the feed preview pages, and requires an empty diff after an
+in-memory rebuild. `tools/check_accessibility.py` measures every homepage `details`
+element closed and open on `/` and `/en/` at 1366x768 and 390x844, and checks the
+portrait radius, 7-pixel white ring, rounded corners and a project-link to
+Faltora-logo gap of at least 16 pixels. `tools/check_acceptance.py` runs the feed
+preview audit in Chromium and Firefox for all six feeds and both languages:
+title, at least three entries with date, title, text and link, no raw XML tree,
+all HTTP links answer 200, XML parser parity, `rel=alternate` still pointing to
+the `.xml` address, complete readability without JavaScript, keyboard reachability
+with visible focus, and no horizontal overflow at 390x844. It also checks the
+console of all 30 portfolio pages in Chromium.
+
+### Feed preview pages (P-AW27)
+
+Current Chromium removed XSLT processing instructions, so the XSLT feed view
+from P-AW26 is not used anymore. Every feed now has a plain HTML preview page
+without JavaScript or XSLT: `/projekte/feed/`, `/en/projects/feed/`,
+`/neuigkeiten/feed/`, `/en/news/feed/`, `/changelog/feed/` and
+`/en/changelog/feed/`. `tools/build_feed_pages.py` derives the preview entries
+from the same RSS XML that readers receive. Visible RSS links on the project,
+news, timeline and changelog pages point to the preview pages; the `.xml`
+addresses stay unchanged and remain the `rel="alternate"` auto-discovery targets.
+The XSL/CSS feed files and the old RSS dialog assets (`rss.js`, `rss.css`,
+`rss_panel.py`, `feed_xsl.py`) are removed with no processing instructions left.
+The preview pages are `noindex` and excluded from the search index and sitemap.
+The projects feed includes a factual overview entry alongside its two project
+entries so every feed shows at least three entries. All six previews are tested
+in Chromium and Firefox for entries, XML parity, links, alternate links,
+no-JavaScript readability, keyboard focus and 390×844 overflow; see
+[ABNAHME-1.23.0.md](ABNAHME-1.23.0.md).
 
 ## Deployment
 
