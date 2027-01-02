@@ -2,6 +2,33 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "version": "1.33.0",
+      "date": "2027-01-02",
+      "type": "feature",
+      "summary": {
+        "de": "Erste Schritte",
+        "en": "First steps"
+      },
+      "changes": {
+        "de": [
+          "Neue Seite „Erste Schritte“ im Studio unter System und als Karte auf dem Dashboard. Sie prüft den tatsächlichen Stand aus vorhandenen Daten und führt bei jedem Punkt direkt zum passenden Formular.",
+          "Sieben Schritte: Betriebsdaten und Kontakt, Design gewählt, erste Seite angelegt, Startseite festgelegt, Impressum und Datenschutz, Vorschau einmal geöffnet, veröffentlicht. Jeder offene Schritt nennt in einem Satz, was fehlt; erledigte Schritte zeigen den belegten Wert.",
+          "Fortschritt als Text und Zahl („3 von 7 erledigt“) ohne erfundene Prozentwerte. Sind alle Schritte erledigt, erscheint eine kurze Bestätigung mit Knopf zur öffentlichen Seite.",
+          "Nach der ersten Anmeldung erscheint die Liste einmal automatisch auf der Übersicht; der Abschluss der Einrichtung verweist auf sie. Fehlende Rechtstexte sind ein Hinweis und sperren weder Speichern noch Veröffentlichen.",
+          "Die Seite funktioniert ohne JavaScript, mit Tastaturbedienung, sichtbarem Fokus, klaren Kontrasten und geordneten Überschriften; Texte in Deutsch und Englisch gleich."
+        ],
+        "en": [
+          "“First steps” page in the studio under System and as a card on the dashboard. It checks the real state from existing data and leads directly to the matching form for every item.",
+          "Seven steps: business details and contact, design chosen, first page created, start page set, imprint and privacy, preview opened once, published. Every open step states in one sentence what is missing; completed steps show the recorded value.",
+          "Progress as text and number (“3 of 7 done”) without made-up percentages. When all steps are done, a short confirmation with a button to the public page appears.",
+          "After the first sign-in, the list appears automatically once on the overview; the end of setup links to it. Missing legal texts are a hint and block neither saving nor publishing.",
+          "The page works without JavaScript, with keyboard use, visible focus, clear contrasts and headings in order; texts are equal in German and English."
+        ]
+      },
+      "source": "Faltora docs/CHANGELOG.md; Faltora core/version.php; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md",
+      "reviewed": true
+    },
+    {
       "version": "1.32.0",
       "date": "2027-01-02",
       "type": "feature",

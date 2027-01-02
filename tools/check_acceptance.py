@@ -21,6 +21,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 from check_seo import PAIRS, file_for
 from site_assets import ROOT
+from site_content import load_changelog
 
 BASE = 'https://agutroil.github.io'
 WIDTHS = [(320, 568), (390, 844), (768, 1024), (1366, 768), (1920, 1080)]
@@ -44,6 +45,10 @@ def run() -> int:
     def fail(message: str) -> None:
         errors.append(message)
 
+    changelog_entries = load_changelog()['entries']
+    expected_changelog_count = len(changelog_entries)
+    latest_changelog_version = changelog_entries[0]['version']
+
     # --- Static output: feeds, sitemap, legal pages, release ceiling ---------
     feed_counts = {}
     for name in FEEDS:
@@ -61,11 +66,12 @@ def run() -> int:
             fail(f'feed has no items: {name}')
         feed_counts[name] = len(items)
         if 'changelog' in name:
-            if len(items) != 50:
-                fail(f'{name}: expected 50 changelog items, found {len(items)}')
+            if len(items) != expected_changelog_count:
+                fail(f'{name}: expected {expected_changelog_count} changelog items, found {len(items)}')
             titles = [item.findtext('title') or '' for item in items]
-            if not titles or 'Faltora 1.32.0' not in titles[0]:
-                fail(f'{name}: latest changelog item is not Faltora 1.32.0')
+            expected_latest_title = f'Faltora {latest_changelog_version}'
+            if not titles or expected_latest_title not in titles[0]:
+                fail(f'{name}: latest changelog item is not {expected_latest_title}')
     summary['feeds'] = feed_counts
 
     try:

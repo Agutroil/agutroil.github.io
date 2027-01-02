@@ -4,9 +4,18 @@
     <title>Agutroil – Faltora changelog</title>
     <link>https://agutroil.github.io/en/changelog/</link>
     <atom:link href="https://agutroil.github.io/en/changelog/changelog.xml" rel="self" type="application/rss+xml" />
-    <description>Faltora changelog with 50 documented versions.</description>
+    <description>Faltora changelog with 51 documented versions.</description>
     <language>en</language>
     <lastBuildDate>Sat, 02 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Faltora 1.33.0 – First steps</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-33-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-33-0</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+      <description>First steps “First steps” page in the studio under System and as a card on the dashboard. It checks the real state from existing data and leads directly to the matching form for every item. Seven steps: business details and contact, design chosen, first page created, start page set, imprint and privacy, preview opened once, published. Every open step states in one sentence what is missing; completed steps show the recorded value. Progress as text and number (“3 of 7 done”) without made-up percentages. When all steps are done, a short confirmation with a button to the public page appears. After the first sign-in, the list appears automatically once on the overview; the end of setup links to it. Missing legal texts are a hint and block neither saving nor publishing. The page works without JavaScript, with keyboard use, visible focus, clear contrasts and headings in order; texts are equal in German and English.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
     <item>
       <title>Faltora 1.32.0 – Webspace protection</title>
       <link>https://agutroil.github.io/en/changelog/#v1-32-0</link>

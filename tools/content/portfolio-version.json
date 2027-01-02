@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.17.0",
+  "version": "1.18.0",
   "history": [
     {
       "version": "1.00.0",
@@ -180,6 +180,16 @@
       "benefit": {
         "de": "Die Startseite zeigt Einstieg, echte Projektbilder, Stand und zwei jüngste Meldungen kompakt; fest geschriebene Portfolio-Versionsangaben in der Dokumentation sind entfernt.",
         "en": "The homepage shows a compact entry, real project images, status and the two newest news items; hardcoded portfolio version claims in the documentation are removed."
+      }
+    },
+    {
+      "version": "1.18.0",
+      "package": "P-AW21",
+      "date": "2027-01-02",
+      "summary": "Faltora 1.33.0, Versionsangaben aus Quellen und Prüfprotokoll",
+      "benefit": {
+        "de": "Die Website zeigt den Faltora-Stand 1.33.0 mit der geführten Ersteinrichtung; Versionsangaben entstehen aus zentralen Quellen und ein neues Prüfprotokoll hilft bei Vorlesehilfen, Mobilgeräten und Safari.",
+        "en": "The website shows Faltora 1.33.0 with the guided first steps; version details come from central sources and a new test protocol helps with screen readers, mobile devices and Safari."
       }
     }
   ]

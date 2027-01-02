@@ -448,7 +448,9 @@ def markdown_text(value: str) -> str:
 
 def extract_docs() -> list[dict]:
     entries = []
-    files = [ROOT / 'README.md', *sorted((ROOT / 'docs').glob('*.md'))]
+    # The manual test protocol is an internal working document, not a public site page.
+    files = [ROOT / 'README.md', *sorted(path for path in (ROOT / 'docs').glob('*.md')
+                                          if path.name != 'PRUEFPROTOKOLL.md')]
     for path in files:
         if not path.exists():
             continue

@@ -891,7 +891,8 @@ def filter_and_keyboard_audit(browser, base: str, locale: str, path: str,
     return details, errors
 
 
-def firefox_mobile_filter_audit(browser, base: str, locale: str, path: str) -> list[str]:
+def firefox_mobile_filter_audit(browser, base: str, locale: str, path: str,
+                                entries: list[dict]) -> list[str]:
     errors: list[str] = []
     context = browser.new_context(viewport={'width': 390, 'height': 844},
                                   device_scale_factor=1, reduced_motion='reduce')
@@ -934,7 +935,8 @@ def firefox_mobile_filter_audit(browser, base: str, locale: str, path: str) -> l
         if page.locator('#search-results .search-result').count() <= 0:
             errors.append(f'{path} Firefox (390px): filter produced no results')
         status_text = page.locator('#search-status').inner_text().strip()
-        expected_status = '83 Treffer' if locale == 'de' else '83 results'
+        german_count = sum(1 for entry in entries if entry['language'] == 'de')
+        expected_status = f'{german_count} Treffer' if locale == 'de' else f'{german_count} results'
         if expected_status not in status_text:
             errors.append(f'{path} Firefox (390px): status {status_text!r} misses {expected_status!r}')
         if 'lang=de' not in page.url:
@@ -974,7 +976,7 @@ def firefox_audit(port: int, entries: list[dict], expected_counts: dict) -> tupl
             for locale, path in SEARCH_PAGES.items():
                 filter_details, filter_errors = filter_and_keyboard_audit(
                     browser, base, locale, path, entries, expected_counts, exhaustive_checks=False)
-                mobile_errors = firefox_mobile_filter_audit(browser, base, locale, path)
+                mobile_errors = firefox_mobile_filter_audit(browser, base, locale, path, entries)
                 locale_errors = filter_errors + mobile_errors
                 details['locales'][locale] = {
                     'filter_checks': {key: value for key, value in filter_details.items()
