@@ -1,0 +1,362 @@
+/* Shared light base layout and typography for every portfolio page.
+   The legacy dark homepage theme lives separately in night.css. */
+:root {
+  --mono: ui-monospace, Consolas, monospace;
+  font: 16px/1.65 system-ui, sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none;
+}
+body,
+p,
+h1,
+h2,
+figure,
+ul {
+  margin: 0;
+}
+a {
+  text-decoration: none;
+  color: var(--mint);
+}
+a:hover,
+summary:hover strong {
+  color: var(--violet);
+}
+:focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: 4px;
+}
+.skip {
+  position: absolute;
+  top: -100px;
+  background: var(--bg);
+  padding: 10px;
+  z-index: 3;
+}
+.skip:focus {
+  top: 0;
+}
+.wrap {
+  width: min(88%, 1150px);
+  margin: auto;
+}
+.bar,
+nav,
+.brand,
+.row,
+.logos {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.bar {
+  min-height: 80px;
+  justify-content: space-between;
+}
+nav {
+  gap: clamp(15px, 2vw, 32px);
+  font-size: 0.92rem;
+  font-weight: 550;
+}
+nav a,
+.brand {
+  color: var(--white);
+}
+.brand {
+  font-size: 1.35rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  gap: 10px;
+}
+.languages {
+  display: inline-flex;
+  gap: 8px;
+}
+.languages a {
+  display: grid;
+  place-items: center;
+  padding-inline: clamp(6px, 1.5vw, 14px);
+  min-height: 44px;
+  border-radius: 9px;
+  color: white;
+  font: 700 0.94rem/1 var(--mono);
+  text-shadow: 0 1px 3px #000;
+  background: linear-gradient(#030e2240, #030e22ba 35% 65%, #030e2240),
+    var(--flag) center / 100% 100% no-repeat;
+  box-shadow: inset 0 0 0 1px #ffffff5c;
+}
+.languages [lang="de"] {
+  --flag: linear-gradient(#000 33.333%, #d00 33.333% 66.667%, #ffce00 66.667%);
+}
+.languages [lang="en"] {
+  --flag: url("flag-gb.svg");
+}
+.languages a[aria-current] {
+  box-shadow: 0 0 0 2px var(--mint);
+}
+.languages a:hover {
+  box-shadow: 0 0 0 2px white;
+}
+.motto em {
+  color: var(--violet);
+}
+code,
+pre {
+  font-family: var(--mono);
+}
+header,
+footer,
+.band {
+  border-block: 1px solid var(--line);
+}
+header {
+  border-top: none;
+}
+button,
+input,
+select,
+.primary,
+.outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: 600 0.94rem/1.4 system-ui, sans-serif;
+  background: #fff;
+  color: var(--white);
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  padding: 12px 19px;
+  min-height: 44px;
+  max-width: 100%;
+}
+button,
+summary,
+select {
+  cursor: pointer;
+}
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+nav .outline {
+  padding: 8px 17px;
+}
+.primary,
+button[aria-pressed="true"] {
+  background: var(--mint);
+  color: #071429;
+  border-color: transparent;
+  box-shadow: 0 6px 26px #54f5d318;
+}
+.outline:hover,
+.primary:hover {
+  color: white;
+  border-color: var(--violet);
+  background: #342958;
+}
+.label,
+.motto,
+small,
+.title {
+  font-family: var(--mono);
+}
+.label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--mint);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.label:before {
+  content: "";
+  height: 2px;
+  width: 32px;
+  background: currentColor;
+}
+strong,
+h1,
+h2 {
+  color: var(--white);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+h1 {
+  font-size: clamp(3rem, 6.45vw, 5.75rem);
+  letter-spacing: -0.064em;
+  margin: 0.2em 0 0.1em;
+}
+h1 span,
+.motto b,
+.workflow,
+summary svg {
+  color: var(--mint);
+}
+h2 {
+  font-size: clamp(2rem, 3.55vw, 3rem);
+  margin: 0.36em 0 0.45em;
+  text-wrap: balance;
+}
+strong {
+  font-size: 1.23rem;
+  letter-spacing: -0.022em;
+  line-height: 1.3;
+}
+summary strong,
+small {
+  display: block;
+  margin-top: 10px;
+}
+small {
+  font-size: 0.78rem;
+}
+.lead {
+  max-width: 495px;
+  margin: 1.4rem 0 2rem;
+  font-size: 1.16rem;
+  color: var(--text);
+  text-wrap: pretty;
+}
+figure {
+  position: relative;
+  width: min(78%, 345px);
+  margin: auto;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(140deg, var(--mint), #8989ef 62%, var(--violet));
+  box-shadow: 0 20px 70px #080822aa;
+}
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 36%;
+  border: 5px solid var(--bg);
+  border-radius: 50%;
+}
+figure:before,
+figure:after {
+  content: "";
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  border: 1px solid #b5fff990;
+}
+figure:after {
+  inset: -11%;
+  border-color: #d6c9ff55;
+}
+figure i {
+  position: absolute;
+  top: 3%;
+  left: 5%;
+  color: white;
+  font: 2.6rem/1 serif;
+  text-shadow: 0 0 14px #4bdde5;
+}
+section {
+  padding: clamp(54px, 6vw, 88px) 0;
+}
+input[type="search"] {
+  flex: 1;
+  min-width: 180px;
+}
+select {
+  text-overflow: ellipsis;
+}
+.logos b,
+output {
+  font: 0.85rem var(--mono);
+}
+footer .bar {
+  padding-block: 0;
+}
+footer .brand {
+  min-height: 80px;
+  flex-wrap: nowrap;
+}
+footer .brand img {
+  align-self: flex-end;
+  transform: translateY(2px);
+}
+footer {
+  padding: 0;
+  font-size: 0.88rem;
+}
+/* Keep the fixed backdrop behind the page content on every light page. */
+.sky {
+  isolation: isolate;
+}
+.sky::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+}
+@media (max-width: 960px) {
+  nav {
+    width: 100%;
+    padding-bottom: 18px;
+  }
+  nav a {
+    padding: 9px 0;
+  }
+  .bar {
+    padding: 12px 0;
+  }
+  .lead {
+    font-size: 1.06rem;
+  }
+}
+@media (max-width: 740px) {
+  .lead {
+    margin: 18px auto 24px;
+  }
+  figure {
+    width: min(63%, 252px);
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: clamp(2.35rem, 11vw, 4rem);
+  }
+  .motto {
+    font-size: clamp(1.15rem, 6vw, 1.8rem);
+  }
+  footer .brand {
+    order: 1;
+  }
+  footer .bar {
+    padding-top: 24px;
+    flex-direction: column;
+  }
+  nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+}
+@media (max-width: 575px) {
+  .row {
+    gap: 8px;
+  }
+  .wrap {
+    width: 90%;
+  }
+}
+/* Reserve the collapsed menu height even before deferred scripts run. */
+@media (max-width: 960px) and (scripting: enabled) {
+  #menu-toggle[aria-expanded="false"] + nav {
+    display: none;
+  }
+}

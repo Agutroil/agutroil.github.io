@@ -25,6 +25,7 @@ from build_search import (FILTER_AREAS, FILTER_LANGUAGES, FILTER_LABELS, FILTER_
                           filter_counts, fold_text, terms_of)
 from check_seo import PAIRS, file_for, is_english
 from check_website import Document
+from feed_preview_audit import FEED_PREVIEWS
 from measurement_report import attach_measurement, write_report_files
 from search_scope import load_scope
 from site_assets import ROOT
@@ -397,6 +398,28 @@ def static_audit() -> tuple[dict, list[str], dict]:
                      'DSGVO' if locale == 'de' else 'GDPR'):
             if term not in plain_text:
                 errors.append(f'{path}: no-JS fallback text misses {term!r}')
+
+    # P-AW27-Nacharbeit: light pages must no longer load the legacy dark stylesheet,
+    # and feed preview cards must not carry old dark inline colours.
+    for path in ('/suche/', '/en/search/', '/changelog/', '/en/changelog/'):
+        file = page_file(path)
+        if file.is_file():
+            html = file.read_text(encoding='utf-8')
+            if '/assets/night.min.css' in html:
+                errors.append(f'{path}: legacy night stylesheet is still loaded')
+            if '/assets/base.min.css' not in html:
+                errors.append(f'{path}: shared base stylesheet is missing')
+    for _locale, preview_path, _xml_route, _section_route in FEED_PREVIEWS:
+        file = page_file(preview_path)
+        if not file.is_file():
+            errors.append(f'{preview_path}: feed preview page missing')
+            continue
+        html = file.read_text(encoding='utf-8')
+        if '/assets/night.min.css' in html:
+            errors.append(f'{preview_path}: legacy night stylesheet is still loaded')
+        for dark in ('#10172b', '#5a6c8c', '#080c1c', '#f6f7ff'):
+            if dark in html.casefold():
+                errors.append(f'{preview_path}: old dark colour {dark} still present')
 
     # Sitemap includes both search pages with language alternates.
     sitemap_text = (ROOT / 'sitemap.xml').read_text(encoding='utf-8')
@@ -1002,6 +1025,9 @@ def firefox_audit(port: int, entries: list[dict], expected_counts: dict) -> tupl
                     'exitcode': 0 if not locale_errors else 1,
                 }
                 errors.extend(locale_errors)
+            light_details, light_errors = light_surface_audit(browser, base, 'firefox')
+            details['light_surface'] = light_details
+            errors.extend(light_errors)
             details['status'] = 'passed' if not errors else 'failed'
             details['exitcode'] = 0 if not errors else 1
         finally:
@@ -1072,6 +1098,9 @@ def live_audit() -> tuple[dict, list[str], int]:
                         exhaustive_checks=(engine != 'firefox'))
                     engine_details['locales'][locale] = filter_details
                     errors.extend(filter_errors)
+                light_details, light_errors = light_surface_audit(browser, engine, BASE)
+                engine_details['light_surface'] = light_details
+                errors.extend(light_errors)
             finally:
                 browser.close()
             engine_details['exitcode'] = 0 if len(errors) == start_errors else 1
@@ -1079,6 +1108,354 @@ def live_audit() -> tuple[dict, list[str], int]:
     details['status'] = 'passed' if not errors else 'failed'
     details['exitcode'] = 0 if not errors else 1
     return details, errors, details['exitcode']
+
+
+
+def _parse_css_color(value: str) -> tuple[int, int, int, float]:
+    match = re.search(r'rgba?\(([^)]+)\)', value or '')
+    if not match:
+        return (0, 0, 0, 0.0)
+    parts = [part for part in re.split(r'[ ,/]+', match.group(1).strip()) if part]
+    numbers = [float(part) for part in parts[:4]]
+    while len(numbers) < 3:
+        numbers.append(0.0)
+    alpha = numbers[3] if len(numbers) > 3 else 1.0
+    return (int(round(numbers[0])), int(round(numbers[1])), int(round(numbers[2])), alpha)
+
+
+def _relative_luminance(rgb: tuple[int, int, int]) -> float:
+    channels = []
+    for value in rgb:
+        channel = value / 255
+        channels.append(channel / 12.92 if channel <= 0.04045 else ((channel + 0.055) / 1.055) ** 2.4)
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+
+
+def _contrast_ratio(foreground: str, background: str) -> tuple[float, str, str]:
+    fg = _parse_css_color(foreground)
+    bg = _parse_css_color(background)
+    blended = tuple(int(round(fg[i] * fg[3] + bg[i] * (1 - fg[3]))) for i in range(3))
+    first = _relative_luminance(blended)
+    second = _relative_luminance((bg[0], bg[1], bg[2]))
+    lighter, darker = max(first, second), min(first, second)
+    ratio = (lighter + 0.05) / (darker + 0.05)
+    return ratio, f'rgb({blended[0]}, {blended[1]}, {blended[2]})', background
+
+
+_LIGHT_SURFACE_HELPERS = r"""
+const parseColor = (value) => {
+  const match = String(value || '').match(/rgba?\(([^)]+)\)/);
+  if (!match) return [0, 0, 0, 0];
+  const parts = match[1].split(/[ ,/]+/).filter(Boolean).map(Number);
+  return [parts[0] || 0, parts[1] || 0, parts[2] || 0, parts.length > 3 ? parts[3] : 1];
+};
+const rgbString = (parts) => `rgb(${parts[0]}, ${parts[1]}, ${parts[2]})`;
+const effectiveBackground = (element) => {
+  for (let node = element; node; node = node.parentElement) {
+    const color = parseColor(getComputedStyle(node).backgroundColor);
+    if (color[3] >= 0.99) return rgbString(color);
+  }
+  return 'rgb(255, 255, 255)';
+};
+const measureElement = (element) => {
+  if (!element) return null;
+  const style = getComputedStyle(element);
+  return {
+    color: style.color,
+    background: effectiveBackground(element),
+    backgroundImage: style.backgroundImage,
+    display: style.display,
+    position: style.position,
+    padding: style.padding,
+    width: Math.round(element.getBoundingClientRect().width * 100) / 100,
+    height: Math.round(element.getBoundingClientRect().height * 100) / 100,
+  };
+};
+const pseudoContent = (element) => ({
+  before: getComputedStyle(element, '::before').content,
+  after: getComputedStyle(element, '::after').content,
+});
+const contentBoxWidth = (element) => {
+  const rect = element.getBoundingClientRect();
+  const style = getComputedStyle(element);
+  return Math.round((rect.width - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth)
+    - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)) * 100) / 100;
+};
+"""
+
+
+def light_surface_audit(browser, base: str, engine: str) -> tuple[dict, list[str]]:
+    """Measure the P-AW27-Nacharbeit surfaces in real browser pages."""
+    errors: list[str] = []
+    details: dict = {'engine': engine, 'browser_version': browser.version, 'search': {}, 'changelog': {},
+                     'feeds': {}}
+
+    def check_contrast(label: str, sample: dict | None, minimum: float = 4.5) -> float | None:
+        if not sample:
+            errors.append(f'{engine}:{label}: element missing')
+            return None
+        ratio, fg, bg = _contrast_ratio(sample['color'], sample['background'])
+        if ratio < minimum:
+            errors.append(f'{engine}:{label}: contrast {ratio:.2f}:1 < {minimum}:1 '
+                          f'({fg} on {bg}, raw {sample["color"]} on {sample["background"]})')
+        return round(ratio, 2)
+
+    for locale, path in SEARCH_PAGES.items():
+        for width, height in ((1600, 900), (390, 844)):
+            label = f'{path}@{width}x{height}'
+            context = browser.new_context(viewport={'width': width, 'height': height},
+                                          device_scale_factor=1, reduced_motion='reduce')
+            page = context.new_page()
+            page.add_init_script('window.__searchReady = (ms) => { window.__searchLoadMs = ms; };')
+            response = page.goto(base + path, wait_until='load', timeout=30000)
+            if not response or response.status != 200:
+                errors.append(f'{engine}:{label}: HTTP status {response.status if response else None}')
+                context.close()
+                continue
+            try:
+                page.wait_for_function('() => window.__searchLoadMs !== undefined', timeout=15000)
+            except Exception:
+                errors.append(f'{engine}:{label}: search index did not finish loading')
+                context.close()
+                continue
+            page.wait_for_timeout(80)
+            data = page.evaluate("""() => {
+                """ + _LIGHT_SURFACE_HELPERS + r"""
+                const form = document.getElementById('search-form');
+                const filters = document.getElementById('search-filters');
+                const help = document.getElementById('keyboard-help');
+                const filterSummary = filters.querySelector('summary');
+                const helpSummary = help.querySelector('summary');
+                const reset = document.getElementById('filters-reset');
+                const submit = document.getElementById('search-submit');
+                const closedPseudo = {
+                    filters: pseudoContent(filterSummary),
+                    help: pseudoContent(helpSummary),
+                };
+                filters.open = true;
+                help.open = true;
+                const formWidth = contentBoxWidth(form);
+                const control = (name, element, parent) => {
+                    const info = measureElement(element);
+                    const expected = contentBoxWidth(parent);
+                    return {
+                        name,
+                        tag: element.tagName.toLowerCase(),
+                        ...info,
+                        expected_width: expected,
+                        full_width: Math.abs(info.width - expected) <= 1.0,
+                        pseudo: pseudoContent(element),
+                    };
+                };
+                const controls = [
+                    control('search-submit', submit, document.querySelector('.search-field')),
+                    control('filters-reset', reset, document.querySelector('.filter-groups')),
+                    control('filters-summary', filterSummary, filters),
+                    control('help-summary', helpSummary, help),
+                ];
+                const textElements = {
+                    lead: document.querySelector('.search-page .lead'),
+                    hint: document.getElementById('search-hint'),
+                    active: document.getElementById('filters-active'),
+                    option: document.querySelector('.filter-option'),
+                    count: document.querySelector('.filter-count'),
+                };
+                const textSamples = {};
+                for (const [name, element] of Object.entries(textElements)) {
+                    textSamples[name] = measureElement(element);
+                }
+                const optionHeights = [...document.querySelectorAll('.filter-option')]
+                    .map(element => Math.round(element.getBoundingClientRect().height * 100) / 100);
+                return {
+                    form_width: formWidth,
+                    filters: {
+                        ...measureElement(filters),
+                        expected_width: formWidth,
+                        full_width: Math.abs(measureElement(filters).width - formWidth) <= 1.0,
+                    },
+                    help: {
+                        ...measureElement(help),
+                        expected_width: formWidth,
+                        full_width: Math.abs(measureElement(help).width - formWidth) <= 1.0,
+                    },
+                    controls,
+                    closed_pseudo: closedPseudo,
+                    open_pseudo: {
+                        filters: pseudoContent(filterSummary),
+                        help: pseudoContent(helpSummary),
+                    },
+                    text_samples: textSamples,
+                    option_heights: optionHeights,
+                };
+            }""")
+            row = {'viewport': f'{width}x{height}', **data, 'contrasts': {}}
+            # Filter row and help row must span the form content width and be light.
+            for name in ('filters', 'help'):
+                item = data[name]
+                if not item['full_width']:
+                    errors.append(f'{engine}:{label}: {name} width {item["width"]} != form content width '
+                                  f'{item["expected_width"]}')
+                if item['backgroundImage'] != 'none':
+                    errors.append(f'{engine}:{label}: {name} has background image {item["backgroundImage"]}')
+                bg_parts = _parse_css_color(item['background'])
+                if _relative_luminance(bg_parts[:3]) < 0.75:
+                    errors.append(f'{engine}:{label}: {name} background is not light: {item["background"]}')
+            if data['form_width'] <= 0:
+                errors.append(f'{engine}:{label}: search form content width is {data["form_width"]}')
+            for control in data['controls']:
+                cname = control['name']
+                if not control['full_width']:
+                    errors.append(f'{engine}:{label}: {cname} width {control["width"]} != container content '
+                                  f'width {control["expected_width"]}')
+                if control['height'] < 44:
+                    errors.append(f'{engine}:{label}: {cname} height {control["height"]} < 44')
+                if control['backgroundImage'] != 'none':
+                    errors.append(f'{engine}:{label}: {cname} has background image {control["backgroundImage"]}')
+                for pseudo_name, content in {**data['closed_pseudo'][cname.split('-')[0] if cname.endswith('-summary') else 'filters'],
+                                             **control['pseudo']}.items():
+                    if content not in ('none', 'normal', '""'):
+                        errors.append(f'{engine}:{label}: {cname} shows pseudo-element {pseudo_name} content {content!r}')
+                row['contrasts'][cname] = check_contrast(f'{label}:{cname}', control)
+            # Explicitly check the closed/open pseudo contents of both summaries.
+            for position, group in (('closed', data['closed_pseudo']), ('open', data['open_pseudo'])):
+                for which, pseudo in group.items():
+                    for side, content in pseudo.items():
+                        if content not in ('none', 'normal', '""'):
+                            errors.append(f'{engine}:{label}: {which} summary {position} shows {side} content '
+                                          f'{content!r} from a leaked stylesheet')
+            for name, sample in data['text_samples'].items():
+                row['contrasts'][name] = check_contrast(f'{label}:{name}', sample)
+            if data['option_heights']:
+                if min(data['option_heights']) < 44:
+                    errors.append(f'{engine}:{label}: filter option height {min(data["option_heights"])} < 44')
+            details['search'][f'{locale}@{width}'] = row
+            context.close()
+
+    # Changelog: the remaining +/- belongs to changelog.css, not to night.css.
+    for path in ('/changelog/', '/en/changelog/'):
+        for width, height in ((1600, 900), (390, 844)):
+            label = f'{path}@{width}x{height}'
+            context = browser.new_context(viewport={'width': width, 'height': height},
+                                          device_scale_factor=1, reduced_motion='reduce')
+            page = context.new_page()
+            response = page.goto(base + path, wait_until='load', timeout=30000)
+            if not response or response.status != 200:
+                errors.append(f'{engine}:{label}: HTTP status {response.status if response else None}')
+                context.close()
+                continue
+            data = page.evaluate("""() => {
+                """ + _LIGHT_SURFACE_HELPERS + r"""
+                const detailsElement = document.querySelector('.changelog-details');
+                const summary = detailsElement.querySelector('summary');
+                detailsElement.open = false;
+                const closed = pseudoContent(summary);
+                const closedInfo = measureElement(summary);
+                detailsElement.open = true;
+                const open = pseudoContent(summary);
+                const openInfo = measureElement(summary);
+                return {
+                    details: measureElement(detailsElement),
+                    summary_closed: { ...closedInfo, pseudo: closed },
+                    summary_open: { ...openInfo, pseudo: open },
+                    stylesheets: [...document.styleSheets].map(sheet => sheet.href || ''),
+                };
+            }""")
+            if any('/assets/night.min.css' in href for href in data['stylesheets']):
+                errors.append(f'{engine}:{label}: night.css is loaded on the changelog')
+            if data['details']['backgroundImage'] != 'none':
+                errors.append(f'{engine}:{label}: changelog details background image {data["details"]["backgroundImage"]}')
+            for state in ('summary_closed', 'summary_open'):
+                info = data[state]
+                if info['position'] != 'static':
+                    errors.append(f'{engine}:{label}: {state} position {info["position"]} != static (night leak)')
+                if info['pseudo']['before'] not in ('none', 'normal', '""'):
+                    errors.append(f'{engine}:{label}: {state} has unexpected ::before {info["pseudo"]["before"]!r}')
+            if data['summary_closed']['pseudo']['after'] != '"+"':
+                errors.append(f'{engine}:{label}: changelog closed marker {data["summary_closed"]["pseudo"]["after"]!r} != "+"')
+            if data['summary_open']['pseudo']['after'] != '"−"':
+                errors.append(f'{engine}:{label}: changelog open marker {data["summary_open"]["pseudo"]["after"]!r} != "−"')
+            details['changelog'][f'{path}@{width}'] = data
+            context.close()
+
+    # Feed previews: light cards and at least 4.5:1 contrast for all required text fields.
+    for _locale, route, _xml_route, _section_route in FEED_PREVIEWS:
+        route_details: dict = {}
+        for width, height in ((1600, 900), (390, 844)):
+            label = f'{route}@{width}x{height}'
+            context = browser.new_context(viewport={'width': width, 'height': height},
+                                          device_scale_factor=1, reduced_motion='reduce')
+            page = context.new_page()
+            response = page.goto(base + route, wait_until='load', timeout=30000)
+            if not response or response.status != 200:
+                errors.append(f'{engine}:{label}: HTTP status {response.status if response else None}')
+                context.close()
+                continue
+            data = page.evaluate("""() => {
+                """ + _LIGHT_SURFACE_HELPERS + r"""
+                const samples = {};
+                const record = (field, element) => {
+                    if (!element) return;
+                    const measured = measureElement(element);
+                    if (!measured) return;
+                    const key = `${measured.color}|${measured.background}`;
+                    const list = samples[field] = samples[field] || [];
+                    if (!list.some(item => item.key === key)) {
+                        list.push({ key, color: measured.color, background: measured.background,
+                                    backgroundImage: measured.backgroundImage });
+                    }
+                };
+                const entries = [...document.querySelectorAll('.feed-entry')];
+                for (const entry of entries) {
+                    record('title', entry.querySelector('h3 a') || entry.querySelector('h3'));
+                    const paragraphs = [...entry.querySelectorAll('p')];
+                    record('text', paragraphs.find(p => !p.classList.contains('news-meta')
+                        && !p.querySelector('a.news-more')));
+                    record('date', entry.querySelector('time'));
+                }
+                record('feed_address_heading', document.getElementById('feed-address-title'));
+                record('feed_address_text', document.querySelector('.feed-address p'));
+                record('feed_address_code', document.querySelector('.feed-address code'));
+                const firstEntry = entries[0];
+                const address = document.querySelector('.feed-address');
+                return {
+                    entries: entries.length,
+                    entry_card: measureElement(firstEntry),
+                    address_card: measureElement(address),
+                    samples,
+                };
+            }""")
+            row = {'viewport': f'{width}x{height}', **data, 'contrasts': {}}
+            if data['entries'] < 3:
+                errors.append(f'{engine}:{label}: only {data["entries"]} feed entries')
+            for card_name in ('entry_card', 'address_card'):
+                card = data[card_name]
+                if not card:
+                    errors.append(f'{engine}:{label}: {card_name} missing')
+                    continue
+                if card['backgroundImage'] != 'none':
+                    errors.append(f'{engine}:{label}: {card_name} has background image {card["backgroundImage"]}')
+                parts = _parse_css_color(card['background'])
+                if _relative_luminance(parts[:3]) < 0.75:
+                    errors.append(f'{engine}:{label}: {card_name} background is not light: {card["background"]}')
+            for field in ('title', 'text', 'date', 'feed_address_heading', 'feed_address_text', 'feed_address_code'):
+                samples = data['samples'].get(field) or []
+                if not samples:
+                    errors.append(f'{engine}:{label}: no samples for {field}')
+                    continue
+                ratios = []
+                for sample in samples:
+                    ratio, fg, bg = _contrast_ratio(sample['color'], sample['background'])
+                    ratios.append(round(ratio, 2))
+                    if ratio < 4.5:
+                        errors.append(f'{engine}:{label}: {field} contrast {ratio:.2f}:1 < 4.5:1 '
+                                      f'({fg} on {bg}, raw {sample["color"]} on {sample["background"]})')
+                row['contrasts'][field] = {'min': min(ratios), 'samples': ratios,
+                                           'pairs': [{'color': sample['color'], 'background': sample['background']}
+                                                     for sample in samples]}
+            route_details[f'{width}x{height}'] = row
+            context.close()
+        details['feeds'][route] = route_details
+    return details, errors
 
 
 def browser_audit(port: int, entries: list[dict]) -> tuple[dict, list[str]]:
@@ -1352,6 +1729,9 @@ def browser_audit(port: int, entries: list[dict]) -> tuple[dict, list[str]]:
                     if nojs_console:
                         console_errors.extend(nojs_console)
                     nojs.close()
+            light_details, light_errors = light_surface_audit(browser, base, 'chromium')
+            details['light_surface'] = light_details
+            errors.extend(light_errors)
         finally:
             browser.close()
 

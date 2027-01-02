@@ -565,7 +565,7 @@ def _head(locale: str, title: str, description: str, path: str, counterpart: str
     <script type="application/ld+json">
 {json.dumps(structured_data, ensure_ascii=False, indent=2)}
     </script>
-    <link rel="stylesheet" href="/assets/night.min.css?v={_file_revision('/assets/night.min.css')}" />
+    <link rel="stylesheet" href="/assets/base.min.css?v={_file_revision('/assets/base.min.css')}" />
     <link rel="stylesheet" href="/assets/breeze.min.css?v={_file_revision('/assets/breeze.min.css')}" />
     <link rel="stylesheet" href="/assets/footer-links.min.css?v={_file_revision('/assets/footer-links.min.css')}" />
     <link rel="stylesheet" href="{CSS_PATH}?v={_file_revision(CSS_PATH)}" />
