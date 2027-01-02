@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.16.0",
+  "version": "1.17.0",
   "history": [
     {
       "version": "1.00.0",
@@ -170,6 +170,16 @@
       "benefit": {
         "de": "Jeder CI-Lauf legt Such- und Ladezeitmessungen als herunterladbare JSON- und HTML-Dateien mit Browser-Version und Grenzwerten ab; Ausreißer lassen sich auch bei fehlgeschlagenem Lauf nachvollziehen.",
         "en": "Every CI run stores search and performance measurements as downloadable JSON and HTML files with browser version and limits; outliers remain traceable even when a run fails."
+      }
+    },
+    {
+      "version": "1.17.0",
+      "package": "P-AW20",
+      "date": "2027-01-02",
+      "summary": "Startseite mit echtem Bild, klarer Projektübersicht und zwei jüngsten Meldungen",
+      "benefit": {
+        "de": "Die Startseite zeigt Einstieg, echte Projektbilder, Stand und zwei jüngste Meldungen kompakt; fest geschriebene Portfolio-Versionsangaben in der Dokumentation sind entfernt.",
+        "en": "The homepage shows a compact entry, real project images, status and the two newest news items; hardcoded portfolio version claims in the documentation are removed."
       }
     }
   ]

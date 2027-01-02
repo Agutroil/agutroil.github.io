@@ -2,7 +2,7 @@
 
 Persönliches Portfolio von **Anton Deister (Agutroil)**: Web- und Spieleentwicklung, Linux und das CMS-Projekt **Faltora**. Die Website wird als statische Seite für GitHub Pages aus diesem Repository gebaut.
 
-**Aktuelle Version:** Portfolio 1.16.0 · Faltora 1.32.0 (Prototyp)
+**Aktuelle Version:** Portfolio 1.17.0 · Faltora 1.32.0 (Prototyp)
 
 ## Bereiche
 

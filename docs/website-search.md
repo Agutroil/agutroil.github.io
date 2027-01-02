@@ -1,4 +1,4 @@
-# Website search (P-AW13, 1.10.0; filters/keyboard P-AW17, 1.14.0; browser and screen-reader structure P-AW18, 1.15.0)
+# Website search (P-AW13; filters and keyboard P-AW17; browser and screen-reader structure P-AW18)
 
 The public portfolio has a site-wide search in German and English. It stays
 usable without JavaScript and needs no server, database or tracking.
@@ -105,7 +105,7 @@ performance budgets.
 - **Live** (`https://agutroil.github.io`, 2027-01-02 nach Actions-Erfolg):
   `/suche/` und `/en/search/` in Chromium 159.0.8154.112 und Firefox 162.0.1
   mit Tastatur, Filtern, Trefferansage, Tastaturhilfe, `Esc` und URL/Back
-  bestanden; Index 200, 177 Einträge, `portfolioVersion` 1.15.0,
+  bestanden; Index 200, 177 Einträge, `portfolioVersion` aus dem Index,
   0 Treffer für die gesperrte nächste Version; `/`, `/en/` 200, unbekannter
   Pfad 404.
 - **Baum** (`aria_snapshot`, Chromium/Firefox): Suchfeld `searchbox`

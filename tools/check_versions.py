@@ -168,7 +168,7 @@ def run_checks() -> list[str]:
                 actual_items = [(item.get('name'), item.get('url')) for item in item_lists[0].get('itemListElement', [])]
                 if actual_items != expected_items:
                     fail(f'{relative}: structured news ItemList does not match news.json')
-        # Homepage shows exactly the three newest news entries with links.
+        # Homepage shows exactly the two newest news entries with links.
         newest = sorted_news()
         section = re.search(r'<section[^>]+id="neuigkeiten".*?</section>', text, re.S)
         if not section:
@@ -176,9 +176,9 @@ def run_checks() -> list[str]:
         else:
             block = section.group(0)
             cards = re.findall(r'<article class="news-card">', block)
-            if len(cards) != 3:
-                fail(f'{relative}: expected 3 news cards, found {len(cards)}')
-            for entry in newest[:3]:
+            if len(cards) != 2:
+                fail(f'{relative}: expected 2 news cards, found {len(cards)}')
+            for entry in newest[:2]:
                 link = news_url(entry['id'], locale)
                 if f'href="{link}"' not in block:
                     fail(f'{relative}: missing link to newest news {link}')
@@ -188,7 +188,7 @@ def run_checks() -> list[str]:
                 fail(f'{relative}: missing archive link {archive_url(locale)}')
             if f'href="{changelog_current_url(locale)}"' not in block:
                 fail(f'{relative}: missing changelog link {changelog_current_url(locale)}')
-            if len(newest) > 3 and news_url(newest[-1]['id'], locale) in block:
+            if len(newest) > 2 and news_url(newest[-1]['id'], locale) in block:
                 fail(f'{relative}: oldest news entry must not appear in the homepage section')
 
     # Structured/news consistency: versions and package IDs are never invented.
