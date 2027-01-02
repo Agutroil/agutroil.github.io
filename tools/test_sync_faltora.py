@@ -20,11 +20,11 @@ def copy_sample(tmp: Path, duplicate=False, bad_history=False, gap=False) -> tup
     shutil.copytree(SAMPLE, faltora)
     content.mkdir()
     versions = json.loads((CONTENT / 'versions.json').read_text())
-    versions['entries'] = [entry for entry in versions['entries'] if entry['version'] != '1.29.0']
+    versions['entries'] = [entry for entry in versions['entries'] if entry['version'] not in ('1.29.0', '1.30.0')]
     versions['startingPoint'] = '1.28.1'
     (content / 'versions.json').write_text(json.dumps(versions, ensure_ascii=False, indent=2) + '\n')
     changelog = json.loads((CONTENT / 'changelog.json').read_text())
-    changelog['entries'] = [entry for entry in changelog['entries'] if entry['version'] != '1.29.0']
+    changelog['entries'] = [entry for entry in changelog['entries'] if entry['version'] not in ('1.29.0', '1.30.0')]
     (content / 'changelog.json').write_text(json.dumps(changelog, ensure_ascii=False, indent=2) + '\n')
     if duplicate:
         changelog = faltora / 'docs/CHANGELOG.md'

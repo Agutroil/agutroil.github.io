@@ -23,6 +23,22 @@ def responsive_srcset(src: str, widths: tuple[int, ...] = (640, 1280)) -> str:
     return ', '.join(parts)
 
 
+def avif_srcset(src: str, widths: tuple[int, ...] = (640, 1280)) -> str:
+    """Return an AVIF srcset for existing width variants plus the original image."""
+    path = ROOT / src.lstrip('/')
+    original_width, _ = image_size(path)
+    base = src.rsplit('.', 1)[0]
+    parts = []
+    for width in widths:
+        candidate = base + f'-{width}.avif'
+        if (ROOT / candidate.lstrip('/')).is_file():
+            parts.append(f'{candidate} {width}w')
+    original_avif = base + '.avif'
+    if (ROOT / original_avif.lstrip('/')).is_file():
+        parts.append(f'{original_avif} {original_width}w')
+    return ', '.join(parts)
+
+
 def image_size(path: Path) -> tuple[int, int]:
     data = path.read_bytes()
     if path.suffix == '.svg':

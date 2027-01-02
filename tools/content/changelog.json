@@ -2,6 +2,29 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "version": "1.30.0",
+      "date": "2027-01-01",
+      "type": "feature",
+      "summary": {
+        "de": "Gemeinsame Quelle für Versionen, Changelog und Neuigkeiten",
+        "en": "Shared source for versions, changelog and news"
+      },
+      "changes": {
+        "de": [
+          "Gemeinsame öffentliche Datenquelle für Versionen, Changelog und Neuigkeiten; Faltora erzeugt die Dateien selbst aus zentraler Versionsquelle und Changelog.",
+          "Öffentliche Kennzahlen zu 60 Vorlagen, 20 Branchen, 20 Farbstilen, 15 Designfamilien, 16 Modulen und 2 Sprachen werden aus dem Code abgeleitet.",
+          "Adminbereich „Öffentlicher Stand“ zeigt Version, letzte Änderungen, Kennzahlen und Meldungen mit Hinweis für Außenstellen."
+        ],
+        "en": [
+          "Shared public data source for versions, changelog and news; Faltora generates the files from the central version source and the changelog.",
+          "Public statistics for 60 templates, 20 industries, 20 colour styles, 15 design families, 16 modules and 2 languages are derived from the code.",
+          "Admin area \"Public status\" shows the version, latest changes, statistics and news with a note for external places."
+        ]
+      },
+      "source": "Faltora docs/CHANGELOG.md; Faltora core/version.php; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md",
+      "reviewed": true
+    },
+    {
       "version": "1.29.0",
       "date": "2027-01-01",
       "type": "fix",

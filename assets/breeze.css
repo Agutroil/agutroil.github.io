@@ -14,7 +14,12 @@
 }
 body.sky::before {
   inset: 0;
-  background: #b7e5ff url("breeze.webp") center center / cover no-repeat;
+  background-color: #b7e5ff;
+  background-image: url("breeze.webp");
+  background-image: image-set(url("breeze.avif") type("image/avif"), url("breeze.webp") type("image/webp"));
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 body.sky header, body.sky footer {
   background: #ffffffef;
@@ -237,10 +242,16 @@ body.sky header, body.sky footer {
 #faq a { text-decoration: underline; text-underline-offset: .15em; }
 
 @media (max-width: 640px) {
-  body.sky::before { background: #b7e5ff url("breeze-mobile.webp") center center / cover no-repeat; }
+  body.sky::before {
+    background-image: url("breeze-mobile.webp");
+    background-image: image-set(url("breeze-mobile.avif") type("image/avif"), url("breeze-mobile.webp") type("image/webp"));
+  }
 }
 @media (min-width: 641px) and (max-width: 960px) {
-  body.sky::before { background: #b7e5ff url("breeze-960.webp") center center / cover no-repeat; }
+  body.sky::before {
+    background-image: url("breeze-960.webp");
+    background-image: image-set(url("breeze-960.avif") type("image/avif"), url("breeze-960.webp") type("image/webp"));
+  }
 }
 @media (max-width: 960px) {
   body.sky #nav-links.is-open {

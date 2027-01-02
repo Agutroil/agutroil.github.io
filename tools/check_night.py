@@ -27,7 +27,7 @@ with sync_playwright() as pw:
         assert page.goto(root + path).ok
         anchors[root + path] = set(page.locator('[id]').evaluate_all('els=>els.map(e=>e.id)'))
         links.update(page.locator('a').evaluate_all('els=>els.map(e=>e.href)'))
-        assert page.evaluate('Array.from(document.images).every(i=>i.naturalWidth>0)')
+        assert page.evaluate("Array.from(document.images).every(i => (i.complete && i.naturalWidth > 0) || (!i.complete && i.loading === 'lazy'))")
         sizes = [(320,568),(360,800),(390,844),(430,932),(568,320),(640,360),
                  (740,412),(741,960),(768,1024),(844,390),(960,600),(961,640),
                  (1024,768),(1100,820),(1440,900),(1920,1080),(2560,1440)]

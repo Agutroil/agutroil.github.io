@@ -383,8 +383,8 @@ def run_checks() -> list[str]:
     changelog = load_changelog()['entries']
     portfolio_history = load_portfolio_version()['history']
     latest = changelog_latest_version()
-    if len(changelog) != 47:
-        fail(f'changelog.json: expected 47 entries, found {len(changelog)}')
+    if len(changelog) != 48:
+        fail(f'changelog.json: expected 48 entries, found {len(changelog)}')
     if latest != starting:
         fail(f'changelog.json: latest entry {latest} != Faltora {starting}')
     if any(entry['version'] == '0.7.0' for entry in changelog):
