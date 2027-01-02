@@ -2,7 +2,7 @@
 
 Persönliches Portfolio von **Anton Deister (Agutroil)**: Web- und Spieleentwicklung, Linux und das CMS-Projekt **Faltora**. Die Website wird als statische Seite für GitHub Pages aus diesem Repository gebaut.
 
-**Aktuelle Version:** Portfolio 1.11.0 · Faltora 1.31.0 (Prototyp)
+**Aktuelle Version:** Portfolio 1.12.0 · Faltora 1.31.0 (Prototyp)
 
 ## Bereiche
 
@@ -26,11 +26,18 @@ python3 tools/check_website.py
 python3 tools/check_seo.py
 python3 tools/check_accessibility.py
 python3 tools/check_search.py
+TEST_CHROME=/usr/bin/google-chrome python3 tools/check_performance.py --json /tmp/performance.json
 TEST_CHROME=/usr/bin/google-chrome python3 tools/check_acceptance.py
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 
 Aufbau, Indexfelder, Normalisierung, Obergrenzen und die Prüfung der Suche stehen in [docs/website-search.md](docs/website-search.md).
+
+## Leistung, Bilder und Layoutstabilität
+
+`tools/check_performance.py` misst jede repräsentative Route mit 4× CPU-Drosselung und Slow 4G (1,6 Mbit/s abwärts, 750 kbit/s aufwärts, 150 ms RTT), deaktiviertem Cache und je Seite einem frischen Browserkontext. Es läuft standardmäßig für Desktop (1366×768) und Mobil (390×844). Auf jeder Route gilt eine harte CLS-Grenze von ≤ 0,10; die bisherigen Desktop-Budgets bleiben unverändert, für Mobil gelten zusätzlich harte LCP-Grenzen aus `MOBILE_BUDGETS`.
+
+Startseiten- und Galeriebilder liefern AVIF/WebP mit Rückfall und vollständigem `srcset`/`sizes`; Bilder unterhalb des sichtbaren Bereichs sind `loading="lazy"` und `decoding="async"`, `fetchpriority="high"` trägt nur das sichtbare LCP-Bild. Breite und Höhe bzw. `aspect-ratio` reservieren den Platz vor dem Laden, Filterformulare stehen sofort im HTML und werden nicht nachträglich eingeblendet. Der Galerie-Dialog lädt passende Bildgrößen statt pauschal des Originals. Es gibt keine externen Schriften oder Schriftdateien; die Systemschriften und das Caching bleiben unverändert. Messverfahren und Grenzen stehen in [docs/website-quality.md](docs/website-quality.md).
 
 ## Faltora-Abgleich
 

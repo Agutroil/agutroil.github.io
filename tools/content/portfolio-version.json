@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.11.0",
+  "version": "1.12.0",
   "history": [
     {
       "version": "1.00.0",
@@ -120,6 +120,16 @@
       "benefit": {
         "de": "Die Website zeigt nur den freigegebenen Faltora-Stand und ist auf Deutsch und Englisch über alle Seiten und Bildschirmgrößen geprüft.",
         "en": "The website shows only the approved Faltora state and is checked in German and English across all pages and screen sizes."
+      }
+    },
+    {
+      "version": "1.12.0",
+      "package": "P-AW15",
+      "date": "2027-01-02",
+      "summary": "Bilder und Ladezeit auf Mobilgeräten verbessert",
+      "benefit": {
+        "de": "Seiten laden auf dem Smartphone schneller und springen beim Aufbau nicht mehr; Bilder passen sich der Bildschirmgröße an.",
+        "en": "Pages load faster on phones and no longer jump while loading; images fit the screen size."
       }
     }
   ]

@@ -25,10 +25,10 @@ class ContentTests(unittest.TestCase):
                                         'portfolioHistory', 'projects', 'seo'})
         self.assertEqual(content['versions']['startingPoint'], '1.31.0')
         self.assertEqual(content['versions']['historyFrom'], '1.27.0')
-        self.assertEqual(content['portfolioVersion']['version'], '1.11.0')
+        self.assertEqual(content['portfolioVersion']['version'], '1.12.0')
         self.assertEqual(content['portfolioVersion']['history'][0]['version'], '1.00.0')
         self.assertEqual(content['portfolioVersion']['history'][0]['package'], 'P-AW03')
-        self.assertEqual(content['portfolioVersion']['history'][-1]['package'], 'P-AW14')
+        self.assertEqual(content['portfolioVersion']['history'][-1]['package'], 'P-AW15')
         archive = content['portfolioHistory']
         self.assertIs(archive['published'], False)
         self.assertTrue(archive['note'])
@@ -92,7 +92,7 @@ class ContentTests(unittest.TestCase):
                     self.assertEqual(written['version'], '1.03.0')
                     self.assertEqual(written['history'][-1]['package'], 'P-AW06')
                     self.assertEqual(written['history'][-1]['benefit']['de'], 'Nutzen DE')
-        self.assertEqual(portfolio_version(), '1.11.0')
+        self.assertEqual(portfolio_version(), '1.12.0')
         self.assertEqual(bump.main(['--package', 'P-AW06', '--summary', 'x', '--benefit-de', 'x',
                                     '--benefit-en', 'x', '--dry-run', '--apply']), 2)
 
@@ -146,7 +146,7 @@ class ContentTests(unittest.TestCase):
                 self.assertEqual(item.findtext('description'), content['summary'])
                 self.assertEqual(item.findtext('category'), entry['category'])
                 self.assertTrue(item.findtext('pubDate'))
-        self.assertEqual(portfolio_version(), '1.11.0')
+        self.assertEqual(portfolio_version(), '1.12.0')
         self.assertEqual(feed_url('de'), '/neuigkeiten/feed.xml')
         self.assertEqual(feed_url('en'), '/en/news/feed.xml')
 
@@ -368,6 +368,46 @@ class ProjectContentTests(unittest.TestCase):
             path = Path(__file__).resolve().parents[1] / shot['src'].lstrip('/')
             self.assertTrue(Path(str(path.with_suffix('')) + '-640.webp').is_file())
             self.assertTrue(Path(str(path.with_suffix('')) + '-1280.webp').is_file())
+
+
+    def test_layout_reservation_and_image_loading_attributes(self):
+        import re
+        root = Path(__file__).resolve().parents[1]
+        project = next(p for p in load_all()['projects']['projects'] if p['slug'] == 'faltora')
+        news_entry = load_all()['news']['entries'][0]
+        for locale in ('de', 'en'):
+            overview = build_projects._overview(locale)
+            form = re.search(r'<form[^>]*projects-filters[^>]*>', overview).group(0)
+            self.assertNotIn('hidden', form)
+            self.assertNotIn('fetchpriority="high"', overview)
+            self.assertIn('loading="lazy"', overview)
+            self.assertIn('style="aspect-ratio:', overview)
+            detail = build_projects._detail(project, locale)
+            self.assertEqual(detail.count('fetchpriority="high"'), 1)
+            self.assertIn('sizes="(max-width: 640px) 95vw, 90vw"', detail)
+            self.assertIn('style="aspect-ratio: 1920 / 1080"', detail)
+            archive = build_news._archive(locale)
+            form = re.search(r'<form[^>]*news-filters[^>]*>', archive).group(0)
+            self.assertNotIn('hidden', form)
+            self.assertNotIn('fetchpriority="high"', archive)
+            self.assertIn('style="aspect-ratio:', archive)
+            news_detail = build_news._detail(news_entry, locale)
+            self.assertEqual(news_detail.count('fetchpriority="high"'), 1)
+            self.assertIn('style="aspect-ratio:', news_detail)
+            changelog = build_changelog._page(locale)
+            form = re.search(r'<form[^>]*changelog-filters[^>]*>', changelog).group(0)
+            self.assertNotIn('hidden', form)
+        for name in ('assets/projects-catalog.js', 'assets/changelog.js', 'assets/news.js'):
+            self.assertNotIn('form.hidden', (root / name).read_text())
+        gallery = (root / 'assets/studio-gallery.js').read_text()
+        self.assertIn('image.srcset = candidates', gallery)
+        self.assertIn('image.sizes = "95vw"', gallery)
+        for name in ('index.html', 'en/index.html'):
+            html = (root / name).read_text()
+            for ident in ('filters', 'all'):
+                tag = re.search(rf'<[^>]*id="{ident}"[^>]*>', html).group(0)
+                self.assertNotIn('hidden', tag)
+            self.assertIn('style="aspect-ratio: 560 / 700"', html)
 
 
 class BuiltContentTests(unittest.TestCase):

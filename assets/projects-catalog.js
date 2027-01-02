@@ -67,7 +67,6 @@
     search.focus();
   };
 
-  form.hidden = false;
   form.addEventListener('submit', event => event.preventDefault());
   search.addEventListener('keydown', event => {
     if (event.key === 'Escape' && search.value) {

@@ -34,10 +34,18 @@
   function show(n) {
     index = (n + links.length) % links.length;
     const link = links[index];
-    image.removeAttribute("srcset");
-    image.removeAttribute("sizes");
+    const thumbnail = link.querySelector("img");
+    const candidates = thumbnail?.getAttribute("srcset");
     image.src = link.href;
-    image.alt = link.querySelector("img").alt;
+    if (candidates) {
+      image.srcset = candidates;
+      image.sizes = "95vw";
+    } else {
+      image.removeAttribute("srcset");
+      image.removeAttribute("sizes");
+    }
+    image.loading = "eager";
+    image.alt = thumbnail?.alt || "";
     const label = link.dataset.caption || link.getAttribute("aria-label") || link.textContent.trim() || link.querySelector("img")?.alt || "";
     caption.textContent = (index + 1) + " / " + links.length + " · " + label;
     zoom(1);
