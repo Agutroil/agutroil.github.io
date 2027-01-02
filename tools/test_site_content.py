@@ -25,10 +25,10 @@ class ContentTests(unittest.TestCase):
                                         'portfolioHistory', 'projects', 'seo'})
         self.assertEqual(content['versions']['startingPoint'], '1.32.0')
         self.assertEqual(content['versions']['historyFrom'], '1.27.0')
-        self.assertEqual(content['portfolioVersion']['version'], '1.16.0')
+        self.assertEqual(content['portfolioVersion']['version'], '1.17.0')
         self.assertEqual(content['portfolioVersion']['history'][0]['version'], '1.00.0')
         self.assertEqual(content['portfolioVersion']['history'][0]['package'], 'P-AW03')
-        self.assertEqual(content['portfolioVersion']['history'][-1]['package'], 'P-AW19')
+        self.assertEqual(content['portfolioVersion']['history'][-1]['package'], 'P-AW20')
         archive = content['portfolioHistory']
         self.assertIs(archive['published'], False)
         self.assertTrue(archive['note'])
@@ -92,7 +92,7 @@ class ContentTests(unittest.TestCase):
                     self.assertEqual(written['version'], '1.03.0')
                     self.assertEqual(written['history'][-1]['package'], 'P-AW06')
                     self.assertEqual(written['history'][-1]['benefit']['de'], 'Nutzen DE')
-        self.assertEqual(portfolio_version(), '1.16.0')
+        self.assertEqual(portfolio_version(), '1.17.0')
         self.assertEqual(bump.main(['--package', 'P-AW06', '--summary', 'x', '--benefit-de', 'x',
                                     '--benefit-en', 'x', '--dry-run', '--apply']), 2)
 
@@ -146,7 +146,7 @@ class ContentTests(unittest.TestCase):
                 self.assertEqual(item.findtext('description'), content['summary'])
                 self.assertEqual(item.findtext('category'), entry['category'])
                 self.assertTrue(item.findtext('pubDate'))
-        self.assertEqual(portfolio_version(), '1.16.0')
+        self.assertEqual(portfolio_version(), '1.17.0')
         self.assertEqual(feed_url('de'), '/neuigkeiten/feed.xml')
         self.assertEqual(feed_url('en'), '/en/news/feed.xml')
 
@@ -257,12 +257,12 @@ class ContentTests(unittest.TestCase):
             self.assertNotIn('site-footer-version', html)
             self.assertNotIn('Portfolio 1.', html)
 
-    def test_homepage_shows_three_newest_and_archive_paths(self):
+    def test_homepage_shows_two_newest_and_archive_paths(self):
         for locale in ('de', 'en'):
             html = render_home_news(locale)
-            self.assertEqual(html.count('class="news-card"'), 3)
+            self.assertEqual(html.count('class="news-card"'), 2)
             self.assertIn(f'href="{archive_url(locale)}"', html)
-            for entry in sorted_news()[:3]:
+            for entry in sorted_news()[:2]:
                 self.assertIn(f'href="{news_url(entry["id"], locale)}"', html)
             self.assertNotIn(news_url(sorted_news()[-1]['id'], locale), html)
         self.assertIn('/neuigkeiten/', news_paths())
@@ -409,6 +409,7 @@ class ProjectContentTests(unittest.TestCase):
                 tag = re.search(rf'<[^>]*id="{ident}"[^>]*>', html).group(0)
                 self.assertNotIn('hidden', tag)
             self.assertIn('style="aspect-ratio: 560 / 700"', html)
+            self.assertEqual(html.count('fetchpriority="high"'), 1)
 
 
 class BuiltContentTests(unittest.TestCase):

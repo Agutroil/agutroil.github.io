@@ -8,6 +8,7 @@ import re
 from string import Template
 
 from site_assets import ROOT
+from build_home import render_home_hero, render_home_projects
 from site_content import feature_list, load_versions, portfolio_version, seo_for, stats_bar
 from site_layout import database_book, footer, screenshot_dialog
 from site_structured import (faltora_properties, organization as organization_node,
@@ -15,6 +16,8 @@ from site_structured import (faltora_properties, organization as organization_no
 
 FOOTER_PATTERN = r'[ \t]*<!-- Shared footer:.*?[ \t]*<!-- End shared footer -->\n?'
 EN_NEWS_PATTERN = r'[ \t]*<!-- news-home:start -->.*?[ \t]*<!-- news-home:end -->'
+HERO_PATTERN = r'[ \t]*<!-- home-hero:start -->.*?[ \t]*<!-- home-hero:end -->'
+PROJECTS_PATTERN = r'[ \t]*<!-- home-projects:start -->.*?[ \t]*<!-- home-projects:end -->'
 LEGAL_PAGES = {
     'impressum.html': ('de', '/impressum.html', '/legal-notice.html'),
     'datenschutz.html': ('de', '/datenschutz.html', '/privacy.html'),
@@ -26,7 +29,7 @@ LEGAL_PAGES = {
 def build_outputs():
     templates = ROOT / 'tools/templates'
     header = (templates / 'portfolio-header.html').read_text().rstrip()
-    homepage_css_revision = sha256((ROOT / 'assets/homepage.css').read_bytes()).hexdigest()[:12]
+    homepage_css_revision = sha256((ROOT / 'assets/home-overview.css').read_bytes()).hexdigest()[:12]
     person = {'@type': 'Person', '@id': 'https://agutroil.github.io/#person',
               'name': 'Anton Deister', 'alternateName': 'Agutroil', 'url': 'https://agutroil.github.io/',
               'image': 'https://agutroil.github.io/assets/anton-deister-profile.webp',
@@ -52,7 +55,7 @@ def build_outputs():
         {'@type': 'ListItem', 'position': 1, 'name': 'Startseite', 'item': 'https://agutroil.github.io/'},
         {'@type': 'ListItem', 'position': 2, 'name': '404', 'item': 'https://agutroil.github.io/404.html'}]}
     missing_graph = {'@context': 'https://schema.org', '@graph': [organization_node(), person_node(), missing, missing_crumbs]}
-    outputs = {ROOT / 'index.html': Template((templates / 'portfolio-home.html').read_text()).substitute(
+    german_home = Template((templates / 'portfolio-home.html').read_text()).substitute(
         header=header.replace('<a href="/">Startseite</a>', '<a href="/" aria-current="page">Startseite</a>', 1),
         footer=footer('de'), database_book=database_book(), lightbox=screenshot_dialog('de'),
         homepage_css_revision=homepage_css_revision,
@@ -63,7 +66,12 @@ def build_outputs():
         news_list_json=json.dumps(news_item_list_node('de'), ensure_ascii=False, indent=2),
         stats_bar=stats_bar('de'),
         news_home=render_home_news('de'),
-        structured_data=json.dumps(schema, ensure_ascii=False, indent=2)),
+        structured_data=json.dumps(schema, ensure_ascii=False, indent=2))
+    if not re.search(HERO_PATTERN, german_home, re.S) or not re.search(PROJECTS_PATTERN, german_home, re.S):
+        raise ValueError('Homepage markers missing from tools/templates/portfolio-home.html')
+    german_home = re.sub(HERO_PATTERN, lambda _: '        <!-- home-hero:start -->\n' + render_home_hero('de') + '\n        <!-- home-hero:end -->', german_home, count=1, flags=re.S)
+    german_home = re.sub(PROJECTS_PATTERN, lambda _: '      <!-- home-projects:start -->\n' + render_home_projects('de') + '\n      <!-- home-projects:end -->', german_home, count=1, flags=re.S)
+    outputs = {ROOT / 'index.html': german_home.replace('__HOME_CSS__', homepage_css_revision),
         ROOT / '404.html': Template((templates / '404.html').read_text()).substitute(
             header=header, footer=footer('de'),
             structured_data=json.dumps(missing_graph, ensure_ascii=False, indent=2))}
@@ -82,6 +90,14 @@ def build_outputs():
                           + '\n      <!-- news-home:end -->', english_text, count=1, flags=re.S)
     if not re.search(FOOTER_PATTERN, english_text, re.S):
         raise ValueError('Shared footer markers missing from en/index.html')
+    if not re.search(HERO_PATTERN, english_text, re.S) or not re.search(PROJECTS_PATTERN, english_text, re.S):
+        raise ValueError('Homepage markers missing from en/index.html')
+    english_text = re.sub(HERO_PATTERN, lambda _: '        <!-- home-hero:start -->\n' + render_home_hero('en') + '\n        <!-- home-hero:end -->', english_text, count=1, flags=re.S)
+    english_text = re.sub(PROJECTS_PATTERN, lambda _: '      <!-- home-projects:start -->\n' + render_home_projects('en') + '\n      <!-- home-projects:end -->', english_text, count=1, flags=re.S)
+    english_text = re.sub(r'(<span>Faltora Studio )\d+\.\d+\.\d+(<small>)', lambda m: m.group(1) + current_version + m.group(2), english_text, count=1)
+    english_text = re.sub(r'("softwareVersion":\s*")[^"]+(")', lambda m: m.group(1) + current_version + m.group(2), english_text, count=1)
+    english_text = re.sub(r'("version":\s*")[^"]+(")', lambda m: m.group(1) + portfolio_version() + m.group(2), english_text, count=1)
+    english_text = english_text.replace('__HOME_CSS__', homepage_css_revision)
     outputs[english] = re.sub(FOOTER_PATTERN, lambda _: footer('en'), english_text, count=1, flags=re.S)
     # Legal pages keep their text byte-for-byte; only the marked footer is shared.
     for name, (language, de_url, en_url) in LEGAL_PAGES.items():

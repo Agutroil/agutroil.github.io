@@ -85,7 +85,7 @@ def _card(entry: dict, locale: str, level: str = 'h2', filterable: bool = False,
 
 def render_home_news(locale: str) -> str:
     german = locale == 'de'
-    entries = sorted_news()[:3]
+    entries = sorted_news()[:2]
     heading = 'Aktuelles aus meiner Entwicklung' if german else 'Latest news from my development'
     label = 'Neuigkeiten' if german else 'News'
     archive = archive_url(locale)
