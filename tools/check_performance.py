@@ -19,6 +19,8 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+from measurement_report import attach_measurement, write_report_files
+
 ROOT = Path(__file__).resolve().parent.parent
 URLS = [
     '/', '/en/',
@@ -202,23 +204,74 @@ def measure_page(browser, base: str, path: str, profile: str = 'desktop') -> dic
     return result
 
 
-def run(urls: list[str], base_url: str | None = None, profile: str = 'desktop') -> list[dict]:
+def run_with_version(urls: list[str], base_url: str | None = None,
+                     profile: str = 'desktop') -> tuple[list[dict], str | None]:
     server = None
     if base_url:
         base = base_url.rstrip('/')
     else:
         server, port = start_server()
         base = f'http://127.0.0.1:{port}'
+    version = None
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch(executable_path=browser_path(), args=['--no-sandbox'])
+            version = browser.version
             results = [measure_page(browser, base, path, profile=profile) for path in urls]
             browser.close()
     finally:
         if server is not None:
             server.shutdown()
             server.server_close()
-    return results
+    return results, version
+
+
+def run(urls: list[str], base_url: str | None = None, profile: str = 'desktop') -> list[dict]:
+    return run_with_version(urls, base_url=base_url, profile=profile)[0]
+
+
+def build_performance_measurements(results_by_profile: dict[str, list[dict]],
+                                   budgets_by_profile: dict[str, dict[str, dict[str, float]]],
+                                   profiles: list[str], urls: list[str],
+                                   browser_name: str, browser_version: str | None) -> list[dict]:
+    rows: list[dict] = []
+    for profile in profiles:
+        by_path = {row.get('path'): row for row in results_by_profile.get(profile, [])}
+        budgets = budgets_by_profile.get(profile, {})
+        for path in urls:
+            measured = by_path.get(path)
+            budget = budgets.get(path, {})
+            limits = {
+                'lcp_ms': budget.get('lcp_ms'),
+                'cls': min([value for value in (budget.get('cls'), HARD_CLS_LIMIT)
+                            if value is not None]) if budget.get('cls') is not None else HARD_CLS_LIMIT,
+                'bytes_total': budget.get('bytes_total'),
+            }
+            for metric in ('lcp_ms', 'cls', 'bytes_total'):
+                value = measured.get(metric) if measured else None
+                limit = limits.get(metric)
+                if value is None:
+                    median = best = worst = count = result = None
+                else:
+                    median = best = worst = value
+                    count = 1
+                    result = None if limit is None else ('pass' if value <= limit else 'fail')
+                rows.append({
+                    'browser': browser_name,
+                    'browserVersion': browser_version,
+                    'profile': profile,
+                    'locale': None,
+                    'route': path,
+                    'term': None,
+                    'metric': metric,
+                    'median': median,
+                    'best': best,
+                    'worst': worst,
+                    'count': count,
+                    'limit': limit,
+                    'result': result,
+                })
+    return rows
 
 
 def check_budgets(results: list[dict], budgets: dict[str, dict[str, float]]) -> list[str]:
@@ -251,7 +304,9 @@ def print_table(results: list[dict]) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--json', help='write detailed results to this file')
+    parser.add_argument('--json', '--report', dest='json', type=Path,
+                        help='write a JSON measurement report')
+    parser.add_argument('--html', type=Path, help='write a readable HTML overview (default next to JSON)')
     parser.add_argument('--no-gate', action='store_true', help='measure and print only, do not fail on budgets')
     parser.add_argument('--base-url', help='use an already running local server instead of starting one')
     parser.add_argument('--paths', nargs='*', help='optional subset of paths for diagnostics')
@@ -262,9 +317,12 @@ def main(argv: list[str] | None = None) -> int:
     all_results: dict[str, list[dict]] = {}
     all_budgets: dict[str, dict[str, dict[str, float]]] = {}
     errors: list[str] = []
+    browser_version: str | None = None
     for profile in profiles:
         print(f"=== {profile} ({PROFILES[profile]['label']}) ===")
-        results = run(urls, base_url=args.base_url, profile=profile)
+        results, measured_version = run_with_version(urls, base_url=args.base_url, profile=profile)
+        if measured_version is not None:
+            browser_version = measured_version
         all_results[profile] = results
         budgets = DESKTOP_BUDGETS if profile == 'desktop' else MOBILE_BUDGETS
         all_budgets[profile] = budgets
@@ -287,8 +345,12 @@ def main(argv: list[str] | None = None) -> int:
         'results': [row for name in profiles for row in all_results[name]],
         'budgets': all_budgets,
     }
-    if args.json:
-        Path(args.json).write_text(json.dumps(payload, indent=2, ensure_ascii=False) + '\n')
+    if args.json or args.html:
+        browsers = [{'name': 'chromium', 'version': browser_version}] if browser_version else []
+        measurements = build_performance_measurements(
+            all_results, all_budgets, profiles, urls, 'chromium', browser_version)
+        attach_measurement(payload, 'check_performance.py', browsers, measurements)
+        write_report_files(payload, args.json, args.html)
     if not args.no_gate:
         if errors:
             print('\n'.join(errors))

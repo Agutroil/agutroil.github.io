@@ -25,6 +25,7 @@ from build_search import (FILTER_AREAS, FILTER_LANGUAGES, FILTER_LABELS, FILTER_
                           filter_counts, fold_text, terms_of)
 from check_seo import PAIRS, file_for, is_english
 from check_website import Document
+from measurement_report import attach_measurement, write_report_files
 from site_assets import ROOT
 
 try:
@@ -1366,9 +1367,46 @@ def browser_audit(port: int, entries: list[dict]) -> tuple[dict, list[str]]:
     return details, errors
 
 
+def build_search_measurements(hit_times: list[dict], browser_name: str,
+                              browser_version: str | None) -> list[dict]:
+    by_key = {(row.get('locale'), row.get('term')): row for row in hit_times}
+    limit = BUDGETS['hit_max_ms']
+    rows: list[dict] = []
+    for locale, path in SEARCH_PAGES.items():
+        terms = DE_TERMS if locale == 'de' else EN_TERMS
+        for term in terms + NORMALIZED_TERMS:
+            row = by_key.get((locale, term))
+            samples = row.get('samples') if row else None
+            if row and samples:
+                median = row.get('median_ms')
+                best = min(samples)
+                worst = max(samples)
+                count = len(samples)
+                result = None if median is None else ('pass' if median <= limit else 'fail')
+            else:
+                median = best = worst = count = result = None
+            rows.append({
+                'browser': browser_name,
+                'browserVersion': browser_version,
+                'profile': None,
+                'locale': locale,
+                'route': path,
+                'term': term,
+                'metric': 'search_ms',
+                'median': median,
+                'best': best,
+                'worst': worst,
+                'count': count,
+                'limit': limit,
+                'result': result,
+            })
+    return rows
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--json', type=Path, help='write a JSON report')
+    parser.add_argument('--json', '--report', dest='json', type=Path, help='write a JSON measurement report')
+    parser.add_argument('--html', type=Path, help='write a readable HTML overview (default next to JSON)')
     parser.add_argument('--static-only', action='store_true', help='skip Playwright browser checks')
     parser.add_argument('--skip-firefox', action='store_true', help='skip the separate Firefox run')
     parser.add_argument('--live', action='store_true', help='audit the live site in Chromium and Firefox')
@@ -1376,9 +1414,17 @@ def main() -> int:
     if args.live:
         live_details, live_errors, live_exit = live_audit()
         report = {'mode': 'live', 'live': live_details, 'errors': live_errors}
+        if args.json or args.html:
+            browsers = [{'name': name, 'version': item.get('version')}
+                        for name, item in live_details.get('browsers', {}).items()]
+            if live_details.get('firefox', {}).get('status') == 'unverified' \
+                    and not any(item['name'] == 'firefox' for item in browsers):
+                browsers.append({'name': 'firefox', 'version': None})
+            chromium_version = live_details.get('browsers', {}).get('chromium', {}).get('version')
+            attach_measurement(report, 'check_search.py', browsers,
+                               build_search_measurements([], 'chromium', chromium_version))
+            write_report_files(report, args.json, args.html)
         print(json.dumps(report, ensure_ascii=False, indent=2))
-        if args.json:
-            args.json.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         if live_errors:
             print('\n'.join('FEHLER: ' + error for error in live_errors))
             return live_exit
@@ -1407,6 +1453,18 @@ def main() -> int:
                     errors.extend(firefox_errors)
     report['entry_count'] = len(entries)
     report['errors'] = errors
+    if args.json or args.html:
+        browsers = []
+        if report.get('browser', {}).get('engine_version'):
+            browsers.append({'name': 'chromium', 'version': report['browser']['engine_version']})
+        firefox = report.get('firefox') or {}
+        if firefox.get('version') or firefox.get('status') == 'unverified':
+            browsers.append({'name': 'firefox', 'version': firefox.get('version')})
+        hit_times = report.get('browser', {}).get('hit_times', [])
+        attach_measurement(
+            report, 'check_search.py', browsers,
+            build_search_measurements(hit_times, 'chromium', report.get('browser', {}).get('engine_version')))
+        write_report_files(report, args.json, args.html)
     print(json.dumps({
         'budgets': BUDGETS,
         'static': static_details,
@@ -1415,8 +1473,6 @@ def main() -> int:
         'firefox': report.get('firefox'),
         'errors': errors,
     }, ensure_ascii=False, indent=2))
-    if args.json:
-        args.json.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     if errors:
         print('\n'.join('FEHLER: ' + error for error in errors))
         return 1

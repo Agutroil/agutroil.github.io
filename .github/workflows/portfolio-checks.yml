@@ -26,14 +26,44 @@ jobs:
           python -m http.server 8112 --bind 127.0.0.1 &
           python tools/check_night.py
       - name: Check website search
+        if: always()
         run: python tools/check_search.py --json search.json
       - name: Check performance budgets
-        run: python tools/check_performance.py --json performance.json
+        if: always()
+        run: python tools/check_performance.py --report performance.json
+      - name: Show actual browser versions in log
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for name in ('search.json', 'performance.json'):
+              path = Path(name)
+              if not path.is_file():
+                  print(f'{name}: keine Messdatei vorhanden')
+                  continue
+              data = json.loads(path.read_text(encoding='utf-8'))
+              for browser in data.get('browsers', []):
+                  print(f"{data.get('tool', name)}: {browser.get('name')} {browser.get('version')}")
+          PY
+      - name: Upload measurement artifacts
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: paw-messwerte-${{ github.run_number }}
+          path: |
+            search.json
+            search.html
+            performance.json
+            performance.html
+          retention-days: 14
+          if-no-files-found: warn
       - name: Measure mobile performance
         run: |
           python -m http.server 8113 --bind 127.0.0.1 &
           npx --yes lighthouse@12.8.2 http://127.0.0.1:8113/ --quiet --chrome-flags="--headless --no-sandbox" --output=html --output-path=./lighthouse.html
       - uses: actions/upload-artifact@v5
+        if: always()
         with:
           name: lighthouse
           path: lighthouse.html
