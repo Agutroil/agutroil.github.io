@@ -28,6 +28,65 @@ PREVIEW = '/assets/preview.jpg'
 GITHUB_DOCS = 'https://github.com/Agutroil/agutroil.github.io/blob/main/'
 PUBLIC_ROUTES = {'/', '/en/', '/impressum.html', '/datenschutz.html', '/legal-notice.html', '/privacy.html'}
 SKIP_TAGS = {'script', 'style', 'svg', 'noscript', 'template', 'form', 'dialog'}
+FILTER_LANGUAGES = ('de', 'en')
+FILTER_AREAS = ('projects', 'changelog', 'news', 'pages')
+FILTER_TYPES = ('page', 'version', 'gallery')
+FILTER_LABELS = {
+    'de': {
+        'lang': {'de': 'Deutsch', 'en': 'Englisch'},
+        'area': {'projects': 'Projekte', 'changelog': 'Changelog', 'news': 'Neuigkeiten', 'pages': 'Seiten'},
+        'type': {'page': 'Seite', 'version': 'Version', 'gallery': 'Bildergalerie'},
+    },
+    'en': {
+        'lang': {'de': 'German', 'en': 'English'},
+        'area': {'projects': 'Projects', 'changelog': 'Changelog', 'news': 'News', 'pages': 'Pages'},
+        'type': {'page': 'Page', 'version': 'Version', 'gallery': 'Image gallery'},
+    },
+}
+
+
+def entry_area(entry: dict) -> str:
+    category = entry.get('category', '')
+    if category in ('Projekte', 'Projects', 'Projekt', 'Project'):
+        return 'projects'
+    if category == 'Changelog':
+        return 'changelog'
+    if category in ('Neuigkeiten', 'News', 'Beitrag', 'Article', 'Verlauf', 'Timeline'):
+        return 'news'
+    return 'pages'
+
+
+def entry_type(entry: dict) -> str:
+    if entry_area(entry) == 'changelog' and str(entry.get('anchor', '')).startswith('v'):
+        return 'version'
+    if str(entry.get('anchor', '')) == 'screenshots-title':
+        return 'gallery'
+    return 'page'
+
+
+def entry_matches_filters(entry: dict, languages: tuple[str, ...] | list[str] = (),
+                          areas: tuple[str, ...] | list[str] = (),
+                          types: tuple[str, ...] | list[str] = ()) -> bool:
+    if languages and entry.get('language') not in languages:
+        return False
+    if areas and entry_area(entry) not in areas:
+        return False
+    if types and entry_type(entry) not in types:
+        return False
+    return True
+
+
+def filter_counts(entries: list[dict]) -> dict[str, dict[str, int]]:
+    counts = {
+        'lang': {value: 0 for value in FILTER_LANGUAGES},
+        'area': {value: 0 for value in FILTER_AREAS},
+        'type': {value: 0 for value in FILTER_TYPES},
+    }
+    for entry in entries:
+        counts['lang'][entry['language']] += 1
+        counts['area'][entry_area(entry)] += 1
+        counts['type'][entry_type(entry)] += 1
+    return counts
 
 
 def fold_text(value: str) -> str:
@@ -580,7 +639,6 @@ def _fallback_markup(entries: list[dict], locale: str) -> str:
             items.append(f'''<article class="search-index-entry" id="{entry_id}">
   <h4><a href="{escape(entry['url'], quote=True)}"{external}>{escape(entry['title'])}</a></h4>
   <p class="search-index-meta"><span class="news-category">{escape(entry['category'])}</span> · <span lang="{entry['language']}">{language_label}</span> · <span>{escape(entry['heading'])}</span></p>
-  <p class="search-index-excerpt">{escape(entry['excerpt'])}</p>
   <p class="search-index-text">{escape(entry['text'])}</p>
 </article>''')
         if not items:
@@ -599,6 +657,63 @@ def _fallback_markup(entries: list[dict], locale: str) -> str:
   </nav>
   {''.join(sections)}
 </section>'''
+
+
+def _filters_markup(locale: str, entries: list[dict]) -> str:
+    german = locale == 'de'
+    labels = FILTER_LABELS[locale]
+    counts = filter_counts(entries)
+    groups = [
+        ('lang', 'Sprache' if german else 'Language', FILTER_LANGUAGES),
+        ('area', 'Bereich' if german else 'Area', FILTER_AREAS),
+        ('type', 'Typ' if german else 'Type', FILTER_TYPES),
+    ]
+    fieldsets = []
+    for facet, legend, values in groups:
+        options = []
+        for value in values:
+            input_id = f'filter-{facet}-{value}'
+            options.append(
+                f'<label class="filter-option" for="{input_id}">'
+                f'<input type="checkbox" id="{input_id}" name="{facet}" value="{value}" '
+                f'data-filter="{facet}" data-value="{value}" />'
+                f'<span class="filter-box" aria-hidden="true"></span>'
+                f'<span class="filter-label">{labels[facet][value]}</span>'
+                f'<span class="filter-count" data-count-for="{facet}:{value}">{counts[facet][value]}</span>'
+                f'</label>'
+            )
+        fieldsets.append(
+            f'<fieldset class="filter-group"><legend>{legend}</legend>'
+            f'<div class="filter-options">{"".join(options)}</div></fieldset>'
+        )
+    summary = 'Filter' if german else 'Filters'
+    active = '0 aktiv' if german else '0 active'
+    reset = 'Alle zurücksetzen' if german else 'Reset all'
+    return f'''<details class="search-filters" id="search-filters">
+          <summary><span class="filters-title">{summary}</span> <span id="filters-active" class="filters-active">{active}</span></summary>
+          <div class="filter-groups">{''.join(fieldsets)}<button type="button" id="filters-reset" class="filters-reset" disabled>{reset}</button></div>
+        </details>'''
+
+
+def _noscript_markup(locale: str) -> str:
+    german = locale == 'de'
+    links = [
+        ('/' if german else '/en/', 'Startseite' if german else 'Home'),
+        ('/projekte/' if german else '/en/projects/', 'Projekte' if german else 'Projects'),
+        ('/changelog/' if german else '/en/changelog/', 'Changelog'),
+        ('/neuigkeiten/' if german else '/en/news/', 'Neuigkeiten' if german else 'News'),
+    ]
+    items = ''.join(f'<li><a href="{href}">{label}</a></li>' for href, label in links)
+    if german:
+        text = ('JavaScript ist nicht aktiv. Die Filter und die Sofortsuche brauchen JavaScript. '
+                'Nutze die Bereiche unten oder durchsuche den vollständigen Index mit der Browser-Suche (Strg+F). '
+                'Die Sprungmarken führen zu den Anfangsbuchstaben.')
+    else:
+        text = ('JavaScript is not active. The filters and instant search need JavaScript. '
+                'Use the areas below or search the full index with the browser find function (Ctrl+F). '
+                'The jump links lead to the starting letters.')
+    return (f'<noscript><div class="search-noscript"><p>{text}</p>'
+            f'<ul class="search-noscript-links">{items}</ul></div></noscript>')
 
 
 def render_search_page(locale: str, entries: list[dict], index_revision: str) -> str:
@@ -646,10 +761,11 @@ def render_search_page(locale: str, entries: list[dict], index_revision: str) ->
         <form class="search-form" id="search-form" method="get" action="{path}" role="search" aria-label="Website durchsuchen" data-index-url="{INDEX_PATH}?v={index_revision}">
           <div class="search-field">
             <label for="search-input">Suchbegriff</label>
-            <input id="search-input" name="q" type="search" autocomplete="off" placeholder="Suchbegriff eingeben …" aria-controls="search-results" aria-describedby="search-hint" />
+            <input id="search-input" name="q" type="search" autocomplete="off" placeholder="Suchbegriff eingeben …" aria-controls="search-results" aria-describedby="search-hint" aria-keyshortcuts="/ Control+K" />
             <button id="search-submit" class="primary" type="submit">Suchen</button>
           </div>
-          <p class="search-hint" id="search-hint">Tippe einen Begriff ein: Treffer erscheinen sofort. Mit Enter oder „Suchen“ wird die Suche bestätigt; mit Escape wird das Feld geleert. Ohne JavaScript bleibt der vollständige Index unten nutzbar.</p>
+          <p class="search-hint" id="search-hint">Tippe einen Begriff ein: Treffer erscheinen sofort. Mit / oder Strg+K springst du ins Suchfeld, mit den Pfeiltasten wählst du Treffer und Enter öffnet sie, Escape leert das Feld und schließt die Vorschläge. Filter lassen sich mehrfach wählen. Ohne JavaScript bleibt der Index unten nutzbar.</p>
+          {_filters_markup(locale, entries)}
         </form>
         <div class="search-progress-row">
           <progress id="search-progress" max="100" value="0" aria-label="Suchindex wird geladen">0 %</progress>
@@ -658,7 +774,7 @@ def render_search_page(locale: str, entries: list[dict], index_revision: str) ->
         <p class="search-status" id="search-status" role="status" aria-live="polite" aria-atomic="true">Suchindex wird geladen …</p>
         <p class="search-empty" id="search-empty" role="status" aria-live="polite" hidden>Keine Treffer.</p>
         <div class="search-results" id="search-results" hidden></div>
-        <noscript><p class="search-noscript">JavaScript ist nicht aktiv. Nutze das Formular oder durchsuche den vollständigen Index unten mit der Browser-Suche (Strg+F). Die Sprungmarken führen zu den Anfangsbuchstaben.</p></noscript>
+        {_noscript_markup(locale)}
 {_fallback_markup(entries, locale)}
       </section>
     </main>'''
@@ -671,10 +787,11 @@ def render_search_page(locale: str, entries: list[dict], index_revision: str) ->
         <form class="search-form" id="search-form" method="get" action="{path}" role="search" aria-label="Search the website" data-index-url="{INDEX_PATH}?v={index_revision}">
           <div class="search-field">
             <label for="search-input">Search term</label>
-            <input id="search-input" name="q" type="search" autocomplete="off" placeholder="Enter a search term …" aria-controls="search-results" aria-describedby="search-hint" />
+            <input id="search-input" name="q" type="search" autocomplete="off" placeholder="Enter a search term …" aria-controls="search-results" aria-describedby="search-hint" aria-keyshortcuts="/ Control+K" />
             <button id="search-submit" class="primary" type="submit">Search</button>
           </div>
-          <p class="search-hint" id="search-hint">Type a term to see results immediately. Press Enter or “Search” to confirm; press Escape to clear the field. Without JavaScript the full index below remains usable.</p>
+          <p class="search-hint" id="search-hint">Type a term to see results immediately. Press / or Ctrl+K to jump to the search field, use the arrow keys to choose a result and Enter to open it, Escape clears the field and closes suggestions. Filters accept multiple values. Without JavaScript the index below remains usable.</p>
+          {_filters_markup(locale, entries)}
         </form>
         <div class="search-progress-row">
           <progress id="search-progress" max="100" value="0" aria-label="Loading search index">0 %</progress>
@@ -683,7 +800,7 @@ def render_search_page(locale: str, entries: list[dict], index_revision: str) ->
         <p class="search-status" id="search-status" role="status" aria-live="polite" aria-atomic="true">Loading search index …</p>
         <p class="search-empty" id="search-empty" role="status" aria-live="polite" hidden>No results.</p>
         <div class="search-results" id="search-results" hidden></div>
-        <noscript><p class="search-noscript">JavaScript is not active. Use the form or search the full index below with the browser find function (Ctrl+F). The jump links lead to the starting letters.</p></noscript>
+        {_noscript_markup(locale)}
 {_fallback_markup(entries, locale)}
       </section>
     </main>'''

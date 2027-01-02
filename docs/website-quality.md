@@ -39,9 +39,14 @@ Node's syntax checker; it makes no network requests.
 `tools/build_search.py` builds `/suche/` and `/en/search/` plus the static
 `assets/search-index.json` from the built pages and the repository documentation.
 `tools/check_search.py` checks the index fields, anchors, required pages,
-normalization, no-JavaScript fallback, all-footer search links, sitemap entries,
+normalization, filter controls and counts, all 512 filter combinations per
+language, URL history and reload, keyboard shortcuts and result selection,
+no-JavaScript fallback with area links, all-footer search links, sitemap entries,
 index and page-size budgets, browser hit times and 44-pixel targets at 390 and
-1366 pixels. Details are in [website-search.md](website-search.md).
+1366 pixels. Search time runs three times per term; the median per term is
+gated against the unchanged 250 ms ceiling and the average of medians against
+80 ms, while the worst single sample is reported separately and does not fail
+alone. Details are in [website-search.md](website-search.md).
 
 `tools/check_acceptance.py` runs the combined acceptance: all DE/EN pages at
 320, 390, 768, 1366 and 1920 pixels, links, menu, images and galleries,
@@ -173,7 +178,7 @@ local ignored browser reports and Node dependencies are not repository objects.
 
 `tools/check_performance.py` measures each route in a fresh browser context with 4× CPU throttling, Slow 4G (1.6 Mbit/s down, 750 kbit/s up, 150 ms RTT), cache disabled and a local uncompressed static server. It checks two profiles: desktop at 1366×768 and mobile at 390×844. A hard CLS ceiling of 0.10 applies to every measured route on both profiles; the existing desktop LCP, CLS and byte budgets remain unchanged, and mobile has additional hard LCP ceilings in `MOBILE_BUDGETS`. The search routes `/suche/` and `/en/search/` are included alongside the home, project, news, changelog, legal and 404 routes. Run it with `TEST_CHROME=/usr/bin/google-chrome python3 tools/check_performance.py --json performance.json`.
 
-Layout space is reserved before images load: HTML width/height attributes are combined with explicit `aspect-ratio` on home, project card, gallery, hero and news images, and the project hero uses a 16:9 CSS ratio. Filter forms are present in the HTML from the start and no longer revealed late by JavaScript, so filter bars, result counts and lists do not shift. Home filter controls and the “expand all” button are also visible from the first paint. The gallery dialog carries the thumbnail's responsive `srcset` with `sizes="95vw"` and loads a screen-appropriate size instead of the 1920-pixel original on phones.
+Layout space is reserved before images load: HTML width/height attributes are combined with explicit `aspect-ratio` on home, project card, gallery, hero and news images, and the project hero uses a 16:9 CSS ratio. Filter forms are present in the HTML from the start and no longer revealed late by JavaScript, so filter bars, result counts and lists do not shift. Search filters use a native collapsible `<details>` block with labelled checkboxes and 44-pixel targets, so opening them never shifts the initial view and mobile widths stay free of overflow. Home filter controls and the “expand all” button are also visible from the first paint. The gallery dialog carries the thumbnail's responsive `srcset` with `sizes="95vw"` and loads a screen-appropriate size instead of the 1920-pixel original on phones.
 
 Home and gallery images have complete `srcset`/`sizes` coverage with AVIF and WebP sources plus a WebP fallback. Below-fold images use `loading="lazy"` and `decoding="async"`; only the visible LCP image (home portrait, project hero, news hero, or 404 illustration) keeps `fetchpriority="high"`. Text and the small legal-page logo no longer claim high fetch priority. The site uses system fonts only, with no external font files or render-blocking font requests, and the existing caching headers and asset hashes remain unchanged apart from updated content hashes.
 
