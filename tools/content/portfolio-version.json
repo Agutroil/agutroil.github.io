@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.12.0",
+  "version": "1.13.0",
   "history": [
     {
       "version": "1.00.0",
@@ -130,6 +130,16 @@
       "benefit": {
         "de": "Seiten laden auf dem Smartphone schneller und springen beim Aufbau nicht mehr; Bilder passen sich der Bildschirmgröße an.",
         "en": "Pages load faster on phones and no longer jump while loading; images fit the screen size."
+      }
+    },
+    {
+      "version": "1.13.0",
+      "package": "P-AW16",
+      "date": "2027-01-02",
+      "summary": "Faltora 1.32.0 mit Webspace-Schutz übernommen",
+      "benefit": {
+        "de": "Das Portfolio zeigt den aktuellen Faltora-Stand 1.32.0 mit Webspace-Schutz auf Deutsch und Englisch.",
+        "en": "The portfolio shows the current Faltora release 1.32.0 with webspace protection in German and English."
       }
     }
   ]

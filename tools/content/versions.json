@@ -1,8 +1,17 @@
 {
   "schemaVersion": 1,
-  "startingPoint": "1.31.0",
+  "startingPoint": "1.32.0",
   "historyFrom": "1.27.0",
   "entries": [
+    {
+      "version": "1.32.0",
+      "type": "feature",
+      "date": "2027-01-02",
+      "packageId": "faltora-2027-008",
+      "summary": "Webspace-Schutz",
+      "source": "Faltora docs/CHANGELOG.md; Faltora core/version.php; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md",
+      "reviewed": true
+    },
     {
       "version": "1.31.0",
       "type": "feature",

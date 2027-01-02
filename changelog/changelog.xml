@@ -4,9 +4,18 @@
     <title>Agutroil – Faltora-Changelog</title>
     <link>https://agutroil.github.io/changelog/</link>
     <atom:link href="https://agutroil.github.io/changelog/changelog.xml" rel="self" type="application/rss+xml" />
-    <description>Faltora-Changelog mit 49 belegten Versionen.</description>
+    <description>Faltora-Changelog mit 50 belegten Versionen.</description>
     <language>de-DE</language>
-    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Faltora 1.32.0 – Webspace-Schutz</title>
+      <link>https://agutroil.github.io/changelog/#v1-32-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/changelog/#v1-32-0</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Webspace-Schutz Neuer Einrichtungsschritt „Schutz prüfen“ und dauerhaftes Panel unter System → Webspace-Schutz mit Ergebnisliste je privatem Ordner, klarem Satz und Belegen (Testdatei vorhanden und entfernt, Sperrdatei, Rückfallseite, HTTP-Status, Grund). Schutzherstellung ohne Tippen: fehlende Webserver-Sperren für private Ordner werden ergänzt, Verzeichnis-Sperrseiten als Rückfall angelegt und zu offene Rechte auf 0644/0755 korrigiert (nie 0777); vorhandene Sperrdateien bleiben unverändert. Kein SSH, kein Composer, kein Serverzwang. Prüfdatei in jedem privaten Ordner mit Existenzprüfung über den Dateipfad und echtem HTTP-Abruf; die Testdatei wird danach entfernt. Als geschützt gilt ein Ordner nur bei eigener wirksamer Sperre und gesperrter Antwort ohne Inhalt; sonst „nicht geschützt“ oder ehrlich „Schutz unklar“ mit Grund und konkretem nächstem Schritt im Hosting-Panel – kein grüner Haken auf Verdacht. Doku: Zweisprachige Anleitung mit Bestandsaufnahme aus dem Code, beiden Wegen zum Hochladen (FTP und ZIP in der Dateiverwaltung, mit und ohne Unterordner), typischen Fehlern, erwarteter HTTP-Antworttabelle und Fällen, die nur der Hoster klären kann. Sprache: Neue Texte und Ergebnisse in Assistent und Studio zweisprachig DE/EN gleich. Tests: Neue Suite prüft mit echtem HTTP gegen lokalen Webserver: korrekte Sperre schützt, fehlende Sperre wird erkannt und nicht als Erfolg gewertet, Herstellen legt Schutzdateien an, vorhandene Sperrdateien werden nicht überschrieben, Paket-ZIP mit Sperrdateien, Rechte 0644/0755 ohne 0777, unklare Serverantwort ergibt „Schutz unklar“, DE/EN gleich.</description>
+      <category>Faltora</category>
+      <category>Erweiterung</category>
+    </item>
     <item>
       <title>Faltora 1.31.0 – Einrichtung beim ersten Start</title>
       <link>https://agutroil.github.io/changelog/#v1-31-0</link>

@@ -20,11 +20,11 @@ def copy_sample(tmp: Path, duplicate=False, bad_history=False, gap=False) -> tup
     shutil.copytree(SAMPLE, faltora)
     content.mkdir()
     versions = json.loads((CONTENT / 'versions.json').read_text())
-    versions['entries'] = [entry for entry in versions['entries'] if entry['version'] not in ('1.29.0', '1.30.0', '1.31.0')]
+    versions['entries'] = [entry for entry in versions['entries'] if entry['version'] not in ('1.29.0', '1.30.0', '1.31.0', '1.32.0')]
     versions['startingPoint'] = '1.28.1'
     (content / 'versions.json').write_text(json.dumps(versions, ensure_ascii=False, indent=2) + '\n')
     changelog = json.loads((CONTENT / 'changelog.json').read_text())
-    changelog['entries'] = [entry for entry in changelog['entries'] if entry['version'] not in ('1.29.0', '1.30.0', '1.31.0')]
+    changelog['entries'] = [entry for entry in changelog['entries'] if entry['version'] not in ('1.29.0', '1.30.0', '1.31.0', '1.32.0')]
     (content / 'changelog.json').write_text(json.dumps(changelog, ensure_ascii=False, indent=2) + '\n')
     if duplicate:
         changelog = faltora / 'docs/CHANGELOG.md'
@@ -210,7 +210,7 @@ class SyncFaltoraTests(unittest.TestCase):
 
     def test_release_file_has_expected_ceiling(self):
         data = sync_faltora.load_release_limit()
-        self.assertEqual(data, {'abgenommen_bis': '1.31.0', 'stand': '2027-01-02',
+        self.assertEqual(data, {'abgenommen_bis': '1.32.0', 'stand': '2027-01-02',
                                 'quelle': '/home/deister/Faltora'})
 
     def test_release_limit_cuts_source_versions_above_ceiling(self):
