@@ -23,6 +23,7 @@ python3 tools/build_site.py --check
 python3 -m unittest discover -s tools -p 'test_*.py'
 python3 tools/nythara_previews.py
 python3 tools/check_website.py --report
+python3 tools/sync_faltora.py --check
 python3 tools/check_seo.py
 python3 tools/check_accessibility.py
 python3 tools/check_search.py --json search.json
@@ -40,6 +41,17 @@ Node's syntax checker; it makes no network requests.
 normalization, no-JavaScript fallback, all-footer search links, sitemap entries,
 index and page-size budgets, browser hit times and 44-pixel targets at 390 and
 1366 pixels. Details are in [website-search.md](website-search.md).
+
+`tools/check_acceptance.py` runs the combined acceptance: all DE/EN pages at
+320, 390, 768, 1366 and 1920 pixels, links, menu, images and galleries,
+console/network checks, search hits and misses, the no-JavaScript index list,
+feeds, sitemap, legal pages, version consistency and changelog scope.
+
+Faltora releases are capped by `tools/faltora-freigabe.json`. `tools/sync_faltora.py`
+reads the ceiling, filters source data above it and fails if existing portfolio
+content exceeds it. Only Anton Deister or the portfolio maintainer raises the
+ceiling; the sync never raises it itself. The release process and required
+rebuild/check steps are documented in [website-release.md](website-release.md).
 
 The `Website checks` workflow runs these static checks and the existing Python
 tests on GitHub-hosted Ubuntu runners for pull requests and main updates. It has

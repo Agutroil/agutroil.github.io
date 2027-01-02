@@ -135,7 +135,7 @@ def _head(locale: str, title: str, description: str, path: str, counterpart: str
     <script type="application/ld+json">
 {json.dumps(structured_data, ensure_ascii=False, indent=2)}
     </script>
-    <link rel="stylesheet" href="/assets/night.min.css?v=6f7bacfb3d" />
+    <link rel="stylesheet" href="/assets/night.min.css?v=898b262b3e26" />
 {projects_css}    <link rel="stylesheet" href="/assets/breeze.min.css?v=f1198f65dd" />
     <link rel="stylesheet" href="/assets/footer-links.min.css?v=9d987a062b" />
     <link rel="stylesheet" href="/assets/news.min.css?v=f7f8a3b4a1" />

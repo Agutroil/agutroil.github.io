@@ -2,6 +2,35 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "version": "1.31.0",
+      "date": "2027-01-01",
+      "type": "feature",
+      "summary": {
+        "de": "Einrichtung beim ersten Start",
+        "en": "Setup on first start"
+      },
+      "changes": {
+        "de": [
+          "Voraussetzungsprüfung beim Start nennt PHP 8.3+, Pflicht-Erweiterungen (json, mbstring, session, fileinfo, openssl; zip für ZIP-Update und Sicherung), Schreibrechte, freien Speicher, Ausführungszeit und Uploadgrenzen. Jede Lücke hat einen klaren Satz und einen genauen Behebungsweg im Hosting-Panel.",
+          "Speicherwahl zwischen Dateibetrieb, SQLite und MySQL/MariaDB mit je zwei Sätzen zu Unterschied, passendem Webspace und späterem Wechsel; ohne Wahl bleibt der Dateibetrieb, keine Serverpflicht.",
+          "Verbindungstest prüft die gewählte Speicherart mit einer Testdatei, einer Testzeile oder einer Datenbankverbindung; das Passwort wird nie zurückgegeben oder protokolliert.",
+          "Rechte-Knopf prüft zu strenge und zu offene Rechte, setzt Ordner auf 0755 und geschützte Dateien auf 0600 (nie 0777) und erklärt nicht automatisch behebbare Fälle mit genauer Anleitung.",
+          "Skip-Erkennung: fehlende Erweiterungen oder fehlender Datenbankzugang erzeugen kein weißes Fenster; der Datenbankschritt wird benannt übersprungen, auf Dateibetrieb gestellt und bleibt im Studio unter „Datenbank & Speicher“ nachholbar.",
+          "Einrichtungs-Checkliste mit Haken und offenen Punkten, Knopf „Erste Seite anlegen“ zur Redaktion; nach Abschluss sichtbar und dauerhaft im Studio unter System erreichbar."
+        ],
+        "en": [
+          "Prerequisite check on first start covers PHP 8.3+, required extensions (json, mbstring, session, fileinfo, openssl; zip for ZIP update and backup), write permissions, free space, execution time and upload limits. Every gap has a clear sentence and an exact remedy in the hosting panel.",
+          "Storage choice between filesystem, SQLite and MySQL/MariaDB with two sentences each on difference, matching webspace and later switching; without a choice the filesystem stays, with no server requirement.",
+          "Connection test checks the selected storage type with a test file, a test row or a database connection; the password is never returned or logged.",
+          "Permission button checks permissions that are too strict or too open, sets folders to 0755 and protected files to 0600 (never 0777) and explains cases that cannot be fixed automatically with exact instructions.",
+          "Skip detection: missing extensions or missing database access never cause a white screen; the database step is skipped with a clear label, switched to filesystem and remains available later in the studio under “Database & storage”.",
+          "Setup checklist with ticks and open points, plus a “Create first page” button for editorial; visible after completion and permanently available in the studio under System."
+        ]
+      },
+      "source": "Faltora docs/CHANGELOG.md; Faltora core/version.php; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md",
+      "reviewed": true
+    },
+    {
       "version": "1.30.0",
       "date": "2027-01-01",
       "type": "feature",

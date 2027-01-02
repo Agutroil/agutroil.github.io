@@ -2,12 +2,12 @@
 
 Persönliches Portfolio von **Anton Deister (Agutroil)**: Web- und Spieleentwicklung, Linux und das CMS-Projekt **Faltora**. Die Website wird als statische Seite für GitHub Pages aus diesem Repository gebaut.
 
-**Aktuelle Version:** Portfolio 1.10.0 · Faltora 1.30.0 (Prototyp)
+**Aktuelle Version:** Portfolio 1.11.0 · Faltora 1.31.0 (Prototyp)
 
 ## Bereiche
 
 - **Startseite** (`/` und `/en/`): Über mich, Projekte, Faltora mit Screenshots, Technologien, KI-Workflow und FAQ.
-- **Faltora**: aktueller Prototyp 1.30.0 mit 60 Vorlagen aus 20 Branchen, 20 Farbstilen, 15 Designfamilien, 16 Modulen und 2 Sprachen.
+- **Faltora**: aktueller Prototyp 1.31.0 mit 60 Vorlagen aus 20 Branchen, 20 Farbstilen, 15 Designfamilien, 16 Modulen und 2 Sprachen.
 - **Suche**: Website-Suche unter `/suche/` und `/en/search/` mit statischem Index, Umlaut- und ß-Normalisierung, JavaScript-Treffern und vollständigem Index ohne JavaScript; Verweis im Footer aller Seiten.
 - **Neuigkeiten**: Archiv unter `/neuigkeiten/` und `/en/news/` mit Meldungen auf Deutsch und Englisch.
 - **Rechtliches**: Impressum, Datenschutz, Legal notice und Privacy notice mit gemeinsamem Footer.
@@ -20,11 +20,13 @@ Die Inhalte für Versionen, Kennzahlen, Funktionen, Neuigkeiten, Changelog, Meil
 ```sh
 python3 tools/build_site.py
 python3 tools/build_search.py --check
+python3 tools/sync_faltora.py --check
 python3 tools/check_versions.py
 python3 tools/check_website.py
 python3 tools/check_seo.py
 python3 tools/check_accessibility.py
 python3 tools/check_search.py
+TEST_CHROME=/usr/bin/google-chrome python3 tools/check_acceptance.py
 python3 -m unittest discover -s tools -p 'test_*.py'
 ```
 
@@ -39,7 +41,7 @@ python3 tools/sync_faltora.py --check      # Standard: nur Unterschiede, Exit 1 
 python3 tools/sync_faltora.py --apply      # schreibt versions.json und changelog.json
 ```
 
-Der Abgleich startet nach einem abgenommenen Faltora-Schritt durch einen Entwickler oder Anton selbst. Neue Versionen werden nur mit Changelog-Eintrag ergänzt; Lücken, doppelte Versionen und Versionen ohne Beleg werden als offene Punkte gemeldet und nicht erfunden. Vorhandene redaktionell geprüfte Einträge (`"reviewed": true`) werden nie überschrieben. Neue Einträge sind Entwürfe (`"reviewed": false`), Deutsch und Englisch werden lokal erzeugt; die englische Fassung wird vor Veröffentlichung geprüft und bei Bedarf redaktionell überarbeitet. Neuigkeiten werden weder erzeugt noch geändert. Danach `tools/build_site.py` ausführen, prüfen, committen und auf `main` pushen.
+Der Abgleich startet nach einem abgenommenen Faltora-Schritt durch einen Entwickler oder Anton selbst. Die Freigabegrenze steht in `tools/faltora-freigabe.json`; der Sync liest sie nur und schneidet Versionen oberhalb der Grenze ab. Wer die Grenze hebt und was danach neu gebaut und geprüft werden muss, steht in [docs/website-release.md](docs/website-release.md). Neue Versionen werden nur mit Changelog-Eintrag ergänzt; Lücken, doppelte Versionen und Versionen ohne Beleg werden als offene Punkte gemeldet und nicht erfunden. Vorhandene redaktionell geprüfte Einträge (`"reviewed": true`) werden nie überschrieben. Neue Einträge sind Entwürfe (`"reviewed": false`), Deutsch und Englisch werden lokal erzeugt; die englische Fassung wird vor Veröffentlichung geprüft und bei Bedarf redaktionell überarbeitet. Neuigkeiten werden weder erzeugt noch geändert. Danach `tools/build_site.py` ausführen, prüfen, committen und auf `main` pushen.
 
 ## Screenshots
 
