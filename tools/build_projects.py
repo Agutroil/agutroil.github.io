@@ -95,11 +95,11 @@ def _head(locale: str, title: str, description: str, path: str, counterpart: str
     de_url = path if german else counterpart
     en_url = counterpart if german else path
     og_locale = 'de_DE' if german else 'en_US'
-    projects_css = ('    <link rel="stylesheet" href="/assets/projects.min.css?v=0a31fcb742" />\n'
+    projects_css = ('    <link rel="stylesheet" href="/assets/projects.min.css?v=0a31fcb742ce" />\n'
                     if gallery else '')
-    gallery_js = ('    <script defer src="/assets/studio-gallery.js?v=43de309536"></script>\n'
+    gallery_js = ('    <script defer src="/assets/studio-gallery.js?v=c383e143cbf5"></script>\n'
                   if gallery else '')
-    catalog_js_tag = ('    <script defer src="/assets/projects-catalog.js?v=53cf462691"></script>\n'
+    catalog_js_tag = ('    <script defer src="/assets/projects-catalog.js?v=6f2b0315024b"></script>\n'
                       if catalog_js else '')
     return f'''<!doctype html>
 <html lang="{locale}">
@@ -139,7 +139,7 @@ def _head(locale: str, title: str, description: str, path: str, counterpart: str
 {projects_css}    <link rel="stylesheet" href="/assets/breeze.min.css?v=f1198f65dd" />
     <link rel="stylesheet" href="/assets/footer-links.min.css?v=9d987a062b" />
     <link rel="stylesheet" href="/assets/news.min.css?v=f7f8a3b4a1" />
-    <link rel="stylesheet" href="/assets/projects-catalog.min.css?v=bd80e681f7" />
+    <link rel="stylesheet" href="/assets/projects-catalog.min.css?v=01c011f5513b" />
     <script defer src="/assets/portfolio.js?v=1f51475201"></script>
 {gallery_js}{catalog_js_tag}
   </head>'''
@@ -235,7 +235,7 @@ def _overview(locale: str) -> str:
         sizes = '(max-width: 640px) calc(100vw - 84px), (max-width: 900px) 44vw, 420px'
         source = (f'<source type="image/avif" srcset="{escape(avif, quote=True)}" sizes="{sizes}" />'
                   if avif else '')
-        loading = 'loading="eager" fetchpriority="high"' if index == 1 else 'loading="lazy"'
+        loading = 'loading="lazy"'
         link = project_url(project['slug'], locale)
         name = escape(project['name'])
         status = escape(_status_label(project, locale))
@@ -247,7 +247,7 @@ def _overview(locale: str) -> str:
         search_text = ' '.join(search_parts).lower()
         version_meta = f' · <span>Version {escape(project["version"])}</span>' if show_version else ''
         cards.append(f'''        <article class="news-card project-card" data-status="{escape(project['status'], quote=True)}" data-modified="{escape(project['lastModified'], quote=True)}" data-name="{escape(project['name'], quote=True)}" data-search="{escape(search_text, quote=True)}">
-          <a class="news-image project-card-image" href="{link}"><picture>{source}<img src="{escape(src)}" srcset="{image_srcset}" sizes="{sizes}" width="{width}" height="{height}" {loading} decoding="async" alt="{alt}" /></picture></a>
+          <a class="news-image project-card-image" href="{link}"><picture>{source}<img src="{escape(src)}" srcset="{image_srcset}" sizes="{sizes}" width="{width}" height="{height}" style="aspect-ratio: {width} / {height}" {loading} decoding="async" alt="{alt}" /></picture></a>
           <p class="news-meta"><span class="news-category project-status status-{escape(project['status'])}">{status}</span>{version_meta} · <time datetime="{escape(project['lastModified'])}">{escape(project['lastModified'])}</time></p>
           <h2><a href="{link}">{name}</a></h2>
           <p>{escape(project['summary'][locale])}</p>
@@ -258,7 +258,7 @@ def _overview(locale: str) -> str:
         <p class="label">Agutroil · {'Projekte' if german else 'Projects'}</p>
         <h1>{heading}</h1>
         <p class="lead">{escape(intro)}</p>
-        <form class="news-filters projects-filters" id="projects-filters" method="get" action="{path}" aria-label="{'Projekte filtern' if german else 'Filter projects'}" hidden="">
+        <form class="news-filters projects-filters" id="projects-filters" method="get" action="{path}" aria-label="{'Projekte filtern' if german else 'Filter projects'}">
           <div class="news-filter-field">
             <label for="projects-search">{search_label}</label>
             <input type="search" id="projects-search" name="q" autocomplete="off" aria-controls="projects-list" aria-describedby="projects-count projects-empty" placeholder="{escape(search_placeholder, quote=True)}" />
@@ -367,7 +367,7 @@ def _detail(project: dict, locale: str) -> str:
                       if avif else '')
             caption = escape(shot['caption'], quote=True)
             shots.append(f'''            <figure class="project-shot">
-              <a href="{escape(src)}" data-caption="{caption}" aria-label="{caption} – {'in voller Größe öffnen' if german else 'open full size'}"><picture>{source}<img src="{escape(src)}" srcset="{srcset}" sizes="{sizes}" width="{img_w}" height="{img_h}" loading="lazy" decoding="async" alt="{escape(shot['alt'], quote=True)}" /></picture></a>
+              <a href="{escape(src)}" data-caption="{caption}" aria-label="{caption} – {'in voller Größe öffnen' if german else 'open full size'}"><picture>{source}<img src="{escape(src)}" srcset="{srcset}" sizes="{sizes}" width="{img_w}" height="{img_h}" style="aspect-ratio: {img_w} / {img_h}" loading="lazy" decoding="async" alt="{escape(shot['alt'], quote=True)}" /></picture></a>
               <figcaption>{escape(shot['caption'])}</figcaption>
             </figure>''')
         gallery = f'''        <section class="project-gallery-section" aria-labelledby="screenshots-title">
@@ -384,7 +384,7 @@ def _detail(project: dict, locale: str) -> str:
         viewer = f'''    <dialog class="studio-viewer" aria-labelledby="studio-caption">
       <div class="viewer-shell">
         <div class="viewer-stage">
-          <img src="{escape(first_shot_small)}" alt="{escape(project['gallery'][locale][0]['alt'], quote=True)}" width="1920" height="1080" loading="lazy" decoding="async" draggable="false" />
+          <img src="{escape(first_shot_small)}" srcset="{escape(responsive_srcset(first_shot, (640, 1280)), quote=True)}" sizes="(max-width: 640px) 95vw, 90vw" alt="{escape(project['gallery'][locale][0]['alt'], quote=True)}" width="1920" height="1080" style="aspect-ratio: 1920 / 1080" loading="lazy" decoding="async" draggable="false" />
         </div>
         <div class="viewer-head">
           <div aria-live="polite"><small>{'Faltora Studio 1.28.1' if german else 'Faltora Studio 1.28.1'}</small><strong id="studio-caption"></strong></div>
@@ -409,7 +409,7 @@ def _detail(project: dict, locale: str) -> str:
         <h1 id="project-title">{escape(project['name'])}</h1>
         <p class="lead">{escape(project['summary'][locale])}</p>
         <p class="news-meta project-meta"><span class="news-category project-status status-{escape(project['status'])}">{status}</span>{version_meta} · <time datetime="{escape(project['date'])}">{escape(project['date'])}</time></p>
-        <figure class="news-figure project-hero"><picture>{hero_source}<img src="{escape(image)}" srcset="{hero_srcset}" sizes="{hero_sizes}" width="{width}" height="{height}" loading="eager" fetchpriority="high" decoding="async" alt="{hero_alt}" /></picture></figure>
+        <figure class="news-figure project-hero"><picture>{hero_source}<img src="{escape(image)}" srcset="{hero_srcset}" sizes="{hero_sizes}" width="{width}" height="{height}" style="aspect-ratio: {width} / {height}" loading="eager" fetchpriority="high" decoding="async" alt="{hero_alt}" /></picture></figure>
         <div class="project-detail-body">
           <section aria-labelledby="what-title">
             <h2 id="what-title">{'Was es ist' if german else 'What it is'}</h2>

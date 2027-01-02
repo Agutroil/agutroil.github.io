@@ -27,6 +27,7 @@ python3 tools/sync_faltora.py --check
 python3 tools/check_seo.py
 python3 tools/check_accessibility.py
 python3 tools/check_search.py --json search.json
+TEST_CHROME=/usr/bin/google-chrome python3 tools/check_performance.py --json performance.json
 ```
 
 `check_website.py` checks generated output freshness, internal URLs and fragments,
@@ -167,6 +168,14 @@ with no garbage. Use `git count-objects -vH` to measure the current object datab
 local ignored browser reports and Node dependencies are not repository objects.
 
 ## Rendering and accessibility decisions
+
+### Performance budgets and layout stability
+
+`tools/check_performance.py` measures each route in a fresh browser context with 4× CPU throttling, Slow 4G (1.6 Mbit/s down, 750 kbit/s up, 150 ms RTT), cache disabled and a local uncompressed static server. It checks two profiles: desktop at 1366×768 and mobile at 390×844. A hard CLS ceiling of 0.10 applies to every measured route on both profiles; the existing desktop LCP, CLS and byte budgets remain unchanged, and mobile has additional hard LCP ceilings in `MOBILE_BUDGETS`. The search routes `/suche/` and `/en/search/` are included alongside the home, project, news, changelog, legal and 404 routes. Run it with `TEST_CHROME=/usr/bin/google-chrome python3 tools/check_performance.py --json performance.json`.
+
+Layout space is reserved before images load: HTML width/height attributes are combined with explicit `aspect-ratio` on home, project card, gallery, hero and news images, and the project hero uses a 16:9 CSS ratio. Filter forms are present in the HTML from the start and no longer revealed late by JavaScript, so filter bars, result counts and lists do not shift. Home filter controls and the “expand all” button are also visible from the first paint. The gallery dialog carries the thumbnail's responsive `srcset` with `sizes="95vw"` and loads a screen-appropriate size instead of the 1920-pixel original on phones.
+
+Home and gallery images have complete `srcset`/`sizes` coverage with AVIF and WebP sources plus a WebP fallback. Below-fold images use `loading="lazy"` and `decoding="async"`; only the visible LCP image (home portrait, project hero, news hero, or 404 illustration) keeps `fetchpriority="high"`. Text and the small legal-page logo no longer claim high fetch priority. The site uses system fonts only, with no external font files or render-blocking font requests, and the existing caching headers and asset hashes remain unchanged apart from updated content hashes.
 
 The hero and sections now appear immediately. Removing scroll reveal observers
 avoids initial compositing and delayed content visibility. CSS and JavaScript are

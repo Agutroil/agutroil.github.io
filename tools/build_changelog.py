@@ -85,7 +85,7 @@ def _head(locale: str, title: str, description: str, path: str, counterpart: str
     <link rel="stylesheet" href="/assets/news.min.css?v=f7f8a3b4a1" />
     <link rel="stylesheet" href="/assets/changelog.min.css?v=9246ebf4a7" />
     <script defer src="/assets/portfolio.js?v=1f51475201"></script>
-    <script defer src="/assets/changelog.js?v=193e608297"></script>
+    <script defer src="/assets/changelog.js?v=1ac351fb9d70"></script>
   </head>'''
 
 
@@ -215,7 +215,7 @@ def _page(locale: str) -> str:
                   'No entries match the selected filters. Reset the filters or change the search.')
     feed_label = 'RSS-Feed' if german else 'RSS feed'
     jump_label = 'Sprungmarken' if german else 'Jump links'
-    filters = f'''        <form class="news-filters changelog-filters" id="changelog-filters" method="get" action="{path}" aria-label="{'Changelog filtern' if german else 'Filter changelog'}" hidden="">
+    filters = f'''        <form class="news-filters changelog-filters" id="changelog-filters" method="get" action="{path}" aria-label="{'Changelog filtern' if german else 'Filter changelog'}">
           <div class="news-filter-field">
             <label for="changelog-search">{search_label}</label>
             <input type="search" id="changelog-search" name="q" autocomplete="off" aria-controls="changelog-list" aria-describedby="changelog-count changelog-empty" placeholder="{escape(search_placeholder, quote=True)}" />

@@ -63,9 +63,9 @@ def _card(entry: dict, locale: str, level: str = 'h2', filterable: bool = False,
         sizes = '(max-width: 600px) calc(100vw - 64px), (max-width: 900px) 45vw, 300px'
         source = (f'<source type="image/avif" srcset="{escape(avif, quote=True)}" sizes="{sizes}" />'
                   if avif else '')
-        loading = 'loading="eager" fetchpriority="high"' if first else 'loading="lazy"'
+        loading = 'loading="lazy"'
         image = (f'<a class="news-image" href="{link}"><picture>{source}<img src="{escape(src)}" srcset="{srcset}" '
-                 f'sizes="{sizes}" width="{width}" height="{height}" {loading} decoding="async" alt="{alt}" />'
+                 f'sizes="{sizes}" width="{width}" height="{height}" style="aspect-ratio: {width} / {height}" {loading} decoding="async" alt="{alt}" />'
                  f'</picture></a>')
     more = 'Weiterlesen' if german else 'Read more'
     attrs = ''
@@ -152,7 +152,7 @@ def _head(locale: str, title: str, description: str, path: str, counterpart: str
     <link rel="stylesheet" href="/assets/footer-links.min.css?v=9d987a062b" />
     <link rel="stylesheet" href="/assets/news.min.css?v=f7f8a3b4a1" />
     <script defer src="/assets/portfolio.js?v=1f51475201"></script>
-    <script defer src="/assets/news.js?v=72cb9e9418"></script>
+    <script defer src="/assets/news.js?v=16fe9f566d44"></script>
   </head>'''
 
 
@@ -250,7 +250,7 @@ def _archive(locale: str) -> str:
     empty_text = ('Keine Meldungen passen zu den gewählten Filtern. Setze die Filter zurück oder ändere die Suche.'
                   if german else
                   'No news items match the selected filters. Reset the filters or change the search.')
-    filters = f'''        <form class="news-filters" id="news-filters" method="get" action="{path}" aria-label="{'Neuigkeiten filtern' if german else 'Filter news'}" hidden="">
+    filters = f'''        <form class="news-filters" id="news-filters" method="get" action="{path}" aria-label="{'Neuigkeiten filtern' if german else 'Filter news'}">
           <div class="news-filter-field">
             <label for="news-search">{search_label}</label>
             <input type="search" id="news-search" name="q" autocomplete="off" aria-controls="news-list" aria-describedby="news-count news-empty" placeholder="{escape(search_placeholder, quote=True)}" />
@@ -416,7 +416,7 @@ def _detail(entry: dict, locale: str) -> str:
         source = (f'<source type="image/avif" srcset="{escape(avif, quote=True)}" sizes="{sizes}" />'
                   if avif else '')
         image_markup = (f'      <figure class="news-figure"><picture>{source}<img src="{escape(src)}" srcset="{srcset}" '
-                        f'sizes="{sizes}" width="{img_w}" height="{img_h}" loading="eager" fetchpriority="high" '
+                        f'sizes="{sizes}" width="{img_w}" height="{img_h}" style="aspect-ratio: {img_w} / {img_h}" loading="eager" fetchpriority="high" '
                         f'decoding="async" alt="{alt}" /></picture></figure>\n')
     paragraphs = '\n'.join(f'        <p>{escape(paragraph)}</p>' for paragraph in content['body'])
     archive = archive_url(locale)
