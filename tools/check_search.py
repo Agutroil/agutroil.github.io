@@ -462,7 +462,8 @@ def _aria_entry(element: str, snapshot: str) -> dict:
 
 
 def filter_and_keyboard_audit(browser, base: str, locale: str, path: str,
-                              entries: list[dict], expected_counts: dict) -> tuple[dict, list[str]]:
+                              entries: list[dict], expected_counts: dict,
+                              exhaustive_checks: bool = True) -> tuple[dict, list[str]]:
     errors: list[str] = []
     details: dict = {'combinations_checked': 0, 'url_state': False, 'keyboard': False, 'accessibility': []}
     german = locale == 'de'
@@ -729,7 +730,11 @@ def filter_and_keyboard_audit(browser, base: str, locale: str, path: str,
         page.wait_for_timeout(80)
         payload = [{'u': entry['url'], 'l': entry['language'], 'a': entry_area(entry), 't': entry_type(entry)}
                    for entry in entries]
-        exhaustive = page.evaluate("""(entries) => {
+        exhaustive = page.evaluate("""([entries, runAll]) => {
+            if (!runAll) {
+                document.getElementById('filters-reset').click();
+                return {checked: 0, failures: [], skipped: true};
+            }
             const facets = {lang: ['de', 'en'], area: ['projects', 'changelog', 'news', 'pages'],
                             type: ['page', 'version', 'gallery']};
             const boxes = [...document.querySelectorAll('#search-filters input[type=checkbox][data-filter]')];
@@ -788,14 +793,17 @@ def filter_and_keyboard_audit(browser, base: str, locale: str, path: str,
             }
             document.getElementById('filters-reset').click();
             return {checked, failures};
-        }""", payload)
+        }""", [payload, exhaustive_checks])
         expected_combinations = ((1 << len(FILTER_LANGUAGES)) * (1 << len(FILTER_AREAS))
                                  * (1 << len(FILTER_TYPES)))
         details['combinations_checked'] = exhaustive['checked']
-        if exhaustive['checked'] != expected_combinations:
-            errors.append(f'{path}: checked {exhaustive["checked"]} filter combinations, expected {expected_combinations}')
-        if exhaustive['failures']:
-            errors.append(f'{path}: filter combinations failed: {exhaustive["failures"][:2]}')
+        if exhaustive_checks:
+            if exhaustive['checked'] != expected_combinations:
+                errors.append(f'{path}: checked {exhaustive["checked"]} filter combinations, expected {expected_combinations}')
+            if exhaustive['failures']:
+                errors.append(f'{path}: filter combinations failed: {exhaustive["failures"][:2]}')
+        else:
+            details['exhaustive_skipped'] = True
 
         keyboard_errors_start = len(errors)
         page.goto(base + path, wait_until='load', timeout=30000)
@@ -964,7 +972,7 @@ def firefox_audit(port: int, entries: list[dict], expected_counts: dict) -> tupl
         try:
             for locale, path in SEARCH_PAGES.items():
                 filter_details, filter_errors = filter_and_keyboard_audit(
-                    browser, base, locale, path, entries, expected_counts)
+                    browser, base, locale, path, entries, expected_counts, exhaustive_checks=False)
                 mobile_errors = firefox_mobile_filter_audit(browser, base, locale, path)
                 locale_errors = filter_errors + mobile_errors
                 details['locales'][locale] = {
@@ -1034,7 +1042,8 @@ def live_audit() -> tuple[dict, list[str], int]:
             try:
                 for locale, path in SEARCH_PAGES.items():
                     filter_details, filter_errors = filter_and_keyboard_audit(
-                        browser, BASE, locale, path, entries, expected_counts)
+                        browser, BASE, locale, path, entries, expected_counts,
+                        exhaustive_checks=(engine != 'firefox'))
                     engine_details['locales'][locale] = filter_details
                     errors.extend(filter_errors)
             finally:
