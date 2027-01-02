@@ -70,10 +70,21 @@ def build_outputs():
         raise ValueError('Homepage markers missing from tools/templates/portfolio-home.html')
     german_home = re.sub(HERO_PATTERN, lambda _: '        <!-- home-hero:start -->\n' + render_home_hero('de') + '\n        <!-- home-hero:end -->', german_home, count=1, flags=re.S)
     german_home = re.sub(PROJECTS_PATTERN, lambda _: '      <!-- home-projects:start -->\n' + render_home_projects('de') + '\n      <!-- home-projects:end -->', german_home, count=1, flags=re.S)
+    gone = {'@type': 'WebPage', '@id': 'https://agutroil.github.io/410.html',
+            'name': '410 Gone – Adresse dauerhaft entfernt',
+            'url': 'https://agutroil.github.io/410.html',
+            'inLanguage': 'de', 'isPartOf': website_node('de')}
+    gone_crumbs = {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Startseite', 'item': 'https://agutroil.github.io/'},
+        {'@type': 'ListItem', 'position': 2, 'name': '410 Gone', 'item': 'https://agutroil.github.io/410.html'}]}
+    gone_graph = {'@context': 'https://schema.org', '@graph': [organization_node(), person_node(), gone, gone_crumbs]}
     outputs = {ROOT / 'index.html': german_home.replace('__HOME_CSS__', homepage_css_revision),
         ROOT / '404.html': Template((templates / '404.html').read_text()).substitute(
             header=header, footer=footer('de'),
-            structured_data=json.dumps(missing_graph, ensure_ascii=False, indent=2))}
+            structured_data=json.dumps(missing_graph, ensure_ascii=False, indent=2)),
+        ROOT / '410.html': Template((templates / '410.html').read_text()).substitute(
+            header=header, footer=footer('de'),
+            structured_data=json.dumps(gone_graph, ensure_ascii=False, indent=2))}
     # Only synchronize this marked fragment; the hand-authored game page stays editable.
     game = ROOT / 'Nythara/index.html'
     text = game.read_text()

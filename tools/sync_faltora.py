@@ -606,6 +606,30 @@ def compute_plan(content_dir: str | Path, sources: dict[str, str],
             'release_limit': release,
             'cut_versions': source_above,
         }
+    content_versions = [entry.get('version', '') for entry in changelog_data.get('entries', [])]
+    content_versions += [entry.get('version', '') for entry in versions_data.get('entries', [])]
+    if versions_data.get('startingPoint'):
+        content_versions.append(versions_data['startingPoint'])
+    newest_content = max((value for value in content_versions if re.fullmatch(r'\d+\.\d+\.\d+', value or '')),
+                         key=_version_key, default='')
+    source_version = raw_version_data.get('version') or (raw_source_changelog[0]['version'] if raw_source_changelog else '')
+    if newest_content and source_version and _version_key(source_version) < _version_key(newest_content):
+        message = (f'Faltora-Quelle {source_version} ist älter als der Portfolio-Stand {newest_content} '
+                   '(bereits freigegeben); eine Rückstufung wird abgelehnt.')
+        return {
+            'changed': {},
+            'open_points': [message],
+            'new_changelog': [],
+            'missing_proof': False,
+            'blocking_issue': True,
+            'source_above_limit': [],
+            'source_below_content': [source_version, newest_content],
+            'source': source_meta,
+            'source_versions': len(raw_source_changelog),
+            'planned_entries': len(changelog_data.get('entries', [])),
+            'release_limit': release,
+            'cut_versions': [],
+        }
     version_data = cap_version_data(raw_version_data, limit)
     source_changelog = [item for item in raw_source_changelog
                         if _version_key(item['version']) <= limit_key]
@@ -835,6 +859,10 @@ def run_check(faltora_root: str | Path = DEFAULT_FALTORA, content_dir: str | Pat
               f'{plan["release_limit"]["abgenommen_bis"]}: {", ".join(plan["source_above_limit"])}; abgelehnt.',
               file=sys.stderr)
         return 1, plan
+    if plan.get('source_below_content'):
+        print(f'FEHLER: Faltora-Quelle {plan["source_below_content"][0]} ist älter als der Portfolio-Stand '
+              f'{plan["source_below_content"][1]}; eine Rückstufung wird abgelehnt.', file=sys.stderr)
+        return 1, plan
     print(f'Changelog-Versionen in der Quelle: {plan["source_versions"]}; Portfolio-Einträge geplant: {plan["planned_entries"]}')
     if plan['new_changelog']:
         print('Neue Versionen: ' + ', '.join(plan['new_changelog']))
@@ -878,6 +906,10 @@ def run_apply(faltora_root: str | Path = DEFAULT_FALTORA, content_dir: str | Pat
         print(f'FEHLER: Faltora-Quelle enthält Version(en) oberhalb der Freigabegrenze '
               f'{plan["release_limit"]["abgenommen_bis"]}: {", ".join(plan["source_above_limit"])}; abgelehnt.',
               file=sys.stderr)
+        return 1, plan
+    if plan.get('source_below_content'):
+        print(f'FEHLER: Faltora-Quelle {plan["source_below_content"][0]} ist älter als der Portfolio-Stand '
+              f'{plan["source_below_content"][1]}; eine Rückstufung wird abgelehnt.', file=sys.stderr)
         return 1, plan
     if plan['new_changelog']:
         print('Neue Versionen: ' + ', '.join(plan['new_changelog']))

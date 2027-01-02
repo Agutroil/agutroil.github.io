@@ -2,6 +2,8 @@
 """Build the bilingual news archive, detail pages, timeline, feeds and sitemap data."""
 from __future__ import annotations
 
+import argparse
+
 from datetime import date, datetime, time, timezone
 from email.utils import format_datetime
 from html import escape
@@ -15,9 +17,10 @@ from site_content import (archive_url, changelog_current_url, changelog_latest_v
 from site_layout import footer
 from site_structured import organization, person, website
 from build_projects import projects_index_url
+from feed_xsl import feed_stylesheet
 
 BASE = 'https://agutroil.github.io'
-PREVIEW = '/assets/preview.jpg'
+PREVIEW = '/assets/anton-deister-social-1200x630.webp'
 ATOM = 'http://www.w3.org/2005/Atom'
 ET.register_namespace('atom', ATOM)
 
@@ -139,6 +142,7 @@ def _head(locale: str, title: str, description: str, path: str, counterpart: str
     <meta property="og:image" content="{BASE + image}" />
     <meta property="og:image:width" content="{image_width}" />
     <meta property="og:image:height" content="{image_height}" />
+    <meta property="og:image:type" content="{'image/webp' if image.endswith('.webp') else 'image/jpeg'}" />
     <meta property="og:image:alt" content="{escape(title, quote=True)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{escape(title, quote=True)}" />
@@ -488,7 +492,7 @@ def _feed(locale: str) -> str:
         ET.SubElement(item, 'description').text = content['summary']
         ET.SubElement(item, 'category').text = entry['category']
     ET.indent(rss, space='  ')
-    return '<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(rss, encoding='unicode') + '\n'
+    return feed_stylesheet('<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(rss, encoding='unicode') + '\n')
 
 
 def news_item_list_node(locale: str) -> dict:
@@ -553,8 +557,19 @@ def build_outputs() -> dict:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true', help='Fail if generated output differs; write nothing.')
+    args = parser.parse_args()
     load_all()
     outputs = build_outputs()
+    changed = [path for path, content in outputs.items()
+               if not path.exists() or path.read_text() != content]
+    if args.check:
+        if changed:
+            print('Generated output differs: ' + ', '.join(str(p.relative_to(ROOT)) for p in changed))
+            raise SystemExit(1)
+        print(f'News pages current ({len(outputs)} files).')
+        return
     for path, content in outputs.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content)

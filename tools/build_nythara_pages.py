@@ -240,8 +240,8 @@ def main() -> None:
         relative = path.relative_to(ROOT).as_posix()
         required = [
             '<meta name="robots" content="noindex, follow">',
-            '<meta http-equiv="refresh" content="0;url=/">',
-            '<a class="button" href="/">Zur persönlichen Website</a>',
+            '<meta http-equiv="refresh" content="0;url=/410.html">',
+            '<a class="button" href="/410.html">Zur Erklärung (410 Gone)</a>',
         ]
         return all(value in html for value in required) and not re.search(r'\bMITTERNACHT\b|\bMitternacht\b', html, re.I) and 'nythara' not in html.lower()
     invalid_legacy_pages = [str(path.relative_to(ROOT)) for path in legacy_pages if not is_home_redirect(path)]

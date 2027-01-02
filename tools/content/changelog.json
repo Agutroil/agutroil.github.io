@@ -2,6 +2,29 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "version": "1.34.0",
+      "date": "2027-01-02",
+      "type": "feature",
+      "summary": {
+        "de": "Seitenbaum im Studio",
+        "en": "Page tree in the studio"
+      },
+      "changes": {
+        "de": [
+          "Seitenliste im Studio als Baum mit Eltern/Kind-Ebenen (bis sechs Ebenen), stabiler Ordnungsnummer je Seite und neuem Seitenplatz am Ende der gewählten Ebene; Ordnung bleibt auch nach dem Löschen nachvollziehbar.",
+          "Formularknöpfe ohne JavaScript: nach oben, nach unten, eine Ebene höher, unter Seite X einordnen, duplizieren und löschen. Aufklappbare Bedienhilfe und Klartext-Vorschau des Baums im Studio; Knöpfe mindestens 44…",
+          "Seitenarten normale Seite, Sprungmarke (Menüpunkt ohne eigene Seite), versteckte Seite (erreichbar, nicht im Menü) und Entwurf (nicht öffentlich); jede Art mit Erklärungssatz und sichtbarer Wirkung."
+        ],
+        "en": [
+          "Page list in the studio as a tree with parent/child levels (up to six levels), a stable order number per page and new pages at the end of the chosen level; order stays traceable after deletion.",
+          "Form buttons without JavaScript: up, down, one level up, place under page, duplicate and delete. Collapsible help and plain-text tree preview in the studio; buttons at least 44 pixels, visible focus, keyboard use.",
+          "Page types normal page, jump link (menu item without its own page), hidden page (reachable, not in the menu) and draft (not public); each type with an explanatory sentence and visible effect."
+        ]
+      },
+      "source": "Faltora docs/CHANGELOG.md; Faltora core/version.php; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md",
+      "reviewed": true
+    },
+    {
       "version": "1.33.0",
       "date": "2027-01-02",
       "type": "feature",

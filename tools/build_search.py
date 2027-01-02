@@ -25,7 +25,7 @@ SEARCH_PAGES = {'de': '/suche/', 'en': '/en/search/'}
 INDEX_PATH = '/assets/search-index.json'
 CSS_PATH = '/assets/search.min.css'
 JS_PATH = '/assets/search.js'
-PREVIEW = '/assets/preview.jpg'
+PREVIEW = '/assets/anton-deister-social-1200x630.webp'
 GITHUB_DOCS = 'https://github.com/Agutroil/agutroil.github.io/blob/main/'
 SEARCH_SCOPE = load_scope()
 SKIP_TAGS = {'script', 'style', 'svg', 'noscript', 'template', 'form', 'dialog'}
@@ -556,6 +556,7 @@ def _head(locale: str, title: str, description: str, path: str, counterpart: str
     <meta property="og:image" content="{BASE + PREVIEW}" />
     <meta property="og:image:width" content="{width}" />
     <meta property="og:image:height" content="{height}" />
+    <meta property="og:image:type" content="image/webp" />
     <meta property="og:image:alt" content="{escape(title, quote=True)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{escape(title, quote=True)}" />

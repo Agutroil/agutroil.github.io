@@ -1,12 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet type="text/xsl" href="/assets/feed.xsl"?>
+<?xml-stylesheet type="text/css" href="/assets/feed.css"?>
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>Agutroil – Faltora-Changelog</title>
     <link>https://agutroil.github.io/changelog/</link>
     <atom:link href="https://agutroil.github.io/changelog/changelog.xml" rel="self" type="application/rss+xml" />
-    <description>Faltora-Changelog mit 51 belegten Versionen.</description>
+    <description>Faltora-Changelog mit 52 belegten Versionen.</description>
     <language>de-DE</language>
     <lastBuildDate>Sat, 02 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Faltora 1.34.0 – Seitenbaum im Studio</title>
+      <link>https://agutroil.github.io/changelog/#v1-34-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/changelog/#v1-34-0</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Seitenbaum im Studio Seitenliste im Studio als Baum mit Eltern/Kind-Ebenen (bis sechs Ebenen), stabiler Ordnungsnummer je Seite und neuem Seitenplatz am Ende der gewählten Ebene; Ordnung bleibt auch nach dem Löschen nachvollziehbar. Formularknöpfe ohne JavaScript: nach oben, nach unten, eine Ebene höher, unter Seite X einordnen, duplizieren und löschen. Aufklappbare Bedienhilfe und Klartext-Vorschau des Baums im Studio; Knöpfe mindestens 44… Seitenarten normale Seite, Sprungmarke (Menüpunkt ohne eigene Seite), versteckte Seite (erreichbar, nicht im Menü) und Entwurf (nicht öffentlich); jede Art mit Erklärungssatz und sichtbarer Wirkung.</description>
+      <category>Faltora</category>
+      <category>Erweiterung</category>
+    </item>
     <item>
       <title>Faltora 1.33.0 – Erste Schritte</title>
       <link>https://agutroil.github.io/changelog/#v1-33-0</link>

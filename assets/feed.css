@@ -1,0 +1,16 @@
+/* Readable fallback for browsers without XSLT processing instructions. */
+rss, channel, item, title, link, description, pubDate { display: block; }
+rss { background: #d9f2ff; color: #102847; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; margin: 0; padding: 32px 16px 48px; }
+rss::before { display: block; max-width: 780px; margin: 0 auto 14px; color: #0f6d8f; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; content: "Agutroil · RSS"; }
+channel { display: block; box-sizing: border-box; width: min(100%, 780px); margin: 0 auto; }
+channel > title { margin: 0 0 8px; font-size: clamp(1.7rem, 5vw, 2.4rem); font-weight: 700; line-height: 1.15; }
+channel > description { margin: 0 0 16px; color: #45627d; font-size: 1.05rem; }
+channel::before { display: block; margin: 0 0 12px; padding: 12px 14px; background: #eef8ff; border-left: 4px solid #0f6d8f; border-radius: 8px; content: "RSS-Feed abonnieren: Adresse kopieren und im RSS-Reader einfügen. / Subscribe to this feed: copy the address into your RSS reader."; }
+channel > link { margin: 0 0 18px; color: #0b5f82; overflow-wrap: anywhere; }
+channel > language, channel > lastBuildDate, channel > guid, channel > category { display: none; }
+item { box-sizing: border-box; margin: 0 0 18px; padding: 20px 22px; background: #ffffff; border: 1px solid #c8dff0; border-radius: 18px; }
+item > pubDate { margin: 0 0 4px; color: #45627d; font-size: .85rem; }
+item > title { margin: 0 0 8px; font-size: 1.22rem; font-weight: 700; line-height: 1.3; }
+item > description { margin: 0 0 10px; }
+item > link { margin: 0; color: #0b5f82; font-weight: 600; overflow-wrap: anywhere; }
+item > guid, item > category { display: none; }
