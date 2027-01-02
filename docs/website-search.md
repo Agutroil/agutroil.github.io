@@ -99,9 +99,16 @@ before the performance budgets.
   Trefferansage, Tastaturhilfe per Enter auf/zu, URL/Back, getrennte Filter-Labels
   und mobile Filteröffnung (390 px) bestanden.
 - **Firefox 162.0.1** (Playwright, lokal; System-Firefox 153.9.0esr lässt sich
-  nicht mit Playwright starten): dieselben Abläufe inklusive Tastaturhilfe,
-  Trefferansage, `Esc` und mobiler Filteröffnung bestanden; eigener Abschnitt
-  `firefox` mit Exitcode 0.
+  nicht mit Playwright starten): Kernabläufe (Filter, Tastaturkürzel,
+  Tastaturhilfe, Trefferansage, `Esc`, URL/Back, mobile Filteröffnung)
+  bestanden; die 512 Kombinationen prüft Chromium; eigener Abschnitt `firefox`
+  mit Exitcode 0.
+- **Live** (`https://agutroil.github.io`, 2027-01-02 nach Actions-Erfolg):
+  `/suche/` und `/en/search/` in Chromium 159.0.8154.112 und Firefox 162.0.1
+  mit Tastatur, Filtern, Trefferansage, Tastaturhilfe, `Esc` und URL/Back
+  bestanden; Index 200, 177 Einträge, `portfolioVersion` 1.15.0,
+  0 Treffer für die gesperrte nächste Version; `/`, `/en/` 200, unbekannter
+  Pfad 404.
 - **Baum** (`aria_snapshot`, Chromium/Firefox): Suchfeld `searchbox`
   „Suchbegriff“ / „Search term“; Filtergruppen `group` „Sprache“/„Language“,
   „Bereich“/„Area“, „Typ“/„Type“; Filter `checkbox` „Deutsch, 83 Treffer“ /
