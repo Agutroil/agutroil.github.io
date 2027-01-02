@@ -239,7 +239,16 @@
           && matchesFilters(entry, filters, facet)
           && facetValue(entry, facet) === value).length;
         const target = filtersPanel.querySelector(`[data-count-for="${facet}:${value}"]`);
-        if (target) target.textContent = String(count);
+        if (target) {
+          target.textContent = String(count);
+          const label = target.closest("label");
+          const unit = target.parentElement && target.parentElement.querySelector(".filter-count-unit");
+          const unitText = german ? "Treffer" : (count === 1 ? "result" : "results");
+          if (unit) unit.textContent = ` ${unitText}`;
+          const checkbox = label && label.querySelector('input[type="checkbox"]');
+          const name = label && label.querySelector(".filter-label");
+          if (checkbox && name) checkbox.setAttribute("aria-label", `${name.textContent.trim()}, ${count} ${unitText}`);
+        }
       });
     });
   };

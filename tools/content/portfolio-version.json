@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.14.0",
+  "version": "1.15.0",
   "history": [
     {
       "version": "1.00.0",
@@ -150,6 +150,16 @@
       "benefit": {
         "de": "Die Suche lässt sich nach Sprache, Bereich und Typ filtern, im Adressfeld teilen und vollständig per Tastatur bedienen; so finden Besucher schneller das Richtige.",
         "en": "Search can be filtered by language, area and type, shared through the address, and used fully by keyboard, so visitors find the right content faster."
+      }
+    },
+    {
+      "version": "1.15.0",
+      "package": "P-AW18",
+      "date": "2027-01-02",
+      "summary": "Suche im echten Browser und für Vorlesehilfen belegt",
+      "benefit": {
+        "de": "Die Suchseite ist auch in Firefox geprüft; eine sichtbare Tastaturhilfe zeigt die vorhandenen Kürzel, und getrennte Filterzähler lesen sich für Vorlesehilfen klar, z. B. „Deutsch, 83 Treffer“.",
+        "en": "The search page is also checked in Firefox; a visible keyboard help lists the existing shortcuts, and separated filter counts read clearly for screen readers, e.g. \"German, 83 results\"."
       }
     }
   ]

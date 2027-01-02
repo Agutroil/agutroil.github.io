@@ -2,13 +2,13 @@
 
 Persönliches Portfolio von **Anton Deister (Agutroil)**: Web- und Spieleentwicklung, Linux und das CMS-Projekt **Faltora**. Die Website wird als statische Seite für GitHub Pages aus diesem Repository gebaut.
 
-**Aktuelle Version:** Portfolio 1.14.0 · Faltora 1.32.0 (Prototyp)
+**Aktuelle Version:** Portfolio 1.15.0 · Faltora 1.32.0 (Prototyp)
 
 ## Bereiche
 
 - **Startseite** (`/` und `/en/`): Über mich, Projekte, Faltora mit Screenshots, Technologien, KI-Workflow und FAQ.
 - **Faltora**: aktueller Prototyp 1.32.0 mit 60 Vorlagen aus 20 Branchen, 20 Farbstilen, 15 Designfamilien, 16 Modulen und 2 Sprachen.
-- **Suche**: Website-Suche unter `/suche/` und `/en/search/` mit statischem Index, Umlaut- und ß-Normalisierung, JavaScript-Treffern, Filtern nach Sprache, Bereich und Typ, teilbarem URL-Zustand, Tastaturkürzeln (`/` oder `Strg+K`, `Esc`, Pfeiltasten, `Enter`) und vollständigem Index ohne JavaScript; Verweis im Footer aller Seiten.
+- **Suche**: Website-Suche unter `/suche/` und `/en/search/` mit statischem Index, Umlaut- und ß-Normalisierung, JavaScript-Treffern, Filtern nach Sprache, Bereich und Typ, teilbarem URL-Zustand, Tastaturkürzeln (`/` oder `Strg+K`, `Esc`, Pfeiltasten, `Enter`), aufklappbarer Tastaturhilfe direkt bei der Suche, getrennt lesbaren Filterzählern für Vorlesehilfen, vollständigem Index ohne JavaScript und Verweis im Footer aller Seiten; die Suche wird in Chromium und Firefox sowie mit Ausgabe der Vorlesehilfe-Struktur (Rollen, Namen) geprüft.
 - **Neuigkeiten**: Archiv unter `/neuigkeiten/` und `/en/news/` mit Meldungen auf Deutsch und Englisch.
 - **Rechtliches**: Impressum, Datenschutz, Legal notice und Privacy notice mit gemeinsamem Footer.
 - **Werkzeuge**: Generator, Inhalts- und Versionsprüfung unter `tools/` (`tools/content/` mit den gepflegten JSON-Dateien).
@@ -25,7 +25,7 @@ python3 tools/check_versions.py
 python3 tools/check_website.py
 python3 tools/check_seo.py
 python3 tools/check_accessibility.py
-python3 tools/check_search.py
+python3 tools/check_search.py   # Chromium und Firefox, jeweils eigener Abschnitt/Exitcode
 TEST_CHROME=/usr/bin/google-chrome python3 tools/check_performance.py --json /tmp/performance.json
 TEST_CHROME=/usr/bin/google-chrome python3 tools/check_acceptance.py
 python3 -m unittest discover -s tools -p 'test_*.py'

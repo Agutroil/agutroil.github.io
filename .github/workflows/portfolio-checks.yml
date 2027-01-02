@@ -20,7 +20,7 @@ jobs:
           node-version: '22'
       - run: |
           pip install playwright==1.51.0
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps chromium firefox
       - name: Test links, layout and technology filters
         run: |
           python -m http.server 8112 --bind 127.0.0.1 &

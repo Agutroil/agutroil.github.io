@@ -673,13 +673,19 @@ def _filters_markup(locale: str, entries: list[dict]) -> str:
         options = []
         for value in values:
             input_id = f'filter-{facet}-{value}'
+            count_value = counts[facet][value]
+            unit = ('Treffer' if german else ('result' if count_value == 1 else 'results'))
+            aria_label = f'{labels[facet][value]}, {count_value} {unit}'
             options.append(
                 f'<label class="filter-option" for="{input_id}">'
                 f'<input type="checkbox" id="{input_id}" name="{facet}" value="{value}" '
-                f'data-filter="{facet}" data-value="{value}" />'
+                f'data-filter="{facet}" data-value="{value}" aria-label="{escape(aria_label, quote=True)}" />'
                 f'<span class="filter-box" aria-hidden="true"></span>'
                 f'<span class="filter-label">{labels[facet][value]}</span>'
-                f'<span class="filter-count" data-count-for="{facet}:{value}">{counts[facet][value]}</span>'
+                f'<span class="filter-separator visually-hidden">, </span>'
+                f'<span class="filter-count"><span class="filter-count-number" '
+                f'data-count-for="{facet}:{value}">{count_value}</span>'
+                f'<span class="filter-count-unit visually-hidden"> {unit}</span></span>'
                 f'</label>'
             )
         fieldsets.append(
@@ -692,6 +698,32 @@ def _filters_markup(locale: str, entries: list[dict]) -> str:
     return f'''<details class="search-filters" id="search-filters">
           <summary><span class="filters-title">{summary}</span> <span id="filters-active" class="filters-active">{active}</span></summary>
           <div class="filter-groups">{''.join(fieldsets)}<button type="button" id="filters-reset" class="filters-reset" disabled>{reset}</button></div>
+        </details>'''
+
+
+def _keyboard_help_markup(locale: str) -> str:
+    german = locale == 'de'
+    if german:
+        summary = 'Tastatur'
+        rows = [
+            ('<kbd>/</kbd> oder <kbd>Strg</kbd>+<kbd>K</kbd>', 'Fokus ins Suchfeld'),
+            ('<kbd>Esc</kbd>', 'Eingabe leeren und Vorschläge schließen'),
+            ('<kbd>Pfeil unten</kbd> / <kbd>Pfeil oben</kbd>', 'Treffer auswählen'),
+            ('<kbd>Enter</kbd>', 'Gewählten Treffer öffnen'),
+        ]
+    else:
+        summary = 'Keyboard'
+        rows = [
+            ('<kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd>', 'Focus the search field'),
+            ('<kbd>Esc</kbd>', 'Clear the input and close suggestions'),
+            ('<kbd>Arrow down</kbd> / <kbd>Arrow up</kbd>', 'Choose a result'),
+            ('<kbd>Enter</kbd>', 'Open the selected result'),
+        ]
+    items = ''.join(f'<div><dt>{keys}</dt><dd>{description}</dd></div>'
+                    for keys, description in rows)
+    return f'''<details class="search-help" id="keyboard-help">
+          <summary>{summary}</summary>
+          <dl class="search-help-list">{items}</dl>
         </details>'''
 
 
@@ -765,6 +797,7 @@ def render_search_page(locale: str, entries: list[dict], index_revision: str) ->
             <button id="search-submit" class="primary" type="submit">Suchen</button>
           </div>
           <p class="search-hint" id="search-hint">Tippe einen Begriff ein: Treffer erscheinen sofort. Mit / oder Strg+K springst du ins Suchfeld, mit den Pfeiltasten wählst du Treffer und Enter öffnet sie, Escape leert das Feld und schließt die Vorschläge. Filter lassen sich mehrfach wählen. Ohne JavaScript bleibt der Index unten nutzbar.</p>
+          {_keyboard_help_markup(locale)}
           {_filters_markup(locale, entries)}
         </form>
         <div class="search-progress-row">
@@ -791,6 +824,7 @@ def render_search_page(locale: str, entries: list[dict], index_revision: str) ->
             <button id="search-submit" class="primary" type="submit">Search</button>
           </div>
           <p class="search-hint" id="search-hint">Type a term to see results immediately. Press / or Ctrl+K to jump to the search field, use the arrow keys to choose a result and Enter to open it, Escape clears the field and closes suggestions. Filters accept multiple values. Without JavaScript the index below remains usable.</p>
+          {_keyboard_help_markup(locale)}
           {_filters_markup(locale, entries)}
         </form>
         <div class="search-progress-row">
