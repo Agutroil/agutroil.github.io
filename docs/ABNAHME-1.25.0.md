@@ -192,7 +192,7 @@ CLS- und Byte-Budgets sowie alle Mobil-Budgets blieben unverändert. Maximaler C
 
 ## Prüfmatrix
 
-Alle Prüfungen liefen nach dem finalen Builderlauf mit Portfolio-Version 1.25.0. Die Browserprüfungen nutzten echte Chromium- und Firefox-Seiten gegen einen lokalen HTTP-Server.
+Alle Prüfungen liefen nach dem finalen Builderlauf mit der zentralen Portfolio-Version aus `tools/content/portfolio-version.json`. Die Browserprüfungen nutzten echte Chromium- und Firefox-Seiten gegen einen lokalen HTTP-Server.
 
 | Prüfung | Exit | Ergebnis / Rohwerte |
 | --- | ---: | --- |
