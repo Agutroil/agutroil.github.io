@@ -22,7 +22,7 @@
 - Sichtbare Feed-Links auf Projekt-, Neuigkeiten-, Verlauf- und Changelog-Seiten zeigen auf die Vorschauseiten. Die Auto-Discovery `link rel="alternate" type="application/rss+xml"` bleibt auf den `.xml`-Adressen; die `.xml`-Adressen selbst sind unverändert und bleiben gültiges RSS 2.0.
 - Der Projekte-Feed enthält zusätzlich einen sachlichen dritten Eintrag „Projektübersicht“ / „Projects overview“ auf die bestehende Übersichtsseite, damit auch dieser Feed die verbindliche Mindestzahl von drei Einträgen erfüllt. Die Vorschauseite und der XML-Feed enthalten dieselben Einträge.
 - Die Vorschauseiten sind `noindex, follow`, stehen nicht in der Sitemap und sind aus dem öffentlichen Suchindex ausgeschlossen (`tools/content/search-scope.json`, `tools/search_scope.py`). Externe Korrekturen aus `2749cd3` (helle Faltora-Detailkarte, ovales Porträt) und die Feed-Funktionalität bleiben erhalten; `tools/check_website.py` und `tools/test_external_fixes.py` sichern sie.
-- Die Performance wurde nicht neu gemessen; es gelten die P-AW26-Werte.
+- Die Performance wurde nicht neu gemessen; es gelten die P-AW26-Werte. Der CI-Lauf zu `2c010dd` bestand die Performance-Budgets; ein lokaler `check_performance.py`-Lauf unter paralleler Last überschritt 6 LCP-Budgets (Details in der Nacharbeit).
 
 ## Prüfmatrix
 
@@ -131,9 +131,9 @@ Geprüft wurden `assets/*.js`, Inline-Skripte in Templates und erzeugten Seiten 
 ## UNGEPRÜFT
 
 - Direkter Lauf in Chrome 160 selbst: lokal stand Chromium 159.0.8154.112 zur Verfügung; die neue Vorschau ist unabhängig von XSLT und wurde in Chromium 159 sowie Firefox 162.0.1 geprüft. Chrome 160 ist nicht lokal installiert.
-- Live-Verhalten nach Deploy (Pages-Deployment, HTTP-Antworten, Header und Browserdarstellung auf `https://agutroil.github.io`) vor der Veröffentlichung; wird nach dem Push geprüft.
+- Live-Verhalten nach Deploy (Pages-Deployment, HTTP-Antworten, Header und Browserdarstellung auf `https://agutroil.github.io`): am 2027-01-02 nach Deploy geprüft und bestanden; Details im Abschnitt P-AW27-Nacharbeit.
 - Screenreader-/Vorlesefunktion und echte Touch-Bedienung auf mobilen Geräten für die Vorschauseiten.
-- Performance-Messung: laut Auftrag nicht neu gemessen; die P-AW26-Werte bleiben maßgeblich.
+- Performance-Messung: laut Auftrag nicht neu gemessen; die P-AW26-Werte bleiben maßgeblich. Ein lokaler Lauf unter paralleler Last überschritt 6 LCP-Budgets; die CI-Performance-Budgets zu `2c010dd` bestanden.
 - Externer GitHub-Link wurde beim Test mit HTTP 200 erreicht; die Verfügbarkeit dieses externen Ziels kann sich außerhalb der Website ändern.
 
 ## Nacharbeit P-AW27-Nacharbeit – zwei Darstellungsfehler auf hellen Seiten
@@ -231,8 +231,16 @@ Die 30 Portfolioseiten sind die 30 Routen aus `tools/check_acceptance.py` (`PAGE
 ![Feed-Vorschau Neuigkeiten DE mit hellen Karten](abnahme/1.23.0/feed-neuigkeiten-de-1600x900.png)
 ![Feed-Vorschau News EN mit hellen Karten](abnahme/1.23.0/feed-news-en-1600x900.png)
 
+### Live-Nachmessung nach Deploy (2027-01-02)
+
+- Commits: `a957405` (`night.css` + Prüfung), `ac69e80` (Feed-Karten), `c610bbe` (Doku), `2c010dd` (Argumentreihenfolge im Live-Audit korrigiert); Push auf `origin/main`.
+- GitHub Actions zu `2c010dd`: Website checks, Pages build and deployment und Portfolio checks (inklusive Performance-Budgets und Live-Release-Prüfung) erfolgreich. Der Portfolio-Lauf zu `c610bbe` schlug wegen der vertauschten Argumente im Live-Audit fehl; `2c010dd` behebt das.
+- Live `python3 tools/check_search.py --live`: Exit 0, 0 Fehler in Chromium 159.0.8154.112 und Firefox 162.0.1. Suche: Filterzeile 1172 px (1600×900) bzw. 310,59/310,6 px (390×844); Submit 1172×44 bzw. 310,59/310,6×44 px; Reset 1142×44 bzw. 288,59/288,6×44 px; Zusammenfassungen 45,39/45,4 px hoch; Pseudo-Elemente `none`; Changelog-`summary` `static`, `+`/`−` nur aus `changelog.css`. Feed-Karten `rgb(255, 255, 255)`; Mindestkontraste Titel 13,83:1, Text 10,44:1, Datum 8,07:1, „Feed-Adresse“ 13,83:1.
+- Live-Matrix: 36 Routen (30 Portfolioseiten + 6 Vorschauseiten) × 2 Viewports (1600×900, 390×844) × 2 Browser = 144 Besuche; 0 Konsolenfehler, 0 Seitenfehler, 0 fehlgeschlagene Requests, 0 HTTP ≥ 400, 0 waagerechter Überlauf.
+- Lokaler `check_performance.py`-Lauf unter paralleler Last: Exit 1, 6 LCP-Budgets überschritten (Desktop `/` 1564 ms > 1400 ms, `/en/` 1572 ms > 1250 ms; mobil `/en/` 1588 ms > 1250 ms, `/en/projects/` 1344 ms > 1300 ms, `/en/projects/faltora/` 1208 ms > 1150 ms, `/neuigkeiten/` 1184 ms > 1100 ms). Die CI-Performance-Budgets zu `2c010dd` bestanden.
+
 ### UNGEPRÜFT (Nacharbeit)
 
-- Live-Verhalten nach Deploy (GitHub Actions, Pages-Deployment und Nachmessung auf `https://agutroil.github.io`) vor dem Push; wird nach der Veröffentlichung geprüft.
 - Direkter Lauf in Chrome 160: lokal standen Chromium 159.0.8154.112 und Firefox 162.0.1 zur Verfügung.
-- Leistungsmessung wurde für diese Nacharbeit nicht neu ausgewertet; sofern der lokale Lauf nicht abgeschlossen werden konnte, bleibt sie UNGEPRÜFT.
+- Screenreader-/Vorlesefunktion und echte Touch-Bedienung auf mobilen Geräten.
+- Aussagekräftige lokale Performance-Messung ohne parallele Last; der lokale Lauf überschritt LCP-Budgets unter Last, die CI-Budgets bestanden.
