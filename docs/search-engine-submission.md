@@ -6,7 +6,8 @@ Diese Angaben sind vorbereitet. **Es wurde nichts eingereicht, kein Konto angele
 
 - Website: `https://agutroil.github.io/`
 - Englische Startseite: `https://agutroil.github.io/en/`
-- Sitemap: `https://agutroil.github.io/sitemap.xml` (22 URLs, alle mit `de`, `en`, `x-default`)
+- Sitemap: `https://agutroil.github.io/sitemap.xml` (24 URLs, alle mit `de`, `en`, `x-default`)
+- Suche: `https://agutroil.github.io/suche/` und `https://agutroil.github.io/en/search/`
 - robots.txt: `https://agutroil.github.io/robots.txt` mit `Allow: /` und Verweis auf die Sitemap
 - Feeds:
   - `https://agutroil.github.io/neuigkeiten/feed.xml`

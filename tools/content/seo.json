@@ -112,6 +112,14 @@
     "/en/projects/agutroil/": {
       "title": "Agutroil – portfolio project by Anton Deister (developer)",
       "description": "Agutroil is the personal developer website of Anton Deister: an overview of projects, technologies, workflow, news and changelog in German and English."
+    },
+    "/suche/": {
+      "title": "Suche im Portfolio · Anton Deister (Agutroil) Website",
+      "description": "Durchsuche das Portfolio von Anton Deister (Agutroil) nach Projekten, Faltora, Neuigkeiten, Changelog, Technologien und Rechtstexten – auf Deutsch und Englisch."
+    },
+    "/en/search/": {
+      "title": "Portfolio search · Anton Deister (Agutroil) Website",
+      "description": "Search the portfolio of Anton Deister (Agutroil) for projects, Faltora, news, changelog, technologies and legal pages – available in English and German."
     }
   }
 }

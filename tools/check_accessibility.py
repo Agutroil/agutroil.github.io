@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static accessibility audit for the 28 public portfolio pages (WCAG 2.1 AA).
+"""Static accessibility audit for the 30 public portfolio pages (WCAG 2.1 AA).
 
 This check is local only and does not replace manual tests with real screen
 readers or devices. It verifies structure, names, references, focus styles,
@@ -17,7 +17,7 @@ from site_assets import ROOT
 
 URLS = list(dict.fromkeys(list(PAIRS) + ['/404.html', '/Nythara/', '/impressum.html', '/datenschutz.html', '/legal-notice.html', '/privacy.html']))
 URLS = [u for u in URLS if u in PAIRS or u in {'/404.html', '/Nythara/'}]
-assert len(URLS) == 28
+assert len(URLS) == 30
 
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}
 
@@ -371,6 +371,7 @@ def audit() -> tuple[dict, list[str], list[dict]]:
         'projects': (ROOT / 'assets/projects.css').read_text(),
         'footer': (ROOT / 'assets/footer-links.css').read_text(),
         'recht': (ROOT / 'recht.css').read_text(),
+        'search': (ROOT / 'assets/search.css').read_text(),
     }
     js = {
         'portfolio': (ROOT / 'assets/portfolio.js').read_text(),
@@ -379,8 +380,9 @@ def audit() -> tuple[dict, list[str], list[dict]]:
         'catalog': (ROOT / 'assets/projects-catalog.js').read_text(),
         'night': (ROOT / 'assets/night.js').read_text(),
         'gallery': (ROOT / 'assets/studio-gallery.js').read_text(),
+        'search': (ROOT / 'assets/search.js').read_text(),
     }
-    for name in ('night', 'news', 'changelog', 'catalog', 'projects', 'footer', 'recht'):
+    for name in ('night', 'news', 'changelog', 'catalog', 'projects', 'footer', 'recht', 'search'):
         if ':focus-visible' not in css[name] and 'skip:focus' not in css[name]:
             errors.append(f'CSS {name}: no focus-visible/skip focus rule')
     if not re.search(r'\.site-footer a:focus-visible\s*\{[^}]*outline:\s*3px', css['footer']):
@@ -389,7 +391,7 @@ def audit() -> tuple[dict, list[str], list[dict]]:
         errors.append('CSS footer: skip link needs 3px focus outline')
     if not re.search(r'outline:\s*3px', css['recht']):
         errors.append('CSS recht: legal pages need 3px focus outline')
-    for name in ('news', 'changelog', 'catalog'):
+    for name in ('news', 'changelog', 'catalog', 'search'):
         if 'outline: 3px' not in css[name] and 'outline:3px' not in css[name]:
             errors.append(f'CSS {name}: missing 3px focus outline')
     for name in ('night', 'footer'):
@@ -397,7 +399,7 @@ def audit() -> tuple[dict, list[str], list[dict]]:
             errors.append(f'CSS {name}: missing 3px focus outline')
     if 'min-height: 44px' not in css['footer']:
         errors.append('CSS footer: missing 44px target sizes')
-    for name in ('news', 'breeze', 'recht', 'projects'):
+    for name in ('news', 'breeze', 'recht', 'projects', 'search'):
         if 'min-height: 44px' not in css[name] and 'min-width: 44px' not in css[name]:
             errors.append(f'CSS {name}: missing 44px target sizes')
     if 'prefers-reduced-motion: reduce' not in css['footer']:
@@ -407,7 +409,7 @@ def audit() -> tuple[dict, list[str], list[dict]]:
     nythara = (ROOT / 'Nythara/index.html').read_text()
     if 'min-height:44px' not in nythara:
         errors.append('Nythara: missing 44px link target sizing')
-    for name in ('portfolio', 'news', 'changelog', 'catalog', 'night', 'gallery'):
+    for name in ('portfolio', 'news', 'changelog', 'catalog', 'night', 'gallery', 'search'):
         if 'Escape' not in js[name]:
             errors.append(f'JS {name}: missing Escape handling')
     if 'prefers-reduced-motion' not in js['gallery']:

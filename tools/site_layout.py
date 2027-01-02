@@ -16,7 +16,7 @@ def screenshot_dialog(language: str = 'en') -> str:
     return ''
 
 def footer(language: str = 'en', revision: str = '', de_url: str | None = None,
-           en_url: str | None = None) -> str:
+           en_url: str | None = None, current: str = '') -> str:
     """Shared footer for every page: same links and language switch everywhere."""
     german = language == 'de'
     rendered = Template((ROOT / 'tools/templates/site-footer.html').read_text()).substitute(
@@ -30,6 +30,9 @@ def footer(language: str = 'en', revision: str = '', de_url: str | None = None,
         projects_label='Projekte' if german else 'Projects',
         changelog_url=changelog_current_url('de' if german else 'en'),
         changelog_label='Changelog',
+        search_url='/suche/' if german else '/en/search/',
+        search_label='Suche' if german else 'Search',
+        search_current=' aria-current="page"' if current == 'search' else '',
         legal_1_url='/impressum.html' if german else '/legal-notice.html',
         legal_1_label='Impressum' if german else 'Legal notice',
         legal_2_url='/datenschutz.html' if german else '/privacy.html',

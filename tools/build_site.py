@@ -98,6 +98,8 @@ def build_outputs():
     outputs.update(build_news())
     outputs.update(build_changelog())
     outputs.update(build_projects())
+    from build_search import build_outputs as build_search
+    outputs.update(build_search(outputs))
     return outputs
 
 

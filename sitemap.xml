@@ -90,6 +90,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/projekte/faltora/" />
   </url>
   <url>
+    <loc>https://agutroil.github.io/en/search/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://agutroil.github.io/suche/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/search/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/suche/" />
+  </url>
+  <url>
     <loc>https://agutroil.github.io/neuigkeiten/</loc>
     <lastmod>2027-01-01</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://agutroil.github.io/neuigkeiten/" />
@@ -151,5 +158,12 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://agutroil.github.io/projekte/faltora/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/projects/faltora/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/projekte/faltora/" />
+  </url>
+  <url>
+    <loc>https://agutroil.github.io/suche/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://agutroil.github.io/suche/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://agutroil.github.io/en/search/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://agutroil.github.io/suche/" />
   </url>
 </urlset>
