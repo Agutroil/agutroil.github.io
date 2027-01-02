@@ -19,8 +19,6 @@ import threading
 import time
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
-
 from measurement_report import attach_measurement, write_report_files
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -276,6 +274,7 @@ def run_with_version(urls: list[str], base_url: str | None = None,
         base = f'http://127.0.0.1:{port}'
     version = None
     try:
+        from playwright.sync_api import sync_playwright
         with sync_playwright() as pw:
             browser = pw.chromium.launch(executable_path=browser_path(), args=['--no-sandbox'])
             version = browser.version
