@@ -11,7 +11,7 @@ are never created or changed.
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
+from datetime import date, datetime
 import json
 from pathlib import Path
 import re
@@ -21,6 +21,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT_DIR = ROOT / 'tools/content'
 DEFAULT_FALTORA = Path('/home/deister/Faltora')
+RELEASE_FILE = ROOT / 'tools/faltora-freigabe.json'
 SOURCE_FILES = ('core/version.php', 'docs/CHANGELOG.md',
                 'docs/PROJECT_STATUS.md', 'docs/DEVELOPMENT_LOG.md')
 VERSION_RE = re.compile(r'\d+\.\d+(?:\.\d+)?')
@@ -132,6 +133,72 @@ def _iso_date(value: str) -> str | None:
         except ValueError:
             continue
     return None
+
+
+def load_release_limit(path: str | Path | None = None) -> dict:
+    """Read the approved Faltora release ceiling; the sync never raises it itself."""
+    file = Path(path) if path is not None else RELEASE_FILE
+    if not file.is_file():
+        raise SyncError(f'Freigabegrenze fehlt: {file}')
+    try:
+        data = json.loads(file.read_text(encoding='utf-8'))
+    except (OSError, ValueError) as error:
+        raise SyncError(f'Freigabegrenze nicht lesbar: {error}') from error
+    if not isinstance(data, dict):
+        raise SyncError('Freigabegrenze muss ein JSON-Objekt sein')
+    allowed = data.get('abgenommen_bis')
+    stand = data.get('stand')
+    quelle = data.get('quelle')
+    if not isinstance(allowed, str) or not re.fullmatch(r'\d+\.\d+\.\d+', allowed):
+        raise SyncError('Freigabegrenze: abgenommen_bis muss eine Version wie 1.31.0 sein')
+    if not isinstance(stand, str):
+        raise SyncError('Freigabegrenze: stand fehlt')
+    try:
+        date.fromisoformat(stand)
+    except ValueError as error:
+        raise SyncError(f'Freigabegrenze: stand ist kein ISO-Datum: {stand!r}') from error
+    if not isinstance(quelle, str) or not quelle.strip():
+        raise SyncError('Freigabegrenze: quelle fehlt')
+    return {'abgenommen_bis': allowed, 'stand': stand, 'quelle': quelle.strip()}
+
+
+def cap_version_data(version_data: dict, limit: str) -> dict:
+    """Drop version history above the approved release limit."""
+    limit_key = _version_key(limit)
+    history = [item for item in version_data.get('history', [])
+               if _version_key(item['version']) <= limit_key]
+    current = version_data.get('version', '')
+    if not current or _version_key(current) > limit_key:
+        current = max((item['version'] for item in history), key=_version_key, default=limit)
+    return {'version': current, 'history': history}
+
+
+def content_above_limit(content_dir: str | Path, limit: str) -> list[str]:
+    """Report existing portfolio content above the approved release ceiling."""
+    content = Path(content_dir)
+    limit_key = _version_key(limit)
+    issues: list[str] = []
+    versions_path = content / 'versions.json'
+    if versions_path.is_file():
+        data = json.loads(versions_path.read_text(encoding='utf-8'))
+        if data.get('startingPoint') and _version_key(data['startingPoint']) > limit_key:
+            issues.append(f'versions.json startingPoint {data["startingPoint"]} liegt oberhalb der Freigabegrenze {limit}.')
+        for entry in data.get('entries', []):
+            if _version_key(entry.get('version', '0.0.0')) > limit_key:
+                issues.append(f'versions.json enthält Version {entry["version"]} oberhalb der Freigabegrenze {limit}.')
+    changelog_path = content / 'changelog.json'
+    if changelog_path.is_file():
+        data = json.loads(changelog_path.read_text(encoding='utf-8'))
+        for entry in data.get('entries', []):
+            if _version_key(entry.get('version', '0.0.0')) > limit_key:
+                issues.append(f'changelog.json enthält Version {entry["version"]} oberhalb der Freigabegrenze {limit}.')
+    projects_path = content / 'projects.json'
+    if projects_path.is_file():
+        data = json.loads(projects_path.read_text(encoding='utf-8'))
+        for project in data.get('projects', []):
+            if project.get('id') == 'faltora' and _version_key(project.get('version', '0.0.0')) > limit_key:
+                issues.append(f'projects.json Faltora {project["version"]} liegt oberhalb der Freigabegrenze {limit}.')
+    return issues
 
 
 def read_sources(faltora_root: str | Path, revision: str | None = None,
@@ -448,7 +515,7 @@ def _expected_versions_entries(existing_versions: list[dict], changelog_entries:
 
 
 def compute_plan(content_dir: str | Path, sources: dict[str, str],
-                 source_meta: dict[str, str]) -> dict:
+                 source_meta: dict[str, str], release_limit: dict | None = None) -> dict:
     content = Path(content_dir)
     versions_path = content / 'versions.json'
     changelog_path = content / 'changelog.json'
@@ -459,8 +526,20 @@ def compute_plan(content_dir: str | Path, sources: dict[str, str],
         changelog_data = json.loads(changelog_path.read_text(encoding='utf-8'))
     except ValueError as error:
         raise SyncError(f'Portfolio-Inhalte nicht lesbar: {error}') from error
-    version_data = parse_version_php(sources['core/version.php'])
-    source_changelog = parse_changelog(sources['docs/CHANGELOG.md'])
+    release = release_limit or load_release_limit()
+    limit = release['abgenommen_bis']
+    limit_key = _version_key(limit)
+    raw_version_data = parse_version_php(sources['core/version.php'])
+    raw_source_changelog = parse_changelog(sources['docs/CHANGELOG.md'])
+    cut_versions = {item['version'] for item in raw_version_data.get('history', [])
+                    if _version_key(item['version']) > limit_key}
+    if raw_version_data.get('version') and _version_key(raw_version_data['version']) > limit_key:
+        cut_versions.add(raw_version_data['version'])
+    cut_versions.update(item['version'] for item in raw_source_changelog
+                        if _version_key(item['version']) > limit_key)
+    version_data = cap_version_data(raw_version_data, limit)
+    source_changelog = [item for item in raw_source_changelog
+                        if _version_key(item['version']) <= limit_key]
     open_points: list[str] = []
 
     by_version: dict[str, list[dict]] = {}
@@ -487,6 +566,9 @@ def compute_plan(content_dir: str | Path, sources: dict[str, str],
             open_points.append(f'Kein Changelog-Beleg für Version {version} in core/version.php; nicht erzeugt.')
     for name in ('docs/PROJECT_STATUS.md', 'docs/DEVELOPMENT_LOG.md'):
         for version in sorted(versions_in_text(sources[name]), key=_version_key, reverse=True):
+            if _version_key(version) > limit_key:
+                cut_versions.add(version)
+                continue
             if version not in by_version and version not in existing_changelog_versions:
                 open_points.append(f'Version {version} nur als Text in {name} belegt, ohne Changelog-Eintrag; nicht erzeugt.')
 
@@ -590,6 +672,8 @@ def compute_plan(content_dir: str | Path, sources: dict[str, str],
         'source': source_meta,
         'source_versions': len(by_version),
         'planned_entries': len(planned_changelog_entries),
+        'release_limit': release,
+        'cut_versions': sorted(cut_versions, key=_version_key, reverse=True),
     }
 
 
@@ -600,14 +684,26 @@ def _write_atomic(path: Path, payload: str) -> None:
 
 
 def run_check(faltora_root: str | Path = DEFAULT_FALTORA, content_dir: str | Path = CONTENT_DIR,
-              revision: str | None = None, worktree: bool = False) -> tuple[int, dict]:
+              revision: str | None = None, worktree: bool = False,
+              release_file: str | Path | None = None) -> tuple[int, dict]:
     try:
+        release = load_release_limit(release_file)
+        limit_issues = content_above_limit(content_dir, release['abgenommen_bis'])
+        if limit_issues:
+            for issue in limit_issues:
+                print('FAIL: ' + issue, file=sys.stderr)
+            print(f'FEHLER: Portfolio-Inhalte überschreiten die Freigabegrenze {release["abgenommen_bis"]}; nichts geändert.', file=sys.stderr)
+            return 1, {'release_limit': release, 'limit_errors': limit_issues,
+                       'open_points': limit_issues, 'changed': {}, 'new_changelog': []}
         sources, meta = read_sources(faltora_root, revision=revision, worktree=worktree)
-        plan = compute_plan(content_dir, sources, meta)
+        plan = compute_plan(content_dir, sources, meta, release_limit=release)
     except SyncError as error:
         print(f'FEHLER: {error}', file=sys.stderr)
         return 1, {}
     print(f'Faltora-Quelle: {meta["root"]} ({meta["short"]})')
+    print(f'Freigabegrenze: {plan["release_limit"]["abgenommen_bis"]} (Stand {plan["release_limit"]["stand"]})')
+    if plan['cut_versions']:
+        print(f'Nicht freigegebene Versionen oberhalb der Grenze ignoriert: {len(plan["cut_versions"])}')
     print(f'Changelog-Versionen in der Quelle: {plan["source_versions"]}; Portfolio-Einträge geplant: {plan["planned_entries"]}')
     if plan['new_changelog']:
         print('Neue Versionen: ' + ', '.join(plan['new_changelog']))
@@ -629,14 +725,26 @@ def run_check(faltora_root: str | Path = DEFAULT_FALTORA, content_dir: str | Pat
 
 
 def run_apply(faltora_root: str | Path = DEFAULT_FALTORA, content_dir: str | Path = CONTENT_DIR,
-              revision: str | None = None, worktree: bool = False) -> tuple[int, dict]:
+              revision: str | None = None, worktree: bool = False,
+              release_file: str | Path | None = None) -> tuple[int, dict]:
     try:
+        release = load_release_limit(release_file)
+        limit_issues = content_above_limit(content_dir, release['abgenommen_bis'])
+        if limit_issues:
+            for issue in limit_issues:
+                print('FAIL: ' + issue, file=sys.stderr)
+            print(f'FEHLER: Portfolio-Inhalte überschreiten die Freigabegrenze {release["abgenommen_bis"]}; nichts geändert.', file=sys.stderr)
+            return 1, {'release_limit': release, 'limit_errors': limit_issues,
+                       'open_points': limit_issues, 'changed': {}, 'new_changelog': []}
         sources, meta = read_sources(faltora_root, revision=revision, worktree=worktree)
-        plan = compute_plan(content_dir, sources, meta)
+        plan = compute_plan(content_dir, sources, meta, release_limit=release)
     except SyncError as error:
         print(f'FEHLER: {error}', file=sys.stderr)
         return 1, {}
     print(f'Faltora-Quelle: {meta["root"]} ({meta["short"]})')
+    print(f'Freigabegrenze: {plan["release_limit"]["abgenommen_bis"]} (Stand {plan["release_limit"]["stand"]})')
+    if plan['cut_versions']:
+        print(f'Nicht freigegebene Versionen oberhalb der Grenze ignoriert: {len(plan["cut_versions"])}')
     if plan['new_changelog']:
         print('Neue Versionen: ' + ', '.join(plan['new_changelog']))
     if plan['open_points']:
@@ -661,11 +769,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--content-dir', default=str(CONTENT_DIR), help='Pfad zu tools/content.')
     parser.add_argument('--rev', default=None, help='Git-Revision der Faltora-Quelle (Standard: HEAD).')
     parser.add_argument('--worktree', action='store_true', help='Arbeitsstand statt HEAD lesen.')
+    parser.add_argument('--freigabe', default=str(RELEASE_FILE), help='Pfad zur Freigabegrenze.')
     args = parser.parse_args(argv)
     if args.apply:
-        code, _ = run_apply(args.faltora, args.content_dir, revision=args.rev, worktree=args.worktree)
+        code, _ = run_apply(args.faltora, args.content_dir, revision=args.rev, worktree=args.worktree,
+                            release_file=args.freigabe)
     else:
-        code, _ = run_check(args.faltora, args.content_dir, revision=args.rev, worktree=args.worktree)
+        code, _ = run_check(args.faltora, args.content_dir, revision=args.rev, worktree=args.worktree,
+                            release_file=args.freigabe)
     return code
 
 

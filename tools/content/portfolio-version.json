@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.10.0",
+  "version": "1.11.0",
   "history": [
     {
       "version": "1.00.0",
@@ -110,6 +110,16 @@
       "benefit": {
         "de": "Die Website lässt sich auf Deutsch und Englisch durchsuchen. Umlaute und ß werden angepasst, und der vollständige Index bleibt ohne JavaScript nutzbar.",
         "en": "The website can be searched in German and English. Umlauts and ß are normalized, and the full index remains usable without JavaScript."
+      }
+    },
+    {
+      "version": "1.11.0",
+      "package": "P-AW14",
+      "date": "2027-01-02",
+      "summary": "Gesamtabnahme des Portfolios und Freigabegrenze für Faltora",
+      "benefit": {
+        "de": "Die Website zeigt nur den freigegebenen Faltora-Stand und ist auf Deutsch und Englisch über alle Seiten und Bildschirmgrößen geprüft.",
+        "en": "The website shows only the approved Faltora state and is checked in German and English across all pages and screen sizes."
       }
     }
   ]

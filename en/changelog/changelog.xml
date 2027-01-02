@@ -4,9 +4,18 @@
     <title>Agutroil – Faltora changelog</title>
     <link>https://agutroil.github.io/en/changelog/</link>
     <atom:link href="https://agutroil.github.io/en/changelog/changelog.xml" rel="self" type="application/rss+xml" />
-    <description>Faltora changelog with 48 documented versions.</description>
+    <description>Faltora changelog with 49 documented versions.</description>
     <language>en</language>
     <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Faltora 1.31.0 – Setup on first start</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-31-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-31-0</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Setup on first start Prerequisite check on first start covers PHP 8.3+, required extensions (json, mbstring, session, fileinfo, openssl; zip for ZIP update and backup), write permissions, free space, execution time and upload limits. Every gap has a clear sentence and an exact remedy in the hosting panel. Storage choice between filesystem, SQLite and MySQL/MariaDB with two sentences each on difference, matching webspace and later switching; without a choice the filesystem stays, with no server requirement. Connection test checks the selected storage type with a test file, a test row or a database connection; the password is never returned or logged. Permission button checks permissions that are too strict or too open, sets folders to 0755 and protected files to 0600 (never 0777) and explains cases that cannot be fixed automatically with exact instructions. Skip detection: missing extensions or missing database access never cause a white screen; the database step is skipped with a clear label, switched to filesystem and remains available later in the studio under “Database &amp; storage”. Setup checklist with ticks and open points, plus a “Create first page” button for editorial; visible after completion and permanently available in the studio under System.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
     <item>
       <title>Faltora 1.30.0 – Shared source for versions, changelog and news</title>
       <link>https://agutroil.github.io/en/changelog/#v1-30-0</link>

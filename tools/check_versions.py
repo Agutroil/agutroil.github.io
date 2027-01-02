@@ -81,6 +81,30 @@ def run_checks() -> list[str]:
         errors.append(message)
 
     html_files = _html_files()
+    # No version above the approved Faltora release ceiling may appear in public output.
+    release_file = ROOT / 'tools/faltora-freigabe.json'
+    try:
+        release_limit = json.loads(release_file.read_text(encoding='utf-8'))['abgenommen_bis']
+        major, minor, _patch = (int(part) for part in release_limit.split('.'))
+    except (OSError, ValueError, KeyError):
+        release_limit = None
+    if release_limit is not None:
+        next_version = f'{major}.{minor + 1:02d}'
+        above_limit = re.compile(r'(?<![\d.])' + re.escape(next_version) + r'(?:\.0)?(?![\d])')
+        import subprocess
+        config = ROOT / '_config.yml'
+        excluded = re.findall(r'^  - (.+)$', config.read_text(), re.M) if config.exists() else []
+        names = subprocess.check_output(
+            ['git', 'ls-files', '--cached', '--others', '--exclude-standard'], cwd=ROOT, text=True).splitlines()
+        text_suffixes = {'.html', '.css', '.js', '.json', '.txt', '.xml'}
+        public_files = sorted({ROOT / name for name in names if Path(name).suffix.lower() in text_suffixes
+                               and not any(part.startswith('.') for part in Path(name).parts)
+                               and not any(name == item or name.startswith(item + '/') for item in excluded)
+                               and (ROOT / name).is_file()})
+        for path in public_files:
+            text = path.read_text(encoding='utf-8', errors='ignore')
+            if above_limit.search(text):
+                fail(f'{path.relative_to(ROOT)}: version above the approved Faltora ceiling found')
     old_wrong = [r'20\s+Branchenvorlagen', r'20\s+industry\s+templates', r'\b3\s+Layouts\b',
                  r'\b3\s+layouts\b', r'\bdrei\s+Layouts\b', r'\bthree\s+layouts\b']
     for path in html_files:
@@ -383,8 +407,8 @@ def run_checks() -> list[str]:
     changelog = load_changelog()['entries']
     portfolio_history = load_portfolio_version()['history']
     latest = changelog_latest_version()
-    if len(changelog) != 48:
-        fail(f'changelog.json: expected 48 entries, found {len(changelog)}')
+    if len(changelog) != 49:
+        fail(f'changelog.json: expected 49 entries, found {len(changelog)}')
     if latest != starting:
         fail(f'changelog.json: latest entry {latest} != Faltora {starting}')
     if any(entry['version'] == '0.7.0' for entry in changelog):
