@@ -12,6 +12,7 @@ import argparse
 import functools
 import http.server
 import json
+import math
 import os
 import statistics
 import threading
@@ -44,23 +45,54 @@ PROFILES: dict[str, dict] = {
     'mobile': {'viewport': {'width': 390, 'height': 844}, 'label': '390x844'},
 }
 
+# Desktop LCP ceilings are derived from the post-P-AW30 median of three cold runs
+# (4x CPU, Slow 4G, local ThreadingHTTPServer, no compression): median * 1.20,
+# rounded up to the next 50 ms. The raw medians and samples are in
+# docs/ABNAHME-1.25.0.md. No ceiling is raised above its previous value.
+DESKTOP_LCP_SAFETY_MARGIN = 0.20
+DESKTOP_LCP_ROUNDING_MS = 50
+DESKTOP_LCP_MEDIANS_MS: dict[str, float] = {
+    '/': 900,
+    '/en/': 820,
+    '/changelog/': 620,
+    '/en/changelog/': 620,
+    '/projekte/': 884,
+    '/en/projects/': 828,
+    '/projekte/faltora/': 852,
+    '/en/projects/faltora/': 884,
+    '/neuigkeiten/': 584,
+    '/en/news/': 580,
+    '/suche/': 532,
+    '/en/search/': 552,
+    '/impressum.html': 608,
+    '/legal-notice.html': 608,
+    '/404.html': 752,
+}
+
+
+def derive_desktop_lcp_budget(median_ms: float) -> int:
+    """Return the rounded LCP ceiling for a measured median."""
+    scaled = median_ms * (1 + DESKTOP_LCP_SAFETY_MARGIN)
+    return int(math.ceil(scaled / DESKTOP_LCP_ROUNDING_MS) * DESKTOP_LCP_ROUNDING_MS)
+
+
 # Desktop budgets: LCP in milliseconds, CLS score (unitless), total transferred bytes.
-# Existing ceilings remain unchanged; search routes were added with the same method.
+# LCP values come from derive_desktop_lcp_budget(); CLS and byte limits are unchanged.
 DESKTOP_BUDGETS: dict[str, dict[str, float]] = {
-    '/': {'lcp_ms': 1400, 'cls': 0.01, 'bytes_total': 250000},
-    '/en/': {'lcp_ms': 1250, 'cls': 0.01, 'bytes_total': 250000},
-    '/changelog/': {'lcp_ms': 1100, 'cls': 0.04, 'bytes_total': 185000},
-    '/en/changelog/': {'lcp_ms': 1100, 'cls': 0.04, 'bytes_total': 180000},
-    '/projekte/': {'lcp_ms': 1200, 'cls': 0.06, 'bytes_total': 135000},
-    '/en/projects/': {'lcp_ms': 1200, 'cls': 0.06, 'bytes_total': 135000},
-    '/projekte/faltora/': {'lcp_ms': 1300, 'cls': 0.17, 'bytes_total': 220000},
-    '/en/projects/faltora/': {'lcp_ms': 1300, 'cls': 0.17, 'bytes_total': 220000},
-    '/neuigkeiten/': {'lcp_ms': 1100, 'cls': 0.05, 'bytes_total': 100000},
-    '/en/news/': {'lcp_ms': 1100, 'cls': 0.05, 'bytes_total': 100000},
-    '/suche/': {'lcp_ms': 1250, 'cls': 0.01, 'bytes_total': 620000},
-    '/en/search/': {'lcp_ms': 1250, 'cls': 0.01, 'bytes_total': 620000},
-    '/impressum.html': {'lcp_ms': 800, 'cls': 0.01, 'bytes_total': 35000},
-    '/legal-notice.html': {'lcp_ms': 800, 'cls': 0.01, 'bytes_total': 35000},
+    '/': {'lcp_ms': 1100, 'cls': 0.01, 'bytes_total': 250000},
+    '/en/': {'lcp_ms': 1000, 'cls': 0.01, 'bytes_total': 250000},
+    '/changelog/': {'lcp_ms': 750, 'cls': 0.04, 'bytes_total': 185000},
+    '/en/changelog/': {'lcp_ms': 750, 'cls': 0.04, 'bytes_total': 180000},
+    '/projekte/': {'lcp_ms': 1100, 'cls': 0.06, 'bytes_total': 135000},
+    '/en/projects/': {'lcp_ms': 1000, 'cls': 0.06, 'bytes_total': 135000},
+    '/projekte/faltora/': {'lcp_ms': 1050, 'cls': 0.17, 'bytes_total': 220000},
+    '/en/projects/faltora/': {'lcp_ms': 1100, 'cls': 0.17, 'bytes_total': 220000},
+    '/neuigkeiten/': {'lcp_ms': 750, 'cls': 0.05, 'bytes_total': 100000},
+    '/en/news/': {'lcp_ms': 700, 'cls': 0.05, 'bytes_total': 100000},
+    '/suche/': {'lcp_ms': 650, 'cls': 0.01, 'bytes_total': 620000},
+    '/en/search/': {'lcp_ms': 700, 'cls': 0.01, 'bytes_total': 620000},
+    '/impressum.html': {'lcp_ms': 750, 'cls': 0.01, 'bytes_total': 35000},
+    '/legal-notice.html': {'lcp_ms': 750, 'cls': 0.01, 'bytes_total': 35000},
     '/404.html': {'lcp_ms': 950, 'cls': 0.01, 'bytes_total': 70000},
 }
 
