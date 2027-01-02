@@ -1098,7 +1098,7 @@ def live_audit() -> tuple[dict, list[str], int]:
                         exhaustive_checks=(engine != 'firefox'))
                     engine_details['locales'][locale] = filter_details
                     errors.extend(filter_errors)
-                light_details, light_errors = light_surface_audit(browser, engine, BASE)
+                light_details, light_errors = light_surface_audit(browser, BASE, engine)
                 engine_details['light_surface'] = light_details
                 errors.extend(light_errors)
             finally:
