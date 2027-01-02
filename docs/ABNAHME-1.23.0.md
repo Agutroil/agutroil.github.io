@@ -135,3 +135,104 @@ Geprüft wurden `assets/*.js`, Inline-Skripte in Templates und erzeugten Seiten 
 - Screenreader-/Vorlesefunktion und echte Touch-Bedienung auf mobilen Geräten für die Vorschauseiten.
 - Performance-Messung: laut Auftrag nicht neu gemessen; die P-AW26-Werte bleiben maßgeblich.
 - Externer GitHub-Link wurde beim Test mit HTTP 200 erreicht; die Verfügbarkeit dieses externen Ziels kann sich außerhalb der Website ändern.
+
+## Nacharbeit P-AW27-Nacharbeit – zwei Darstellungsfehler auf hellen Seiten
+
+Zielversion bleibt 1.23.0; Changelog- und Feed-Inhalte wurden nicht geändert. Die Nacharbeit behebt ausschließlich die Darstellung der hellen Such-, Changelog- und Feed-Vorschauseiten.
+
+### Befund
+
+- Die sechs Feed-Vorschauseiten (`/projekte/feed/`, `/en/projects/feed/`, `/neuigkeiten/feed/`, `/en/news/feed/`, `/changelog/feed/`, `/en/changelog/feed/`) hatten im Inline-`<style>` alte Dunkelwerte. Karten und „Feed-Adresse“ waren dunkel (`#10172b`, Codeblock `#080c1c`), während Seite und Schrift auf Hell ausgelegt waren. Eintragstitel, Text, Datum und die Überschrift „Feed-Adresse“ hatten dadurch Kontraste unter 3:1.
+- Auf `/suche/` und `/en/search/` wurde `/assets/night.min.css` ungescopt mitgeladen. `form{display:flex}` machte das Suchformular zum Flex-Container; die Filter- und Hilfe-`<details>` schrumpften auf Inhaltsbreite. `details` bekam den dunklen Verlauf aus `night.css`, `summary` dessen `+`/`−`-Pseudo-Element, und Schaltflächen wurden nicht über die volle Breite verteilt. Dieselbe `night.css`-Last lag auf `/changelog/` und `/en/changelog/`; dort blieb `summary{position:relative}` aus `night.css` wirksam, obwohl die `+`/`−`-Anzeige aus `changelog.css` kommt.
+
+### Ursache
+
+- `tools/build_feed_pages.py` hatte den alten dunklen Kartenblock aus der früheren dunklen Gestaltung in `STYLE` übernommen.
+- `night.css` enthielt Basis-Layout, helle Seiten und die alte dunkle Startseiten-Optik in einer Datei. Die generischen Regeln für `form`, `details`, `summary`, `button`, `input`, `select`, `h1/h2/strong` und `li` trafen auch die hellen Such- und Changelog-Seiten, weil alle Seiten `body.sky` tragen und `night.min.css` vor `breeze.min.css` geladen wurde.
+
+### Lösung
+
+- **Feed-Karten:** `tools/build_feed_pages.py` verwendet für alle sechs Seiten nun weiße Karten mit `border: 1px solid #6f859b`, `border-radius: 22px` (Eintrag) bzw. `18px` (Feed-Adresse), `box-shadow: var(--shadow)`, dunkler Schrift `#132d50`/`#29415e`/`#155578` und hellem Codeblock `#eef4fa` mit `#132d50`. Die alten Dunkelwerte `#10172b`, `#5a6c8c`, `#080c1c` und `#f6f7ff` sind aus dem Inline-`<style>` entfernt. Die Farben und Kanten entsprechen den vorhandenen Karten in `news.css` und `changelog.css`; es wurde keine neue Datei nur für diesen Block angelegt.
+- **night.css trennen:** Die gemeinsame helle Basis (Reset, Typografie, Kopf-/Fußzeile, Navigation, Buttons, Formular-Grundgrößen, `.sky`-Backdrop) liegt jetzt in der neuen, klar benannten Datei `assets/base.css` (plus `base.min.css`). `night.css` bleibt ausschließlich die alte dunkle Startseiten-/Intro-Optik für `/`, `/en/`, `/404.html` und `/410.html`. Die hellen Seiten `/suche/`, `/en/search/`, `/changelog/`, `/en/changelog/`, Neuigkeiten, Projekte und Feed-Vorschauen laden `base.min.css` statt `night.min.css`. `search.css` enthält keine `!important`- oder Gegen-Overrides; `night.css`, `base.css` und `search.css` enthalten kein `!important`. Die Filterzeile, „Tastatur“/„Keyboard“, „Suchen“/„Search“ und „Alle zurücksetzen“/„Reset all“ nutzen die volle Breite ihres Containers; jede Schaltfläche ist mindestens 44 px hoch.
+- **Regressionsprüfung:** `tools/check_search.py` prüft statisch, dass Such-, Changelog- und Feed-Seiten kein `night.min.css` und keine alten Dunkelwerte mehr laden, und misst in Chromium und Firefox per `light_surface_audit()` bei 1600×900 und 390×844 Filterzeilenbreite, Schalterbreite/-höhe, Text-/Hintergrundfarben, Kontraste, `::before`/`::after`-Inhalte, Changelog-`summary`-Position und alle geforderten Feed-Kontraste. Die Rohwerte stehen im JSON-Bericht unter `browser.light_surface` und `firefox.light_surface`.
+
+### Vorher-/Nachher-Werte (gemessen, lokaler Build)
+
+Alle Werte stammen aus echten Browser-Seiten; keine Werte sind geschätzt. Vorher = unveränderter Stand `c17767a`, Nachher = Stand dieser Nacharbeit. Browser: Chromium 159.0.8154.112 und Firefox 162.0.1.
+
+#### Suche (`/suche/` und `/en/search/`)
+
+| Messwert | Vorher Chromium | Vorher Firefox | Nachher Chromium | Nachher Firefox |
+| --- | --- | --- | --- | --- |
+| Filterzeile `/suche/` 1600×900 | 204,8 px | 204,77 px | 1172 px | 1172 px |
+| Sollbreite Formularinhalt 1600×900 | 1172 px | 1172 px | 1172 px | 1172 px |
+| Hilfe-`<details>` `/suche/` 1600×900 | 350,72 px | 351,08 px | 1172 px | 1172 px |
+| Filterzeile `/en/search/` 1600×900 | 204,42 px | 204,42 px | 1172 px | 1172 px |
+| Hilfe-`<details>` `/en/search/` 1600×900 | 326,69 px | 327 px | 1172 px | 1172 px |
+| Filterzeile `/suche/` 390×844 | 196,8 px | 196,77 px | 310,59 px | 310,6 px |
+| Filterzeile `/en/search/` 390×844 | 196,42 px | 196,42 px | 310,59 px | 310,6 px |
+| Sollbreite Formularinhalt 390×844 | 310,59 px | 310,6 px | 310,59 px | 310,6 px |
+| `#search-submit` 1600×900 | 96,05 × 44 px | 96,03 × 44 px | 1172 × 44 px | 1172 × 44 px |
+| `#filters-reset` `/suche/` 1600×900 | 174,8 × 44 px | 174,77 × 44 px | 1142 × 44 px | 1142 × 44 px |
+| `#filters-reset` `/en/search/` 1600×900 | 101,95 × 44 px | 101,97 × 44 px | 1142 × 44 px | 1142 × 44 px |
+| `#filters-reset` 390×844 | 174,8 bzw. 101,95 px | 174,77 bzw. 101,97 px | 288,59 × 44 px | 288,6 × 44 px |
+| Filter-`summary` 1600×900 | 202,8 × 45,39 px (DE), 202,42 × 45,39 px (EN) | 202,77 × 45,4 px (DE), 202,42 × 45,4 px (EN) | 1170 × 45,39 px | 1170 × 45,4 px |
+| Filter-`summary` 390×844 | 194,8 × 45,39 px (DE), 194,42 × 45,39 px (EN) | 194,77 × 45,4 px (DE), 194,42 × 45,4 px (EN) | 308,59 × 45,39 px | 308,6 × 45,4 px |
+| `summary::after` geschlossen/offen | `+` / `−` | `+` / `−` | `none` / `none` | `none` / `none` |
+| `<details>`-Hintergrundbild | dunkler `linear-gradient(130deg, rgba(11,35,68,.97), rgba(9,25,48,.92))` | derselbe dunkle Verlauf | `none`, Hintergrund `rgb(255,255,255)` | `none`, Hintergrund `rgb(255,255,255)` |
+| Textfarbe Filter-`summary` (sichtbar) | `rgb(19,45,80)` auf dunklem Verlauf | `rgb(19,45,80)` auf dunklem Verlauf | `rgb(19,45,80)` auf `rgb(255,255,255)`, 13,83:1 | `rgb(19,45,80)` auf `rgb(255,255,255)`, 13,83:1 |
+| Textfarbe „Suchen“/„Search“ | `rgb(255,255,255)` auf `rgb(32,61,104)`, 10,89:1 | ebenso | `rgb(255,255,255)` auf `rgb(32,61,104)`, 10,89:1 | ebenso |
+| Textfarbe „Alle zurücksetzen“/„Reset all“ | `rgb(19,45,80)` auf `rgb(255,255,255)`, 13,83:1 | ebenso | `rgb(19,45,80)` auf `rgb(255,255,255)`, 13,83:1 | ebenso |
+| Filteroptionen Mindesthöhe | 44 px | 44 px | 44 px | 44 px |
+| Weitere Textkontraste nachher | – | – | Lead 10,44:1, Hinweis 9,85:1, aktiv 8,07:1, Option 13,83:1, Zähler 8,07:1 | ebenso |
+| Changelog-`summary` Position/Padding | `relative`, 14px 16px (mobil 12px) durch `night.css` | ebenso | `static`, 14px 16px (mobil 12px) aus `changelog.css` | ebenso |
+| Changelog-`summary::after` | `+` / `−` (aus `changelog.css`) | ebenso | `+` / `−` (aus `changelog.css`), `night.css` nicht geladen | ebenso |
+
+#### Feed-Vorschau (alle sechs Seiten, 1600×900 und 390×844)
+
+| Feld | Vorher (beide Browser, alle 6 Seiten) | Nachher (beide Browser, alle 6 Seiten) |
+| --- | --- | --- |
+| Kartenhintergrund Eintrag | `rgb(16,23,43)` (`#10172b`) | `rgb(255,255,255)` (`#fff`) |
+| Kartenhintergrund „Feed-Adresse“ | `rgb(16,23,43)` (`#10172b`) | `rgb(255,255,255)` (`#fff`) |
+| Eintragstitel | 2,65:1 (`rgb(0,104,88)` auf `rgb(16,23,43)`) | 13,83:1 (`rgb(19,45,80)` auf `rgb(255,255,255)`) |
+| Eintragstext | 1,71:1 (`rgb(41,65,94)` auf `rgb(16,23,43)`) | 10,44:1 (`rgb(41,65,94)` auf `rgb(255,255,255)`) |
+| Datum | 2,21:1 (`rgb(21,85,120)` auf `rgb(16,23,43)`) | 8,07:1 (`rgb(21,85,120)` auf `rgb(255,255,255)`) |
+| Überschrift „Feed-Adresse“ | 1,29:1 (`rgb(19,45,80)` auf `rgb(16,23,43)`) | 13,83:1 (`rgb(19,45,80)` auf `rgb(255,255,255)`) |
+| Text „Feed-Adresse“ | 1,71:1 (`rgb(41,65,94)` auf `rgb(16,23,43)`) | 10,44:1 (`rgb(41,65,94)` auf `rgb(255,255,255)`) |
+| Feed-Adresse Code | 18,22:1 (`rgb(246,247,255)` auf `rgb(8,12,28)`) | 12,48:1 (`rgb(19,45,80)` auf `rgb(238,244,250)`) |
+
+### Prüfung D – Regressionstest vorher rot, nachher grün
+
+- **Vor dem Fix** (`python3 tools/check_search.py --json /tmp/paw27_before_fail.json` auf `c17767a`): Exit 1, **314 Fehler** (davon 138 in Chromium, 138 in Firefox, 38 statisch). Beispiele: `chromium:/suche/@1600x900: filters width 204.8 != form content width 1172`; `filters has background image linear-gradient(130deg, rgba(11, 35, 68, 0.97), rgba(9, 25, 48, 0.92))`; `filters summary closed shows after content '"+"' from a leaked stylesheet`; `title contrast 2.65:1 < 4.5:1`; `feed_address_heading contrast 1.29:1 < 4.5:1`; `summary_closed position relative != static (night leak)`.
+- **Nach dem Fix** (`python3 tools/check_search.py --json /tmp/paw27_after_pass2.json`): Exit 0, **0 Fehler**. Der Lauf prüft beide Suchseiten, beide Changelog-Seiten und alle sechs Feed-Vorschauseiten in Chromium 159.0.8154.112 und Firefox 162.0.1 bei 1600×900 und 390×844 und schreibt die Rohwerte in den JSON-Bericht (`browser.light_surface` / `firefox.light_surface`).
+
+### Prüfmatrix C – 30 Portfolioseiten und 6 Vorschauseiten
+
+| Browser | Seiten | Viewports | Besuche | Konsolenfehler | Seitenfehler | Fehlgeschlagene Requests | HTTP ≥ 400 | Waagerechter Überlauf |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Chromium 159.0.8154.112 | 30 Portfolioseiten | 1600×900, 390×844 | 60 | 0 | 0 | 0 | 0 | 0 |
+| Firefox 162.0.1 | 30 Portfolioseiten | 1600×900, 390×844 | 60 | 0 | 0 | 0 | 0 | 0 |
+| Chromium 159.0.8154.112 | 6 Feed-Vorschauseiten (zusätzlich) | 1600×900, 390×844 | 12 | 0 | 0 | 0 | 0 | 0 |
+| Firefox 162.0.1 | 6 Feed-Vorschauseiten (zusätzlich) | 1600×900, 390×844 | 12 | 0 | 0 | 0 | 0 | 0 |
+
+Die 30 Portfolioseiten sind die 30 Routen aus `tools/check_acceptance.py` (`PAGE_PATHS` inklusive DE/EN, Rechtstexte, `/404.html` und `/Nythara/`). Zusätzlich endete `python3 tools/check_acceptance.py` mit Exit 0 (Chromium + Firefox, Feed-Vorschauen, 30 Seiten, fünf Breiten), `python3 tools/check_night.py` mit Exit 0 und `python3 tools/check_website.py`, `check_accessibility.py`, `check_seo.py`, `check_versions.py`, `check_version_literals.py`, `test_external_fixes.py`, die 64 Unittests und `check_search_budget.py` jeweils mit Exit 0.
+
+### Screenshots DE und EN
+
+- Suche DE, 1600×900: [suche-de-1600x900.png](abnahme/1.23.0/suche-de-1600x900.png)
+- Suche EN, 1600×900: [suche-en-1600x900.png](abnahme/1.23.0/suche-en-1600x900.png)
+- Suche DE, 390×844: [suche-de-390x844.png](abnahme/1.23.0/suche-de-390x844.png)
+- Suche EN, 390×844: [suche-en-390x844.png](abnahme/1.23.0/suche-en-390x844.png)
+- Feed-Vorschau Neuigkeiten DE, 1600×900: [feed-neuigkeiten-de-1600x900.png](abnahme/1.23.0/feed-neuigkeiten-de-1600x900.png)
+- Feed-Vorschau News EN, 1600×900: [feed-news-en-1600x900.png](abnahme/1.23.0/feed-news-en-1600x900.png)
+
+![Suchseite DE mit offenen Filtern und voller Breite](abnahme/1.23.0/suche-de-1600x900.png)
+![Suchseite EN mit offenen Filtern und voller Breite](abnahme/1.23.0/suche-en-1600x900.png)
+![Feed-Vorschau Neuigkeiten DE mit hellen Karten](abnahme/1.23.0/feed-neuigkeiten-de-1600x900.png)
+![Feed-Vorschau News EN mit hellen Karten](abnahme/1.23.0/feed-news-en-1600x900.png)
+
+### UNGEPRÜFT (Nacharbeit)
+
+- Live-Verhalten nach Deploy (GitHub Actions, Pages-Deployment und Nachmessung auf `https://agutroil.github.io`) vor dem Push; wird nach der Veröffentlichung geprüft.
+- Direkter Lauf in Chrome 160: lokal standen Chromium 159.0.8154.112 und Firefox 162.0.1 zur Verfügung.
+- Leistungsmessung wurde für diese Nacharbeit nicht neu ausgewertet; sofern der lokale Lauf nicht abgeschlossen werden konnte, bleibt sie UNGEPRÜFT.
