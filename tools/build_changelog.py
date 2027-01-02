@@ -15,6 +15,7 @@ from site_content import (changelog_anchor, changelog_feed_preview_url, changelo
                           load_changelog, news_url, portfolio_version, seo_for, sorted_news)
 from site_layout import footer
 from site_structured import faltora_application, organization, person, website
+from site_styles import CHANGELOG_CSS, inline_css
 from build_projects import projects_index_url
 
 BASE = 'https://agutroil.github.io'
@@ -86,13 +87,9 @@ def _head(locale: str, title: str, description: str, path: str, counterpart: str
     <script type="application/ld+json">
 {json.dumps(structured_data, ensure_ascii=False, indent=2)}
     </script>
-    <link rel="stylesheet" href="/assets/base.min.css?v=394a6909d3" />
-    <link rel="stylesheet" href="/assets/breeze.min.css?v=fbdcd6f02066" />
-    <link rel="stylesheet" href="/assets/footer-links.min.css?v=9d987a062b" />
-    <link rel="stylesheet" href="/assets/news.min.css?v=f7f8a3b4a1" />
-    <link rel="stylesheet" href="/assets/changelog.min.css?v=9246ebf4a7" />
-    <script defer src="/assets/portfolio.js?v=1f51475201"></script>
-    <script defer src="/assets/changelog.js?v=1ac351fb9d70"></script>
+    {inline_css(*CHANGELOG_CSS)}
+    <script defer fetchpriority="low" src="/assets/portfolio.js?v=1f51475201"></script>
+    <script defer fetchpriority="low" src="/assets/changelog.js?v=1ac351fb9d70"></script>
   </head>'''
 
 

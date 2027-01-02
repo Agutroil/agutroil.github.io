@@ -1,4 +1,5 @@
 """Small, dependency-free helpers for the public website's local assets."""
+from html import escape
 from pathlib import Path
 import re
 import struct
@@ -37,6 +38,17 @@ def avif_srcset(src: str, widths: tuple[int, ...] = (640, 1280)) -> str:
     if (ROOT / original_avif.lstrip('/')).is_file():
         parts.append(f'{original_avif} {original_width}w')
     return ', '.join(parts)
+
+
+def image_preload(src: str, widths: tuple[int, ...] = (640, 1280), sizes: str = '100vw') -> str:
+    """Return a responsive image preload for the same candidates as the picture."""
+    avif = avif_srcset(src, widths)
+    if avif:
+        return (f'<link rel="preload" as="image" type="image/avif" '
+                f'imagesrcset="{escape(avif, quote=True)}" imagesizes="{escape(sizes, quote=True)}" />')
+    srcset = responsive_srcset(src, widths)
+    return (f'<link rel="preload" as="image" '
+            f'imagesrcset="{escape(srcset, quote=True)}" imagesizes="{escape(sizes, quote=True)}" />')
 
 
 def image_size(path: Path) -> tuple[int, int]:

@@ -10,11 +10,12 @@ from html import escape
 import json
 import xml.etree.ElementTree as ET
 
-from site_assets import ROOT, avif_srcset, image_size, responsive_srcset
+from site_assets import ROOT, avif_srcset, image_preload, image_size, responsive_srcset
 from site_content import (archive_url, changelog_anchor, changelog_current_url, changelog_url, load_projects,
                           portfolio_version, seo_for)
 from site_layout import footer
 from site_structured import faltora_application, organization, person, website
+from site_styles import inline_css
 
 BASE = 'https://agutroil.github.io'
 PREVIEW = '/assets/anton-deister-social-1200x630.webp'
@@ -95,18 +96,19 @@ def _project_node(project: dict, locale: str, path: str, description: str) -> di
 def _head(locale: str, title: str, description: str, path: str, counterpart: str,
           og_type: str, image: str, image_width: int, image_height: int,
           structured_data: dict, feed_title: str, *, catalog_js: bool = False,
-          gallery: bool = False) -> str:
+          gallery: bool = False, preload: str = '') -> str:
     german = locale == 'de'
     canonical = BASE + path
     de_url = path if german else counterpart
     en_url = counterpart if german else path
     og_locale = 'de_DE' if german else 'en_US'
-    projects_css = ('    <link rel="stylesheet" href="/assets/projects.min.css?v=0a31fcb742ce" />\n'
-                    if gallery else '')
-    gallery_js = ('    <script defer src="/assets/studio-gallery.js?v=c383e143cbf5"></script>\n'
-                  if gallery else '')
-    catalog_js_tag = ('    <script defer src="/assets/projects-catalog.js?v=6f2b0315024b"></script>\n'
-                      if catalog_js else '')
+    css = inline_css('base.min.css', *(['projects.min.css'] if gallery else []),
+                     'breeze.min.css', 'footer-links.min.css', 'news.min.css',
+                     'projects-catalog.min.css')
+    preload_tag = f'    {preload}\n' if preload else ''
+    scripts = ('    <script defer fetchpriority="low" src="/assets/portfolio.js?v=1f51475201"></script>\n'
+               + ('    <script defer fetchpriority="low" src="/assets/studio-gallery.js?v=c383e143cbf5"></script>\n' if gallery else '')
+               + ('    <script defer fetchpriority="low" src="/assets/projects-catalog.js?v=6f2b0315024b"></script>\n' if catalog_js else ''))
     return f'''<!doctype html>
 <html lang="{locale}">
   <head>
@@ -142,14 +144,8 @@ def _head(locale: str, title: str, description: str, path: str, counterpart: str
     <script type="application/ld+json">
 {json.dumps(structured_data, ensure_ascii=False, indent=2)}
     </script>
-    <link rel="stylesheet" href="/assets/base.min.css?v=394a6909d3" />
-{projects_css}    <link rel="stylesheet" href="/assets/breeze.min.css?v=fbdcd6f02066" />
-    <link rel="stylesheet" href="/assets/footer-links.min.css?v=9d987a062b" />
-    <link rel="stylesheet" href="/assets/news.min.css?v=f7f8a3b4a1" />
-    <link rel="stylesheet" href="/assets/projects-catalog.min.css?v=01c011f5513b" />
-    <script defer src="/assets/portfolio.js?v=1f51475201"></script>
-{gallery_js}{catalog_js_tag}
-  </head>'''
+{preload_tag}    {css}
+{scripts}  </head>'''
 
 
 def _header(locale: str, de_url: str, en_url: str) -> str:
@@ -185,14 +181,14 @@ def _header(locale: str, de_url: str, en_url: str) -> str:
 def _shell(locale: str, title: str, description: str, path: str, counterpart: str,
            og_type: str, image: str, image_width: int, image_height: int,
            structured_data: dict, main: str, *, catalog_js: bool = False,
-           gallery: bool = False) -> str:
+           gallery: bool = False, preload: str = '') -> str:
     german = locale == 'de'
     de_url = path if german else counterpart
     en_url = counterpart if german else path
     feed_title = 'Agutroil – Projekte' if german else 'Agutroil – Projects'
     head = _head(locale, title, description, path, counterpart, og_type, image, image_width,
                  image_height, structured_data, feed_title, catalog_js=catalog_js,
-                 gallery=gallery)
+                 gallery=gallery, preload=preload)
     foot = footer(locale)
     return _clean(head + '\n' + _header(locale, de_url, en_url) + '\n    <main id="main" tabindex="-1">\n' + main +
                   '\n    </main>\n' + foot.rstrip() + '\n  </body>\n</html>') + '\n'
@@ -242,7 +238,7 @@ def _overview(locale: str) -> str:
         sizes = '(max-width: 640px) calc(100vw - 84px), (max-width: 900px) 44vw, 420px'
         source = (f'<source type="image/avif" srcset="{escape(avif, quote=True)}" sizes="{sizes}" />'
                   if avif else '')
-        loading = 'loading="lazy"'
+        loading = 'loading="eager" fetchpriority="high"' if index == 1 else 'loading="lazy"'
         link = project_url(project['slug'], locale)
         name = escape(project['name'])
         status = escape(_status_label(project, locale))
@@ -299,6 +295,8 @@ def _overview(locale: str) -> str:
 
     first = projects[0]
     image, width, height = first['image'][locale], *image_size(ROOT / first['image'][locale].lstrip('/'))
+    overview_preload = image_preload(image, (640, 960, 1280),
+                                     '(max-width: 640px) calc(100vw - 84px), (max-width: 900px) 44vw, 420px')
     structured = {
         '@context': 'https://schema.org',
         '@graph': [
@@ -339,7 +337,7 @@ def _overview(locale: str) -> str:
         ],
     }
     return _shell(locale, title, description, path, counterpart, 'website', image, width, height,
-                  structured, main, catalog_js=True)
+                  structured, main, catalog_js=True, preload=overview_preload)
 
 
 def _detail(project: dict, locale: str) -> str:
@@ -469,7 +467,8 @@ def _detail(project: dict, locale: str) -> str:
         ],
     }
     return _shell(locale, title, description, path, counterpart, 'article', image, width, height,
-                  structured, main, gallery=bool(project['gallery'][locale]))
+                  structured, main, gallery=bool(project['gallery'][locale]),
+                  preload=image_preload(image, (640, 960, 1280), hero_sizes))
 
 
 def _feed(locale: str) -> str:

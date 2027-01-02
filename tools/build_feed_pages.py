@@ -20,6 +20,7 @@ import build_projects
 from site_assets import ROOT
 from site_content import archive_url, changelog_feed_preview_url, changelog_feed_url, changelog_url
 from site_layout import footer
+from site_styles import inline_css
 
 BASE = 'https://agutroil.github.io'
 STYLE = '''
@@ -36,16 +37,11 @@ STYLE = '''
 .feed-preview .feed-address code { display: block; color: #132d50; font: 1rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
 .sky a:focus-visible, .sky .skip:focus { outline: 3px solid #62449e; outline-offset: 3px; }
 '''
-CSS_BASE = (
-    '    <link rel="stylesheet" href="/assets/base.min.css?v=394a6909d3" />\n'
-    '    <link rel="stylesheet" href="/assets/breeze.min.css?v=fbdcd6f02066" />\n'
-    '    <link rel="stylesheet" href="/assets/footer-links.min.css?v=9d987a062b" />\n'
-    '    <link rel="stylesheet" href="/assets/news.min.css?v=f7f8a3b4a1" />\n'
-)
+CSS_BASE = ('base.min.css', 'breeze.min.css', 'footer-links.min.css', 'news.min.css')
 CSS_EXTRA = {
-    'projects': '    <link rel="stylesheet" href="/assets/projects-catalog.min.css?v=01c011f5513b" />\n',
-    'changelog': '    <link rel="stylesheet" href="/assets/changelog.min.css?v=9246ebf4a7" />\n',
-    'news': '',
+    'projects': ('projects-catalog.min.css',),
+    'changelog': ('changelog.min.css',),
+    'news': (),
 }
 
 
@@ -175,7 +171,8 @@ def _page(section: dict, locale: str) -> str:
     <link rel="alternate" type="application/rss+xml" title="{escape(feed_title, quote=True)}" href="{escape(xml_url, quote=True)}" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/gold-star-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/gold-star-180.png" />
-{CSS_BASE}{CSS_EXTRA[section['key']]}    <style>{STYLE}    </style>
+    {inline_css(*CSS_BASE, *CSS_EXTRA[section['key']])}
+    <style>{STYLE}    </style>
   </head>'''
     main = f'''    <main id="main" tabindex="-1">
       <section class="wrap news-page feed-preview">

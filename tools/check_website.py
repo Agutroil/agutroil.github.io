@@ -186,8 +186,6 @@ def audit() -> tuple[dict, list[str]]:
                 if result.returncode: fail(path, 'Invalid inline JavaScript')
 
     # Guards for the external fixes from 2749cd3 (P-AW25).
-    home_css_revision = sha256((ROOT / 'assets/home-overview.css').read_bytes()).hexdigest()[:12]
-    home_revisions = {}
     for name in ('index.html', 'en/index.html'):
         path = ROOT / name
         if not path.is_file():
@@ -196,14 +194,10 @@ def audit() -> tuple[dict, list[str]]:
         html = path.read_text(encoding='utf-8')
         if 'class="wrap faltora-detail"' not in html:
             errors.append(f'{name}: faltora-detail wrapper missing')
-        match = re.search(r'/assets/home-overview\.css\?v=([0-9a-f]+)', html)
-        if not match:
-            errors.append(f'{name}: home-overview.css revision missing')
-        else:
-            home_revisions[name] = match.group(1)
-    if home_revisions and (len(set(home_revisions.values())) != 1
-                           or next(iter(home_revisions.values())) != home_css_revision):
-        errors.append(f'home-overview.css revision mismatch: pages {home_revisions}, file {home_css_revision}')
+        if '/* /assets/home-overview.css */' not in html or '.faltora-detail' not in html:
+            errors.append(f'{name}: inline home-overview.css missing')
+        if 'rel="stylesheet"' in html:
+            errors.append(f'{name}: render-blocking stylesheet link still present')
     for asset in ('assets/rss.css', 'assets/rss.js', 'assets/feed.xsl', 'assets/feed.css',
                   'tools/rss_panel.py', 'tools/feed_xsl.py'):
         if (ROOT / asset).exists():

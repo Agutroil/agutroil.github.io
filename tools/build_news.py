@@ -10,12 +10,13 @@ from html import escape
 import json
 import xml.etree.ElementTree as ET
 
-from site_assets import ROOT, avif_srcset, image_size, responsive_srcset
+from site_assets import ROOT, avif_srcset, image_preload, image_size, responsive_srcset
 from site_content import (archive_url, changelog_current_url, changelog_latest_version,
                           changelog_url, feed_preview_url, feed_url, load_all, load_news, news_url, seo_for,
                           portfolio_version, sorted_news, timeline_url)
 from site_layout import footer
 from site_structured import organization, person, website
+from site_styles import LIGHT_CSS, inline_css
 from build_projects import projects_index_url
 
 BASE = 'https://agutroil.github.io'
@@ -108,7 +109,8 @@ def render_home_news(locale: str) -> str:
 
 
 def _head(locale: str, title: str, description: str, path: str, counterpart: str,
-          og_type: str, image: str, image_width: int, image_height: int, structured_data: dict) -> str:
+          og_type: str, image: str, image_width: int, image_height: int, structured_data: dict,
+          preload: str = '') -> str:
     german = locale == 'de'
     canonical = BASE + path
     de_url = path if german else counterpart
@@ -150,12 +152,9 @@ def _head(locale: str, title: str, description: str, path: str, counterpart: str
     <script type="application/ld+json">
 {json.dumps(structured_data, ensure_ascii=False, indent=2)}
     </script>
-    <link rel="stylesheet" href="/assets/base.min.css?v=394a6909d3" />
-    <link rel="stylesheet" href="/assets/breeze.min.css?v=fbdcd6f02066" />
-    <link rel="stylesheet" href="/assets/footer-links.min.css?v=9d987a062b" />
-    <link rel="stylesheet" href="/assets/news.min.css?v=f7f8a3b4a1" />
-    <script defer src="/assets/portfolio.js?v=1f51475201"></script>
-    <script defer src="/assets/news.js?v=16fe9f566d44"></script>
+{f'    {preload}' + chr(10) if preload else ''}    {inline_css(*LIGHT_CSS)}
+    <script defer fetchpriority="low" src="/assets/portfolio.js?v=1f51475201"></script>
+    <script defer fetchpriority="low" src="/assets/news.js?v=16fe9f566d44"></script>
   </head>'''
 
 
@@ -190,12 +189,12 @@ def _header(locale: str, de_url: str, en_url: str) -> str:
 
 def _shell(locale: str, title: str, description: str, path: str, counterpart: str,
            og_type: str, image: str, image_width: int, image_height: int,
-           structured_data: dict, main: str) -> str:
+           structured_data: dict, main: str, *, preload: str = '') -> str:
     german = locale == 'de'
     de_url = path if german else counterpart
     en_url = counterpart if german else path
     head = _head(locale, title, description, path, counterpart, og_type, image, image_width, image_height,
-                 structured_data)
+                 structured_data, preload=preload)
     foot = footer(locale)
     return _clean(head + '\n' + _header(locale, de_url, en_url) + '\n    <main id="main" tabindex="-1">\n' + main +
                    '\n    </main>\n' + foot.rstrip() + '\n  </body>\n</html>') + '\n'
@@ -409,6 +408,7 @@ def _detail(entry: dict, locale: str) -> str:
     description = metadata['description']
     image, width, height = _image_meta(entry, locale)
     image_markup = ''
+    preload = ''
     if entry.get('image'):
         src = entry['image'][locale]
         img_w, img_h = image_size(ROOT / src.lstrip('/'))
@@ -416,6 +416,7 @@ def _detail(entry: dict, locale: str) -> str:
         srcset = escape(responsive_srcset(src, (640, 1280)), quote=True)
         avif = avif_srcset(src, (640, 1280))
         sizes = '(max-width: 760px) calc(100vw - 72px), 900px'
+        preload = image_preload(src, (640, 1280), sizes)
         source = (f'<source type="image/avif" srcset="{escape(avif, quote=True)}" sizes="{sizes}" />'
                   if avif else '')
         image_markup = (f'      <figure class="news-figure"><picture>{source}<img src="{escape(src)}" srcset="{srcset}" '
@@ -456,7 +457,8 @@ def _detail(entry: dict, locale: str) -> str:
             ]},
         ],
     }
-    return _shell(locale, title, description, path, counterpart, 'article', image, width, height, structured, main)
+    return _shell(locale, title, description, path, counterpart, 'article', image, width, height, structured, main,
+                  preload=preload)
 
 
 def _rfc822(value: str) -> str:

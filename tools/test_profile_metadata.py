@@ -21,7 +21,9 @@ class Head(HTMLParser):
         if tag == 'meta':
             self.meta[info.get('name') or info.get('property')] = info.get('content')
         elif tag == 'link':
-            self.links[info.get('hreflang') or info.get('rel')] = info['href']
+            href = info.get('href')
+            if href:
+                self.links[info.get('hreflang') or info.get('rel')] = href
         elif tag == 'title' or info.get('type') == 'application/ld+json':
             self.field = tag
 

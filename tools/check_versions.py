@@ -75,7 +75,8 @@ def statistic_mismatches(text: str, locale: str, stats: list[dict]) -> list[str]
     expected = {item[locale].lower(): item['value'] for item in stats}
     labels = sorted(expected, key=len, reverse=True)
     pattern = re.compile(r'(?<!\d)(\d+)\s+(' + '|'.join(re.escape(label) for label in labels) + r')\b', re.I)
-    visible = html_lib.unescape(re.sub(r'<[^>]+>', ' ', text))
+    visible = re.sub(r'<(style|script)\b.*?</\1>', ' ', text, flags=re.S | re.I)
+    visible = html_lib.unescape(re.sub(r'<[^>]+>', ' ', visible))
     visible = re.sub(r'\s+', ' ', visible)
     mismatches = []
     for match in pattern.finditer(visible):
@@ -332,8 +333,9 @@ def run_checks() -> list[str]:
         relative = path.relative_to(ROOT).as_posix()
         text = path.read_text(encoding='utf-8')
         is_news = relative.startswith('neuigkeiten/') or relative.startswith('en/news/')
+        markup = re.sub(r'<(style|script)\b.*?</\1>', '', text, flags=re.S | re.I)
         if 'class="site-footer"' in text or relative in versioned_pages or is_news:
-            if 'site-footer-version' in text or re.search(r'Portfolio\s+1\.', text, re.I):
+            if 'site-footer-version' in markup or re.search(r'Portfolio\s+1\.', markup, re.I):
                 fail(f'{relative}: footer must not show a portfolio version')
         page = Page(text)
         for block in page.jsonld:
@@ -534,9 +536,10 @@ def run_checks() -> list[str]:
             for required_major in ('1', '0'):
                 if f'major-{required_major}' not in page.ids or f'href="#major-{required_major}"' not in text:
                     fail(f'{relative}: required jump link or anchor missing: major-{required_major}')
+            markup = re.sub(r'<(style|script)\b.*?</\1>', '', text, flags=re.S | re.I)
             for forbidden in ('portfolio-versionen', 'portfolio-version', 'Portfolio 1.',
                               'Portfolio-Versionen', 'Portfolio versions', 'portfolio-1-'):
-                if forbidden in text:
+                if forbidden in markup:
                     fail(f'{relative}: portfolio version display must be removed: {forbidden}')
             if text.count('class="changelog-entry"') != len(changelog):
                 fail(f'{relative}: expected {len(changelog)} changelog entries, found {text.count("class=\"changelog-entry\"")}')

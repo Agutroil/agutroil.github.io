@@ -1,5 +1,6 @@
 """Tests for the central content model, versions and news build."""
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -258,9 +259,10 @@ class ContentTests(unittest.TestCase):
             self.assertIn('id="v0-1"', html)
             self.assertIn('href="#major-1"', html)
             self.assertIn('href="#major-0"', html)
+            markup = re.sub(r'<(style|script)\b.*?</\1>', '', html, flags=re.S | re.I)
             for forbidden in ('portfolio-versionen', 'portfolio-version', 'portfolio-1-',
                               'Portfolio 1.', 'Portfolio-Versionen', 'Portfolio versions'):
-                self.assertNotIn(forbidden, html)
+                self.assertNotIn(forbidden, markup)
             self.assertIn(build_changelog.changelog_feed_url(locale), html)
             feed = build_changelog._feed(locale)
             self.assertIn('<rss', feed)
@@ -277,15 +279,17 @@ class ContentTests(unittest.TestCase):
         self.assertIn('aria-label="Fußnavigation"', nythara)
         self.assertIn('href="/changelog/#v1-35-0"', nythara)
         self.assertNotIn('href="/en/changelog/#v1-35-0"', nythara)
-        self.assertNotIn('site-footer-version', nythara)
-        self.assertNotIn('Portfolio 1.', nythara)
+        markup = re.sub(r'<(style|script)\b.*?</\1>', '', nythara, flags=re.S | re.I)
+        self.assertNotIn('site-footer-version', markup)
+        self.assertNotIn('Portfolio 1.', markup)
         for name in ('en/index.html', 'en/news/index.html'):
             html = (root / name).read_text()
             self.assertIn('aria-label="Footer navigation"', html)
             self.assertIn('href="/en/changelog/#v1-35-0"', html)
             self.assertNotIn('href="/changelog/#v1-33-0"', html)
-            self.assertNotIn('site-footer-version', html)
-            self.assertNotIn('Portfolio 1.', html)
+            markup = re.sub(r'<(style|script)\b.*?</\1>', '', html, flags=re.S | re.I)
+            self.assertNotIn('site-footer-version', markup)
+            self.assertNotIn('Portfolio 1.', markup)
 
     def test_homepage_shows_two_newest_and_archive_paths(self):
         for locale in ('de', 'en'):
@@ -410,7 +414,8 @@ class ProjectContentTests(unittest.TestCase):
             overview = build_projects._overview(locale)
             form = re.search(r'<form[^>]*projects-filters[^>]*>', overview).group(0)
             self.assertNotIn('hidden', form)
-            self.assertNotIn('fetchpriority="high"', overview)
+            self.assertEqual(overview.count('fetchpriority="high"'), 1)
+            self.assertIn('loading="eager" fetchpriority="high"', overview)
             self.assertIn('loading="lazy"', overview)
             self.assertIn('style="aspect-ratio:', overview)
             detail = build_projects._detail(project, locale)

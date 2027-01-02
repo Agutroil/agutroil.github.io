@@ -18,6 +18,7 @@ from site_content import (changelog_current_url, feed_url, load_portfolio_versio
                           portfolio_version, seo_for)
 from site_layout import footer
 from site_structured import organization, person, website
+from site_styles import SEARCH_CSS, inline_css
 from search_scope import load_scope, page_in_scope, selected_document_paths
 
 BASE = 'https://agutroil.github.io'
@@ -565,12 +566,9 @@ def _head(locale: str, title: str, description: str, path: str, counterpart: str
     <script type="application/ld+json">
 {json.dumps(structured_data, ensure_ascii=False, indent=2)}
     </script>
-    <link rel="stylesheet" href="/assets/base.min.css?v={_file_revision('/assets/base.min.css')}" />
-    <link rel="stylesheet" href="/assets/breeze.min.css?v={_file_revision('/assets/breeze.min.css')}" />
-    <link rel="stylesheet" href="/assets/footer-links.min.css?v={_file_revision('/assets/footer-links.min.css')}" />
-    <link rel="stylesheet" href="{CSS_PATH}?v={_file_revision(CSS_PATH)}" />
-    <script defer src="/assets/portfolio.js?v={_file_revision('/assets/portfolio.js')}"></script>
-    <script defer src="{JS_PATH}?v={_file_revision(JS_PATH)}"></script>
+    {inline_css(*SEARCH_CSS)}
+    <script defer fetchpriority="low" src="/assets/portfolio.js?v={_file_revision('/assets/portfolio.js')}"></script>
+    <script defer fetchpriority="low" src="{JS_PATH}?v={_file_revision(JS_PATH)}"></script>
   </head>'''
 
 

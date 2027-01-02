@@ -62,15 +62,14 @@ class ExternalFixTests(unittest.TestCase):
             self.assertNotIn('rss_panel', source, name)
             self.assertNotIn('feed_xsl', source, name)
         site = (ROOT / 'tools/build_site.py').read_text(encoding='utf-8')
-        self.assertIn('home-overview.css', site)
-        self.assertIn('homepage_css_revision', site)
+        styles = (ROOT / 'tools/site_styles.py').read_text(encoding='utf-8')
+        self.assertIn('home-overview.css', styles)
+        self.assertIn('inline_css', site)
         self.assertIn('build_feed_pages', site)
-        revision = sha256((ROOT / 'assets/home-overview.css').read_bytes()).hexdigest()[:12]
         for name in ('index.html', 'en/index.html'):
             html = (ROOT / name).read_text(encoding='utf-8')
-            match = re.search(r'/assets/home-overview\.css\?v=([0-9a-f]+)', html)
-            self.assertIsNotNone(match, name)
-            self.assertEqual(match.group(1), revision, name)
+            self.assertIn('/* /assets/home-overview.css */', html, name)
+            self.assertNotIn('rel="stylesheet"', html, name)
         for name in ('index.html', 'en/index.html'):
             html = (ROOT / name).read_text(encoding='utf-8')
             self.assertNotIn('/assets/rss.css', html, name)

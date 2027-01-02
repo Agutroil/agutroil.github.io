@@ -17,6 +17,7 @@
     <link rel="alternate" type="application/rss+xml" title="Agutroil – Neuigkeiten" href="https://agutroil.github.io/neuigkeiten/feed.xml" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/gold-star-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/gold-star-180.png" />
+    <link rel="preload" as="image" type="image/avif" imagesrcset="/assets/anton-deister-profile-320.avif 320w, /assets/anton-deister-profile.avif 560w" imagesizes="(max-width: 640px) 180px, 220px" />
     <meta property="og:site_name" content="Agutroil" />
     <meta property="og:type" content="profile" />
     <meta property="og:locale" content="de_DE" />
@@ -160,12 +161,10 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="/assets/night.min.css?v=898b262b3e26" />
-    <link rel="stylesheet" href="/assets/projects.min.css?v=0a31fcb742ce" />
-    <link rel="stylesheet" href="/assets/breeze.min.css?v=fbdcd6f02066" />
-    <script defer src="/assets/studio-gallery.js?v=c383e143cbf5"></script>
-    <script defer="" src="/assets/portfolio.js?v=1f51475201"></script>
-    <script defer="" src="/assets/night.js?v=c3212f1191"></script>
+$inline_css
+    <script defer fetchpriority="low" src="/assets/studio-gallery.js?v=c383e143cbf5"></script>
+    <script defer fetchpriority="low" src="/assets/portfolio.js?v=1f51475201"></script>
+    <script defer fetchpriority="low" src="/assets/night.js?v=c3212f1191"></script>
     <meta name="robots" content="index, follow" />
     <meta
       name="twitter:title"
@@ -175,9 +174,6 @@
       name="twitter:description"
       content="Anton Deister (Agutroil) entwickelt seit 2007 Websites und Spiele. Sein aktuelles Projekt ist Faltora, ein kostenloses CMS für eigenes PHP-Webhosting."
     />
-    <link rel="stylesheet" href="/assets/footer-links.min.css?v=9d987a062b" />
-    <link rel="stylesheet" href="/assets/news.min.css?v=f7f8a3b4a1" />
-    <link rel="stylesheet" href="/assets/home-overview.css?v=__HOME_CSS__" />
   </head>
   <body id="top" class="sky">
     <a class="skip" href="#main">Zum Inhalt</a>
