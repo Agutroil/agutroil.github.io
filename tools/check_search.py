@@ -1008,7 +1008,13 @@ def live_audit() -> tuple[dict, list[str], int]:
         errors.append(f'live index is not valid JSON: {exc}')
         return details, errors, 1
     entries = payload.get('entries', [])
-    forbidden_probe = '1.' + '33'  # one minor step above the approved Faltora ceiling
+    try:
+        release = json.loads((ROOT / 'tools/faltora-freigabe.json').read_text(encoding='utf-8'))
+        major, minor, _patch = (int(part) for part in release['abgenommen_bis'].split('.'))
+        forbidden_probe = f'{major}.{minor + 1:02d}'  # one minor step above the approved Faltora ceiling
+    except (OSError, ValueError, KeyError) as exc:
+        errors.append(f'approved Faltora ceiling could not be read: {exc}')
+        return details, errors, 1
     raw_text = raw.decode('utf-8', errors='ignore')
     details['index'] = {'status': status, 'bytes': len(raw), 'entries': len(entries),
                         'portfolioVersion': payload.get('portfolioVersion'),
