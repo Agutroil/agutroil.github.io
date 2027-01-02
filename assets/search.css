@@ -21,6 +21,16 @@
 }
 .search-field button { min-height: 44px; min-width: 44px; padding: 0 18px; cursor: pointer; font: inherit; font-weight: 700; }
 .search-hint { margin: 10px 0 0; color: #29415e; font-size: .88rem; }
+.search-page .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.search-help { margin-top: 10px; border: 1px solid #6f859b; border-radius: 14px; background: #fff; }
+.search-help summary { display: flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 13px; color: #132d50; font-weight: 750; cursor: pointer; }
+.search-help summary:focus-visible { outline: 3px solid #62449e; outline-offset: 2px; }
+.search-help[open] summary { border-bottom: 1px solid #6f859b; border-radius: 13px 13px 0 0; }
+.search-help-list { display: grid; gap: 6px; margin: 0; padding: 10px 14px 12px; color: #29415e; font-size: .9rem; }
+.search-help-list div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.search-help-list dt { color: #132d50; font-weight: 700; }
+.search-help-list dd { margin: 0; }
+.search-help kbd { display: inline-block; padding: 1px 6px; border: 1px solid #6f859b; border-radius: 6px; background: #eef4fa; color: #132d50; font: inherit; font-size: .85em; font-weight: 700; white-space: nowrap; }
 .search-filters { margin-top: 12px; border: 1px solid #6f859b; border-radius: 14px; background: #fff; }
 .search-filters summary {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;

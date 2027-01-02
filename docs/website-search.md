@@ -1,4 +1,4 @@
-# Website search (P-AW13, Portfolio 1.10.0; filters and keyboard P-AW17, Portfolio 1.14.0)
+# Website search (P-AW13, 1.10.0; filters/keyboard P-AW17, 1.14.0; browser and screen-reader structure P-AW18, 1.15.0)
 
 The public portfolio has a site-wide search in German and English. It stays
 usable without JavaScript and needs no server, database, tracking or third-party
@@ -46,7 +46,11 @@ previous filters instead of leaving the page. The mobile-friendly collapsible
 `<details>` block keeps 44-pixel targets. `/` or `Strg+K` focuses the search
 field, arrow keys move through results, `Enter` opens the selected result and
 `Esc` clears the field and closes suggestions; shortcuts do not intercept typing
-in text fields. “Alle zurücksetzen” clears all filters.
+in text fields. A native `<details>` block “Tastatur” / “Keyboard” right beside
+the search lists only these shortcuts. Filter labels keep the count separate
+from the name, so assistive technology reads “Deutsch, 83 Treffer” / “German, 83
+results” and the visible count stays compact. “Alle zurücksetzen” clears all
+filters.
 
 Without JavaScript, the GET form is still present. Because the site is static,
 the page includes the complete sorted index list with every entry's full text.
@@ -65,16 +69,19 @@ and `x-default`.
 
 ## Checks and ceilings
 
-`tools/check_search.py` checks the static index and both pages, then uses
-Playwright to test eight German and eight English terms plus normalized queries
-(`uber`, `grosse`, `strasse`), all 512 filter combinations per language, filter
-counts, URL state and Back, keyboard shortcuts and arrows, live output,
-no-results state, the no-JavaScript fallback with area links and GET form at 390
-and 1366 pixels. Search time is measured three times per term; the gate uses the
-median per term (worst value reported, not gated alone). It fails on console
-errors, failed network requests, external requests, overflow and targets below
-44 pixels. Ceilings live in `BUDGETS` and are set just above the measured local
-build:
+`tools/check_search.py` checks the static index and both pages (including the
+keyboard help and separated filter labels), then uses Playwright to test eight
+German and eight English terms plus normalized queries (`uber`, `grosse`,
+`strasse`), all 512 filter combinations per language, filter counts, URL state
+and Back, keyboard shortcuts and arrows, keyboard help open/close, accessible
+names and roles from the accessibility tree, live output, no-results state, the
+no-JavaScript fallback with area links and GET form at 390 and 1366 pixels.
+Firefox runs as its own `firefox` section with its own exit code; if Firefox is
+missing it is reported as `unverified`, never replaced by Chromium. Search time
+is measured three times per term; the gate uses the median per term (worst value
+reported, not gated alone). It fails on console errors, failed network requests,
+external requests, overflow and targets below 44 pixels. Ceilings live in
+`BUDGETS` and are set just above the measured local build:
 
 - index size at most 260,000 bytes;
 - each search page HTML at most 280,000 bytes;
@@ -82,4 +89,25 @@ build:
 - search CSS at most 10,000 bytes;
 - result time median at most 250 ms, average of medians at most 80 ms; the worst single sample is reported without failing alone.
 
-The `Portfolio checks` workflow runs this check before the performance budgets.
+The `Portfolio checks` workflow installs Chromium and Firefox and runs this check
+before the performance budgets.
+
+## Browser- und Vorlesehilfe-Protokoll (P-AW18, 2027-01-02)
+
+- **Chromium 159.0.8154.112** (Playwright, lokal): `/suche/` und `/en/search/`;
+  je 512 Filterkombinationen, `/`, `Strg+K`/`Ctrl+K`, Pfeile, `Enter`, `Esc`,
+  Trefferansage, Tastaturhilfe per Enter auf/zu, URL/Back, getrennte Filter-Labels
+  und mobile Filteröffnung (390 px) bestanden.
+- **Firefox 162.0.1** (Playwright, lokal; System-Firefox 153.9.0esr lässt sich
+  nicht mit Playwright starten): dieselben Abläufe inklusive Tastaturhilfe,
+  Trefferansage, `Esc` und mobiler Filteröffnung bestanden; eigener Abschnitt
+  `firefox` mit Exitcode 0.
+- **Baum** (`aria_snapshot`, Chromium/Firefox): Suchfeld `searchbox`
+  „Suchbegriff“ / „Search term“; Filtergruppen `group` „Sprache“/„Language“,
+  „Bereich“/„Area“, „Typ“/„Type“; Filter `checkbox` „Deutsch, 83 Treffer“ /
+  „German, 83 results“; Ansage `status` „177 Einträge“ / „177 entries“ (nach
+  Eingabe z. B. „155 Treffer“ / „155 results“); Tastaturhilfe `group` „Tastatur“
+  / „Keyboard“ mit `term`/`definition` beim Aufklappen.
+- **Ungeprüft:** echte Vorlesehilfe (NVDA, JAWS, VoiceOver, Orca), manuelles
+  Mobilgerät und Safari. Fehlt Firefox, meldet `check_search.py` den Lauf als
+  `unverified` statt Ersatz.

@@ -15,11 +15,12 @@ import sys
 import threading
 import time
 from urllib.parse import urlsplit
+from urllib.request import urlopen
 
 from build_changelog import changelog_paths
 from build_news import news_paths
 from build_projects import projects_paths
-from build_search import (FILTER_AREAS, FILTER_LANGUAGES, FILTER_TYPES, INDEX_PATH,
+from build_search import (FILTER_AREAS, FILTER_LANGUAGES, FILTER_LABELS, FILTER_TYPES, INDEX_PATH,
                           entry_area, entry_matches, entry_matches_filters, entry_type,
                           filter_counts, fold_text, terms_of)
 from check_seo import PAIRS, file_for, is_english
@@ -80,6 +81,30 @@ def browser_path() -> str | None:
         return env
     candidate = Path('/usr/bin/google-chrome')
     return str(candidate) if candidate.is_file() else None
+
+
+def launch_chromium(pw):
+    return pw.chromium.launch(executable_path=browser_path(), args=['--no-sandbox'])
+
+
+def launch_firefox(pw):
+    attempts = []
+    if os.getenv('TEST_FIREFOX'):
+        attempts.append({'executable_path': os.getenv('TEST_FIREFOX')})
+    attempts.append({})
+    system = next((candidate for candidate in ('/usr/bin/firefox', '/usr/bin/firefox-esr')
+                   if Path(candidate).is_file()), None)
+    if system:
+        attempts.append({'executable_path': system})
+    last_error = ''
+    for options in attempts:
+        try:
+            return pw.firefox.launch(**options), None
+        except Exception as exc:
+            last_error = str(exc).splitlines()[0][:240]
+    if system:
+        return None, (f'Firefox unter {system} gefunden, aber Playwright konnte ihn nicht starten: {last_error}')
+    return None, f'Kein Firefox verfügbar: {last_error}'
 
 
 def page_file(path: str) -> Path:
@@ -300,6 +325,43 @@ def static_audit() -> tuple[dict, list[str], dict]:
                     errors.append(f'{path}: noscript fallback misses link {href}')
         if 'aria-keyshortcuts=' not in html:
             errors.append(f'{path}: keyboard shortcuts are not declared')
+        help_match = re.search(r'<details class="search-help" id="keyboard-help">.*?</details>', html, re.S)
+        if not help_match:
+            errors.append(f'{path}: keyboard help details block missing')
+        else:
+            help_html = help_match.group(0)
+            help_summary = 'Tastatur' if locale == 'de' else 'Keyboard'
+            help_tokens = (['Tastatur', '/', 'Strg', 'K', 'Esc', 'Pfeil unten', 'Pfeil oben', 'Enter',
+                            'Fokus ins Suchfeld', 'Eingabe leeren und Vorschläge schließen',
+                            'Treffer auswählen', 'Gewählten Treffer öffnen'] if locale == 'de'
+                           else ['Keyboard', '/', 'Ctrl', 'K', 'Esc', 'Arrow down', 'Arrow up', 'Enter',
+                                 'Focus the search field', 'Clear the input and close suggestions',
+                                 'Choose a result', 'Open the selected result'])
+            help_text = unescape(re.sub(r'<[^>]+>', ' ', help_html))
+            if f'<summary>{help_summary}</summary>' not in help_html:
+                errors.append(f'{path}: keyboard help summary must be {help_summary!r}')
+            for token in help_tokens:
+                if token not in help_text:
+                    errors.append(f'{path}: keyboard help misses {token!r}')
+            if '<details class="search-help" id="keyboard-help">' not in help_html:
+                errors.append(f'{path}: keyboard help is not a native details block')
+        for facet, values in (('lang', FILTER_LANGUAGES), ('area', FILTER_AREAS), ('type', FILTER_TYPES)):
+            for value in values:
+                input_id = f'filter-{facet}-{value}'
+                label_match = re.search(rf'<label class="filter-option" for="{input_id}">.*?</label>', html, re.S)
+                if not label_match:
+                    errors.append(f'{path}: filter label {facet}:{value} missing')
+                    continue
+                label_html = label_match.group(0)
+                for part in ('filter-label', 'filter-separator visually-hidden',
+                             'filter-count-number', 'filter-count-unit visually-hidden'):
+                    if part not in label_html:
+                        errors.append(f'{path}: filter label {facet}:{value} misses {part!r}')
+                count_value = counts[facet][value]
+                unit = 'Treffer' if locale == 'de' else ('result' if count_value == 1 else 'results')
+                expected_name = f'{FILTER_LABELS[locale][facet][value]}, {count_value} {unit}'
+                if f'aria-label="{expected_name}"' not in label_html:
+                    errors.append(f'{path}: filter {facet}:{value} accessible name is not {expected_name!r}')
         entry_count = len(re.findall(r'<article class="search-index-entry"', html))
         if entry_count != len(entries):
             errors.append(f'{path}: fallback has {entry_count} entries, expected {len(entries)}')
@@ -384,10 +446,25 @@ def _facet_counts(entries: list[dict], languages, areas, types, facet: str) -> d
     return counts
 
 
+def _aria_entry(element: str, snapshot: str) -> dict:
+    first = next((line.strip()[2:] for line in snapshot.splitlines() if line.strip()), '')
+    role_match = re.match(r'[^\s\":]+', first)
+    role = role_match.group(0) if role_match else ''
+    name_match = re.search(r'"([^"]*)"', first)
+    name = name_match.group(1) if name_match else ''
+    text_match = re.search(r':\s*(.+?)(?:\s+[+-])?$', first)
+    label = name or (text_match.group(1).strip() if text_match else '')
+    if not label:
+        child_text = re.search(r'-\s*text:\s*(.+)', snapshot)
+        if child_text:
+            label = re.sub(r'\s*[+\u2212-]$', '', child_text.group(1)).strip()
+    return {'element': element, 'role': role, 'name': name, 'label': label, 'snapshot': snapshot}
+
+
 def filter_and_keyboard_audit(browser, base: str, locale: str, path: str,
                               entries: list[dict], expected_counts: dict) -> tuple[dict, list[str]]:
     errors: list[str] = []
-    details: dict = {'combinations_checked': 0, 'url_state': False, 'keyboard': False}
+    details: dict = {'combinations_checked': 0, 'url_state': False, 'keyboard': False, 'accessibility': []}
     german = locale == 'de'
     context = browser.new_context(viewport={'width': 1366, 'height': 768},
                                   device_scale_factor=1, reduced_motion='reduce')
@@ -485,10 +562,66 @@ def filter_and_keyboard_audit(browser, base: str, locale: str, path: str,
             errors.append(f'{path}: reset button is enabled without active filters')
         assert_results('initial')
         check_counts('initial')
+        accessibility: list[dict] = []
+        accessibility.append(_aria_entry('Suchfeld', page.locator('#search-input').aria_snapshot()))
+        status_initial_snapshot = page.locator('#search-status').aria_snapshot()
+        accessibility.append(_aria_entry('Trefferansage ohne Suche', status_initial_snapshot))
+        if 'status' not in status_initial_snapshot:
+            errors.append(f'{path}: result announcement is not exposed as status: {status_initial_snapshot!r}')
+        group_labels = ('Sprache', 'Bereich', 'Typ') if german else ('Language', 'Area', 'Type')
+        for index, group_label in enumerate(group_labels):
+            snapshot = page.locator('#search-filters fieldset').nth(index).aria_snapshot()
+            accessibility.append(_aria_entry(f'Filtergruppe {group_label}', snapshot))
+            if f'group "{group_label}"' not in snapshot:
+                errors.append(f'{path}: filter group {group_label!r} missing from tree: {snapshot[:80]!r}')
         for facet, values in (('lang', FILTER_LANGUAGES), ('area', FILTER_AREAS), ('type', FILTER_TYPES)):
             for value in values:
                 if expected_counts[facet][value] != _facet_counts(entries, (), (), (), facet)[value]:
                     errors.append(f'{path}: expected counts table disagrees for {facet}:{value}')
+                snapshot = page.locator(f'#filter-{facet}-{value}').aria_snapshot()
+                count_value = expected_counts[facet][value]
+                unit = 'Treffer' if german else ('result' if count_value == 1 else 'results')
+                expected_name = f'{FILTER_LABELS[locale][facet][value]}, {count_value} {unit}'
+                accessibility.append(_aria_entry(f'Filter {FILTER_LABELS[locale][facet][value]}', snapshot))
+                if f'checkbox "{expected_name}"' not in snapshot:
+                    errors.append(f'{path}: checkbox {facet}:{value} accessible name is {snapshot!r}, expected {expected_name!r}')
+                if page.get_by_role('checkbox', name=expected_name, exact=True).count() != 1:
+                    errors.append(f'{path}: checkbox {facet}:{value} not found by role with name {expected_name!r}')
+
+        help_summary = page.locator('#keyboard-help summary')
+        help_title = 'Tastatur' if german else 'Keyboard'
+        if help_summary.inner_text().strip() != help_title:
+            errors.append(f'{path}: keyboard help summary is not {help_title!r}')
+        help_closed_snapshot = page.locator('#keyboard-help').aria_snapshot()
+        accessibility.append(_aria_entry('Tastaturhilfe geschlossen', help_closed_snapshot))
+        if page.locator('#keyboard-help dl').is_visible():
+            errors.append(f'{path}: keyboard help is open before activation')
+        help_summary.focus()
+        page.keyboard.press('Enter')
+        page.wait_for_timeout(60)
+        if page.locator('#keyboard-help').get_attribute('open') is None:
+            errors.append(f'{path}: keyboard help did not open with Enter')
+        if not page.locator('#keyboard-help dl').is_visible():
+            errors.append(f'{path}: keyboard help content is not visible after opening')
+        help_text = page.locator('#keyboard-help').inner_text()
+        help_tokens = (['/', 'Strg', 'K', 'Esc', 'Pfeil unten', 'Pfeil oben', 'Enter',
+                        'Fokus ins Suchfeld', 'Eingabe leeren und Vorschläge schließen',
+                        'Treffer auswählen', 'Gewählten Treffer öffnen'] if german
+                       else ['/', 'Ctrl', 'K', 'Esc', 'Arrow down', 'Arrow up', 'Enter',
+                             'Focus the search field', 'Clear the input and close suggestions',
+                             'Choose a result', 'Open the selected result'])
+        for token in help_tokens:
+            if token not in help_text:
+                errors.append(f'{path}: keyboard help misses {token!r}')
+        help_open_snapshot = page.locator('#keyboard-help').aria_snapshot()
+        accessibility.append(_aria_entry('Tastaturhilfe geöffnet', help_open_snapshot))
+        if 'definition:' not in help_open_snapshot:
+            errors.append(f'{path}: opened keyboard help has no readable description entries')
+        help_summary.focus()
+        page.keyboard.press('Enter')
+        page.wait_for_timeout(60)
+        if page.locator('#keyboard-help').get_attribute('open') is not None:
+            errors.append(f'{path}: keyboard help did not close with Enter')
 
         page.locator('#filter-lang-de').check()
         page.wait_for_timeout(50)
@@ -685,6 +818,13 @@ def filter_and_keyboard_audit(browser, base: str, locale: str, path: str,
             errors.append(f'{path}: Ctrl+K did not focus the search field')
         page.keyboard.type('Faltora')
         page.wait_for_timeout(100)
+        typed_expected = expected_for('Faltora')
+        if page.locator('#search-results .search-result').count() <= 0:
+            errors.append(f'{path}: typing Faltora produced no results in the filter audit')
+        typed_status = page.locator('#search-status').inner_text().strip()
+        if count_label(len(typed_expected)) not in typed_status:
+            errors.append(f'{path}: typed query announcement is {typed_status!r}, expected {count_label(len(typed_expected))!r}')
+        accessibility.append(_aria_entry('Trefferansage mit Suche', page.locator('#search-status').aria_snapshot()))
         page.keyboard.press('Escape')
         page.wait_for_timeout(100)
         if page.locator('#search-input').input_value() != '':
@@ -728,6 +868,7 @@ def filter_and_keyboard_audit(browser, base: str, locale: str, path: str,
             if not reached:
                 errors.append(f'{path}: Enter did not open the selected result {links[0]!r}')
         details['keyboard'] = len(errors) == keyboard_errors_start
+        details['accessibility'] = accessibility
     finally:
         if local_console:
             errors.append(f'{path}: filter audit console errors: {local_console[:3]}')
@@ -739,6 +880,170 @@ def filter_and_keyboard_audit(browser, base: str, locale: str, path: str,
             errors.append(f'{path}: filter audit external requests: {local_external[:3]}')
         context.close()
     return details, errors
+
+
+def firefox_mobile_filter_audit(browser, base: str, locale: str, path: str) -> list[str]:
+    errors: list[str] = []
+    context = browser.new_context(viewport={'width': 390, 'height': 844},
+                                  device_scale_factor=1, reduced_motion='reduce')
+    page = context.new_page()
+    page_errors: list[str] = []
+    page.on('pageerror', lambda error: page_errors.append(str(error)))
+    page.add_init_script('window.__searchReady = (ms) => { window.__searchLoadMs = ms; };')
+    try:
+        response = page.goto(base + path, wait_until='load', timeout=30000)
+        if not response or response.status != 200:
+            errors.append(f'{path} Firefox (390px): HTTP status {response.status if response else None}')
+        try:
+            page.wait_for_function('() => window.__searchLoadMs !== undefined', timeout=15000)
+        except Exception:
+            errors.append(f'{path} Firefox (390px): search index did not finish loading')
+            return errors
+        page.wait_for_timeout(60)
+        if page.locator('#search-filters').get_attribute('open') is not None:
+            errors.append(f'{path} Firefox (390px): filter details starts open')
+        page.locator('#search-filters summary').click()
+        page.wait_for_timeout(60)
+        if not page.locator('#filter-lang-de').is_visible():
+            errors.append(f'{path} Firefox (390px): mobile filter details did not open')
+        small = page.evaluate("""() => [...document.querySelectorAll(
+            '#search-filters input, #search-filters button, #search-filters summary, #search-filters label, #keyboard-help summary'
+        )].filter(el => {
+            if (el.hidden || !el.getClientRects().length) return false;
+            const s = getComputedStyle(el);
+            if (s.visibility === 'hidden' || s.display === 'none') return false;
+            const r = el.getBoundingClientRect();
+            return r.width > 0 && r.height > 0 && (r.width < 43.5 || r.height < 43.5);
+        }).map(el => ({tag: el.tagName, w: Math.round(el.getBoundingClientRect().width),
+                       h: Math.round(el.getBoundingClientRect().height)}))""")
+        if small:
+            errors.append(f'{path} Firefox (390px): targets below 44px: {small[:4]}')
+        if page.evaluate('document.documentElement.scrollWidth > innerWidth + 1'):
+            errors.append(f'{path} Firefox (390px): horizontal overflow with open filters')
+        page.locator('#filter-lang-de').check()
+        page.wait_for_timeout(80)
+        if page.locator('#search-results .search-result').count() <= 0:
+            errors.append(f'{path} Firefox (390px): filter produced no results')
+        status_text = page.locator('#search-status').inner_text().strip()
+        expected_status = '83 Treffer' if locale == 'de' else '83 results'
+        if expected_status not in status_text:
+            errors.append(f'{path} Firefox (390px): status {status_text!r} misses {expected_status!r}')
+        if 'lang=de' not in page.url:
+            errors.append(f'{path} Firefox (390px): filter was not written to the URL')
+        page.locator('#search-input').fill('Faltora')
+        page.wait_for_timeout(100)
+        if page.locator('#search-results .search-result').count() <= 0:
+            errors.append(f'{path} Firefox (390px): query produced no results')
+        page.keyboard.press('Escape')
+        page.wait_for_timeout(80)
+        if page.locator('#search-input').input_value() != '':
+            errors.append(f'{path} Firefox (390px): Escape did not clear the query')
+        if page.evaluate('document.documentElement.scrollWidth > innerWidth + 1'):
+            errors.append(f'{path} Firefox (390px): horizontal overflow after filtering')
+    finally:
+        if page_errors:
+            errors.extend(f'{path} Firefox (390px): page error: {error}' for error in page_errors[:3])
+        context.close()
+    return errors
+
+
+def firefox_audit(port: int, entries: list[dict], expected_counts: dict) -> tuple[dict, list[str]]:
+    details: dict = {'engine': 'firefox', 'status': 'unverified', 'version': None,
+                     'exitcode': None, 'locales': {}}
+    errors: list[str] = []
+    if sync_playwright is None:
+        details['reason'] = 'Playwright is not installed'
+        return details, errors
+    base = f'http://127.0.0.1:{port}'
+    with sync_playwright() as pw:
+        browser, reason = launch_firefox(pw)
+        if browser is None:
+            details['reason'] = reason
+            return details, errors
+        details['version'] = browser.version
+        try:
+            for locale, path in SEARCH_PAGES.items():
+                filter_details, filter_errors = filter_and_keyboard_audit(
+                    browser, base, locale, path, entries, expected_counts)
+                mobile_errors = firefox_mobile_filter_audit(browser, base, locale, path)
+                locale_errors = filter_errors + mobile_errors
+                details['locales'][locale] = {
+                    'filter_checks': {key: value for key, value in filter_details.items()
+                                      if key != 'accessibility'},
+                    'accessibility': filter_details.get('accessibility', []),
+                    'exitcode': 0 if not locale_errors else 1,
+                }
+                errors.extend(locale_errors)
+            details['status'] = 'passed' if not errors else 'failed'
+            details['exitcode'] = 0 if not errors else 1
+        finally:
+            browser.close()
+    return details, errors
+
+
+def live_audit() -> tuple[dict, list[str], int]:
+    details: dict = {'base': BASE, 'status': 'failed', 'exitcode': 1, 'index': {}, 'probes': {}, 'browsers': {}}
+    errors: list[str] = []
+    try:
+        with urlopen(BASE + INDEX_PATH, timeout=30) as response:
+            raw = response.read()
+            status = getattr(response, 'status', 200)
+    except Exception as exc:
+        errors.append(f'live index could not be loaded: {exc}')
+        return details, errors, 1
+    try:
+        payload = json.loads(raw)
+    except ValueError as exc:
+        errors.append(f'live index is not valid JSON: {exc}')
+        return details, errors, 1
+    entries = payload.get('entries', [])
+    forbidden_probe = '1.' + '33'  # one minor step above the approved Faltora ceiling
+    raw_text = raw.decode('utf-8', errors='ignore')
+    details['index'] = {'status': status, 'bytes': len(raw), 'entries': len(entries),
+                        'portfolioVersion': payload.get('portfolioVersion'),
+                        'forbidden_probe_count': raw_text.count(forbidden_probe)}
+    if status != 200:
+        errors.append(f'live index HTTP status {status}')
+    if not entries:
+        errors.append('live index has no entries')
+        return details, errors, 1
+    details['probes'] = {term: sum(1 for entry in entries if entry_matches(entry, term))
+                         for term in ('Faltora', 'Vorlagen', 'templates', 'Webspace-Schutz')}
+    details['probes']['forbidden_probe'] = sum(1 for entry in entries
+                                               if entry_matches(entry, forbidden_probe))
+    if details['index']['forbidden_probe_count'] or details['probes']['forbidden_probe']:
+        errors.append('live index contains content above the approved ceiling')
+    if details['probes']['Webspace-Schutz'] < 1:
+        errors.append('live index misses the Webspace-Schutz probe')
+    expected_counts = filter_counts(entries)
+    with sync_playwright() as pw:
+        try:
+            browser = launch_chromium(pw)
+            browsers = [('chromium', browser)]
+        except Exception as exc:
+            errors.append(f'live Chromium could not start: {str(exc).splitlines()[0][:200]}')
+            browsers = []
+        firefox, reason = launch_firefox(pw)
+        if firefox is not None:
+            browsers.append(('firefox', firefox))
+        else:
+            details['firefox'] = {'status': 'unverified', 'reason': reason}
+        for engine, browser in browsers:
+            start_errors = len(errors)
+            engine_details = {'version': browser.version, 'locales': {}, 'exitcode': 0}
+            try:
+                for locale, path in SEARCH_PAGES.items():
+                    filter_details, filter_errors = filter_and_keyboard_audit(
+                        browser, BASE, locale, path, entries, expected_counts)
+                    engine_details['locales'][locale] = filter_details
+                    errors.extend(filter_errors)
+            finally:
+                browser.close()
+            engine_details['exitcode'] = 0 if len(errors) == start_errors else 1
+            details['browsers'][engine] = engine_details
+    details['status'] = 'passed' if not errors else 'failed'
+    details['exitcode'] = 0 if not errors else 1
+    return details, errors, details['exitcode']
 
 
 def browser_audit(port: int, entries: list[dict]) -> tuple[dict, list[str]]:
@@ -757,7 +1062,8 @@ def browser_audit(port: int, entries: list[dict]) -> tuple[dict, list[str]]:
     external_requests: list[str] = []
 
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=browser_path(), args=['--no-sandbox'])
+        browser = launch_chromium(pw)
+        engine_version = browser.version
         try:
             for locale, path in SEARCH_PAGES.items():
                 terms = DE_TERMS if locale == 'de' else EN_TERMS
@@ -1017,6 +1323,8 @@ def browser_audit(port: int, entries: list[dict]) -> tuple[dict, list[str]]:
     medians = [row['median_ms'] for row in hit_times]
     worst_row = max(hit_times, key=lambda row: row['worst_ms']) if hit_times else None
     details.update({
+        'engine': 'chromium',
+        'engine_version': engine_version,
         'weights': weights,
         'console_errors': console_errors,
         'page_errors': page_errors,
@@ -1053,25 +1361,49 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--json', type=Path, help='write a JSON report')
     parser.add_argument('--static-only', action='store_true', help='skip Playwright browser checks')
+    parser.add_argument('--skip-firefox', action='store_true', help='skip the separate Firefox run')
+    parser.add_argument('--live', action='store_true', help='audit the live site in Chromium and Firefox')
     args = parser.parse_args()
+    if args.live:
+        live_details, live_errors, live_exit = live_audit()
+        report = {'mode': 'live', 'live': live_details, 'errors': live_errors}
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        if args.json:
+            args.json.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        if live_errors:
+            print('\n'.join('FEHLER: ' + error for error in live_errors))
+            return live_exit
+        print('Live-Suchprüfung bestanden.')
+        return 0
     static_details, static_errors, context = static_audit()
     errors = list(static_errors)
     report = {'budgets': BUDGETS, 'static': static_details, 'errors': errors}
+    entries = context.get('entries', [])
     if not args.static_only:
         if static_errors and not static_details:
             errors.extend(['browser checks skipped because static index failed'])
+            report['firefox'] = {'status': 'unverified', 'reason': 'static index failed', 'exitcode': None}
         else:
             with Server() as server:
-                browser_details, browser_errors = browser_audit(server.port, context.get('entries', []))
-            report['browser'] = browser_details
-            errors.extend(browser_errors)
-    report['entry_count'] = len(context.get('entries', []))
+                browser_details, browser_errors = browser_audit(server.port, entries)
+                report['browser'] = browser_details
+                errors.extend(browser_errors)
+                if args.skip_firefox:
+                    report['firefox'] = {'status': 'unverified', 'reason': '--skip-firefox',
+                                         'exitcode': None}
+                else:
+                    firefox_details, firefox_errors = firefox_audit(
+                        server.port, entries, filter_counts(entries))
+                    report['firefox'] = firefox_details
+                    errors.extend(firefox_errors)
+    report['entry_count'] = len(entries)
     report['errors'] = errors
     print(json.dumps({
         'budgets': BUDGETS,
         'static': static_details,
         'browser': {key: value for key, value in report.get('browser', {}).items()
                     if key not in {'hit_times', 'budgets'}},
+        'firefox': report.get('firefox'),
         'errors': errors,
     }, ensure_ascii=False, indent=2))
     if args.json:
