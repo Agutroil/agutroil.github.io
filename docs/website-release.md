@@ -1,7 +1,7 @@
 # Faltora-Freigabegrenze
 
 Die Datei `tools/faltora-freigabe.json` hält den freigegebenen Faltora-Stand fest:
-`abgenommen_bis`, `stand` und `quelle`. Der aktuelle Eintrag lautet 1.31.0 mit Stand
+`abgenommen_bis`, `stand` und `quelle`. Der aktuelle Eintrag lautet 1.32.0 mit Stand
 2027-01-02. Die Quelle in `/home/deister/Faltora` wird vom Portfolio nur lesend
 gelesen und nie verändert.
 

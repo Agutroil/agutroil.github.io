@@ -4,9 +4,18 @@
     <title>Agutroil – Faltora changelog</title>
     <link>https://agutroil.github.io/en/changelog/</link>
     <atom:link href="https://agutroil.github.io/en/changelog/changelog.xml" rel="self" type="application/rss+xml" />
-    <description>Faltora changelog with 49 documented versions.</description>
+    <description>Faltora changelog with 50 documented versions.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Faltora 1.32.0 – Webspace protection</title>
+      <link>https://agutroil.github.io/en/changelog/#v1-32-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/en/changelog/#v1-32-0</guid>
+      <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Webspace protection New setup step “Check protection” and a permanent panel under System → Webspace protection with a result list per private folder, a clear sentence and evidence (test file existed and removed, lock file, fallback page, HTTP status, reason). Protection without typing: missing web server locks for private folders are added, directory fallback pages are created and overly open permissions are corrected to 0644/0755 (never 0777); existing lock files stay unchanged. No SSH, no Composer, no server requirement. Test file in every private folder with an existence check through the file path and a real HTTP request; the test file is removed afterwards. A folder counts as protected only with its own effective lock and a blocked response without content; otherwise “not protected” or honestly “Protection unclear” with reason and a concrete next step in the hosting panel – no green tick by guesswork. Docs: Bilingual guide with an inventory from the code, both upload paths (FTP and ZIP in the file manager, with and without a subfolder), typical errors, an expected HTTP response table and cases only the host can clarify. Language: New texts and results in the wizard and studio are equal in German and English. Tests: New suite checks with real HTTP against a local web server: a correct lock protects, a missing lock is detected and not counted as success, restoring creates protection files, existing lock files are not overwritten, package ZIP with lock files, permissions 0644/0755 without 0777, an unclear server response yields “Protection unclear”, German and English equal.</description>
+      <category>Faltora</category>
+      <category>Enhancement</category>
+    </item>
     <item>
       <title>Faltora 1.31.0 – Setup on first start</title>
       <link>https://agutroil.github.io/en/changelog/#v1-31-0</link>

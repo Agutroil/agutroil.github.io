@@ -2,6 +2,35 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "version": "1.32.0",
+      "date": "2027-01-02",
+      "type": "feature",
+      "summary": {
+        "de": "Webspace-Schutz",
+        "en": "Webspace protection"
+      },
+      "changes": {
+        "de": [
+          "Neuer Einrichtungsschritt „Schutz prüfen“ und dauerhaftes Panel unter System → Webspace-Schutz mit Ergebnisliste je privatem Ordner, klarem Satz und Belegen (Testdatei vorhanden und entfernt, Sperrdatei, Rückfallseite, HTTP-Status, Grund).",
+          "Schutzherstellung ohne Tippen: fehlende Webserver-Sperren für private Ordner werden ergänzt, Verzeichnis-Sperrseiten als Rückfall angelegt und zu offene Rechte auf 0644/0755 korrigiert (nie 0777); vorhandene Sperrdateien bleiben unverändert. Kein SSH, kein Composer, kein Serverzwang.",
+          "Prüfdatei in jedem privaten Ordner mit Existenzprüfung über den Dateipfad und echtem HTTP-Abruf; die Testdatei wird danach entfernt. Als geschützt gilt ein Ordner nur bei eigener wirksamer Sperre und gesperrter Antwort ohne Inhalt; sonst „nicht geschützt“ oder ehrlich „Schutz unklar“ mit Grund und konkretem nächstem Schritt im Hosting-Panel – kein grüner Haken auf Verdacht.",
+          "Doku: Zweisprachige Anleitung mit Bestandsaufnahme aus dem Code, beiden Wegen zum Hochladen (FTP und ZIP in der Dateiverwaltung, mit und ohne Unterordner), typischen Fehlern, erwarteter HTTP-Antworttabelle und Fällen, die nur der Hoster klären kann.",
+          "Sprache: Neue Texte und Ergebnisse in Assistent und Studio zweisprachig DE/EN gleich.",
+          "Tests: Neue Suite prüft mit echtem HTTP gegen lokalen Webserver: korrekte Sperre schützt, fehlende Sperre wird erkannt und nicht als Erfolg gewertet, Herstellen legt Schutzdateien an, vorhandene Sperrdateien werden nicht überschrieben, Paket-ZIP mit Sperrdateien, Rechte 0644/0755 ohne 0777, unklare Serverantwort ergibt „Schutz unklar“, DE/EN gleich."
+        ],
+        "en": [
+          "New setup step “Check protection” and a permanent panel under System → Webspace protection with a result list per private folder, a clear sentence and evidence (test file existed and removed, lock file, fallback page, HTTP status, reason).",
+          "Protection without typing: missing web server locks for private folders are added, directory fallback pages are created and overly open permissions are corrected to 0644/0755 (never 0777); existing lock files stay unchanged. No SSH, no Composer, no server requirement.",
+          "Test file in every private folder with an existence check through the file path and a real HTTP request; the test file is removed afterwards. A folder counts as protected only with its own effective lock and a blocked response without content; otherwise “not protected” or honestly “Protection unclear” with reason and a concrete next step in the hosting panel – no green tick by guesswork.",
+          "Docs: Bilingual guide with an inventory from the code, both upload paths (FTP and ZIP in the file manager, with and without a subfolder), typical errors, an expected HTTP response table and cases only the host can clarify.",
+          "Language: New texts and results in the wizard and studio are equal in German and English.",
+          "Tests: New suite checks with real HTTP against a local web server: a correct lock protects, a missing lock is detected and not counted as success, restoring creates protection files, existing lock files are not overwritten, package ZIP with lock files, permissions 0644/0755 without 0777, an unclear server response yields “Protection unclear”, German and English equal."
+        ]
+      },
+      "source": "Faltora docs/CHANGELOG.md; Faltora core/version.php; Faltora docs/PROJECT_STATUS.md; Faltora docs/DEVELOPMENT_LOG.md",
+      "reviewed": true
+    },
+    {
       "version": "1.31.0",
       "date": "2027-01-01",
       "type": "feature",

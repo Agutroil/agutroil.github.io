@@ -61,11 +61,11 @@ def run() -> int:
             fail(f'feed has no items: {name}')
         feed_counts[name] = len(items)
         if 'changelog' in name:
-            if len(items) != 49:
-                fail(f'{name}: expected 49 changelog items, found {len(items)}')
+            if len(items) != 50:
+                fail(f'{name}: expected 50 changelog items, found {len(items)}')
             titles = [item.findtext('title') or '' for item in items]
-            if not titles or 'Faltora 1.31.0' not in titles[0]:
-                fail(f'{name}: latest changelog item is not Faltora 1.31.0')
+            if not titles or 'Faltora 1.32.0' not in titles[0]:
+                fail(f'{name}: latest changelog item is not Faltora 1.32.0')
     summary['feeds'] = feed_counts
 
     try:
