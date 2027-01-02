@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.23.0",
+  "version": "1.24.0",
   "history": [
     {
       "version": "1.00.0",
@@ -240,6 +240,16 @@
       "benefit": {
         "de": "Jeder Feed lässt sich in jedem Browser als echte HTML-Seite mit Datum, Titel, Text, Link und kopierbarer Feed-Adresse lesen; die RSS-Adressen für Reader bleiben unverändert.",
         "en": "Every feed is readable in every browser as a real HTML page with date, title, text, link and copyable feed address; the RSS addresses for readers stay unchanged."
+      }
+    },
+    {
+      "version": "1.24.0",
+      "package": "P-AW29",
+      "date": "2027-01-02",
+      "summary": "Faltora 1.35.0 auf der Website",
+      "benefit": {
+        "de": "Die Website zeigt Faltora 1.35.0 und einheitliche Zahlen auf allen Seiten.",
+        "en": "The website shows Faltora 1.35.0 and consistent figures across all pages."
       }
     }
   ]

@@ -25,10 +25,10 @@ class ContentTests(unittest.TestCase):
                                         'portfolioHistory', 'projects', 'seo'})
         self.assertEqual(content['versions']['startingPoint'], '1.35.0')
         self.assertEqual(content['versions']['historyFrom'], '1.27.0')
-        self.assertEqual(content['portfolioVersion']['version'], '1.23.0')
+        self.assertEqual(content['portfolioVersion']['version'], '1.24.0')
         self.assertEqual(content['portfolioVersion']['history'][0]['version'], '1.00.0')
         self.assertEqual(content['portfolioVersion']['history'][0]['package'], 'P-AW03')
-        self.assertEqual(content['portfolioVersion']['history'][-1]['package'], 'P-AW27')
+        self.assertEqual(content['portfolioVersion']['history'][-1]['package'], 'P-AW29')
         archive = content['portfolioHistory']
         self.assertIs(archive['published'], False)
         self.assertTrue(archive['note'])
@@ -117,7 +117,7 @@ class ContentTests(unittest.TestCase):
                     self.assertEqual(written['version'], '1.03.0')
                     self.assertEqual(written['history'][-1]['package'], 'P-AW06')
                     self.assertEqual(written['history'][-1]['benefit']['de'], 'Nutzen DE')
-        self.assertEqual(portfolio_version(), '1.23.0')
+        self.assertEqual(portfolio_version(), '1.24.0')
         self.assertEqual(bump.main(['--package', 'P-AW06', '--summary', 'x', '--benefit-de', 'x',
                                     '--benefit-en', 'x', '--dry-run', '--apply']), 2)
 
@@ -171,7 +171,7 @@ class ContentTests(unittest.TestCase):
                 self.assertEqual(item.findtext('description'), content['summary'])
                 self.assertEqual(item.findtext('category'), entry['category'])
                 self.assertTrue(item.findtext('pubDate'))
-        self.assertEqual(portfolio_version(), '1.23.0')
+        self.assertEqual(portfolio_version(), '1.24.0')
         self.assertEqual(feed_url('de'), '/neuigkeiten/feed.xml')
         self.assertEqual(feed_url('en'), '/en/news/feed.xml')
 
