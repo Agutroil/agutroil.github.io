@@ -34,3 +34,41 @@
 .home-project-card:focus-within{outline:3px solid #123d70;outline-offset:4px}
 @media (max-width:760px){.home-hero{grid-template-columns:1fr;padding-top:16px}.home-project-grid{grid-template-columns:1fr}.sky .home-hero-actions a{flex:none;justify-content:center}}
 
+
+/* Keep the white oval concentric through the responsive picture wrapper. */
+.sky .portrait{border-radius:50%;max-width:100%;overflow:hidden}
+.sky .portrait picture,.sky .portrait img{display:block;border-radius:inherit;overflow:hidden}
+.sky .faltora-detail{
+  margin-block:28px;padding:clamp(16px,4vw,52px);background:var(--paper);
+  border:1px solid white;border-radius:clamp(22px,4vw,32px);box-shadow:var(--shadow);
+  color:#243b53;overflow-wrap:anywhere
+}
+.faltora-detail article{margin-top:24px}
+.faltora-detail .project-intro{margin-bottom:22px;gap:clamp(16px,3vw,44px)}
+.faltora-detail .project-intro h3{margin-bottom:12px}
+.faltora-detail .project-intro small{color:#804012}
+.faltora-detail .project-intro small::before{background:#bd610d;flex:none}
+.faltora-detail h4,.faltora-detail summary{color:#142e49}
+.faltora-detail article > p{margin-top:20px}
+.faltora-detail article > p a{text-decoration:underline;text-underline-offset:.18em}
+.sky .faltora-detail details{background:white;border:1px solid var(--line);border-radius:18px;color:#243b53}
+.faltora-detail details + details{margin-top:14px}
+.sky .faltora-detail details:is(:hover,[open]){border-color:#3f7f75}
+.sky .faltora-detail :is(#faltora-studio,#faltora-features) summary{
+  display:flex;align-items:center;gap:12px;padding:17px 44px 17px 16px;
+  line-height:1.35;font-weight:700;color:#142e49;cursor:pointer
+}
+.faltora-detail summary span,.faltora-detail .project-columns > div{min-width:0}
+.sky .faltora-detail summary small{display:block;margin-top:4px;color:#38516a;font-weight:400}
+.faltora-detail summary svg{flex:none;color:#04685d}
+.sky .faltora-detail summary::after{top:50%;transform:translateY(-50%);right:16px;color:#04685d}
+.faltora-detail summary:focus-visible{outline:3px solid #04685d;border-radius:16px}
+.faltora-detail .project-body p{padding:0;max-width:77ch}
+.faltora-detail .studio-gallery a{display:block;padding:8px 8px 12px;border:1px solid #b2c8da;border-radius:16px;text-align:center;cursor:zoom-in}
+@media(max-width:760px){
+  .sky .bio .portrait{width:min(54vw,208px)}
+  .faltora-detail .project-intro,.faltora-detail .project-columns{grid-template-columns:minmax(0,1fr)}
+  .faltora-detail .project-intro img{width:min(100%,220px)}
+  .faltora-detail .project-body{padding:0 12px 16px}
+  .faltora-detail summary svg{display:none}
+}

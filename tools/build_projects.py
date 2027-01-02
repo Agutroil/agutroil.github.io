@@ -186,6 +186,8 @@ def _shell(locale: str, title: str, description: str, path: str, counterpart: st
     head = _head(locale, title, description, path, counterpart, og_type, image, image_width,
                  image_height, structured_data, feed_title, catalog_js=catalog_js,
                  gallery=gallery)
+    from rss_panel import rss_head
+    head = rss_head(head, main)
     foot = footer(locale)
     return _clean(head + '\n' + _header(locale, de_url, en_url) + '\n    <main id="main" tabindex="-1">\n' + main +
                   '\n    </main>\n' + foot.rstrip() + '\n  </body>\n</html>') + '\n'

@@ -96,7 +96,8 @@ def build_outputs():
     english_text = re.sub(r'(<span>Faltora Studio )\d+\.\d+\.\d+(<small>)', lambda m: m.group(1) + current_version + m.group(2), english_text, count=1)
     english_text = re.sub(r'("softwareVersion":\s*")[^"]+(")', lambda m: m.group(1) + current_version + m.group(2), english_text, count=1)
     english_text = re.sub(r'("version":\s*")[^"]+(")', lambda m: m.group(1) + portfolio_version() + m.group(2), english_text, count=1)
-    english_text = english_text.replace('__HOME_CSS__', homepage_css_revision)
+    english_text = re.sub(r'(home-overview\.css\?v=)(?:__HOME_CSS__|[0-9a-f]+)',
+                          lambda m: m.group(1) + homepage_css_revision, english_text)
     outputs[english] = re.sub(FOOTER_PATTERN, lambda _: footer('en'), english_text, count=1, flags=re.S)
     # Legal pages keep their text byte-for-byte; only the marked footer is shared.
     for name, (language, de_url, en_url) in LEGAL_PAGES.items():
