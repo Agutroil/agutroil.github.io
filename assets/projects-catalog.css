@@ -15,7 +15,7 @@
 .project-status.status-active { background: #e3f4ef; color: #075c4e; }
 .project-status.status-paused { background: #f1e8f7; color: #563082; }
 .projects-empty {
-  margin: 20px 0 0; padding: 16px; border: 1px solid #d7e6f1; border-radius: 16px;
+  margin: 20px 0 0; padding: 16px; border: 1px solid #6f859b; border-radius: 16px;
   background: #f4f9fd; color: #29415e;
 }
 .projects-page .news-nav { margin-top: 24px; }
@@ -54,7 +54,7 @@
 .project-detail-body section,
 .project-gallery-section,
 .project-links-section {
-  padding: 20px; background: #fff; border: 1px solid #d7e6f1; border-radius: 18px;
+  padding: 20px; background: #fff; border: 1px solid #6f859b; border-radius: 18px;
   box-shadow: var(--shadow); min-width: 0; overflow-wrap: anywhere;
 }
 .project-detail-body h2,
@@ -78,7 +78,7 @@
   gap: 16px; margin-top: 16px;
 }
 .project-shot { margin: 0; min-width: 0; }
-.projects-page .project-shot a { display: block; border-radius: 12px; overflow: hidden; }
+.projects-page .project-shot a { display: block; min-height: 44px; border-radius: 12px; overflow: hidden; }
 .projects-page .project-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
 .project-shot figcaption { margin-top: 8px; color: #29415e; font-size: .9rem; font-weight: 650; }
 .project-links-section { margin-top: 20px; }

@@ -190,7 +190,7 @@ def _shell(locale: str, title: str, description: str, path: str, counterpart: st
     head = _head(locale, title, description, path, counterpart, og_type, image, image_width, image_height,
                  structured_data)
     foot = footer(locale)
-    return _clean(head + '\n' + _header(locale, de_url, en_url) + '\n    <main id="main">\n' + main +
+    return _clean(head + '\n' + _header(locale, de_url, en_url) + '\n    <main id="main" tabindex="-1">\n' + main +
                    '\n    </main>\n' + foot.rstrip() + '\n  </body>\n</html>') + '\n'
 
 
@@ -246,28 +246,28 @@ def _archive(locale: str) -> str:
     empty_text = ('Keine Meldungen passen zu den gewählten Filtern. Setze die Filter zurück oder ändere die Suche.'
                   if german else
                   'No news items match the selected filters. Reset the filters or change the search.')
-    filters = f'''        <form class="news-filters" id="news-filters" method="get" action="{path}" hidden="">
+    filters = f'''        <form class="news-filters" id="news-filters" method="get" action="{path}" aria-label="{'Neuigkeiten filtern' if german else 'Filter news'}" hidden="">
           <div class="news-filter-field">
             <label for="news-search">{search_label}</label>
-            <input type="search" id="news-search" name="q" autocomplete="off" placeholder="{escape(search_placeholder, quote=True)}" />
+            <input type="search" id="news-search" name="q" autocomplete="off" aria-controls="news-list" aria-describedby="news-count news-empty" placeholder="{escape(search_placeholder, quote=True)}" />
           </div>
           <div class="news-filter-field">
             <label for="news-category">{category_label}</label>
-            <select id="news-category" name="category">
+            <select id="news-category" name="category" aria-describedby="news-count news-empty">
               <option value="">{all_categories}</option>
               {category_options}
             </select>
           </div>
           <div class="news-filter-field">
             <label for="news-project">{project_label}</label>
-            <select id="news-project" name="project">
+            <select id="news-project" name="project" aria-describedby="news-count news-empty">
               <option value="">{all_projects}</option>
               {project_options}
             </select>
           </div>
           <div class="news-filter-field">
             <label for="news-year">{year_label}</label>
-            <select id="news-year" name="year">
+            <select id="news-year" name="year" aria-describedby="news-count news-empty">
               <option value="">{all_years}</option>
               {year_options}
             </select>
@@ -276,8 +276,8 @@ def _archive(locale: str) -> str:
             <button type="button" class="outline" id="news-reset">{reset_label}</button>
           </div>
         </form>
-        <p class="news-count" id="news-count" role="status" aria-live="polite">{count_text}</p>
-        <p class="news-empty" id="news-empty" hidden="">{empty_text}</p>'''
+        <p class="news-count" id="news-count" role="status" aria-live="polite" aria-atomic="true">{count_text}</p>
+        <p class="news-empty" id="news-empty" role="status" aria-live="polite" hidden="">{empty_text}</p>'''
     cards = [_card(entry, locale, level='h2', filterable=True) for entry in entries]
     back = '← Zur Startseite' if german else '← Back to home'
     home = '/' if german else '/en/'

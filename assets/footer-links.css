@@ -10,6 +10,23 @@ body > header,
 body > footer { flex: 0 0 auto; }
 body > main { flex: 1 0 auto; width: 100%; }
 
+.skip {
+  position: fixed; left: 12px; top: -120px; z-index: 10000;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px;
+  border-radius: 10px; background: #132d50; color: #fff; font-weight: 700;
+  text-decoration: underline; text-underline-offset: .2em;
+}
+.skip:focus { top: 12px; outline: 3px solid #e8c27a; outline-offset: 2px; color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 footer .portfolio-links {
   display: flex;
   flex-wrap: wrap;
@@ -42,23 +59,24 @@ footer .portfolio-links {
 .site-footer-brand p { margin: 2px 0 0; font-size: .85rem; color: #29415e; }
 .site-footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; min-width: 0; }
 .site-footer-links a {
-  display: inline-flex; align-items: center; min-height: 40px; padding: 0;
+  display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; padding: 0;
   color: #155578; font-weight: 650; text-decoration: underline; text-underline-offset: .25em;
   overflow-wrap: anywhere;
 }
 .site-footer-links a:hover { color: #62449e; }
 .site-footer-languages {
-  display: flex; gap: 4px; padding: 4px; border-radius: 30px; background: #e5eff9; flex: none;
+  display: flex; gap: 4px; padding: 4px; border-radius: 30px; background: #e5eff9; border: 1px solid #6f859b; flex: none;
 }
 .site-footer-languages a {
-  display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 12px;
   border-radius: 24px; color: #132d50; font: 650 .85rem system-ui; text-decoration: none;
 }
-.site-footer-languages a[aria-current] { background: #fff; box-shadow: 0 2px 6px #17345b20; }
+.site-footer-languages a[aria-current] { background: #fff; box-shadow: 0 2px 6px #17345b20; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.site-footer-links a[aria-current="page"] { color: #62449e; text-decoration: underline; text-underline-offset: .25em; font-weight: 800; }
 .site-footer-languages a:hover { color: #62449e; }
 .site-footer-meta {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px;
-  margin-top: 14px; padding-top: 14px; border-top: 1px solid #c4d9e8;
+  margin-top: 14px; padding-top: 14px; border-top: 1px solid #6f859b;
   font-size: .8rem; color: #29415e; overflow-wrap: anywhere;
 }
 .site-footer-version { white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -67,6 +85,14 @@ footer .portfolio-links {
   .site-footer-links { gap: 0 16px; }
   .site-footer-meta { flex-direction: column; }
 }
+
+/* Inline text links get a 44 px high pointer target at every viewport width. */
+main p a, main li a, main dd a, article p a, article li a, main address a, article address a {
+  display: inline-block; min-height: 44px; padding-block: 8px; margin-block: -8px;
+  line-height: 1.45;
+}
+
+.site-footer a:focus-visible { outline: 3px solid #62449e; outline-offset: 3px; }
 
 /* Mobile readability, touch targets and spacing for all public pages. */
 @media (max-width: 960px) {

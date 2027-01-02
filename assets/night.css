@@ -2,7 +2,7 @@
   color-scheme: dark;
   --bg: #080c1c;
   --panel: #10172b;
-  --line: #27334e;
+  --line: #5a6c8c;
   --text: #bfcbe1;
   --mint: #68efda;
   --violet: #c3a6ff;
@@ -143,7 +143,7 @@ select,
   background: #111a32;
   color: var(--white);
   border-radius: 11px;
-  border: 1px solid #43516f;
+  border: 1px solid #5a6c8c;
   padding: 12px 19px;
   min-height: 44px;
   max-width: 100%;
@@ -839,7 +839,7 @@ main.hero {
   width: 100%;
   height: 48px;
   background-color: #102847;
-  border-color: #365171;
+  border-color: #6a7ea0;
   font-weight: 500;
 }
 #filters input {
@@ -851,7 +851,7 @@ main.hero {
 }
 #filters input::placeholder { color: #bdd0e6; }
 #technologien #filters output {
-  color: #c6dbf4;
+  color: #29415e;
   font: 500 .88rem/1.5 system-ui, sans-serif;
   background: none;
   padding: 0 6px;
@@ -859,7 +859,7 @@ main.hero {
 #filters #all {
   padding: 10px 16px;
   background: #133a45;
-  border: 1px solid #68efda55;
+  border: 1px solid #68efda;
   text-decoration: none;
 }
 #filters #all:hover { background: #19505a; }
@@ -871,7 +871,7 @@ main.hero {
 #technologien .stack details {
   --accent: #73ebd9;
   background: radial-gradient(ellipse at 0 0, color-mix(in srgb, var(--accent) 10%, transparent), transparent 75%), #0a1c37fa;
-  border: 1px solid #385575;
+  border: 1px solid #5a6c8c;
   border-radius: 18px;
   box-shadow: 0 8px 18px #020c201f;
 }

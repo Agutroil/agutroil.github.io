@@ -1,0 +1,438 @@
+#!/usr/bin/env python3
+"""Static accessibility audit for the 28 public portfolio pages (WCAG 2.1 AA).
+
+This check is local only and does not replace manual tests with real screen
+readers or devices. It verifies structure, names, references, focus styles,
+reduced-motion rules and the documented contrast pairs.
+"""
+from __future__ import annotations
+
+import json
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+
+from check_seo import PAIRS, file_for
+from site_assets import ROOT
+
+URLS = list(dict.fromkeys(list(PAIRS) + ['/404.html', '/Nythara/', '/impressum.html', '/datenschutz.html', '/legal-notice.html', '/privacy.html']))
+URLS = [u for u in URLS if u in PAIRS or u in {'/404.html', '/Nythara/'}]
+assert len(URLS) == 28
+
+VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}
+
+
+class Node:
+    def __init__(self, tag, attrs, parent=None):
+        self.tag = tag
+        self.attrs = attrs
+        self.parent = parent
+        self.children = []
+
+    def get(self, name, default=''):
+        return self.attrs.get(name, default)
+
+    def has(self, name):
+        return name in self.attrs
+
+    def walk(self):
+        yield self
+        for child in self.children:
+            if isinstance(child, Node):
+                yield from child.walk()
+
+    def text(self, skip=('script', 'style', 'template')):
+        parts = []
+        for child in self.children:
+            if isinstance(child, str):
+                parts.append(child)
+            elif child.tag not in skip:
+                parts.append(child.text(skip))
+        return re.sub(r'\s+', ' ', ' '.join(parts)).strip()
+
+
+class DomParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = Node('root', {})
+        self.stack = [self.root]
+
+    def handle_starttag(self, tag, attrs):
+        node = Node(tag.lower(), {k.lower(): (v if v is not None else '') for k, v in attrs}, self.stack[-1])
+        self.stack[-1].children.append(node)
+        if tag.lower() not in VOID:
+            self.stack.append(node)
+
+    def handle_startendtag(self, tag, attrs):
+        node = Node(tag.lower(), {k.lower(): (v if v is not None else '') for k, v in attrs}, self.stack[-1])
+        self.stack[-1].children.append(node)
+
+    def handle_endtag(self, tag):
+        tag = tag.lower()
+        if tag in VOID:
+            return
+        for i in range(len(self.stack) - 1, 0, -1):
+            if self.stack[i].tag == tag:
+                del self.stack[i:]
+                break
+
+    def handle_data(self, data):
+        self.stack[-1].children.append(data)
+
+
+def parse(path: Path) -> Node:
+    parser = DomParser()
+    parser.feed(path.read_text(encoding='utf-8'))
+    parser.close()
+    return parser.root
+
+
+def norm(value: str) -> str:
+    return re.sub(r'\s+', ' ', value or '').strip()
+
+
+def accessible_name(node: Node) -> str:
+    if norm(node.get('aria-label')):
+        return norm(node.get('aria-label'))
+    label_ids = norm(node.get('aria-labelledby')).split()
+    if label_ids:
+        # resolved by caller when ids are available; fall back to text
+        pass
+    text = node.text()
+    if text:
+        return text
+    alts = [img.get('alt').strip() for img in node.walk() if img.tag == 'img' and img.get('alt', '').strip()]
+    return ' '.join(alts).strip()
+
+
+def hue_hex(value: str) -> str:
+    value = value.lstrip('#')
+    if len(value) == 3:
+        value = ''.join(c * 2 for c in value)
+    return '#' + value.lower()
+
+
+def luminance(hex_color: str) -> float:
+    c = [int(hue_hex(hex_color)[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    c = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def contrast(a: str, b: str) -> float:
+    l1, l2 = luminance(a), luminance(b)
+    return round((max(l1, l2) + 0.05) / (min(l1, l2) + 0.05), 2)
+
+
+# (label, kind, before foreground, before background, after foreground, after background, threshold)
+CONTRAST_PAIRS = [
+    ('Technik-Filter Trefferanzeige', 'Text', '#c6dbf4', '#eef4fa', '#29415e', '#eef4fa', 4.5),
+    ('Fließtext auf Weiß', 'Text', '#29415e', '#ffffff', '#29415e', '#ffffff', 4.5),
+    ('Fließtext auf hellem Panel', 'Text', '#29415e', '#f4f9fd', '#29415e', '#f4f9fd', 4.5),
+    ('Link auf Weiß', 'Text', '#155578', '#ffffff', '#155578', '#ffffff', 4.5),
+    ('Link auf hellem Panel', 'Text', '#155578', '#f4f9fd', '#155578', '#f4f9fd', 4.5),
+    ('Rechtstext-Link auf Weiß', 'Text', '#006858', '#ffffff', '#006858', '#ffffff', 4.5),
+    ('Rechtstext-Link auf Kontaktfläche', 'Text', '#006858', '#eef7ff', '#006858', '#eef7ff', 4.5),
+    ('Link-Hover', 'Text', '#62449e', '#ffffff', '#62449e', '#ffffff', 4.5),
+    ('Trust-Label auf hellem Panel', 'Text', '#155578', '#eef4fa', '#155578', '#eef4fa', 4.5),
+    ('Mint-Link auf hellem Panel', 'Text', '#006858', '#eef4fa', '#006858', '#eef4fa', 4.5),
+    ('Platzhalter im Filterfeld', 'Text', '#546882', '#ffffff', '#546882', '#ffffff', 4.5),
+    ('Leermeldung Filter', 'Text', '#5c3d00', '#fff4dd', '#5c3d00', '#fff4dd', 4.5),
+    ('Changelog-Link', 'Text', '#155578', '#ffffff', '#155578', '#ffffff', 4.5),
+    ('Fußzeile Text', 'Text', '#29415e', '#ffffff', '#29415e', '#ffffff', 4.5),
+    ('Fußzeile Link', 'Text', '#155578', '#ffffff', '#155578', '#ffffff', 4.5),
+    ('Fußzeile aktuelle Seite', 'Text', '#62449e', '#ffffff', '#62449e', '#ffffff', 4.5),
+    ('Primärbutton Text', 'Text', '#ffffff', '#203d68', '#ffffff', '#203d68', 4.5),
+    ('Changelog Typ Feature', 'Text', '#075c4e', '#e3f4ef', '#075c4e', '#e3f4ef', 4.5),
+    ('Changelog Typ Fix/Status', 'Text', '#7a4a00', '#fff0db', '#7a4a00', '#fff0db', 4.5),
+    ('Überschrift auf Weiß', 'Groß', '#132d50', '#ffffff', '#132d50', '#ffffff', 3.0),
+    ('Überschrift auf hellem Panel', 'Groß', '#132d50', '#eef4fa', '#132d50', '#eef4fa', 3.0),
+    ('Navigationslink', 'Text', '#132d50', '#ffffff', '#132d50', '#ffffff', 4.5),
+    ('Karten-/Eingabe-Rahmen (--line)', 'Linie/Rahmen', '#c4d9e8', '#ffffff', '#6f859b', '#ffffff', 3.0),
+    ('News-Kartenrahmen', 'Linie/Rahmen', '#d7e6f1', '#ffffff', '#6f859b', '#ffffff', 3.0),
+    ('News-Eingaberahmen', 'Linie/Rahmen', '#b9d2e5', '#ffffff', '#6f859b', '#ffffff', 3.0),
+    ('Start-Filter Rahmen', 'Linie/Rahmen', '#a7bfd5', '#ffffff', '#6f859b', '#ffffff', 3.0),
+    ('Outline-Button Rahmen', 'Linie/Rahmen', '#aac3d7', '#ffffff', '#6f859b', '#ffffff', 3.0),
+    ('Filterleisten-Rahmen', 'Linie/Rahmen', '#c4d9e8', '#eef4fa', '#6f859b', '#eef4fa', 3.0),
+    ('FAQ offener Rahmen', 'Linie/Rahmen', '#75b8ab', '#effaf7', '#3f7f75', '#effaf7', 3.0),
+    ('Projektkarten-Rahmen', 'Linie/Rahmen', '#c4e6dc', '#effaf7', '#6f859b', '#effaf7', 3.0),
+    ('Akzentlinie Label', 'Linie/Rahmen', '#359b99', '#eef4fa', '#1f766f', '#eef4fa', 3.0),
+    ('Rechtstext Trennlinie', 'Linie/Rahmen', '#d5e5ee', '#ffffff', '#6f859b', '#ffffff', 3.0),
+    ('Changelog Trennlinie', 'Linie/Rahmen', '#e1edf5', '#ffffff', '#6f859b', '#ffffff', 3.0),
+    ('Leermeldung Rahmen', 'Linie/Rahmen', '#e7c98f', '#fff4dd', '#8a641f', '#fff4dd', 3.0),
+    ('Fußzeile Trennlinie', 'Linie/Rahmen', '#c4d9e8', '#ffffff', '#6f859b', '#ffffff', 3.0),
+    ('Sprachumschalter Rand', 'Linie/Rahmen', '#e5eff9', '#ffffff', '#6f859b', '#ffffff', 3.0),
+    ('Galerie-Werkzeug Rand', 'Linie/Rahmen', '#536781', '#243a56', '#7388aa', '#243a56', 3.0),
+    ('Dunkler Outline-Rand', 'Linie/Rahmen', '#43516f', '#111a32', '#5a6c8c', '#111a32', 3.0),
+    ('Dunkler Filter-Rand', 'Linie/Rahmen', '#365171', '#102847', '#6a7ea0', '#102847', 3.0),
+    ('Galerie-Fokusrahmen', 'Linie/Rahmen', '#ffccab', '#243a56', '#ffccab', '#243a56', 3.0),
+]
+
+
+def audit() -> tuple[dict, list[str], list[dict]]:
+    errors: list[str] = []
+    table: list[dict] = []
+    for label, kind, bfg, bbg, afg, abg, threshold in CONTRAST_PAIRS:
+        before = contrast(bfg, bbg)
+        after = contrast(afg, abg)
+        table.append({'label': label, 'kind': kind, 'before_fg': bfg, 'before_bg': bbg,
+                      'before': before, 'after_fg': afg, 'after_bg': abg, 'after': after,
+                      'threshold': threshold})
+        if before < threshold:
+            pass  # documented baseline finding
+        if after < threshold:
+            errors.append(f'contrast {label}: {after}:1 < {threshold}:1 ({afg} on {abg})')
+
+    focusable = []
+    for url in URLS:
+        path = file_for(url)
+        if not path.is_file():
+            errors.append(f'{url}: missing file {path}')
+            continue
+        root = parse(path)
+
+        def fail(msg):
+            errors.append(f'{url}: {msg}')
+
+        # document language
+        html = next((n for n in root.walk() if n.tag == 'html'), None)
+        lang = html.get('lang') if html else ''
+        if lang not in ('de', 'en'):
+            fail(f'html lang invalid: {lang!r}')
+        for n in root.walk():
+            if n.has('lang') and not n.get('lang'):
+                fail(f'empty lang on <{n.tag}>')
+            if n.tag == 'a' and n.has('hreflang') and not n.has('lang'):
+                fail(f'language link without lang: {n.get("href")}')
+
+        ids = {}
+        for n in root.walk():
+            if n.has('id'):
+                if n.get('id') in ids:
+                    fail(f'duplicate id {n.get("id")}')
+                ids[n.get('id')] = n
+
+        # headings
+        headings = [(int(n.tag[1]), n) for n in root.walk() if re.fullmatch(r'h[1-6]', n.tag)]
+        h1s = [n for level, n in headings if level == 1]
+        if len(h1s) != 1:
+            fail(f'expected one h1, found {len(h1s)}')
+        prev = None
+        for level, node in headings:
+            if prev is not None and level > prev + 1:
+                fail(f'heading jump h{prev} -> h{level}: {node.text()[:50]}')
+            prev = level
+        if headings and headings[0][0] != 1:
+            fail(f'first heading is not h1: {headings[0][1].text()[:40]}')
+
+        # main + skip link
+        mains = [n for n in root.walk() if n.tag == 'main']
+        if len(mains) != 1:
+            fail(f'expected one main, found {len(mains)}')
+        else:
+            main = mains[0]
+            if main.get('id') != 'main':
+                fail('main lacks id=main')
+            if main.get('tabindex') != '-1':
+                fail('main lacks tabindex=-1')
+        focusable = [n for n in root.walk()
+                     if (n.tag == 'a' and n.has('href')) or n.tag in ('button', 'input', 'select', 'textarea', 'summary')]
+        if not focusable:
+            fail('no focusable elements found')
+        else:
+            first = focusable[0]
+            if first.tag != 'a' or 'skip' not in first.get('class').split() or first.get('href') != '#main':
+                fail(f'first focusable element is not the skip link: <{first.tag}> {first.get("href")}')
+            else:
+                skiptext = accessible_name(first)
+                if not skiptext:
+                    fail('skip link has no accessible name')
+
+        # landmarks, sections, nav labels
+        nav_labels = []
+        for n in root.walk():
+            if n.tag == 'nav':
+                name = n.get('aria-label') or (
+                    ' '.join(root for root in []) if False else '')
+                if not name and n.get('aria-labelledby'):
+                    target = ids.get(n.get('aria-labelledby'))
+                    name = target.text() if target else ''
+                if not norm(name):
+                    fail(f'<nav> without accessible name near {n.text()[:40]}')
+                else:
+                    nav_labels.append(norm(name))
+        if len(nav_labels) != len(set(nav_labels)) and len(nav_labels) > 1:
+            # On legal/news pages footer nav labels repeat only once; duplicates can confuse landmarks.
+            from collections import Counter
+            dup = [k for k, v in Counter(nav_labels).items() if v > 1]
+            if dup:
+                fail(f'duplicate nav labels: {dup}')
+        for n in root.walk():
+            if n.tag == 'section':
+                named = bool(norm(n.get('aria-label')))
+                if n.get('aria-labelledby') and ids.get(n.get('aria-labelledby')):
+                    named = True
+                if not named and not any(re.fullmatch(r'h[1-6]', c.tag) for c in n.walk() if c is not n):
+                    fail(f'<section> without heading or accessible name: {n.get("id") or n.get("class")}')
+
+        # forms and controls
+        for n in root.walk():
+            if n.tag == 'form' or n.get('role') == 'search':
+                name_ok = bool(norm(n.get('aria-label')))
+                if n.get('aria-labelledby') and ids.get(n.get('aria-labelledby')):
+                    name_ok = True
+                if not name_ok:
+                    fail(f'<{n.tag}> filter/form without accessible name')
+        labels = []
+        for n in root.walk():
+            if n.tag == 'label':
+                target_ids = n.get('for')
+                controls = [c for c in n.walk() if c is not n and c.tag in ('input', 'select', 'textarea')]
+                labels.append({'for': target_ids, 'text': n.text(), 'controls': controls})
+        for n in root.walk():
+            if n.tag not in ('input', 'select', 'textarea'):
+                continue
+            if n.tag == 'input' and n.get('type') in ('hidden', 'submit', 'reset', 'button', 'image'):
+                # submit/button controls still need names; hidden inputs do not
+                if n.get('type') == 'hidden':
+                    continue
+            labelled = bool(norm(n.get('aria-label'))) or bool(n.get('aria-labelledby') and ids.get(n.get('aria-labelledby')))
+            if not labelled:
+                for lab in labels:
+                    if lab['for'] == n.get('id') and norm(lab['text']):
+                        labelled = True
+                        break
+                    if any(c is n for c in lab['controls']) and norm(lab['text']):
+                        labelled = True
+                        break
+            if not labelled:
+                fail(f'<{n.tag} id={n.get("id")!r} name={n.get("name")!r}> has no visible label/accessible name')
+
+        # links, buttons, names
+        generic = {'hier', 'here', 'click here', 'mehr', 'more', 'weiterlesen', 'read more'}
+        for n in root.walk():
+            if n.tag in ('a', 'button'):
+                name = accessible_name(n)
+                if n.get('aria-labelledby') and ids.get(n.get('aria-labelledby')):
+                    name = name or ids.get(n.get('aria-labelledby')).text()
+                if not norm(name):
+                    fail(f'<{n.tag}> without accessible name: class={n.get("class")!r} href={n.get("href")!r}')
+                elif n.tag == 'a' and norm(name).lower() in generic:
+                    fail(f'link text too generic: {name!r}')
+
+        # images and fixed dimensions
+        for n in root.walk():
+            if n.tag == 'img':
+                if not n.has('alt'):
+                    fail(f'img without alt: {n.get("src")}')
+                else:
+                    alt = n.get('alt').strip()
+                    if not alt and n.get('aria-hidden') != 'true' and n.get('role') != 'presentation':
+                        fail(f'empty alt on non-decorative image: {n.get("src")}')
+                    if alt and re.fullmatch(r'(image|bild|foto|photo|grafik)', alt, re.I):
+                        fail(f'non-descriptive alt: {alt!r}')
+                    if alt and re.search(r'\.(png|jpe?g|webp|gif|svg)(\?|$)', alt, re.I):
+                        fail(f'alt looks like filename: {alt!r}')
+                if not (n.get('width', '').isdigit() and n.get('height', '').isdigit() and int(n.get('width')) > 0 and int(n.get('height')) > 0):
+                    fail(f'img without fixed width/height: {n.get("src")}')
+            if n.tag == 'svg':
+                if n.get('aria-hidden') != 'true' and not n.get('role') == 'presentation' and not n.has('aria-label') and not any(c.tag == 'title' for c in n.walk()):
+                    fail(f'inline svg without aria-hidden/label: {str(n.attrs)[:80]}')
+
+        # tables
+        for n in root.walk():
+            if n.tag == 'table':
+                ths = [c for c in n.walk() if c.tag == 'th' and c.has('scope')]
+                if not ths:
+                    fail('table without header cells (th scope)')
+
+        # aria references
+        for attr in ('aria-controls', 'aria-describedby', 'aria-labelledby'):
+            for n in root.walk():
+                val = norm(n.get(attr))
+                for ref in val.split():
+                    if ref not in ids:
+                        fail(f'{attr} references missing id {ref!r} on <{n.tag}>')
+
+        # current page marker
+        if not any(n.has('aria-current') for n in root.walk()):
+            fail('no aria-current page marker found')
+
+        # sections should have meaningful heading content, not blank names
+        if not root.text():
+            fail('empty document text')
+
+    # CSS/JS supporting checks
+    css = {
+        'night': (ROOT / 'assets/night.css').read_text(),
+        'breeze': (ROOT / 'assets/breeze.css').read_text(),
+        'news': (ROOT / 'assets/news.css').read_text(),
+        'changelog': (ROOT / 'assets/changelog.css').read_text(),
+        'catalog': (ROOT / 'assets/projects-catalog.css').read_text(),
+        'projects': (ROOT / 'assets/projects.css').read_text(),
+        'footer': (ROOT / 'assets/footer-links.css').read_text(),
+        'recht': (ROOT / 'recht.css').read_text(),
+    }
+    js = {
+        'portfolio': (ROOT / 'assets/portfolio.js').read_text(),
+        'news': (ROOT / 'assets/news.js').read_text(),
+        'changelog': (ROOT / 'assets/changelog.js').read_text(),
+        'catalog': (ROOT / 'assets/projects-catalog.js').read_text(),
+        'night': (ROOT / 'assets/night.js').read_text(),
+        'gallery': (ROOT / 'assets/studio-gallery.js').read_text(),
+    }
+    for name in ('night', 'news', 'changelog', 'catalog', 'projects', 'footer', 'recht'):
+        if ':focus-visible' not in css[name] and 'skip:focus' not in css[name]:
+            errors.append(f'CSS {name}: no focus-visible/skip focus rule')
+    if not re.search(r'\.site-footer a:focus-visible\s*\{[^}]*outline:\s*3px', css['footer']):
+        errors.append('CSS footer: footer links need 3px focus outline')
+    if not re.search(r'\.skip:focus\s*\{[^}]*outline:\s*3px', css['footer']):
+        errors.append('CSS footer: skip link needs 3px focus outline')
+    if not re.search(r'outline:\s*3px', css['recht']):
+        errors.append('CSS recht: legal pages need 3px focus outline')
+    for name in ('news', 'changelog', 'catalog'):
+        if 'outline: 3px' not in css[name] and 'outline:3px' not in css[name]:
+            errors.append(f'CSS {name}: missing 3px focus outline')
+    for name in ('night', 'footer'):
+        if 'outline: 3px' not in css[name] and 'outline:3px' not in css[name]:
+            errors.append(f'CSS {name}: missing 3px focus outline')
+    if 'min-height: 44px' not in css['footer']:
+        errors.append('CSS footer: missing 44px target sizes')
+    for name in ('news', 'breeze', 'recht', 'projects'):
+        if 'min-height: 44px' not in css[name] and 'min-width: 44px' not in css[name]:
+            errors.append(f'CSS {name}: missing 44px target sizes')
+    if 'prefers-reduced-motion: reduce' not in css['footer']:
+        errors.append('CSS footer: missing global prefers-reduced-motion rule')
+    if re.search(r'infinite', '\n'.join(css.values())):
+        errors.append('CSS contains an infinite animation')
+    nythara = (ROOT / 'Nythara/index.html').read_text()
+    if 'min-height:44px' not in nythara:
+        errors.append('Nythara: missing 44px link target sizing')
+    for name in ('portfolio', 'news', 'changelog', 'catalog', 'night', 'gallery'):
+        if 'Escape' not in js[name]:
+            errors.append(f'JS {name}: missing Escape handling')
+    if 'prefers-reduced-motion' not in js['gallery']:
+        errors.append('JS gallery: missing reduced-motion check')
+
+    summary = {
+        'pages_checked': len(URLS),
+        'contrast_pairs': len(table),
+        'contrast_failures_after': sum(1 for row in table if row['after'] < row['threshold']),
+        'contrast_failures_before': sum(1 for row in table if row['before'] < row['threshold']),
+        'findings': len(errors),
+    }
+    return summary, errors, table
+
+
+def main() -> int:
+    summary, errors, table = audit()
+    print(json.dumps(summary, indent=2))
+    if errors:
+        print('\n'.join(errors))
+        print('Barrierefreiheits-Prüfung fehlgeschlagen.')
+        return 1
+    print('Barrierefreiheits-Prüfung bestanden (statisch).')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

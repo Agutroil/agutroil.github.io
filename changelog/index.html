@@ -55,7 +55,7 @@
       "name": "Agutroil",
       "alternateName": "Anton Deister",
       "url": "https://agutroil.github.io/",
-      "version": "1.07.0",
+      "version": "1.08.0",
       "inLanguage": [
         "de"
       ],
@@ -77,7 +77,7 @@
         "@id": "https://agutroil.github.io/#website",
         "name": "Agutroil",
         "url": "https://agutroil.github.io/",
-        "version": "1.07.0",
+        "version": "1.08.0",
         "author": {
           "@id": "https://agutroil.github.io/#person"
         },
@@ -484,7 +484,7 @@
         </nav>
       </div>
     </header>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section class="wrap news-page changelog-page" id="changelog" tabindex="-1">
         <p class="label">Agutroil · Changelog</p>
         <h1>Changelog</h1>
@@ -493,21 +493,21 @@
           <a class="outline" href="/changelog/changelog.xml">RSS-Feed</a>
           <a class="outline" href="/neuigkeiten/">Neuigkeiten</a>
         </nav>
-        <form class="news-filters changelog-filters" id="changelog-filters" method="get" action="/changelog/" hidden="">
+        <form class="news-filters changelog-filters" id="changelog-filters" method="get" action="/changelog/" aria-label="Changelog filtern" hidden="">
           <div class="news-filter-field">
             <label for="changelog-search">Suche</label>
-            <input type="search" id="changelog-search" name="q" autocomplete="off" placeholder="Version, Stichwort oder Änderung suchen …" />
+            <input type="search" id="changelog-search" name="q" autocomplete="off" aria-controls="changelog-list" aria-describedby="changelog-count changelog-empty" placeholder="Version, Stichwort oder Änderung suchen …" />
           </div>
           <div class="news-filter-field">
             <label for="changelog-type">Typ</label>
-            <select id="changelog-type" name="type">
+            <select id="changelog-type" name="type" aria-describedby="changelog-count changelog-empty">
               <option value="">Alle Typen</option>
               <option value="feature">Erweiterung</option><option value="fix">Fehlerbehebung</option>
             </select>
           </div>
           <div class="news-filter-field">
             <label for="changelog-year">Jahr</label>
-            <select id="changelog-year" name="year">
+            <select id="changelog-year" name="year" aria-describedby="changelog-count changelog-empty">
               <option value="">Alle Jahre</option>
               <option value="2027">2027</option><option value="2026">2026</option>
             </select>
@@ -516,8 +516,8 @@
             <button type="button" class="outline" id="changelog-reset">Zurücksetzen</button>
           </div>
         </form>
-        <p class="news-count" id="changelog-count" role="status" aria-live="polite">47 Versionen</p>
-        <p class="news-empty" id="changelog-empty" hidden="">Keine Einträge passen zu den gewählten Filtern. Setze die Filter zurück oder ändere die Suche.</p>
+        <p class="news-count" id="changelog-count" role="status" aria-live="polite" aria-atomic="true">47 Versionen</p>
+        <p class="news-empty" id="changelog-empty" role="status" aria-live="polite" hidden="">Keine Einträge passen zu den gewählten Filtern. Setze die Filter zurück oder ändere die Suche.</p>
         <nav class="timeline-nav changelog-jump-nav" aria-label="Sprungmarken">
           <a class="outline" href="#major-1">Faltora 1.x</a><a class="outline" href="#major-0">Faltora 0.x</a>
         </nav>
@@ -525,10 +525,10 @@
         <section class="changelog-major" id="major-1" aria-labelledby="major-1-title">
           <h2 id="major-1-title">Faltora 1.x</h2>
           <div class="changelog-entries">
-        <article class="changelog-entry" data-type="fix" data-year="2027" data-search="1.29.0 2027-01-01 fix fehlerbehebung englische designnamen und englische zahlenformate bereinigt. die englische designauswahl zeigt verständliche namen wie „hair salon“, „streak“, „urban cut“ und „natural light“ statt „friseur“ oder roher ids. kontrastwerte, größenangaben, zeitangaben und modulsummen verwenden auf englisch dezimalpunkt und tausenderkomma.">
+        <article class="changelog-entry" aria-labelledby="v1-29-0-version" data-type="fix" data-year="2027" data-search="1.29.0 2027-01-01 fix fehlerbehebung englische designnamen und englische zahlenformate bereinigt. die englische designauswahl zeigt verständliche namen wie „hair salon“, „streak“, „urban cut“ und „natural light“ statt „friseur“ oder roher ids. kontrastwerte, größenangaben, zeitangaben und modulsummen verwenden auf englisch dezimalpunkt und tausenderkomma.">
           <details class="changelog-details" id="v1-29-0" open="">
             <summary>
-              <span class="changelog-version">Faltora 1.29.0</span>
+              <span class="changelog-version" id="v1-29-0-version">Faltora 1.29.0</span>
               <time datetime="2027-01-01">2027-01-01</time>
               <span class="changelog-type type-fix">Fehlerbehebung</span>
               <span class="changelog-summary-text">Englische Designnamen und englische Zahlenformate bereinigt.</span>
@@ -543,10 +543,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="fix" data-year="2027" data-search="1.28.1 2027-01-01 fix fehlerbehebung feinschliff der oberfläche: vier darstellungsfehler behoben und die versionsanzeige zentralisiert. verlauf, fußzeile, öffnungszeiten-auswahl und studio-panels werden auf desktop und mobil sauber dargestellt. die version stammt aus einer zentralen quelle; build-nummern werden nicht mehr angezeigt. die oberfläche zeigt die version einheitlich in zweistelliger schreibweise. faltora 1.28.1 behebt vier darstellungsfehler zentrale versionsverwaltung im faltora-cms">
+        <article class="changelog-entry" aria-labelledby="v1-28-1-version" data-type="fix" data-year="2027" data-search="1.28.1 2027-01-01 fix fehlerbehebung feinschliff der oberfläche: vier darstellungsfehler behoben und die versionsanzeige zentralisiert. verlauf, fußzeile, öffnungszeiten-auswahl und studio-panels werden auf desktop und mobil sauber dargestellt. die version stammt aus einer zentralen quelle; build-nummern werden nicht mehr angezeigt. die oberfläche zeigt die version einheitlich in zweistelliger schreibweise. faltora 1.28.1 behebt vier darstellungsfehler zentrale versionsverwaltung im faltora-cms">
           <details class="changelog-details" id="v1-28-1">
             <summary>
-              <span class="changelog-version">Faltora 1.28.1</span>
+              <span class="changelog-version" id="v1-28-1-version">Faltora 1.28.1</span>
               <time datetime="2027-01-01">2027-01-01</time>
               <span class="changelog-type type-fix">Fehlerbehebung</span>
               <span class="changelog-summary-text">Feinschliff der Oberfläche: vier Darstellungsfehler behoben und die Versionsanzeige zentralisiert.</span>
@@ -562,10 +562,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2027" data-search="1.28.0 2027-01-01 feature erweiterung die sichtbare oberfläche, beispieldaten und formularseite sind vollständig auf deutsch und englisch verfügbar. alle sichtbaren texte in verwaltung, einrichtung und kundenwebsite liegen in beiden sprachen vor. englische beispieldaten und eine gestaltete öffentliche formularseite ergänzt. der sprachwechsel erhält inhalte, bilder und einstellungen.">
+        <article class="changelog-entry" aria-labelledby="v1-28-0-version" data-type="feature" data-year="2027" data-search="1.28.0 2027-01-01 feature erweiterung die sichtbare oberfläche, beispieldaten und formularseite sind vollständig auf deutsch und englisch verfügbar. alle sichtbaren texte in verwaltung, einrichtung und kundenwebsite liegen in beiden sprachen vor. englische beispieldaten und eine gestaltete öffentliche formularseite ergänzt. der sprachwechsel erhält inhalte, bilder und einstellungen.">
           <details class="changelog-details" id="v1-28-0">
             <summary>
-              <span class="changelog-version">Faltora 1.28.0</span>
+              <span class="changelog-version" id="v1-28-0-version">Faltora 1.28.0</span>
               <time datetime="2027-01-01">2027-01-01</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Die sichtbare Oberfläche, Beispieldaten und Formularseite sind vollständig auf Deutsch und Englisch verfügbar.</span>
@@ -581,10 +581,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="fix" data-year="2027" data-search="1.27.0 2027-01-01 fix fehlerbehebung kundenprobe teil 2: hinweise zur wiederherstellung und zu öffnungszeiten verständlicher gemacht. der hinweis nach dem wiederherstellen nennt die richtige reihenfolge: entwurf übernehmen, dann veröffentlichen. veraltete freitext-hinweise zu öffnungszeiten werden ausgeblendet, wenn gültige strukturierte zeiten vorliegen. hilfreiche zusatzhinweise bleiben sichtbar; beschädigte daten fallen weiterhin sicher auf den hinweistext zurück.">
+        <article class="changelog-entry" aria-labelledby="v1-27-0-version" data-type="fix" data-year="2027" data-search="1.27.0 2027-01-01 fix fehlerbehebung kundenprobe teil 2: hinweise zur wiederherstellung und zu öffnungszeiten verständlicher gemacht. der hinweis nach dem wiederherstellen nennt die richtige reihenfolge: entwurf übernehmen, dann veröffentlichen. veraltete freitext-hinweise zu öffnungszeiten werden ausgeblendet, wenn gültige strukturierte zeiten vorliegen. hilfreiche zusatzhinweise bleiben sichtbar; beschädigte daten fallen weiterhin sicher auf den hinweistext zurück.">
           <details class="changelog-details" id="v1-27-0">
             <summary>
-              <span class="changelog-version">Faltora 1.27.0</span>
+              <span class="changelog-version" id="v1-27-0-version">Faltora 1.27.0</span>
               <time datetime="2027-01-01">2027-01-01</time>
               <span class="changelog-type type-fix">Fehlerbehebung</span>
               <span class="changelog-summary-text">Kundenprobe Teil 2: Hinweise zur Wiederherstellung und zu Öffnungszeiten verständlicher gemacht.</span>
@@ -600,10 +600,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2027" data-search="1.26.0 2027-01-01 feature erweiterung lokaler katalog und updates ohne internet. ein lokaler katalog listet kern, studio, vorlagen und beispieldaten mit größe und prüfsumme. beispieldaten lassen sich über die oberfläche installieren und restlos entfernen. ein update von 1.25.0 auf 1.26.0 erhält kundendaten feldgenau und rollt bei fehlern sicher zurück. der update-bereich meldet fehlende oder beschädigte katalogdaten verständlich, ohne die website zu stören.">
+        <article class="changelog-entry" aria-labelledby="v1-26-0-version" data-type="feature" data-year="2027" data-search="1.26.0 2027-01-01 feature erweiterung lokaler katalog und updates ohne internet. ein lokaler katalog listet kern, studio, vorlagen und beispieldaten mit größe und prüfsumme. beispieldaten lassen sich über die oberfläche installieren und restlos entfernen. ein update von 1.25.0 auf 1.26.0 erhält kundendaten feldgenau und rollt bei fehlern sicher zurück. der update-bereich meldet fehlende oder beschädigte katalogdaten verständlich, ohne die website zu stören.">
           <details class="changelog-details" id="v1-26-0">
             <summary>
-              <span class="changelog-version">Faltora 1.26.0</span>
+              <span class="changelog-version" id="v1-26-0-version">Faltora 1.26.0</span>
               <time datetime="2027-01-01">2027-01-01</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Lokaler Katalog und Updates ohne Internet.</span>
@@ -620,10 +620,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.25.0 2026-12-31 feature erweiterung leistung und barrierefreiheit deutlich verbessert. datenbankzugriffe, import und wiederherstellung wurden für große bestände beschleunigt. tastaturbedienung, dialoge, formularfehler und zoom bis 400 % wurden systematisch geprüft und nachgebessert. kontraste, schriftgrößen und reduzierte bewegung sind für alle vorlagen abgesichert. die startseite bleibt leichtgewichtig und ohne eigenes javascript nutzbar.">
+        <article class="changelog-entry" aria-labelledby="v1-25-0-version" data-type="feature" data-year="2026" data-search="1.25.0 2026-12-31 feature erweiterung leistung und barrierefreiheit deutlich verbessert. datenbankzugriffe, import und wiederherstellung wurden für große bestände beschleunigt. tastaturbedienung, dialoge, formularfehler und zoom bis 400 % wurden systematisch geprüft und nachgebessert. kontraste, schriftgrößen und reduzierte bewegung sind für alle vorlagen abgesichert. die startseite bleibt leichtgewichtig und ohne eigenes javascript nutzbar.">
           <details class="changelog-details" id="v1-25-0">
             <summary>
-              <span class="changelog-version">Faltora 1.25.0</span>
+              <span class="changelog-version" id="v1-25-0-version">Faltora 1.25.0</span>
               <time datetime="2026-12-31">2026-12-31</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Leistung und Barrierefreiheit deutlich verbessert.</span>
@@ -640,10 +640,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.24.0 2026-12-31 feature erweiterung hostingfähigkeit und zugangsschutz ausgebaut. faltora läuft auf gewöhnlichem php-webspace mit apache oder nginx, auch in unterordnern und ohne ssh. die installationspakete enthalten schutzregeln für private ordner und dateien. rollen, rechte, passwortwechsel, zwei-faktor-anmeldung und sitzungen wurden in echten umgebungen geprüft. ein fehler bei der wiederherstellung mit sqlite wurde behoben.">
+        <article class="changelog-entry" aria-labelledby="v1-24-0-version" data-type="feature" data-year="2026" data-search="1.24.0 2026-12-31 feature erweiterung hostingfähigkeit und zugangsschutz ausgebaut. faltora läuft auf gewöhnlichem php-webspace mit apache oder nginx, auch in unterordnern und ohne ssh. die installationspakete enthalten schutzregeln für private ordner und dateien. rollen, rechte, passwortwechsel, zwei-faktor-anmeldung und sitzungen wurden in echten umgebungen geprüft. ein fehler bei der wiederherstellung mit sqlite wurde behoben.">
           <details class="changelog-details" id="v1-24-0">
             <summary>
-              <span class="changelog-version">Faltora 1.24.0</span>
+              <span class="changelog-version" id="v1-24-0-version">Faltora 1.24.0</span>
               <time datetime="2026-12-31">2026-12-31</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Hostingfähigkeit und Zugangsschutz ausgebaut.</span>
@@ -660,10 +660,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.23.0 2026-12-31 feature erweiterung 16 module und der vollständige branchenkatalog sind nutzbar. alle 16 module lassen sich im studio aktivieren, einstellen, deaktivieren, exportieren und nach bestätigung löschen. inaktive module werden weder auf der website noch über direkte adressen ausgegeben. 20 auftragsbranchen mit 60 vorlagenentwürfen und eigenen neutralen flächenmotiven für neue branchen ergänzt. das lokale kontaktformular mit postfach, export und spamschutz ist enthalten.">
+        <article class="changelog-entry" aria-labelledby="v1-23-0-version" data-type="feature" data-year="2026" data-search="1.23.0 2026-12-31 feature erweiterung 16 module und der vollständige branchenkatalog sind nutzbar. alle 16 module lassen sich im studio aktivieren, einstellen, deaktivieren, exportieren und nach bestätigung löschen. inaktive module werden weder auf der website noch über direkte adressen ausgegeben. 20 auftragsbranchen mit 60 vorlagenentwürfen und eigenen neutralen flächenmotiven für neue branchen ergänzt. das lokale kontaktformular mit postfach, export und spamschutz ist enthalten.">
           <details class="changelog-details" id="v1-23-0">
             <summary>
-              <span class="changelog-version">Faltora 1.23.0</span>
+              <span class="changelog-version" id="v1-23-0-version">Faltora 1.23.0</span>
               <time datetime="2026-12-31">2026-12-31</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">16 Module und der vollständige Branchenkatalog sind nutzbar.</span>
@@ -680,10 +680,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.22.0 2026-12-31 feature erweiterung zwischenstand: branchenkatalog auf 20 auftragsbranchen umgestellt und formularmodul begonnen. acht neue branchen und die dazugehörigen inhalte, layouts und bildflächen wurden vorbereitet. ein lokales formularmodul mit postfach, spamschutz, export und bestätigtem löschen entstand. die englische fußzeile wurde bei sprachwechsel korrigiert.">
+        <article class="changelog-entry" aria-labelledby="v1-22-0-version" data-type="feature" data-year="2026" data-search="1.22.0 2026-12-31 feature erweiterung zwischenstand: branchenkatalog auf 20 auftragsbranchen umgestellt und formularmodul begonnen. acht neue branchen und die dazugehörigen inhalte, layouts und bildflächen wurden vorbereitet. ein lokales formularmodul mit postfach, spamschutz, export und bestätigtem löschen entstand. die englische fußzeile wurde bei sprachwechsel korrigiert.">
           <details class="changelog-details" id="v1-22-0">
             <summary>
-              <span class="changelog-version">Faltora 1.22.0</span>
+              <span class="changelog-version" id="v1-22-0-version">Faltora 1.22.0</span>
               <time datetime="2026-12-31">2026-12-31</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Zwischenstand: Branchenkatalog auf 20 Auftragsbranchen umgestellt und Formularmodul begonnen.</span>
@@ -699,10 +699,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.21.0 2026-12-31 feature erweiterung vorlagen-nacharbeit, brancheninhalte und tabellen für menü und fahrzeuge. menü- und fahrzeuglisten unterstützen erweiterte tabellen; ältere formate bleiben gültig. bilder werden auf englischen seiten und in unterordnern zuverlässig mit korrekten pfaden geladen. alle 20 branchen erhielten zweisprachige inhalte, bilder mit alternativtexten und passende module. 60 vorlagenentwürfe wurden einzeln in deutsch und englisch auf desktop und mobil geprüft.">
+        <article class="changelog-entry" aria-labelledby="v1-21-0-version" data-type="feature" data-year="2026" data-search="1.21.0 2026-12-31 feature erweiterung vorlagen-nacharbeit, brancheninhalte und tabellen für menü und fahrzeuge. menü- und fahrzeuglisten unterstützen erweiterte tabellen; ältere formate bleiben gültig. bilder werden auf englischen seiten und in unterordnern zuverlässig mit korrekten pfaden geladen. alle 20 branchen erhielten zweisprachige inhalte, bilder mit alternativtexten und passende module. 60 vorlagenentwürfe wurden einzeln in deutsch und englisch auf desktop und mobil geprüft.">
           <details class="changelog-details" id="v1-21-0">
             <summary>
-              <span class="changelog-version">Faltora 1.21.0</span>
+              <span class="changelog-version" id="v1-21-0-version">Faltora 1.21.0</span>
               <time datetime="2026-12-31">2026-12-31</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Vorlagen-Nacharbeit, Brancheninhalte und Tabellen für Menü und Fahrzeuge.</span>
@@ -719,10 +719,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.20.0 2026-12-31 feature erweiterung 60 vorlagen für 20 branchen und ein vorlagenwechsel, der inhalte erhält. der katalog umfasst 60 vorlagen aus 20 branchen; friseur bleibt mit drei eigenen salonvorlagen vollständig. ein vorlagenwechsel sichert vorher den stand, legt eine version an und erhält texte, bilder und einstellungen. fehlende pflichtfelder werden vor dem wechsel klar angezeigt. ein darstellungsfehler in dunklen vorlagen und ein trennzeichen in leistungsbeschreibungen wurden behoben.">
+        <article class="changelog-entry" aria-labelledby="v1-20-0-version" data-type="feature" data-year="2026" data-search="1.20.0 2026-12-31 feature erweiterung 60 vorlagen für 20 branchen und ein vorlagenwechsel, der inhalte erhält. der katalog umfasst 60 vorlagen aus 20 branchen; friseur bleibt mit drei eigenen salonvorlagen vollständig. ein vorlagenwechsel sichert vorher den stand, legt eine version an und erhält texte, bilder und einstellungen. fehlende pflichtfelder werden vor dem wechsel klar angezeigt. ein darstellungsfehler in dunklen vorlagen und ein trennzeichen in leistungsbeschreibungen wurden behoben.">
           <details class="changelog-details" id="v1-20-0">
             <summary>
-              <span class="changelog-version">Faltora 1.20.0</span>
+              <span class="changelog-version" id="v1-20-0-version">Faltora 1.20.0</span>
               <time datetime="2026-12-31">2026-12-31</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">60 Vorlagen für 20 Branchen und ein Vorlagenwechsel, der Inhalte erhält.</span>
@@ -739,10 +739,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.19.0 2026-12-31 feature erweiterung medienverwaltung mit alternativtexten je sprache, zuschnitt und ersetzen. bilder erhalten alternativtexte auf deutsch und englisch sowie einen wählbaren bildausschnitt. die verwendungen eines bildes werden angezeigt; bilder lassen sich einzeln oder mehrfach ersetzen. kundenbilder sind gegen versehentliches überschreiben geschützt. die redaktion kann alternativtexte je sprache pflegen.">
+        <article class="changelog-entry" aria-labelledby="v1-19-0-version" data-type="feature" data-year="2026" data-search="1.19.0 2026-12-31 feature erweiterung medienverwaltung mit alternativtexten je sprache, zuschnitt und ersetzen. bilder erhalten alternativtexte auf deutsch und englisch sowie einen wählbaren bildausschnitt. die verwendungen eines bildes werden angezeigt; bilder lassen sich einzeln oder mehrfach ersetzen. kundenbilder sind gegen versehentliches überschreiben geschützt. die redaktion kann alternativtexte je sprache pflegen.">
           <details class="changelog-details" id="v1-19-0">
             <summary>
-              <span class="changelog-version">Faltora 1.19.0</span>
+              <span class="changelog-version" id="v1-19-0-version">Faltora 1.19.0</span>
               <time datetime="2026-12-31">2026-12-31</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Medienverwaltung mit Alternativtexten je Sprache, Zuschnitt und Ersetzen.</span>
@@ -759,10 +759,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.18.0 2026-12-31 feature erweiterung öffentliche suche und sichere steuerung des veröffentlichungszustands. eine lokale suche findet inhalte auf deutsch und englisch mit umlautbehandlung, ausschnitten und seitenaufteilung. seiten lassen sich zurückziehen; zurückgezogene fassungen verschwinden aus suche, sitemap und direkter adresse. wiederhergestellte seiten werden wieder normal veröffentlicht. die suche bleibt auch bei über 1.000 seiten reaktionsschnell.">
+        <article class="changelog-entry" aria-labelledby="v1-18-0-version" data-type="feature" data-year="2026" data-search="1.18.0 2026-12-31 feature erweiterung öffentliche suche und sichere steuerung des veröffentlichungszustands. eine lokale suche findet inhalte auf deutsch und englisch mit umlautbehandlung, ausschnitten und seitenaufteilung. seiten lassen sich zurückziehen; zurückgezogene fassungen verschwinden aus suche, sitemap und direkter adresse. wiederhergestellte seiten werden wieder normal veröffentlicht. die suche bleibt auch bei über 1.000 seiten reaktionsschnell.">
           <details class="changelog-details" id="v1-18-0">
             <summary>
-              <span class="changelog-version">Faltora 1.18.0</span>
+              <span class="changelog-version" id="v1-18-0-version">Faltora 1.18.0</span>
               <time datetime="2026-12-31">2026-12-31</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Öffentliche Suche und sichere Steuerung des Veröffentlichungszustands.</span>
@@ -779,10 +779,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="fix" data-year="2026" data-search="1.17.1 2026-12-31 fix fehlerbehebung korrekturen an sprache, vorschau und bausteinen. resttexte in der englischen einrichtung und weitere sprachstellen wurden bereinigt. die editor-vorschau zeigt die gewählte ausgabesprache korrekt. papierkorb, aktionsknöpfe und tabellen wurden besser dargestellt. die prüfung der 33 bausteine wurde auf 297 einzelprüfungen erweitert.">
+        <article class="changelog-entry" aria-labelledby="v1-17-1-version" data-type="fix" data-year="2026" data-search="1.17.1 2026-12-31 fix fehlerbehebung korrekturen an sprache, vorschau und bausteinen. resttexte in der englischen einrichtung und weitere sprachstellen wurden bereinigt. die editor-vorschau zeigt die gewählte ausgabesprache korrekt. papierkorb, aktionsknöpfe und tabellen wurden besser dargestellt. die prüfung der 33 bausteine wurde auf 297 einzelprüfungen erweitert.">
           <details class="changelog-details" id="v1-17-1">
             <summary>
-              <span class="changelog-version">Faltora 1.17.1</span>
+              <span class="changelog-version" id="v1-17-1-version">Faltora 1.17.1</span>
               <time datetime="2026-12-31">2026-12-31</time>
               <span class="changelog-type type-fix">Fehlerbehebung</span>
               <span class="changelog-summary-text">Korrekturen an Sprache, Vorschau und Bausteinen.</span>
@@ -799,10 +799,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.17.0 2026-12-31 feature erweiterung seitenbaum, dashboard, rollen und ein editor mit konfliktbehandlung. seiten lassen sich als baum ordnen, in den papierkorb verschieben, wiederherstellen und je sprache weiterleiten. ein dashboard zeigt kacheln, einstiegshilfen und offene probleme. rollen mit klaren rechten steuern bearbeiten, veröffentlichen und benutzerverwaltung. der redaktionseditor speichert automatisch, erkennt konflikte und wechselt die sprache ohne verlust.">
+        <article class="changelog-entry" aria-labelledby="v1-17-0-version" data-type="feature" data-year="2026" data-search="1.17.0 2026-12-31 feature erweiterung seitenbaum, dashboard, rollen und ein editor mit konfliktbehandlung. seiten lassen sich als baum ordnen, in den papierkorb verschieben, wiederherstellen und je sprache weiterleiten. ein dashboard zeigt kacheln, einstiegshilfen und offene probleme. rollen mit klaren rechten steuern bearbeiten, veröffentlichen und benutzerverwaltung. der redaktionseditor speichert automatisch, erkennt konflikte und wechselt die sprache ohne verlust.">
           <details class="changelog-details" id="v1-17-0">
             <summary>
-              <span class="changelog-version">Faltora 1.17.0</span>
+              <span class="changelog-version" id="v1-17-0-version">Faltora 1.17.0</span>
               <time datetime="2026-12-31">2026-12-31</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Seitenbaum, Dashboard, Rollen und ein Editor mit Konfliktbehandlung.</span>
@@ -819,10 +819,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.16.0 2026-12-31 feature erweiterung redaktionsseiten, papierkorb, weiterleitungen und benutzerrollen ergänzt. seiten unterstützen hierarchie, reihenfolge, papierkorb und wiederherstellen. öffentliche adressen liefern saubere weiterleitungen oder eine verständliche 404-seite. ein dashboard und eine benutzerverwaltung mit fähigkeiten je rolle erleichtern den einstieg. das telefonfeld in formularen wurde auf kleinen bildschirmen korrigiert.">
+        <article class="changelog-entry" aria-labelledby="v1-16-0-version" data-type="feature" data-year="2026" data-search="1.16.0 2026-12-31 feature erweiterung redaktionsseiten, papierkorb, weiterleitungen und benutzerrollen ergänzt. seiten unterstützen hierarchie, reihenfolge, papierkorb und wiederherstellen. öffentliche adressen liefern saubere weiterleitungen oder eine verständliche 404-seite. ein dashboard und eine benutzerverwaltung mit fähigkeiten je rolle erleichtern den einstieg. das telefonfeld in formularen wurde auf kleinen bildschirmen korrigiert.">
           <details class="changelog-details" id="v1-16-0">
             <summary>
-              <span class="changelog-version">Faltora 1.16.0</span>
+              <span class="changelog-version" id="v1-16-0-version">Faltora 1.16.0</span>
               <time datetime="2026-12-31">2026-12-31</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Redaktionsseiten, Papierkorb, Weiterleitungen und Benutzerrollen ergänzt.</span>
@@ -839,10 +839,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.15.0 2026-12-30 feature erweiterung update-system mit sicherung, migration und lasttests bis 100.000 einträge. updates prüfen kompatibilität, bieten einen probelauf und sichern vor der installation vollständig außerhalb des webroots. schlägt ein schritt fehl, wird der vorherige stand automatisch wiederhergestellt und der zustand bleibt prüfbar. die oberfläche zeigt status, sicherungszustand, zeitplanung, protokoll und messwerte. lastmessungen decken 100 bis 100.000 einträge für dateisystem und sqlite ab.">
+        <article class="changelog-entry" aria-labelledby="v1-15-0-version" data-type="feature" data-year="2026" data-search="1.15.0 2026-12-30 feature erweiterung update-system mit sicherung, migration und lasttests bis 100.000 einträge. updates prüfen kompatibilität, bieten einen probelauf und sichern vor der installation vollständig außerhalb des webroots. schlägt ein schritt fehl, wird der vorherige stand automatisch wiederhergestellt und der zustand bleibt prüfbar. die oberfläche zeigt status, sicherungszustand, zeitplanung, protokoll und messwerte. lastmessungen decken 100 bis 100.000 einträge für dateisystem und sqlite ab.">
           <details class="changelog-details" id="v1-15-0">
             <summary>
-              <span class="changelog-version">Faltora 1.15.0</span>
+              <span class="changelog-version" id="v1-15-0-version">Faltora 1.15.0</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Update-System mit Sicherung, Migration und Lasttests bis 100.000 Einträge.</span>
@@ -859,10 +859,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.14.0 2026-12-30 feature erweiterung datenbank- und speicherwechsel mit wechsel-assistent. ein studio-bereich zeigt aktive speicherart, schema-version, datensätze, größe und zustand. ein assistent führt in neun schritten zum zielspeicher, prüft kompatibilität, sichert vorher und prüft die vollständigkeit. ein wechsel lässt sich rückgängig machen; ein automatischer rückfall schützt bei fehlern. sicherungen und exporte lassen sich prüfen, wiederherstellen und verwalten.">
+        <article class="changelog-entry" aria-labelledby="v1-14-0-version" data-type="feature" data-year="2026" data-search="1.14.0 2026-12-30 feature erweiterung datenbank- und speicherwechsel mit wechsel-assistent. ein studio-bereich zeigt aktive speicherart, schema-version, datensätze, größe und zustand. ein assistent führt in neun schritten zum zielspeicher, prüft kompatibilität, sichert vorher und prüft die vollständigkeit. ein wechsel lässt sich rückgängig machen; ein automatischer rückfall schützt bei fehlern. sicherungen und exporte lassen sich prüfen, wiederherstellen und verwalten.">
           <details class="changelog-details" id="v1-14-0">
             <summary>
-              <span class="changelog-version">Faltora 1.14.0</span>
+              <span class="changelog-version" id="v1-14-0-version">Faltora 1.14.0</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Datenbank- und Speicherwechsel mit Wechsel-Assistent.</span>
@@ -879,10 +879,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.13.0 2026-12-30 feature erweiterung mysql/mariadb als dritte speicherart und installationsassistent. mysql und mariadb stehen als speicherart neben dateisystem und sqlite zur verfügung. der installationsassistent unterstützt einfach-, automatik- und erweitermodus mit verbindungstest. eine zusammenfassung vor dem abschluss und ein rollback bei abbruch schützen die einrichtung. ein diagnosewerkzeug prüft speicherordner, erweiterungen und erreichbarkeit ohne schreibzugriff.">
+        <article class="changelog-entry" aria-labelledby="v1-13-0-version" data-type="feature" data-year="2026" data-search="1.13.0 2026-12-30 feature erweiterung mysql/mariadb als dritte speicherart und installationsassistent. mysql und mariadb stehen als speicherart neben dateisystem und sqlite zur verfügung. der installationsassistent unterstützt einfach-, automatik- und erweitermodus mit verbindungstest. eine zusammenfassung vor dem abschluss und ein rollback bei abbruch schützen die einrichtung. ein diagnosewerkzeug prüft speicherordner, erweiterungen und erreichbarkeit ohne schreibzugriff.">
           <details class="changelog-details" id="v1-13-0">
             <summary>
-              <span class="changelog-version">Faltora 1.13.0</span>
+              <span class="changelog-version" id="v1-13-0-version">Faltora 1.13.0</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">MySQL/MariaDB als dritte Speicherart und Installationsassistent.</span>
@@ -899,10 +899,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.12.0 2026-12-30 feature erweiterung gemeinsame speicherschnittstelle und sqlite als zweite speicherart. dateisystem und sqlite nutzen dieselbe schnittstelle; bestehende installationen bleiben unverändert. sqlite speichert inhalte, einstellungen, benutzer, entwürfe, versionen und moduldaten mit schema-version und migrationen. ein kommandozeilenwerkzeug zeigt status, migriert mit probelauf und führt einen selbsttest aus. die diagnoseanzeige nennt speicherart, status, größe, datensätze und schema-version.">
+        <article class="changelog-entry" aria-labelledby="v1-12-0-version" data-type="feature" data-year="2026" data-search="1.12.0 2026-12-30 feature erweiterung gemeinsame speicherschnittstelle und sqlite als zweite speicherart. dateisystem und sqlite nutzen dieselbe schnittstelle; bestehende installationen bleiben unverändert. sqlite speichert inhalte, einstellungen, benutzer, entwürfe, versionen und moduldaten mit schema-version und migrationen. ein kommandozeilenwerkzeug zeigt status, migriert mit probelauf und führt einen selbsttest aus. die diagnoseanzeige nennt speicherart, status, größe, datensätze und schema-version.">
           <details class="changelog-details" id="v1-12-0">
             <summary>
-              <span class="changelog-version">Faltora 1.12.0</span>
+              <span class="changelog-version" id="v1-12-0-version">Faltora 1.12.0</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Gemeinsame Speicherschnittstelle und SQLite als zweite Speicherart.</span>
@@ -919,10 +919,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.11.2 2026-12-30 feature erweiterung echte screenshots für dashboard, editor und beispielwebsite. ein reproduzierbarer demo-salon erzeugt echte aufnahmen von dashboard, editor und website. desktop- und mobilaufnahmen liegen als png und webp mit gleichen maßen vor. testbericht und dokumentation beschreiben die aufnahmen und den ablauf.">
+        <article class="changelog-entry" aria-labelledby="v1-11-2-version" data-type="feature" data-year="2026" data-search="1.11.2 2026-12-30 feature erweiterung echte screenshots für dashboard, editor und beispielwebsite. ein reproduzierbarer demo-salon erzeugt echte aufnahmen von dashboard, editor und website. desktop- und mobilaufnahmen liegen als png und webp mit gleichen maßen vor. testbericht und dokumentation beschreiben die aufnahmen und den ablauf.">
           <details class="changelog-details" id="v1-11-2">
             <summary>
-              <span class="changelog-version">Faltora 1.11.2</span>
+              <span class="changelog-version" id="v1-11-2-version">Faltora 1.11.2</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Echte Screenshots für Dashboard, Editor und Beispielwebsite.</span>
@@ -938,10 +938,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.11.1 2026-12-30 feature erweiterung visueller editor abgeschlossen: entwurf, abstände, hintergründe und bedienleiste. der editor sichert automatisch einen entwurf und fragt beim wiederherstellen nach. abstände, ausrichtung, textausrichtung, hintergrundpalette und bildhintergrund sind je abschnitt wählbar. buttons und links prüfen ihr ziel und bieten klare stile; freie skripteingabe bleibt ausgeschlossen. eine kontextleiste passt sich der auswahl an; undo und redo decken alle neuen aktionen ab.">
+        <article class="changelog-entry" aria-labelledby="v1-11-1-version" data-type="feature" data-year="2026" data-search="1.11.1 2026-12-30 feature erweiterung visueller editor abgeschlossen: entwurf, abstände, hintergründe und bedienleiste. der editor sichert automatisch einen entwurf und fragt beim wiederherstellen nach. abstände, ausrichtung, textausrichtung, hintergrundpalette und bildhintergrund sind je abschnitt wählbar. buttons und links prüfen ihr ziel und bieten klare stile; freie skripteingabe bleibt ausgeschlossen. eine kontextleiste passt sich der auswahl an; undo und redo decken alle neuen aktionen ab.">
           <details class="changelog-details" id="v1-11-1">
             <summary>
-              <span class="changelog-version">Faltora 1.11.1</span>
+              <span class="changelog-version" id="v1-11-1-version">Faltora 1.11.1</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Visueller Editor abgeschlossen: Entwurf, Abstände, Hintergründe und Bedienleiste.</span>
@@ -958,10 +958,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.11.0 2026-12-30 feature erweiterung visueller editor für die website. abschnitte werden direkt in der vorschau bearbeitet, verschoben, dupliziert, ausgeblendet oder entfernt. texte und bilder lassen sich an ort und stelle ändern; undo und redo speichern bis zu 50 schritte. geräteansichten für telefon, tablet und desktop zeigen dieselben inhalte. ein formularweg ohne javascript bleibt verfügbar; ungespeicherte änderungen werden gemeldet.">
+        <article class="changelog-entry" aria-labelledby="v1-11-0-version" data-type="feature" data-year="2026" data-search="1.11.0 2026-12-30 feature erweiterung visueller editor für die website. abschnitte werden direkt in der vorschau bearbeitet, verschoben, dupliziert, ausgeblendet oder entfernt. texte und bilder lassen sich an ort und stelle ändern; undo und redo speichern bis zu 50 schritte. geräteansichten für telefon, tablet und desktop zeigen dieselben inhalte. ein formularweg ohne javascript bleibt verfügbar; ungespeicherte änderungen werden gemeldet.">
           <details class="changelog-details" id="v1-11-0">
             <summary>
-              <span class="changelog-version">Faltora 1.11.0</span>
+              <span class="changelog-version" id="v1-11-0-version">Faltora 1.11.0</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Visueller Editor für die Website.</span>
@@ -978,10 +978,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="fix" data-year="2026" data-search="1.10.1 2026-12-30 fix fehlerbehebung installer-vorschau nachgebessert. die vorschau neben dem einrichtungsformular zeigt wieder branche, layoutfamilie und farbwelt live. ein fehler beim rendern der vorschau im einrichtungszustand wurde behoben. regressionstests für vorschau und abbruch wurden ergänzt.">
+        <article class="changelog-entry" aria-labelledby="v1-10-1-version" data-type="fix" data-year="2026" data-search="1.10.1 2026-12-30 fix fehlerbehebung installer-vorschau nachgebessert. die vorschau neben dem einrichtungsformular zeigt wieder branche, layoutfamilie und farbwelt live. ein fehler beim rendern der vorschau im einrichtungszustand wurde behoben. regressionstests für vorschau und abbruch wurden ergänzt.">
           <details class="changelog-details" id="v1-10-1">
             <summary>
-              <span class="changelog-version">Faltora 1.10.1</span>
+              <span class="changelog-version" id="v1-10-1-version">Faltora 1.10.1</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-fix">Fehlerbehebung</span>
               <span class="changelog-summary-text">Installer-Vorschau nachgebessert.</span>
@@ -997,10 +997,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.10.0 2026-12-30 feature erweiterung komponentenbibliothek mit 33 bausteinen. 33 eigenständige bausteine decken inhalte, preise, team, galerie, öffnungszeiten und mehr ab. bausteine lassen sich einfügen, verschieben, duplizieren, ausblenden und mit eigenen daten ergänzen. ein branchenfilter zeigt nur passende bausteine; fehlende daten werden mit sprungmarken erklärt. änderungen landen im entwurf und werden erst mit dem veröffentlichen sichtbar.">
+        <article class="changelog-entry" aria-labelledby="v1-10-0-version" data-type="feature" data-year="2026" data-search="1.10.0 2026-12-30 feature erweiterung komponentenbibliothek mit 33 bausteinen. 33 eigenständige bausteine decken inhalte, preise, team, galerie, öffnungszeiten und mehr ab. bausteine lassen sich einfügen, verschieben, duplizieren, ausblenden und mit eigenen daten ergänzen. ein branchenfilter zeigt nur passende bausteine; fehlende daten werden mit sprungmarken erklärt. änderungen landen im entwurf und werden erst mit dem veröffentlichen sichtbar.">
           <details class="changelog-details" id="v1-10-0">
             <summary>
-              <span class="changelog-version">Faltora 1.10.0</span>
+              <span class="changelog-version" id="v1-10-0-version">Faltora 1.10.0</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Komponentenbibliothek mit 33 Bausteinen.</span>
@@ -1017,10 +1017,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.9.0 2026-12-30 feature erweiterung designvorschläge und logofarben im studio. je branche werden drei passende designvorschläge mit familie, palette, schriftpaar und gründen angeboten. farben aus dem logo werden lokal ausgelesen und fließen in vorschläge ein. ein vorschlag lässt sich als entwurf übernehmen und wieder verwerfen, ohne die veröffentlichte seite zu ändern. vorschauen sind nur angemeldet erreichbar und zeigen keine editorzeichen.">
+        <article class="changelog-entry" aria-labelledby="v1-9-0-version" data-type="feature" data-year="2026" data-search="1.9.0 2026-12-30 feature erweiterung designvorschläge und logofarben im studio. je branche werden drei passende designvorschläge mit familie, palette, schriftpaar und gründen angeboten. farben aus dem logo werden lokal ausgelesen und fließen in vorschläge ein. ein vorschlag lässt sich als entwurf übernehmen und wieder verwerfen, ohne die veröffentlichte seite zu ändern. vorschauen sind nur angemeldet erreichbar und zeigen keine editorzeichen.">
           <details class="changelog-details" id="v1-9-0">
             <summary>
-              <span class="changelog-version">Faltora 1.9.0</span>
+              <span class="changelog-version" id="v1-9-0-version">Faltora 1.9.0</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Designvorschläge und Logofarben im Studio.</span>
@@ -1037,10 +1037,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="fix" data-year="2026" data-search="1.8.1 2026-12-30 fix fehlerbehebung englische verwaltung und einrichtung nachgebessert. gemischte sprache in studio, zugang, verlauf, vergleich, medien, systemcheck und einrichtung wurde beseitigt. branchen- und palettennamen sowie fehlermeldungen erscheinen auf englisch. browserprüfungen decken fünf breiten, telefonmenü, formularfehler, einrichtung und reduzierte bewegung ab. der deutsche bestand ohne sprachwahl bleibt unverändert.">
+        <article class="changelog-entry" aria-labelledby="v1-8-1-version" data-type="fix" data-year="2026" data-search="1.8.1 2026-12-30 fix fehlerbehebung englische verwaltung und einrichtung nachgebessert. gemischte sprache in studio, zugang, verlauf, vergleich, medien, systemcheck und einrichtung wurde beseitigt. branchen- und palettennamen sowie fehlermeldungen erscheinen auf englisch. browserprüfungen decken fünf breiten, telefonmenü, formularfehler, einrichtung und reduzierte bewegung ab. der deutsche bestand ohne sprachwahl bleibt unverändert.">
           <details class="changelog-details" id="v1-8-1">
             <summary>
-              <span class="changelog-version">Faltora 1.8.1</span>
+              <span class="changelog-version" id="v1-8-1-version">Faltora 1.8.1</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-fix">Fehlerbehebung</span>
               <span class="changelog-summary-text">Englische Verwaltung und Einrichtung nachgebessert.</span>
@@ -1057,10 +1057,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.8.0 2026-12-30 feature erweiterung mehrsprachigkeit deutsch und englisch eingeführt. verwaltung und kundenwebsite lassen sich auf deutsch und englisch umschalten. die sprache werden in entwurf, sicherung und version gespeichert und wiederhergestellt. die einrichtung ist über eine sichere sprachwahl erreichbar; datum und zahlen folgen der sprache. fehlermeldungen und seitentexte erscheinen in der gewählten sprache.">
+        <article class="changelog-entry" aria-labelledby="v1-8-0-version" data-type="feature" data-year="2026" data-search="1.8.0 2026-12-30 feature erweiterung mehrsprachigkeit deutsch und englisch eingeführt. verwaltung und kundenwebsite lassen sich auf deutsch und englisch umschalten. die sprache werden in entwurf, sicherung und version gespeichert und wiederhergestellt. die einrichtung ist über eine sichere sprachwahl erreichbar; datum und zahlen folgen der sprache. fehlermeldungen und seitentexte erscheinen in der gewählten sprache.">
           <details class="changelog-details" id="v1-8-0">
             <summary>
-              <span class="changelog-version">Faltora 1.8.0</span>
+              <span class="changelog-version" id="v1-8-0-version">Faltora 1.8.0</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Mehrsprachigkeit Deutsch und Englisch eingeführt.</span>
@@ -1077,10 +1077,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.7.0 2026-12-30 feature erweiterung navigations- und fußzeilenvarianten für alle vorlagen. vier kopfzeilen- und drei fußzeilenvarianten stehen für alle 15 familien und drei salonvorlagen bereit. das mobilmenü ist per tastatur bedienbar, zeigt sichtbaren text und gibt den fokus sauber zurück. die aktive seite wird markiert; pflichtlinks bleiben in jeder fußzeile sichtbar. varianten lassen sich im studio als entwurf übernehmen und wieder verwerfen.">
+        <article class="changelog-entry" aria-labelledby="v1-7-0-version" data-type="feature" data-year="2026" data-search="1.7.0 2026-12-30 feature erweiterung navigations- und fußzeilenvarianten für alle vorlagen. vier kopfzeilen- und drei fußzeilenvarianten stehen für alle 15 familien und drei salonvorlagen bereit. das mobilmenü ist per tastatur bedienbar, zeigt sichtbaren text und gibt den fokus sauber zurück. die aktive seite wird markiert; pflichtlinks bleiben in jeder fußzeile sichtbar. varianten lassen sich im studio als entwurf übernehmen und wieder verwerfen.">
           <details class="changelog-details" id="v1-7-0">
             <summary>
-              <span class="changelog-version">Faltora 1.7.0</span>
+              <span class="changelog-version" id="v1-7-0-version">Faltora 1.7.0</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Navigations- und Fußzeilenvarianten für alle Vorlagen.</span>
@@ -1097,10 +1097,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.6.0 2026-12-30 feature erweiterung design-engine mit 15 designfamilien. neun neue designfamilien ergänzen die sechs bestehenden familien. jede familie bringt zwölf paletten und zwei schriftpaare mit; kontraste werden sichtbar geprüft. ein familienvergleich zeigt 15 echte vorschauen mit stimmungsfilter und übernahme als entwurf. einrichtung und altdesigns bleiben zugeordnet; fehlende motive fallen auf ruhige flächen zurück.">
+        <article class="changelog-entry" aria-labelledby="v1-6-0-version" data-type="feature" data-year="2026" data-search="1.6.0 2026-12-30 feature erweiterung design-engine mit 15 designfamilien. neun neue designfamilien ergänzen die sechs bestehenden familien. jede familie bringt zwölf paletten und zwei schriftpaare mit; kontraste werden sichtbar geprüft. ein familienvergleich zeigt 15 echte vorschauen mit stimmungsfilter und übernahme als entwurf. einrichtung und altdesigns bleiben zugeordnet; fehlende motive fallen auf ruhige flächen zurück.">
           <details class="changelog-details" id="v1-6-0">
             <summary>
-              <span class="changelog-version">Faltora 1.6.0</span>
+              <span class="changelog-version" id="v1-6-0-version">Faltora 1.6.0</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Design-Engine mit 15 Designfamilien.</span>
@@ -1117,10 +1117,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.5.0 2026-12-30 feature erweiterung strukturierte öffnungszeiten mit sonderterminen. alle sieben tage lassen sich mit bis zu drei zeitfenstern, ruhetagen und terminen nach vereinbarung pflegen. bis zu 60 sondertermine überschreiben gezielt ihr datum und laufen automatisch aus. die website zeigt den aktuellen status wie geöffnet, öffnet später oder geschlossen. öffnungszeiten werden in die strukturierten daten der seite übernommen; alte freitexte bleiben als hinweis erhalten.">
+        <article class="changelog-entry" aria-labelledby="v1-5-0-version" data-type="feature" data-year="2026" data-search="1.5.0 2026-12-30 feature erweiterung strukturierte öffnungszeiten mit sonderterminen. alle sieben tage lassen sich mit bis zu drei zeitfenstern, ruhetagen und terminen nach vereinbarung pflegen. bis zu 60 sondertermine überschreiben gezielt ihr datum und laufen automatisch aus. die website zeigt den aktuellen status wie geöffnet, öffnet später oder geschlossen. öffnungszeiten werden in die strukturierten daten der seite übernommen; alte freitexte bleiben als hinweis erhalten.">
           <details class="changelog-details" id="v1-5-0">
             <summary>
-              <span class="changelog-version">Faltora 1.5.0</span>
+              <span class="changelog-version" id="v1-5-0-version">Faltora 1.5.0</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Strukturierte Öffnungszeiten mit Sonderterminen.</span>
@@ -1137,10 +1137,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.4.0 2026-12-30 feature erweiterung versionen und eine time machine im studio. beim veröffentlichen, bei design- und bildwechseln sowie bei manuellen sicherungen entstehen versionen. der bereich verlauf zeigt versionen nach tagen, erlaubt eine schreibgeschützte vorschau und das wiederherstellen. vor dem wiederherstellen wird der aktuelle stand gesichert; konflikte und beschädigte daten werden erkannt. die letzten 30 versionen und je tag eine ältere bleiben erhalten; der speicherplatz wird überwacht.">
+        <article class="changelog-entry" aria-labelledby="v1-4-0-version" data-type="feature" data-year="2026" data-search="1.4.0 2026-12-30 feature erweiterung versionen und eine time machine im studio. beim veröffentlichen, bei design- und bildwechseln sowie bei manuellen sicherungen entstehen versionen. der bereich verlauf zeigt versionen nach tagen, erlaubt eine schreibgeschützte vorschau und das wiederherstellen. vor dem wiederherstellen wird der aktuelle stand gesichert; konflikte und beschädigte daten werden erkannt. die letzten 30 versionen und je tag eine ältere bleiben erhalten; der speicherplatz wird überwacht.">
           <details class="changelog-details" id="v1-4-0">
             <summary>
-              <span class="changelog-version">Faltora 1.4.0</span>
+              <span class="changelog-version" id="v1-4-0-version">Faltora 1.4.0</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Versionen und eine Time Machine im Studio.</span>
@@ -1157,10 +1157,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.3.0 2026-12-30 feature erweiterung telefonansicht und studio am telefon. am telefon bleibt eine kompakte kopfzeile mit status und den wichtigsten aktionen sichtbar. werkzeuge klappen ein; eine feste navigationsleiste führt zu allen sechs bereichen. inhaltsgruppen erscheinen als aufklappbare abschnitte mit einem feld je zeile. die vorschau öffnet am telefon als eigener bildschirm und kehrt mit erhaltenem stand zurück; dialoge sind fokussierbar.">
+        <article class="changelog-entry" aria-labelledby="v1-3-0-version" data-type="feature" data-year="2026" data-search="1.3.0 2026-12-30 feature erweiterung telefonansicht und studio am telefon. am telefon bleibt eine kompakte kopfzeile mit status und den wichtigsten aktionen sichtbar. werkzeuge klappen ein; eine feste navigationsleiste führt zu allen sechs bereichen. inhaltsgruppen erscheinen als aufklappbare abschnitte mit einem feld je zeile. die vorschau öffnet am telefon als eigener bildschirm und kehrt mit erhaltenem stand zurück; dialoge sind fokussierbar.">
           <details class="changelog-details" id="v1-3-0">
             <summary>
-              <span class="changelog-version">Faltora 1.3.0</span>
+              <span class="changelog-version" id="v1-3-0-version">Faltora 1.3.0</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Telefonansicht und Studio am Telefon.</span>
@@ -1177,10 +1177,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.2.0 2026-12-30 feature erweiterung modernes studio mit live-vorschau und klaren bereichen. das studio erhält kopfzeile, seitenleiste mit sechs bereichen und eine live-vorschau. inhalte sind in gruppen für firma, kontakt, leistungen und preise, öffnungszeiten und rechtstexte gegliedert. eine statusleiste zeigt veröffentlicht, gespeichert, ungespeichert oder fehlgeschlagen; manuelles sichern und undo/redo sind verfügbar. alle bereiche sind ohne javascript per link erreichbar; oberflächenelemente sind tastatur- und zoomsicher.">
+        <article class="changelog-entry" aria-labelledby="v1-2-0-version" data-type="feature" data-year="2026" data-search="1.2.0 2026-12-30 feature erweiterung modernes studio mit live-vorschau und klaren bereichen. das studio erhält kopfzeile, seitenleiste mit sechs bereichen und eine live-vorschau. inhalte sind in gruppen für firma, kontakt, leistungen und preise, öffnungszeiten und rechtstexte gegliedert. eine statusleiste zeigt veröffentlicht, gespeichert, ungespeichert oder fehlgeschlagen; manuelles sichern und undo/redo sind verfügbar. alle bereiche sind ohne javascript per link erreichbar; oberflächenelemente sind tastatur- und zoomsicher.">
           <details class="changelog-details" id="v1-2-0">
             <summary>
-              <span class="changelog-version">Faltora 1.2.0</span>
+              <span class="changelog-version" id="v1-2-0-version">Faltora 1.2.0</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Modernes Studio mit Live-Vorschau und klaren Bereichen.</span>
@@ -1197,10 +1197,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.1.0 2026-12-30 feature erweiterung designvergleich der drei salonvorlagen. ein vergleichsfenster zeigt strähne, urban cut und naturlicht mit beschreibung und echter vorschau der eigenen inhalte. eine auswahl lässt sich als entwurf übernehmen; die veröffentlichte seite bleibt bis zum veröffentlichen unverändert. abbrechen schreibt nichts; fokusfalle und escape sind bedienbar. beispieltexte werden nur nach bestätigung in leere felder übernommen.">
+        <article class="changelog-entry" aria-labelledby="v1-1-0-version" data-type="feature" data-year="2026" data-search="1.1.0 2026-12-30 feature erweiterung designvergleich der drei salonvorlagen. ein vergleichsfenster zeigt strähne, urban cut und naturlicht mit beschreibung und echter vorschau der eigenen inhalte. eine auswahl lässt sich als entwurf übernehmen; die veröffentlichte seite bleibt bis zum veröffentlichen unverändert. abbrechen schreibt nichts; fokusfalle und escape sind bedienbar. beispieltexte werden nur nach bestätigung in leere felder übernommen.">
           <details class="changelog-details" id="v1-1-0">
             <summary>
-              <span class="changelog-version">Faltora 1.1.0</span>
+              <span class="changelog-version" id="v1-1-0-version">Faltora 1.1.0</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Designvergleich der drei Salonvorlagen.</span>
@@ -1217,10 +1217,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="1.0.0 2026-12-30 feature erweiterung drei eigene salonvorlagen. strähne, urban cut und naturlicht ergänzen die vorlagen als eigenständige salondesigns. eine gemeinsame salon-gestaltung deckt fokus, reduzierte bewegung und breiten bis 320 px ab. bilder lösen in fester reihenfolge auf: eigenes bild, branchenbild, rückfallmotiv oder kein bild. das studio zeigt karten mit echter vorschau und erhält daten bei einem vorlagenwechsel.">
+        <article class="changelog-entry" aria-labelledby="v1-0-0-version" data-type="feature" data-year="2026" data-search="1.0.0 2026-12-30 feature erweiterung drei eigene salonvorlagen. strähne, urban cut und naturlicht ergänzen die vorlagen als eigenständige salondesigns. eine gemeinsame salon-gestaltung deckt fokus, reduzierte bewegung und breiten bis 320 px ab. bilder lösen in fester reihenfolge auf: eigenes bild, branchenbild, rückfallmotiv oder kein bild. das studio zeigt karten mit echter vorschau und erhält daten bei einem vorlagenwechsel.">
           <details class="changelog-details" id="v1-0-0">
             <summary>
-              <span class="changelog-version">Faltora 1.0.0</span>
+              <span class="changelog-version" id="v1-0-0-version">Faltora 1.0.0</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Drei eigene Salonvorlagen.</span>
@@ -1242,10 +1242,10 @@
         <section class="changelog-major" id="major-0" aria-labelledby="major-0-title">
           <h2 id="major-0-title">Faltora 0.x</h2>
           <div class="changelog-entries">
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="0.9.0 2026-12-30 feature erweiterung geführte einrichtung in fünf schritten. willkommen, systemcheck, ablage und schlüssel, betrieb, zugang und zusammenfassung führen durch die einrichtung. fortschritt, zurück ohne verlust, wiederaufnahme und klare rechtehinweise sind enthalten. passwortregeln mit stärkeanzeige, optionales 2fa mit lokalem qr-code und zehn wiederherstellungscodes stehen bereit. vor dem ersten schreiben entsteht eine sicherung; ein abbruch rollt die einrichtung zurück.">
+        <article class="changelog-entry" aria-labelledby="v0-9-0-version" data-type="feature" data-year="2026" data-search="0.9.0 2026-12-30 feature erweiterung geführte einrichtung in fünf schritten. willkommen, systemcheck, ablage und schlüssel, betrieb, zugang und zusammenfassung führen durch die einrichtung. fortschritt, zurück ohne verlust, wiederaufnahme und klare rechtehinweise sind enthalten. passwortregeln mit stärkeanzeige, optionales 2fa mit lokalem qr-code und zehn wiederherstellungscodes stehen bereit. vor dem ersten schreiben entsteht eine sicherung; ein abbruch rollt die einrichtung zurück.">
           <details class="changelog-details" id="v0-9-0">
             <summary>
-              <span class="changelog-version">Faltora 0.9.0</span>
+              <span class="changelog-version" id="v0-9-0-version">Faltora 0.9.0</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Geführte Einrichtung in fünf Schritten.</span>
@@ -1262,10 +1262,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="0.8.0 2026-12-30 feature erweiterung sicherungen, entwürfe und sensible einstellungen verschlüsselt abgelegt. sensible einstellungen, sicherungen und entwürfe werden verschlüsselt gespeichert; eine automatische migration übernimmt alte bestände. ein werkzeug rotiert den schlüssel mit prüfung und sicherem rückfall. reduzierte bewegung wird respektiert; ein barrierefreiheitsbericht listet stärken und offene punkte. der hostingcheck prüft verfügbare module und dienste, ohne etwas zu installieren oder zu starten.">
+        <article class="changelog-entry" aria-labelledby="v0-8-0-version" data-type="feature" data-year="2026" data-search="0.8.0 2026-12-30 feature erweiterung sicherungen, entwürfe und sensible einstellungen verschlüsselt abgelegt. sensible einstellungen, sicherungen und entwürfe werden verschlüsselt gespeichert; eine automatische migration übernimmt alte bestände. ein werkzeug rotiert den schlüssel mit prüfung und sicherem rückfall. reduzierte bewegung wird respektiert; ein barrierefreiheitsbericht listet stärken und offene punkte. der hostingcheck prüft verfügbare module und dienste, ohne etwas zu installieren oder zu starten.">
           <details class="changelog-details" id="v0-8-0">
             <summary>
-              <span class="changelog-version">Faltora 0.8.0</span>
+              <span class="changelog-version" id="v0-8-0-version">Faltora 0.8.0</span>
               <time datetime="2026-12-30">2026-12-30</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Sicherungen, Entwürfe und sensible Einstellungen verschlüsselt abgelegt.</span>
@@ -1282,10 +1282,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="0.6.0 2026-12-29 feature erweiterung medienverwaltung und freie gestaltung mit sechs familien und 20 paletten. logo, favicon und bereichsbilder lassen sich hochladen, austauschen, anordnen und mit alternativtext versehen. bildausschnitt ist per maus und tastatur wählbar; große bilder werden auf wunsch in webp umgewandelt. layout und palette sind voneinander getrennt; drei neue familien ergänzen elegant, minimal und verspielt. medien werden geprüft, geschützt abgelegt und nur bei gesetzten bildern ausgegeben.">
+        <article class="changelog-entry" aria-labelledby="v0-6-0-version" data-type="feature" data-year="2026" data-search="0.6.0 2026-12-29 feature erweiterung medienverwaltung und freie gestaltung mit sechs familien und 20 paletten. logo, favicon und bereichsbilder lassen sich hochladen, austauschen, anordnen und mit alternativtext versehen. bildausschnitt ist per maus und tastatur wählbar; große bilder werden auf wunsch in webp umgewandelt. layout und palette sind voneinander getrennt; drei neue familien ergänzen elegant, minimal und verspielt. medien werden geprüft, geschützt abgelegt und nur bei gesetzten bildern ausgegeben.">
           <details class="changelog-details" id="v0-6-0">
             <summary>
-              <span class="changelog-version">Faltora 0.6.0</span>
+              <span class="changelog-version" id="v0-6-0-version">Faltora 0.6.0</span>
               <time datetime="2026-12-29">2026-12-29</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Medienverwaltung und freie Gestaltung mit sechs Familien und 20 Paletten.</span>
@@ -1302,10 +1302,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="0.5.0 2026-12-29 feature erweiterung tragfähige struktur, autoentwurf und design-probelauf gefestigt. kern, verwaltung und vorlagen sind dauerhaft getrennt. der automatische entwurf speichert nach kurzer pause und bietet übernehmen oder verwerfen an. ein design-probelauf testet neue vorlagen ohne veröffentlichung. die hosting-matrix ergänzt regeln für schutz und zugriff; 248 prüfungen sind grün.">
+        <article class="changelog-entry" aria-labelledby="v0-5-0-version" data-type="feature" data-year="2026" data-search="0.5.0 2026-12-29 feature erweiterung tragfähige struktur, autoentwurf und design-probelauf gefestigt. kern, verwaltung und vorlagen sind dauerhaft getrennt. der automatische entwurf speichert nach kurzer pause und bietet übernehmen oder verwerfen an. ein design-probelauf testet neue vorlagen ohne veröffentlichung. die hosting-matrix ergänzt regeln für schutz und zugriff; 248 prüfungen sind grün.">
           <details class="changelog-details" id="v0-5-0">
             <summary>
-              <span class="changelog-version">Faltora 0.5.0</span>
+              <span class="changelog-version" id="v0-5-0-version">Faltora 0.5.0</span>
               <time datetime="2026-12-29">2026-12-29</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Tragfähige Struktur, Autoentwurf und Design-Probelauf gefestigt.</span>
@@ -1322,10 +1322,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="0.4.0 2026-12-29 feature erweiterung trennung, vorlagen, autoentwurf und hosting-matrix. die anwendung ist in kern, verwaltung und vorlagen aufgeteilt; der einstieg bleibt kurz und geschützt. eine deklarative vorlagenliste erlaubt neue designs ohne umbau der anwendung. der autoentwurf ergänzt sicherung, übernahme und verwerfen; beim speichern wird der entwurf aufgelöst. schutzregeln und prüfungen decken vorlagen, entwürfe und hosting ab.">
+        <article class="changelog-entry" aria-labelledby="v0-4-0-version" data-type="feature" data-year="2026" data-search="0.4.0 2026-12-29 feature erweiterung trennung, vorlagen, autoentwurf und hosting-matrix. die anwendung ist in kern, verwaltung und vorlagen aufgeteilt; der einstieg bleibt kurz und geschützt. eine deklarative vorlagenliste erlaubt neue designs ohne umbau der anwendung. der autoentwurf ergänzt sicherung, übernahme und verwerfen; beim speichern wird der entwurf aufgelöst. schutzregeln und prüfungen decken vorlagen, entwürfe und hosting ab.">
           <details class="changelog-details" id="v0-4-0">
             <summary>
-              <span class="changelog-version">Faltora 0.4.0</span>
+              <span class="changelog-version" id="v0-4-0-version">Faltora 0.4.0</span>
               <time datetime="2026-12-29">2026-12-29</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Trennung, Vorlagen, Autoentwurf und Hosting-Matrix.</span>
@@ -1342,10 +1342,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="0.3.0 2026-12-29 feature erweiterung zugang mit passwortwechsel, wiederherstellung, 2fa und sitzungen. ein bereich zugang bündelt passwort, zwei-faktor-anmeldung und sitzungen. passwortwechsel beendet andere sitzungen; ein einmalcode erlaubt wiederherstellung ohne mailserver. 2fa nutzt zeitbasierte codes und zehn einmalige wiederherstellungscodes. untätigkeit und absolute sitzungsdauer sind begrenzt; alle sitzungen lassen sich mit bestätigung beenden.">
+        <article class="changelog-entry" aria-labelledby="v0-3-0-version" data-type="feature" data-year="2026" data-search="0.3.0 2026-12-29 feature erweiterung zugang mit passwortwechsel, wiederherstellung, 2fa und sitzungen. ein bereich zugang bündelt passwort, zwei-faktor-anmeldung und sitzungen. passwortwechsel beendet andere sitzungen; ein einmalcode erlaubt wiederherstellung ohne mailserver. 2fa nutzt zeitbasierte codes und zehn einmalige wiederherstellungscodes. untätigkeit und absolute sitzungsdauer sind begrenzt; alle sitzungen lassen sich mit bestätigung beenden.">
           <details class="changelog-details" id="v0-3-0">
             <summary>
-              <span class="changelog-version">Faltora 0.3.0</span>
+              <span class="changelog-version" id="v0-3-0-version">Faltora 0.3.0</span>
               <time datetime="2026-12-29">2026-12-29</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Zugang mit Passwortwechsel, Wiederherstellung, 2FA und Sitzungen.</span>
@@ -1362,10 +1362,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="0.2.2 2026-12-29 feature erweiterung sicherung, wiederherstellung, fehlerbehandlung und anmeldeschutz. inhalte und konfiguration werden vor jedem speichern gesichert; aufbewahrung nach anzahl und tagen lässt sich einstellen. die wiederherstellung zeigt eine vorschau, prüft prüfsummen, erkennt konflikte und sichert den aktuellen stand. ein sicherungsbereich erlaubt sichern, prüfen, wiederherstellen und inhalte exportieren. fehler erscheinen mit code, ruhigem text und nächstem schritt; anmeldeversuche werden begrenzt.">
+        <article class="changelog-entry" aria-labelledby="v0-2-2-version" data-type="feature" data-year="2026" data-search="0.2.2 2026-12-29 feature erweiterung sicherung, wiederherstellung, fehlerbehandlung und anmeldeschutz. inhalte und konfiguration werden vor jedem speichern gesichert; aufbewahrung nach anzahl und tagen lässt sich einstellen. die wiederherstellung zeigt eine vorschau, prüft prüfsummen, erkennt konflikte und sichert den aktuellen stand. ein sicherungsbereich erlaubt sichern, prüfen, wiederherstellen und inhalte exportieren. fehler erscheinen mit code, ruhigem text und nächstem schritt; anmeldeversuche werden begrenzt.">
           <details class="changelog-details" id="v0-2-2">
             <summary>
-              <span class="changelog-version">Faltora 0.2.2</span>
+              <span class="changelog-version" id="v0-2-2-version">Faltora 0.2.2</span>
               <time datetime="2026-12-29">2026-12-29</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Sicherung, Wiederherstellung, Fehlerbehandlung und Anmeldeschutz.</span>
@@ -1382,10 +1382,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="0.2.1 2026-12-29 feature erweiterung architektur, datenmodell, migration und trennung von zugangsdaten. inhalte liegen als strukturierte daten mit benannten feldern vor; konfiguration und geheimnisse sind getrennt. mehrere administratoren und rollen mit klaren fähigkeiten werden unterstützt. alte bestände werden automatisch mit sicherung migriert und sind wiederholbar. verständliche fehlerseiten, passwortregeln und gebundene sitzungen erhöhen die stabilität.">
+        <article class="changelog-entry" aria-labelledby="v0-2-1-version" data-type="feature" data-year="2026" data-search="0.2.1 2026-12-29 feature erweiterung architektur, datenmodell, migration und trennung von zugangsdaten. inhalte liegen als strukturierte daten mit benannten feldern vor; konfiguration und geheimnisse sind getrennt. mehrere administratoren und rollen mit klaren fähigkeiten werden unterstützt. alte bestände werden automatisch mit sicherung migriert und sind wiederholbar. verständliche fehlerseiten, passwortregeln und gebundene sitzungen erhöhen die stabilität.">
           <details class="changelog-details" id="v0-2-1">
             <summary>
-              <span class="changelog-version">Faltora 0.2.1</span>
+              <span class="changelog-version" id="v0-2-1-version">Faltora 0.2.1</span>
               <time datetime="2026-12-29">2026-12-29</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Architektur, Datenmodell, Migration und Trennung von Zugangsdaten.</span>
@@ -1402,10 +1402,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="0.2.0 2026-12-29 feature erweiterung systemcheck und speicherschutz. ein systemcheck prüft 16 punkte zu php, erweiterungen, speicherplatz, rechten, sitzung und https. die einrichtung zeigt grün, gelb, rot oder grau mit lösungssatz und blockiert bei roten punkten. interne dateien und speicherordner sind gegen direkten aufruf geschützt; externe ablage wird unterstützt. ein testserver-router und konfigurationsvorlagen erleichtern lokale entwicklung und tests.">
+        <article class="changelog-entry" aria-labelledby="v0-2-0-version" data-type="feature" data-year="2026" data-search="0.2.0 2026-12-29 feature erweiterung systemcheck und speicherschutz. ein systemcheck prüft 16 punkte zu php, erweiterungen, speicherplatz, rechten, sitzung und https. die einrichtung zeigt grün, gelb, rot oder grau mit lösungssatz und blockiert bei roten punkten. interne dateien und speicherordner sind gegen direkten aufruf geschützt; externe ablage wird unterstützt. ein testserver-router und konfigurationsvorlagen erleichtern lokale entwicklung und tests.">
           <details class="changelog-details" id="v0-2-0">
             <summary>
-              <span class="changelog-version">Faltora 0.2.0</span>
+              <span class="changelog-version" id="v0-2-0-version">Faltora 0.2.0</span>
               <time datetime="2026-12-29">2026-12-29</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Systemcheck und Speicherschutz.</span>
@@ -1422,10 +1422,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="fix" data-year="2026" data-search="0.1.1 2026-12-29 fix fehlerbehebung technisches audit, fundament und dokumentation. ein technisches audit erfasst funktionen, lücken, schwere und aufwand. testwerkzeuge prüfen viele breiten, kombinationen, zoom und lange wörter automatisch. sicherheitsheader und schutzregeln für speicherordner wurden ergänzt. ein langzeit-dokumentationspaket beschreibt planung, architektur, tests und übergabe.">
+        <article class="changelog-entry" aria-labelledby="v0-1-1-version" data-type="fix" data-year="2026" data-search="0.1.1 2026-12-29 fix fehlerbehebung technisches audit, fundament und dokumentation. ein technisches audit erfasst funktionen, lücken, schwere und aufwand. testwerkzeuge prüfen viele breiten, kombinationen, zoom und lange wörter automatisch. sicherheitsheader und schutzregeln für speicherordner wurden ergänzt. ein langzeit-dokumentationspaket beschreibt planung, architektur, tests und übergabe.">
           <details class="changelog-details" id="v0-1-1">
             <summary>
-              <span class="changelog-version">Faltora 0.1.1</span>
+              <span class="changelog-version" id="v0-1-1-version">Faltora 0.1.1</span>
               <time datetime="2026-12-29">2026-12-29</time>
               <span class="changelog-type type-fix">Fehlerbehebung</span>
               <span class="changelog-summary-text">Technisches Audit, Fundament und Dokumentation.</span>
@@ -1442,10 +1442,10 @@
             </div>
           </details>
         </article>
-        <article class="changelog-entry" data-type="feature" data-year="2026" data-search="0.1 2026-12-29 feature erweiterung pilotversion des cms. ein einseiten-cms bietet 20 branchenstile und drei layoutfamilien. das studio zeigt eine live-vorschau; die einrichtung schließt mit bestätigungsdatei ab. sitzungen und formulare sind geschützt; inhalte werden atomar gespeichert. eine content-sicherheitsrichtlinie und erste tests sichern den start ab.">
+        <article class="changelog-entry" aria-labelledby="v0-1-version" data-type="feature" data-year="2026" data-search="0.1 2026-12-29 feature erweiterung pilotversion des cms. ein einseiten-cms bietet 20 branchenstile und drei layoutfamilien. das studio zeigt eine live-vorschau; die einrichtung schließt mit bestätigungsdatei ab. sitzungen und formulare sind geschützt; inhalte werden atomar gespeichert. eine content-sicherheitsrichtlinie und erste tests sichern den start ab.">
           <details class="changelog-details" id="v0-1">
             <summary>
-              <span class="changelog-version">Faltora 0.1</span>
+              <span class="changelog-version" id="v0-1-version">Faltora 0.1</span>
               <time datetime="2026-12-29">2026-12-29</time>
               <span class="changelog-type type-feature">Erweiterung</span>
               <span class="changelog-summary-text">Pilotversion des CMS.</span>

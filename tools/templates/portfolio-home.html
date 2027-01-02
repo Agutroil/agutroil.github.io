@@ -193,7 +193,7 @@
         >
           Menu
         </button>
-        <nav id="nav-links">
+        <nav id="nav-links" aria-label="Hauptnavigation">
           <a href="/#ueber-mich">Über mich</a
           ><a href="/#projekte">Meine Projekte</a
           ><a href="/#technologien">Technologien</a
@@ -204,7 +204,7 @@
         </nav>
       </div>
     </header>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section class="wrap" id="ueber-mich" tabindex="-1">
         <div class="split bio">
           <div class="bio-copy">
@@ -431,17 +431,18 @@ $news_home
           Wähle einen Bereich für die vollständige Liste oder suche direkt nach
           einem Werkzeug.
         </p>
-        <div id="filters" class="row" hidden="">
-          <input
-            type="search"
-            placeholder="Technologie suchen …"
-            aria-label="Technologie suchen"
-          /><select aria-label="Bereich">
-            <option value="">Alle Bereiche</option></select
-          ><output aria-live="polite"></output>
-          <button id="all" hidden="">Alle Bereiche öffnen</button>
+        <div id="filters" class="row" aria-label="Technologien filtern" role="search" hidden="">
+          <label class="filter-field" for="tech-search"><span>Suche</span>
+            <input id="tech-search" type="search" placeholder="Technologie suchen …" aria-controls="tech-stack" aria-describedby="tech-count" />
+          </label>
+          <label class="filter-field" for="tech-category"><span>Bereich</span>
+            <select id="tech-category" aria-controls="tech-stack">
+              <option value="">Alle Bereiche</option></select>
+          </label>
+          <output id="tech-count" role="status" aria-live="polite" aria-atomic="true"></output>
+          <button id="all" type="button" aria-controls="tech-stack" hidden="">Alle Bereiche öffnen</button>
         </div>
-        <div class="grid stack">
+        <div class="grid stack" id="tech-stack">
           <details>
             <summary>
               <span class="logos"
@@ -977,7 +978,7 @@ $footer
     <dialog class="studio-viewer" aria-labelledby="studio-caption">
       <div class="viewer-shell">
         <div class="viewer-stage">
-          <img src="/assets/faltora-studio/1.28.1/de/01-dashboard.webp" srcset="/assets/faltora-studio/1.28.1/de/01-dashboard-640.webp 640w, /assets/faltora-studio/1.28.1/de/01-dashboard-1280.webp 1280w, /assets/faltora-studio/1.28.1/de/01-dashboard.webp 1920w" sizes="90vw" alt="" width="1920" height="1080" draggable="false" />
+          <img src="/assets/faltora-studio/1.28.1/de/01-dashboard.webp" srcset="/assets/faltora-studio/1.28.1/de/01-dashboard-640.webp 640w, /assets/faltora-studio/1.28.1/de/01-dashboard-1280.webp 1280w, /assets/faltora-studio/1.28.1/de/01-dashboard.webp 1920w" sizes="90vw" alt="Vergrößerte Ansicht des ausgewählten Faltora-Studio-Screenshots" width="1920" height="1080" draggable="false" />
         </div>
         <div class="viewer-head">
           <div aria-live="polite"><small>Faltora 1.28.1</small><strong id="studio-caption"></strong></div>

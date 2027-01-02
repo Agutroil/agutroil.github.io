@@ -55,7 +55,7 @@
       "name": "Agutroil",
       "alternateName": "Anton Deister",
       "url": "https://agutroil.github.io/",
-      "version": "1.07.0",
+      "version": "1.08.0",
       "inLanguage": [
         "en"
       ],
@@ -76,7 +76,7 @@
         "@type": "WebSite",
         "name": "Agutroil",
         "url": "https://agutroil.github.io/",
-        "version": "1.07.0"
+        "version": "1.08.0"
       },
       "hasPart": [
         {
@@ -160,7 +160,7 @@
         </nav>
       </div>
     </header>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section class="wrap news-page" id="neuigkeiten" tabindex="-1">
         <p class="label">Agutroil</p>
         <h1>News</h1>
@@ -170,28 +170,28 @@
           <a class="outline" href="/en/changelog/#v1-29-0">Changelog</a>
           <a class="outline" href="/en/news/feed.xml">RSS feed</a>
         </nav>
-        <form class="news-filters" id="news-filters" method="get" action="/en/news/" hidden="">
+        <form class="news-filters" id="news-filters" method="get" action="/en/news/" aria-label="Filter news" hidden="">
           <div class="news-filter-field">
             <label for="news-search">Search</label>
-            <input type="search" id="news-search" name="q" autocomplete="off" placeholder="Search news …" />
+            <input type="search" id="news-search" name="q" autocomplete="off" aria-controls="news-list" aria-describedby="news-count news-empty" placeholder="Search news …" />
           </div>
           <div class="news-filter-field">
             <label for="news-category">Category</label>
-            <select id="news-category" name="category">
+            <select id="news-category" name="category" aria-describedby="news-count news-empty">
               <option value="">All categories</option>
               <option value="Faltora">Faltora</option><option value="Portfolio">Portfolio</option><option value="Infrastruktur">Infrastruktur</option>
             </select>
           </div>
           <div class="news-filter-field">
             <label for="news-project">Project</label>
-            <select id="news-project" name="project">
+            <select id="news-project" name="project" aria-describedby="news-count news-empty">
               <option value="">All projects</option>
               <option value="Faltora">Faltora</option><option value="Portfolio">Portfolio</option>
             </select>
           </div>
           <div class="news-filter-field">
             <label for="news-year">Year</label>
-            <select id="news-year" name="year">
+            <select id="news-year" name="year" aria-describedby="news-count news-empty">
               <option value="">All years</option>
               <option value="2027">2027</option>
             </select>
@@ -200,8 +200,8 @@
             <button type="button" class="outline" id="news-reset">Reset</button>
           </div>
         </form>
-        <p class="news-count" id="news-count" role="status" aria-live="polite">4 news items</p>
-        <p class="news-empty" id="news-empty" hidden="">No news items match the selected filters. Reset the filters or change the search.</p>
+        <p class="news-count" id="news-count" role="status" aria-live="polite" aria-atomic="true">4 news items</p>
+        <p class="news-empty" id="news-empty" role="status" aria-live="polite" hidden="">No news items match the selected filters. Reset the filters or change the search.</p>
         <div class="news-grid news-archive-grid" id="news-list">
         <article class="news-card" data-category="Faltora" data-project="Faltora" data-year="2027" data-search="faltora 1.28.1 fixes four display issues version 1.28.1 fixes four display issues in the revision history, footer, opening hours and studio. faltora faltora 1.28.1 2027-01-01 faltora 1.28.1 fixes four display issues: a duplicated “utc” in the revision preview, missing spacing in the classic footer, the opening hours selector in full width, and studio panels and tables on large screens. version 1.28.1 is the current state of the prototype. there is no public download yet.">
           <p class="news-meta"><time datetime="2027-01-01">2027-01-01</time> · <span class="news-category">Faltora</span> · <span>Faltora</span> · Version 1.28.1</p>

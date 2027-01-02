@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.07.0",
+  "version": "1.08.0",
   "history": [
     {
       "version": "1.00.0",
@@ -80,6 +80,16 @@
       "benefit": {
         "de": "Suchmaschinen finden jede Seite mit eigenem Titel, eigener Beschreibung, klaren Sprachverweisen und belegten strukturierten Daten; Sitemap, robots.txt und lokale Prüfungen sind abgeglichen.",
         "en": "Search engines can identify every page by its own title, description, language alternates and documented structured data; sitemap, robots.txt and local checks are aligned."
+      }
+    },
+    {
+      "version": "1.08.0",
+      "package": "P-AW11",
+      "date": "2027-01-02",
+      "summary": "Barrierefreiheit: Kontraste, Tastatur und Fokus, Struktur, Sprache, Bilder, Formulare und lokale Prüfungen",
+      "benefit": {
+        "de": "Alle öffentlichen Seiten sind per Tastatur und mit sichtbarem Fokus bedienbar, Kontraste und Zielgrößen sind belegt, Menü, Filter, Suche und Galerie lassen sich mit Escape schließen; Grenzen ohne echte Screenreader bleiben benannt.",
+        "en": "All public pages are usable by keyboard with visible focus, contrasts and target sizes are documented, and menu, filters, search and gallery close with Escape; limits without real screen readers remain stated."
       }
     }
   ]

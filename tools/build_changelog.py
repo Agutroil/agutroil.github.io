@@ -129,7 +129,7 @@ def _shell(locale: str, title: str, description: str, path: str, counterpart: st
     head = _head(locale, title, description, path, counterpart, og_type, image, image_width, image_height,
                  structured_data)
     foot = footer(locale)
-    return _clean(head + '\n' + _header(locale, de_url, en_url, path) + '\n    <main id="main">\n' + main +
+    return _clean(head + '\n' + _header(locale, de_url, en_url, path) + '\n    <main id="main" tabindex="-1">\n' + main +
                    '\n    </main>\n' + foot.rstrip() + '\n  </body>\n</html>') + '\n'
 
 
@@ -165,10 +165,10 @@ def _render_entry(entry: dict, locale: str, open_entry: bool) -> str:
     open_attr = ' open=""' if open_entry else ''
     search = escape(_search_text(entry, locale), quote=True)
     news = _news_links(entry, locale)
-    return f'''        <article class="changelog-entry" data-type="{entry['type']}" data-year="{entry['date'][:4]}" data-search="{search}">
+    return f'''        <article class="changelog-entry" aria-labelledby="{anchor}-version" data-type="{entry['type']}" data-year="{entry['date'][:4]}" data-search="{search}">
           <details class="changelog-details" id="{anchor}"{open_attr}>
             <summary>
-              <span class="changelog-version">Faltora {escape(entry['version'])}</span>
+              <span class="changelog-version" id="{anchor}-version">Faltora {escape(entry['version'])}</span>
               <time datetime="{escape(entry['date'])}">{escape(entry['date'])}</time>
               <span class="changelog-type type-{entry['type']}">{escape(type_label)}</span>
               <span class="changelog-summary-text">{escape(summary)}</span>
@@ -216,21 +216,21 @@ def _page(locale: str) -> str:
                   'No entries match the selected filters. Reset the filters or change the search.')
     feed_label = 'RSS-Feed' if german else 'RSS feed'
     jump_label = 'Sprungmarken' if german else 'Jump links'
-    filters = f'''        <form class="news-filters changelog-filters" id="changelog-filters" method="get" action="{path}" hidden="">
+    filters = f'''        <form class="news-filters changelog-filters" id="changelog-filters" method="get" action="{path}" aria-label="{'Changelog filtern' if german else 'Filter changelog'}" hidden="">
           <div class="news-filter-field">
             <label for="changelog-search">{search_label}</label>
-            <input type="search" id="changelog-search" name="q" autocomplete="off" placeholder="{escape(search_placeholder, quote=True)}" />
+            <input type="search" id="changelog-search" name="q" autocomplete="off" aria-controls="changelog-list" aria-describedby="changelog-count changelog-empty" placeholder="{escape(search_placeholder, quote=True)}" />
           </div>
           <div class="news-filter-field">
             <label for="changelog-type">{type_label}</label>
-            <select id="changelog-type" name="type">
+            <select id="changelog-type" name="type" aria-describedby="changelog-count changelog-empty">
               <option value="">{all_types}</option>
               {type_options}
             </select>
           </div>
           <div class="news-filter-field">
             <label for="changelog-year">{year_label}</label>
-            <select id="changelog-year" name="year">
+            <select id="changelog-year" name="year" aria-describedby="changelog-count changelog-empty">
               <option value="">{all_years}</option>
               {year_options}
             </select>
@@ -239,8 +239,8 @@ def _page(locale: str) -> str:
             <button type="button" class="outline" id="changelog-reset">{reset_label}</button>
           </div>
         </form>
-        <p class="news-count" id="changelog-count" role="status" aria-live="polite">{count_text}</p>
-        <p class="news-empty" id="changelog-empty" hidden="">{empty_text}</p>'''
+        <p class="news-count" id="changelog-count" role="status" aria-live="polite" aria-atomic="true">{count_text}</p>
+        <p class="news-empty" id="changelog-empty" role="status" aria-live="polite" hidden="">{empty_text}</p>'''
     majors = []
     for entry in entries:
         major = entry['version'].split('.')[0]

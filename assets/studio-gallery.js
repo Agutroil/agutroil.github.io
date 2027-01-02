@@ -106,9 +106,10 @@
     if (opener) opener.focus({ preventScroll: true });
     opener = null;
   });
-  dialog.oncancel = e => { e.preventDefault(); expanded() ? fullscreen() : close(); };
+  dialog.oncancel = e => { e.preventDefault(); close(); };
   dialog.onkeydown = e => {
     wake();
+    if (e.key === "Escape") { e.preventDefault(); close(); return; }
     const key = {ArrowLeft:"prev", ArrowRight:"next", "+":"in", "=":"in", "-":"out", "0":"reset", f:"full"}[e.key];
     if (key && !e.ctrlKey && !e.metaKey) { e.preventDefault(); actions[key](); }
   };
