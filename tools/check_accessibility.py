@@ -7,8 +7,12 @@ reduced-motion rules and the documented contrast pairs.
 """
 from __future__ import annotations
 
+from functools import partial
+import http.server
 import json
+import os
 import re
+import threading
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -165,10 +169,111 @@ CONTRAST_PAIRS = [
     ('Dunkler Outline-Rand', 'Linie/Rahmen', '#43516f', '#111a32', '#5a6c8c', '#111a32', 3.0),
     ('Dunkler Filter-Rand', 'Linie/Rahmen', '#365171', '#102847', '#6a7ea0', '#102847', 3.0),
     ('Galerie-Fokusrahmen', 'Linie/Rahmen', '#ffccab', '#243a56', '#ffccab', '#243a56', 3.0),
+    ('Faltora-Kasten Text', 'Text', '#29415e', '#151e37', '#29415e', '#ffffff', 4.5),
 ]
 
 
-def audit() -> tuple[dict, list[str], list[dict]]:
+def contrast_rgb(fg: tuple[int, int, int], bg: tuple[int, int, int]) -> float:
+    def lum(rgb):
+        vals = []
+        for value in rgb:
+            v = value / 255
+            vals.append(v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4)
+        return 0.2126 * vals[0] + 0.7152 * vals[1] + 0.0722 * vals[2]
+    l1, l2 = lum(fg), lum(bg)
+    return round((max(l1, l2) + 0.05) / (min(l1, l2) + 0.05), 2)
+
+
+class _QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):
+        return
+
+
+DETAILS_JS = r"""() => {
+  const scope = document.querySelector('#faltora-studio');
+  if (!scope) return null;
+  const parse = c => {
+    const m = String(c).match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/);
+    return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : null;
+  };
+  const background = el => {
+    let node = el;
+    while (node) {
+      const rgb = parse(getComputedStyle(node).backgroundColor);
+      if (rgb && rgb[3] > 0) return rgb.slice(0, 3);
+      node = node.parentElement;
+    }
+    return [255, 255, 255];
+  };
+  const records = [];
+  for (const el of [scope, ...scope.querySelectorAll('*')]) {
+    const direct = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
+    if (!direct) continue;
+    if (!scope.open && !el.closest('summary')) continue;
+    const rect = el.getBoundingClientRect();
+    if (!rect.width || !rect.height) continue;
+    const cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+    const fg = parse(cs.color);
+    if (!fg) continue;
+    records.push({tag: el.tagName.toLowerCase(), cls: String(el.className || ''),
+                  text: direct.slice(0, 80), fg: fg.slice(0, 3), bg: background(el)});
+  }
+  return {open: scope.open, records};
+}"""
+
+
+def check_details_contrast() -> tuple[dict, list[str]]:
+    """Measure computed colors inside #faltora-studio in Chromium, closed and open."""
+    from playwright.sync_api import sync_playwright
+    errors: list[str] = []
+    report: dict = {}
+    handler = partial(_QuietHandler, directory=str(ROOT))
+    httpd = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    try:
+        with sync_playwright() as pw:
+            executable = os.getenv('TEST_CHROME') or ('/usr/bin/google-chrome' if Path('/usr/bin/google-chrome').is_file() else None)
+            browser = pw.chromium.launch(executable_path=executable) if executable else pw.chromium.launch()
+            page = browser.new_page(viewport={'width': 1366, 'height': 768}, reduced_motion='reduce')
+            page.goto(f'http://127.0.0.1:{httpd.server_address[1]}/', wait_until='networkidle')
+            states = {}
+            for state in ('closed', 'open'):
+                if state == 'open':
+                    page.evaluate("() => { const d = document.querySelector('#faltora-studio'); if (d) d.open = true; }")
+                    page.wait_for_timeout(100)
+                result = page.evaluate(DETAILS_JS)
+                if not result:
+                    errors.append('Faltora-Kasten: #faltora-studio missing on homepage')
+                    states[state] = []
+                    break
+                rows = []
+                for record in result['records']:
+                    ratio = contrast_rgb(tuple(record['fg']), tuple(record['bg']))
+                    rows.append({**record, 'contrast': ratio})
+                    if ratio < 4.5:
+                        rgb = lambda c: '#%02x%02x%02x' % tuple(c)
+                        errors.append(f"Faltora-Kasten ({state}): {record['tag']}.{record['cls']} "
+                                      f"{record['text']!r} {ratio}:1 < 4.5:1 ({rgb(record['fg'])} on {rgb(record['bg'])})")
+                states[state] = rows
+            browser.close()
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+    for state in ('closed', 'open'):
+        rows = states.get(state, [])
+        report[state] = {
+            'texts_checked': len(rows),
+            'min_contrast': min((row['contrast'] for row in rows), default=None),
+            'min_text': min(rows, key=lambda row: row['contrast'])['text'] if rows else None,
+        }
+        if not rows:
+            errors.append(f'Faltora-Kasten ({state}): no visible text found')
+    return report, errors
+
+
+def audit(check_browser: bool = False) -> tuple[dict, list[str], list[dict]]:
     errors: list[str] = []
     table: list[dict] = []
     for label, kind, bfg, bbg, afg, abg, threshold in CONTRAST_PAIRS:
@@ -210,6 +315,19 @@ def audit() -> tuple[dict, list[str], list[dict]]:
                 if n.get('id') in ids:
                     fail(f'duplicate id {n.get("id")}')
                 ids[n.get('id')] = n
+
+        if url in ('/', '/en/'):
+            for section_id, expected in (('technologien', 12), ('faq', 6)):
+                section = next((n for n in root.walk() if n.tag == 'section' and n.get('id') == section_id), None)
+                details_nodes = [n for n in section.walk() if n.tag == 'details'] if section else []
+                if len(details_nodes) != expected:
+                    fail(f'#{section_id}: expected {expected} details, found {len(details_nodes)}')
+                for index, node in enumerate(details_nodes, 1):
+                    summary = next((c for c in node.children if getattr(c, 'tag', None) == 'summary'), None)
+                    icon = next((svg for svg in (summary.walk() if summary else []) if svg.tag == 'svg'
+                                 and svg.get('aria-hidden') == 'true'), None)
+                    if not icon:
+                        fail(f'#{section_id} summary {index}: missing decorative inline SVG')
 
         # headings
         headings = [(int(n.tag[1]), n) for n in root.walk() if re.fullmatch(r'h[1-6]', n.tag)]
@@ -415,18 +533,24 @@ def audit() -> tuple[dict, list[str], list[dict]]:
     if 'prefers-reduced-motion' not in js['gallery']:
         errors.append('JS gallery: missing reduced-motion check')
 
+    details_report = {}
+    if check_browser:
+        details_report, details_errors = check_details_contrast()
+        errors.extend(details_errors)
     summary = {
         'pages_checked': len(URLS),
         'contrast_pairs': len(table),
         'contrast_failures_after': sum(1 for row in table if row['after'] < row['threshold']),
         'contrast_failures_before': sum(1 for row in table if row['before'] < row['threshold']),
+        'faltora_details_closed': details_report.get('closed'),
+        'faltora_details_open': details_report.get('open'),
         'findings': len(errors),
     }
     return summary, errors, table
 
 
 def main() -> int:
-    summary, errors, table = audit()
+    summary, errors, table = audit(check_browser=True)
     print(json.dumps(summary, indent=2))
     if errors:
         print('\n'.join(errors))

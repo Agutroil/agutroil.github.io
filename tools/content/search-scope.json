@@ -58,73 +58,73 @@
   "documents": [
     {
       "path": "README.md",
-      "include": true,
-      "reason": "Öffentliche Projektübersicht und Einstieg ins Repository."
+      "include": false,
+      "reason": "Interne Repository-Dokumentation; gehört nicht in die öffentliche Website-Suche."
     },
     {
       "path": "docs/PRUEFPROTOKOLL.md",
       "include": false,
-      "reason": "Interne manuelle Arbeitsanleitung; gehört nicht in die öffentliche Website-Suche."
+      "reason": "Interne Repository-Dokumentation; gehört nicht in die öffentliche Website-Suche."
     },
     {
       "path": "docs/homepage-background-second-pass.md",
-      "include": true,
-      "reason": "Freigegebene Dokumentation zur Startseitengestaltung."
+      "include": false,
+      "reason": "Interne Repository-Dokumentation; gehört nicht in die öffentliche Website-Suche."
     },
     {
       "path": "docs/homepage-ui-polish.md",
-      "include": true,
-      "reason": "Freigegebene Dokumentation zur Startseiten-Oberfläche."
+      "include": false,
+      "reason": "Interne Repository-Dokumentation; gehört nicht in die öffentliche Website-Suche."
     },
     {
       "path": "docs/nythara-database-previews.md",
-      "include": true,
-      "reason": "Freigegebene Dokumentation zu den Datenbank-Vorschauen."
+      "include": false,
+      "reason": "Interne Repository-Dokumentation; gehört nicht in die öffentliche Website-Suche."
     },
     {
       "path": "docs/nythara-database.md",
-      "include": true,
-      "reason": "Freigegebene technische Dokumentation zur Nythara-Datenbank."
+      "include": false,
+      "reason": "Interne Repository-Dokumentation; gehört nicht in die öffentliche Website-Suche."
     },
     {
       "path": "docs/nythara-sprint-24-website.md",
-      "include": true,
-      "reason": "Freigegebene Dokumentation zum Nythara-Webauftritt."
+      "include": false,
+      "reason": "Interne Repository-Dokumentation; gehört nicht in die öffentliche Website-Suche."
     },
     {
       "path": "docs/search-engine-submission.md",
-      "include": true,
-      "reason": "Freigegebene Dokumentation zur Suchmaschinen-Einreichung."
+      "include": false,
+      "reason": "Interne Repository-Dokumentation; gehört nicht in die öffentliche Website-Suche."
     },
     {
       "path": "docs/website-asset-sizes.md",
-      "include": true,
-      "reason": "Freigegebene Dokumentation zu Bild- und Dateigrößen."
+      "include": false,
+      "reason": "Interne Repository-Dokumentation; gehört nicht in die öffentliche Website-Suche."
     },
     {
       "path": "docs/website-nythara-refresh.md",
-      "include": true,
-      "reason": "Freigegebene Dokumentation zur Nythara-Auffrischung."
+      "include": false,
+      "reason": "Interne Repository-Dokumentation; gehört nicht in die öffentliche Website-Suche."
     },
     {
       "path": "docs/website-quality-results.md",
-      "include": true,
-      "reason": "Freigegebene Messergebnisse und Qualitätsnachweise."
+      "include": false,
+      "reason": "Interne Repository-Dokumentation; gehört nicht in die öffentliche Website-Suche."
     },
     {
       "path": "docs/website-quality.md",
-      "include": true,
-      "reason": "Freigegebene Dokumentation zu Qualität und Leistungsbudgets."
+      "include": false,
+      "reason": "Interne Repository-Dokumentation; gehört nicht in die öffentliche Website-Suche."
     },
     {
       "path": "docs/website-release.md",
-      "include": true,
-      "reason": "Freigegebene Dokumentation zum Faltora-Freigabeprozess."
+      "include": false,
+      "reason": "Interne Repository-Dokumentation; gehört nicht in die öffentliche Website-Suche."
     },
     {
       "path": "docs/website-search.md",
-      "include": true,
-      "reason": "Freigegebene Dokumentation zur Website-Suche."
+      "include": false,
+      "reason": "Interne Repository-Dokumentation; gehört nicht in die öffentliche Website-Suche."
     }
   ]
 }

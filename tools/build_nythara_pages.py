@@ -238,15 +238,12 @@ def main() -> None:
             return False
         html = path.read_text()
         relative = path.relative_to(ROOT).as_posix()
-        route = PREFIX if path == DATABASE / 'index.html' else '/' + relative[:-len('index.html')]
-        canonical = BASE + route
         required = [
             '<meta name="robots" content="noindex, follow">',
             '<meta http-equiv="refresh" content="0;url=/">',
-            f'<link rel="canonical" href="{canonical}">',
             '<a class="button" href="/">Zur persönlichen Website</a>',
         ]
-        return all(value in html for value in required) and not re.search(r'\bMITTERNACHT\b|\bMitternacht\b', html, re.I)
+        return all(value in html for value in required) and not re.search(r'\bMITTERNACHT\b|\bMitternacht\b', html, re.I) and 'nythara' not in html.lower()
     invalid_legacy_pages = [str(path.relative_to(ROOT)) for path in legacy_pages if not is_home_redirect(path)]
     missing_outputs = [str(p.relative_to(ROOT)) for p in outputs if not p.is_file()]
     different = [str(p.relative_to(ROOT)) for p, content in outputs.items()

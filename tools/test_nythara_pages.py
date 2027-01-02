@@ -35,7 +35,8 @@ class StaticPageTests(unittest.TestCase):
             self.assertIn('/', doc.refs, path)
             self.assertNotIn('Mitternacht', html, path)
             self.assertEqual(doc.headings.count(1), 1, path)
-            self.assertEqual(doc.canonicals, [f'https://agutroil.github.io{path}'], path)
+            self.assertEqual(doc.canonicals, [], path)
+            self.assertNotIn('nythara', html.lower(), path)
             self.assertNotIn('Nythara Codex</p>', html, path)
 
     def test_legacy_database_landing_redirects_to_personal_website(self):
@@ -48,7 +49,8 @@ class StaticPageTests(unittest.TestCase):
         self.assertIn('Dieser Bereich ist nicht mehr verfügbar.', html)
         self.assertIn('persönlichen Entwickler-Website', html)
         self.assertEqual(doc.headings.count(1), 1)
-        self.assertEqual(doc.canonicals, ['https://agutroil.github.io/Nythara/database/'])
+        self.assertEqual(doc.canonicals, [])
+        self.assertNotIn('nythara', html.lower())
         sitemap = self.outputs[ROOT / 'sitemap.xml']
         self.assertNotIn('https://agutroil.github.io/Nythara/', sitemap)
         self.assertNotIn('https://agutroil.github.io/Mitternacht/', sitemap)

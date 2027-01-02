@@ -352,7 +352,7 @@ def run() -> int:
                                 except Exception:
                                     fail(f'{label}: search index did not finish loading')
                                 locale = 'de' if route == SEARCH_PATHS['de'] else 'en'
-                                terms = ['Faltora', 'große', 'Straße'] if locale == 'de' else ['Faltora', 'accessible', 'templates']
+                                terms = ['Faltora', 'große', 'Straße'] if locale == 'de' else ['Faltora', 'search', 'templates']
                                 for term in terms + ['zzzzkeinfund']:
                                     result = page.evaluate("""(term) => {
                                         const input = document.getElementById('search-input');

@@ -292,3 +292,41 @@ body.sky header, body.sky footer {
   .sky #filters #all { grid-column: 1 / -1; justify-self: stretch; }
   .sky #filters output { text-align: center; }
 }
+
+/* P-AW23: Faltora Studio box uses the same light surface as legal cards.
+   It sits outside #projekte, so the dark generic details rule must be overridden. */
+.sky #faltora-studio {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--text);
+}
+.sky #faltora-studio:hover, .sky #faltora-studio[open] { border-color: #3f7f75; }
+.sky #faltora-studio summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 48px 18px 20px;
+  color: var(--white);
+  line-height: 1.35;
+}
+.sky #faltora-studio summary svg { color: #04685d; flex: none; }
+.sky #faltora-studio summary small { display: block; margin-top: 4px; color: var(--text); }
+.sky #faltora-studio summary::after { top: 50%; transform: translateY(-50%); color: #04685d; }
+.sky #faltora-studio summary:hover, .sky #faltora-studio summary:hover::after { color: var(--violet); }
+.sky #faltora-studio .project-body p { padding: 0; max-width: 77ch; color: var(--text); }
+.sky #faltora-studio .studio-gallery a { color: var(--text); background: #f3f8fd; border-color: var(--line); }
+.sky #faltora-studio .studio-gallery a:hover { border-color: var(--violet); }
+
+/* P-AW23: icons for the 12 tech areas and 6 FAQ questions */
+.sky .stack summary > svg { display: block; width: 26px; height: 26px; color: var(--accent); margin-bottom: 2px; }
+.sky .stack summary > svg + strong { margin-top: 10px; }
+.sky #faq summary { display: flex; align-items: center; gap: 12px; }
+.sky #faq summary > svg { display: block; flex: none; width: 26px; height: 26px; color: #04685d; }
+.sky #faq summary strong { margin: 0; flex: 1; }
+.sky #faq summary::after { top: 50%; transform: translateY(-50%); }
+@media (max-width: 740px) {
+  .sky #faq summary { padding: 16px 40px 16px 16px; gap: 10px; }
+  .sky .stack summary > svg { width: 24px; height: 24px; }
+  .sky #ueber-mich .bio .portrait { grid-row: auto; }
+}

@@ -9,7 +9,7 @@ from string import Template
 
 from site_assets import ROOT
 from build_home import render_home_hero, render_home_projects
-from site_content import feature_list, load_versions, portfolio_version, seo_for, stats_bar
+from site_content import feature_list, load_versions, portfolio_version, seo_for
 from site_layout import database_book, footer, screenshot_dialog
 from site_structured import (faltora_properties, organization as organization_node,
                              person as person_node, website as website_node)
@@ -64,7 +64,6 @@ def build_outputs():
         feature_list_json=json.dumps(feature_list('de'), ensure_ascii=False),
         faltora_properties_json=json.dumps(faltora_properties('de'), ensure_ascii=False, indent=2),
         news_list_json=json.dumps(news_item_list_node('de'), ensure_ascii=False, indent=2),
-        stats_bar=stats_bar('de'),
         news_home=render_home_news('de'),
         structured_data=json.dumps(schema, ensure_ascii=False, indent=2))
     if not re.search(HERO_PATTERN, german_home, re.S) or not re.search(PROJECTS_PATTERN, german_home, re.S):

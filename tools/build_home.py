@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the shared homepage hero, project overview cards and statistics strip."""
+"""Build the shared homepage about section, project overview cards and statistics strip."""
 from __future__ import annotations
 
 from html import escape
@@ -23,46 +23,49 @@ def _picture(src: str, alt: str, width: int, height: int, sizes: str,
 
 
 def render_home_hero(locale: str) -> str:
+    """Restore the pre-P-AW20 about section: copy left, portrait in a white round frame right."""
     german = locale == 'de'
-    versions = load_versions()
-    current_version = versions['startingPoint']
-    projects = load_projects()['projects']
     src = '/assets/anton-deister-profile.webp'
     width, height = image_size(ROOT / src.lstrip('/'))
     alt = 'Porträt von Anton Deister' if german else 'Portrait of Anton Deister'
-    label = 'Agutroil · Über mich' if german else 'Agutroil · About me'
-    sentence = ('Seit 2007 entwickle ich Websites, Software und Spiele – unter Linux, '
-                'auf eigenem PHP-Webhosting und mit Tests vor jeder Freigabe.' if german else
-                'Since 2007 I have built websites, software and games – on Linux, '
-                'with self-hosted PHP hosting and tests before every release.')
-    links = (
-        (projects_index_url(locale), 'Projekte ansehen' if german else 'View projects'),
-        ('/neuigkeiten/' if german else '/en/news/', 'Neuigkeiten' if german else 'News'),
-        ('/suche/' if german else '/en/search/', 'Suche' if german else 'Search'),
-    )
-    action_links = '\n'.join(
-        f'          <a class="{"primary" if index == 0 else "outline"}" href="{href}">{text}</a>'
-        for index, (href, text) in enumerate(links)
-    )
-    caption = ('Anton Deister · Entwickler hinter Agutroil' if german else
-               'Anton Deister · developer behind Agutroil')
-    sizes = '(max-width: 640px) 180px, 240px'
-    return (f'''        <div class="home-hero">
-          <div class="home-hero-copy bio-copy">
+    if german:
+        label = 'Agutroil · Über mich'
+        lead = ('Seit 2007 entwickle ich Websites. Heute arbeite ich als Full-Stack-Entwickler unter Linux '
+                'und baue auch Software und Spiele. Auf GitHub findest du mich als <b>Agutroil</b>.')
+        heading = 'Mein Hauptprojekt ist Faltora'
+        copy = ('Mit <a href="#projekte">Faltora</a> entwickle ich ein kostenloses CMS für kleine Unternehmen, '
+                'Selbstständige und Vereine. Der Prototyp läuft auf eigenem PHP-Webhosting. Im Editor kannst du '
+                'Preise ändern, Öffnungszeiten pflegen und Terminanfragen bearbeiten.')
+        more = ('Ich begleite meine Projekte von der ersten Skizze bis zum Release. Dabei schreibe ich Werkzeuge, '
+                'die Tests automatisieren. Bei Spielen interessiert mich vor allem, wie sie auf älterer Hardware '
+                'flüssig laufen.')
+    else:
+        label = 'Agutroil · About me'
+        lead = ('I’ve been building websites since 2007. Today I work across the full stack on Linux and build '
+                'software and games. On GitHub I go by <b>Agutroil</b>.')
+        heading = 'My main project is Faltora'
+        copy = ('I’m building <a href="#projekte">Faltora</a>, a free CMS for small businesses, freelancers and '
+                'clubs. The prototype runs on your own PHP hosting. Its editor lets you update prices, change '
+                'opening hours and manage appointment requests.')
+        more = ('I take projects from the first sketch to release and build tools to automate testing along the '
+                'way. In game development, I focus on keeping games smooth on older hardware.')
+    sizes = '(max-width: 640px) 180px, 220px'
+    portrait = _picture(src, alt, width, height, sizes, eager=True, widths=(320, 560))
+    return f'''        <div class="split bio">
+          <div class="bio-copy">
             <p class="label">{label}</p>
             <h1 id="profil">Anton Deister<span>.</span></h1>
-            <p class="home-hero-lead">{sentence}</p>
-            <p class="home-hero-actions">
-{action_links}
-            </p>
-            <p class="home-hero-note">Faltora Studio {escape(current_version)} · {'aktueller Prototyp' if german else 'current prototype'}</p>
+            <p class="motto">Code. <b>Linux.</b> <em>Magic.</em></p>
+            <p class="lead">{lead}</p>
+            <h2>{heading}</h2>
+            <p>{copy}</p>
+            <p class="bio-more">{more}</p>
           </div>
-          <div class="home-hero-media">
-            {_picture(src, alt, width, height, sizes, eager=True, widths=(320,))}
-            <p class="home-hero-caption">{caption}</p>
+
+          <div class="portrait">
+            {portrait}
           </div>
-        </div>
-        <div class="home-stats">{stats_bar(locale)}</div>''')
+        </div>'''
 
 
 def render_home_projects(locale: str) -> str:
@@ -85,12 +88,14 @@ def render_home_projects(locale: str) -> str:
             status = f'{status} · Faltora {escape(current_version)}'
         sizes = '(max-width: 640px) calc(100vw - 48px), (max-width: 960px) 45vw, 420px'
         more = 'Projekt ansehen' if german else 'View project'
+        stats = (f'\n              <div class="home-stats">{stats_bar(locale)}</div>'
+                 if project['id'] == 'faltora' else '')
         cards.append(f'''          <article class="home-project-card">
             <a class="home-project-image" href="{link}" tabindex="-1" aria-hidden="true">
               {_picture(src, alt, width, height, sizes)}
             </a>
             <div class="home-project-body">
-              <p class="home-project-status">{status}</p>
+              <p class="home-project-status">{status}</p>{stats}
               <h3><a href="{link}">{escape(project['name'])}</a></h3>
               <p>{escape(summary)}</p>
               <a class="home-project-link" href="{link}">{more}<span class="visually-hidden">: {escape(project['name'])}</span> →</a>

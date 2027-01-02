@@ -28,6 +28,8 @@
 .home-project-card h3 a{color:#123d70;text-decoration:none}
 .home-project-card h3 a:hover{text-decoration:underline}
 .home-project-body p{margin:0;color:#203653;line-height:1.55}
+.home-project-card .home-stats .studio-stats{margin:0;padding:8px 10px;gap:4px 10px;font-size:.84rem}
+.home-project-card .home-stats .studio-stats b{font-size:1em}
 .home-project-link{margin-top:auto;padding-top:6px;font-weight:750;color:#123d70;text-decoration:underline;text-underline-offset:.16em}
 .home-project-card:focus-within{outline:3px solid #123d70;outline-offset:4px}
 @media (max-width:760px){.home-hero{grid-template-columns:1fr;padding-top:16px}.home-project-grid{grid-template-columns:1fr}.sky .home-hero-actions a{flex:none;justify-content:center}}
