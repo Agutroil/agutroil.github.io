@@ -33,6 +33,7 @@ with sync_playwright() as pw:
                  (1024,768),(1100,820),(1440,900),(1920,1080),(2560,1440)]
         for width,height in sizes:
             page.set_viewport_size(dict(width=width,height=height))
+            page.wait_for_function('() => document.documentElement.scrollWidth <= innerWidth', timeout=1500)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width,path)
         if os.getenv('AXE'):
             page.add_script_tag(path=os.environ['AXE'])
@@ -68,6 +69,7 @@ with sync_playwright() as pw:
             page.click('#all')
             for width,height in sizes:
                 page.set_viewport_size(dict(width=width,height=height))
+                page.wait_for_function('() => document.documentElement.scrollWidth <= innerWidth', timeout=1500)
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width,path)
                 assert page.evaluate("""() => [...document.querySelectorAll(
                     'summary, .studio-gallery img, .focus details, .stack details, #steps button, #filters'
@@ -75,6 +77,12 @@ with sync_playwright() as pw:
             page.locator('.studio-gallery a').first.click()
             for width,height in sizes:
                 page.set_viewport_size(dict(width=width,height=height))
+                page.wait_for_function("""() => {
+                    const d = document.querySelector('dialog[open]');
+                    if (!d) return false;
+                    const s = d.querySelector('.viewer-stage').getBoundingClientRect();
+                    return s.width <= innerWidth && s.height <= innerHeight;
+                }""", timeout=1500)
                 assert page.evaluate("""() => {
                     const d = document.querySelector('dialog[open]');
                     const controls = [...d.querySelectorAll('button')];

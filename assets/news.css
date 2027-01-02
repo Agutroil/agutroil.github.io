@@ -20,7 +20,7 @@
   gap: 10px;
   padding: clamp(16px, 2.4vw, 24px);
   background: #fff;
-  border: 1px solid #d7e6f1;
+  border: 1px solid #6f859b;
   border-radius: 22px;
   box-shadow: var(--shadow);
   overflow-wrap: anywhere;
@@ -31,7 +31,8 @@
 .news-card h2 { font-size: clamp(1.2rem, 2.2vw, 1.45rem); }
 .news-card h3 { font-size: clamp(1.1rem, 2vw, 1.3rem); }
 .news-card h2 a,
-.news-card h3 a { color: var(--white); text-decoration: none; }
+.news-card h3 a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 6px; margin-block: -6px; color: var(--white); text-decoration: none; }
+.timeline-entry h3 a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 6px; margin-block: -6px; }
 .news-card h2 a:hover,
 .news-card h3 a:hover { color: var(--violet); text-decoration: underline; text-underline-offset: .2em; }
 .news-meta {
@@ -48,10 +49,11 @@
 .news-image img,
 .news-figure img { display: block; width: 100%; height: auto; border-radius: 16px; }
 .news-figure { margin: 22px 0; }
-.news-more { margin-top: auto; font-weight: 700; color: #155578; text-underline-offset: .25em; }
+.news-more { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; min-width: 44px; margin-top: auto; font-weight: 700; color: #155578; text-underline-offset: .25em; }
 .news-more:hover { color: var(--violet); }
 .news-archive,
 .news-back { margin: 26px 0 0; }
+.news-back a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .news-card[hidden] { display: none !important; }
 .news-category {
   display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px;
@@ -62,29 +64,29 @@
   display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 18px 0 0;
 }
 .news-nav a, .timeline-nav a {
-  display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px;
+  display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 14px;
 }
 .news-filters {
   display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)) auto;
   align-items: end; gap: 12px; margin-top: 22px; padding: 16px;
-  background: #f4f9fd; border: 1px solid #d7e6f1; border-radius: 18px;
+  background: #f4f9fd; border: 1px solid #6f859b; border-radius: 18px;
 }
 .news-filter-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .news-filter-field label { color: #132d50; font-size: .82rem; font-weight: 700; }
 .news-filter-field input, .news-filter-field select {
-  width: 100%; min-width: 0; min-height: 42px; padding: 8px 10px;
-  border: 1px solid #b9d2e5; border-radius: 10px; background: #fff;
+  width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px;
+  border: 1px solid #6f859b; border-radius: 10px; background: #fff;
   color: #132d50; font: inherit; font-size: .92rem;
 }
 .news-filter-field input:focus-visible, .news-filter-field select:focus-visible {
   outline: 3px solid #62449e; outline-offset: 2px;
 }
 .news-filter-actions { display: flex; }
-.news-filter-actions button { min-height: 42px; padding: 0 14px; cursor: pointer; font: inherit; font-weight: 700; }
+.news-filter-actions button { min-height: 44px; min-width: 44px; padding: 0 14px; cursor: pointer; font: inherit; font-weight: 700; }
 .news-count { margin: 14px 0 0; color: #29415e; font-size: .9rem; font-weight: 650; }
 .news-empty {
   margin: 14px 0 0; padding: 14px 16px; border-radius: 14px;
-  background: #fff4dd; border: 1px solid #e7c98f; color: #5c3d00;
+  background: #fff4dd; border: 1px solid #8a641f; color: #5c3d00;
 }
 .timeline { display: grid; gap: 28px; margin-top: 22px; }
 .timeline-year { scroll-margin-top: 96px; }
@@ -95,11 +97,11 @@
 }
 .timeline-list {
   list-style: none; margin: 0; padding: 0 0 0 22px;
-  border-left: 3px solid #b9d2e5; display: grid; gap: 18px;
+  border-left: 3px solid #6f859b; display: grid; gap: 18px;
 }
 .timeline-entry {
   position: relative; padding: 14px 16px; background: #fff;
-  border: 1px solid #d7e6f1; border-radius: 18px; box-shadow: var(--shadow);
+  border: 1px solid #6f859b; border-radius: 18px; box-shadow: var(--shadow);
   min-width: 0; overflow-wrap: anywhere; color: #29415e; font-size: 1rem;
   list-style: none;
 }
@@ -108,7 +110,7 @@
 .timeline-entry::before {
   content: ""; position: absolute; left: -31px; top: 20px;
   width: 13px; height: 13px; border-radius: 50%;
-  background: #155578; border: 3px solid #fff; box-shadow: 0 0 0 1px #b9d2e5;
+  background: #155578; border: 3px solid #fff; box-shadow: 0 0 0 1px #6f859b;
 }
 .timeline-entry h3 { margin: 6px 0 0; line-height: 1.3; font-size: clamp(1.1rem, 2vw, 1.3rem); }
 .timeline-entry h3 a { color: var(--white); text-decoration: none; }

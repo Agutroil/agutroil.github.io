@@ -3,7 +3,7 @@
   color-scheme: light;
   --bg: #e7f6ff;
   --panel: #fff;
-  --line: #c4d9e8;
+  --line: #6f859b;
   --white: #132d50;
   --text: #29415e;
   --mint: #006858;
@@ -21,7 +21,7 @@ body.sky header, body.sky footer {
   border-color: #fff;
 }
 .sky header .bar { min-height: 74px; }
-.sky .languages { border-radius: 30px; background: #e5eff9; padding: 4px; gap: 0; }
+.sky .languages { border-radius: 30px; background: #e5eff9; padding: 4px; gap: 0; border: 1px solid #6f859b; }
 .sky .languages a {
   background: none;
   color: var(--white);
@@ -33,9 +33,10 @@ body.sky header, body.sky footer {
 }
 .sky .languages a[aria-current] { background: white; box-shadow: 0 2px 6px #17345b20; }
 .sky nav a:hover, .sky .languages a:hover { color: var(--violet); }
+.sky nav a[aria-current="page"], .sky .languages a[aria-current], .sky footer a[aria-current] { font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
 .sky :is(.outline, #menu-toggle, .primary, #steps button, #filters #all) {
   background: #fff;
-  border: 1px solid #aac3d7;
+  border: 1px solid #6f859b;
   border-radius: 24px;
   color: var(--white);
 }
@@ -44,7 +45,7 @@ body.sky header, body.sky footer {
 }
 .sky :is(.outline, #menu-toggle, .primary, #steps button, #filters #all):hover { background: #604693; color: white; }
 .sky .label { color: #155578; font: 750 .8rem/1.5 system-ui; letter-spacing: .14em; }
-.sky .label:before { background: #359b99; }
+.sky .label:before { background: #1f766f; }
 .sky :is(h1,h2,h3) { color: var(--white); text-wrap: balance; }
 .sky h2 { letter-spacing: -.045em; }
 .sky #ueber-mich { border: 0; padding-block: clamp(32px,6vw,92px) 25px; }
@@ -93,18 +94,21 @@ body.sky header, body.sky footer {
   margin-block: 28px;
 }
 .sky .band { background: transparent; padding-block: 0 20px; border: 0; }
-.sky #projekte article { background: #effaf7; border-color: #c4e6dc; color: var(--text); }
+.sky #projekte article { background: #effaf7; border-color: #6f859b; color: var(--text); }
 .sky #projekte :is(h4,summary,summary:hover,summary:hover::after) { color: var(--white); }
 .sky #projekte summary small { color: var(--text); }
 .sky #projekte .project-intro small { color: #814116; }
 .sky #projekte details { background: white; border-color: var(--line); }
-.sky #projekte details:hover, .sky #projekte details[open] { border-color: #68aa9d; }
+.sky #projekte details:hover, .sky #projekte details[open] { border-color: #3f7f75; }
 .studio-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
 .studio-stats span { background: #daf2ec; padding: 7px 14px; color: #125b50; border-radius: 12px; font-size: .96rem; }
 .sky #filters, .sky #notes { background: #eef4fa; }
-.sky #filters :is(input, select) { color: var(--white); background-color: white; border-color: #a7bfd5; }
+.sky #filters :is(input, select) { color: var(--white); background-color: white; border-color: #6f859b; }
+.sky #filters .filter-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 0; color: #132d50; }
+.sky #filters .filter-field > span { color: #132d50; font-size: .82rem; font-weight: 700; line-height: 1.3; }
 .sky #filters input::placeholder { color: #546882; }
-.sky #filters output { color: var(--text); background: transparent; }
+.sky #filters output { color: #29415e; background: transparent; align-self: center; }
+.sky #technologien #filters output { color: #29415e; background: transparent; }
 .sky #notes { color: var(--text); }
 .sky .recommendation { background: #f3effc; padding: 24px; border-radius: 22px; border: none; }
 .sky .recommendation + .recommendation { background: #e7f7f2; margin-top: 16px; }
@@ -125,6 +129,7 @@ body.sky header, body.sky footer {
 .sky :is(.bio-copy,.project-intro > div,.stack details,.focus details,.row > *) { min-width: 0; }
 .sky .languages a, .sky nav a, .sky footer a, .sky #filters #all {
   min-height: 44px;
+  min-width: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -224,7 +229,7 @@ body.sky header, body.sky footer {
 .sky .bio-copy a { color: #005b50; font-weight: 750; text-decoration: underline; text-underline-offset: .17em; }
 
 .sky #faq details { background: #f3f8fd; border: 1px solid var(--line); margin-top: 10px; }
-.sky #faq details[open] { background: #effaf7; border-color: #75b8ab; }
+.sky #faq details[open] { background: #effaf7; border-color: #3f7f75; }
 #faq summary { padding: 18px 48px 18px 18px; line-height: 1.4; }
 #faq summary strong { margin: 0; font-size: 1.05rem; }
 #faq summary::after { top: 16px; }
@@ -253,7 +258,7 @@ body.sky header, body.sky footer {
     overflow-y: auto;
     overscroll-behavior: contain;
     background: #fff;
-    border: 1px solid #aac3d7;
+    border: 1px solid #6f859b;
     border-radius: 18px;
     box-shadow: 0 18px 40px #0b234433;
   }
@@ -267,4 +272,12 @@ body.sky header, body.sky footer {
     background: #d7eaf8; box-shadow: inset 0 0 0 2px #155578; font-weight: 750;
   }
   body.sky #nav-links.is-open a.outline[aria-current="page"] { box-shadow: inset 0 0 0 2px #fff; }
+}
+
+@media (max-width: 640px) {
+  .sky #filters { grid-template-columns: minmax(0, 1fr); }
+  .sky #filters .filter-field,
+  .sky #filters output,
+  .sky #filters #all { grid-column: 1 / -1; justify-self: stretch; }
+  .sky #filters output { text-align: center; }
 }

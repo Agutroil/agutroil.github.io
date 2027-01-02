@@ -51,7 +51,7 @@
             "name": "Agutroil",
             "alternateName": "Anton Deister",
             "url": "https://agutroil.github.io/",
-            "version": "1.07.0",
+            "version": "1.08.0",
             "inLanguage": [
               "de",
               "en"
@@ -237,7 +237,7 @@
         >
           Menu
         </button>
-        <nav id="nav-links">
+        <nav id="nav-links" aria-label="Main navigation">
           <a href="/en/#ueber-mich">About</a
           ><a href="/en/#projekte">My projects</a
           ><a href="/en/#technologien">Tech stack</a
@@ -248,7 +248,7 @@
         </nav>
       </div>
     </header>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section class="wrap" id="ueber-mich" tabindex="-1">
         <div class="split bio">
           <div class="bio-copy">
@@ -499,17 +499,18 @@
         <p class="label">Tech stack</p>
         <h2>Technologies &amp; tools</h2>
         <p>Select a category for the full list or search for a tool.</p>
-        <div id="filters" class="row" hidden="">
-          <input
-            type="search"
-            placeholder="Search technologies …"
-            aria-label="Search technologies"
-          /><select aria-label="Category">
-            <option value="">All categories</option></select
-          ><output aria-live="polite"></output>
-          <button id="all" hidden="">Expand all</button>
+        <div id="filters" class="row" aria-label="Filter technologies" role="search" hidden="">
+          <label class="filter-field" for="tech-search"><span>Search</span>
+            <input id="tech-search" type="search" placeholder="Search technologies …" aria-controls="tech-stack" aria-describedby="tech-count" />
+          </label>
+          <label class="filter-field" for="tech-category"><span>Category</span>
+            <select id="tech-category" aria-controls="tech-stack">
+              <option value="">All categories</option></select>
+          </label>
+          <output id="tech-count" role="status" aria-live="polite" aria-atomic="true"></output>
+          <button id="all" type="button" aria-controls="tech-stack" hidden="">Expand all</button>
         </div>
-        <div class="grid stack">
+        <div class="grid stack" id="tech-stack">
           <details>
             <summary>
               <span class="logos"
@@ -1037,7 +1038,7 @@
     <dialog class="studio-viewer" aria-labelledby="studio-caption">
       <div class="viewer-shell">
         <div class="viewer-stage">
-          <img src="/assets/faltora-studio/1.28.1/en/01-dashboard.webp" srcset="/assets/faltora-studio/1.28.1/en/01-dashboard-640.webp 640w, /assets/faltora-studio/1.28.1/en/01-dashboard-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/01-dashboard.webp 1920w" sizes="90vw" alt="" width="1920" height="1080" draggable="false" />
+          <img src="/assets/faltora-studio/1.28.1/en/01-dashboard.webp" srcset="/assets/faltora-studio/1.28.1/en/01-dashboard-640.webp 640w, /assets/faltora-studio/1.28.1/en/01-dashboard-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/01-dashboard.webp 1920w" sizes="90vw" alt="Enlarged view of the selected Faltora Studio screenshot" width="1920" height="1080" draggable="false" />
         </div>
         <div class="viewer-head">
           <div aria-live="polite"><small>Faltora 1.28.1</small><strong id="studio-caption"></strong></div>

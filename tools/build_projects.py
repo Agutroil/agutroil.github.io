@@ -180,7 +180,7 @@ def _shell(locale: str, title: str, description: str, path: str, counterpart: st
     head = _head(locale, title, description, path, counterpart, og_type, image, image_width,
                  image_height, structured_data, feed_title)
     foot = footer(locale)
-    return _clean(head + '\n' + _header(locale, de_url, en_url) + '\n    <main id="main">\n' + main +
+    return _clean(head + '\n' + _header(locale, de_url, en_url) + '\n    <main id="main" tabindex="-1">\n' + main +
                   '\n    </main>\n' + foot.rstrip() + '\n  </body>\n</html>') + '\n'
 
 
@@ -246,28 +246,28 @@ def _overview(locale: str) -> str:
         <p class="label">Agutroil · {'Projekte' if german else 'Projects'}</p>
         <h1>{heading}</h1>
         <p class="lead">{escape(intro)}</p>
-        <form class="news-filters projects-filters" id="projects-filters" method="get" action="{path}" hidden="">
+        <form class="news-filters projects-filters" id="projects-filters" method="get" action="{path}" aria-label="{'Projekte filtern' if german else 'Filter projects'}" hidden="">
           <div class="news-filter-field">
             <label for="projects-search">{search_label}</label>
-            <input type="search" id="projects-search" name="q" autocomplete="off" placeholder="{escape(search_placeholder, quote=True)}" />
+            <input type="search" id="projects-search" name="q" autocomplete="off" aria-controls="projects-list" aria-describedby="projects-count projects-empty" placeholder="{escape(search_placeholder, quote=True)}" />
           </div>
           <div class="news-filter-field">
             <label for="projects-status">{status_label}</label>
-            <select id="projects-status" name="status">
+            <select id="projects-status" name="status" aria-describedby="projects-count projects-empty">
               <option value="">{all_status}</option>
               {status_options}
             </select>
           </div>
           <div class="news-filter-field">
             <label for="projects-sort">{sort_label}</label>
-            <select id="projects-sort" name="sort">
+            <select id="projects-sort" name="sort" aria-describedby="projects-count projects-empty">
               {sort_options_html}
             </select>
           </div>
           <button id="projects-reset" class="outline" type="button">{reset_label}</button>
-          <output id="projects-count" for="projects-search projects-status projects-sort">{count_text}</output>
+          <output id="projects-count" role="status" aria-live="polite" aria-atomic="true" for="projects-search projects-status projects-sort">{count_text}</output>
         </form>
-        <p id="projects-empty" class="projects-empty" hidden="">{escape(empty_text)}</p>
+        <p id="projects-empty" class="projects-empty" role="status" aria-live="polite" hidden="">{escape(empty_text)}</p>
         <div id="projects-list" class="news-grid projects-grid">
 {chr(10).join(cards)}
         </div>

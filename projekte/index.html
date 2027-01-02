@@ -55,7 +55,7 @@
       "name": "Agutroil",
       "alternateName": "Anton Deister",
       "url": "https://agutroil.github.io/",
-      "version": "1.07.0",
+      "version": "1.08.0",
       "inLanguage": [
         "de"
       ],
@@ -77,7 +77,7 @@
         "@type": "WebSite",
         "name": "Agutroil",
         "url": "https://agutroil.github.io/",
-        "version": "1.07.0"
+        "version": "1.08.0"
       },
       "mainEntity": {
         "@type": "ItemList",
@@ -151,33 +151,33 @@
         </nav>
       </div>
     </header>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section class="wrap news-page projects-page" id="projects" tabindex="-1">
         <p class="label">Agutroil · Projekte</p>
         <h1>Projekte</h1>
         <p class="lead">Öffentlich belegte Projekte von Anton Deister (Agutroil). Filtere nach Status, sortiere nach letzter Änderung oder suche nach einem Projekt.</p>
-        <form class="news-filters projects-filters" id="projects-filters" method="get" action="/projekte/" hidden="">
+        <form class="news-filters projects-filters" id="projects-filters" method="get" action="/projekte/" aria-label="Projekte filtern" hidden="">
           <div class="news-filter-field">
             <label for="projects-search">Suche</label>
-            <input type="search" id="projects-search" name="q" autocomplete="off" placeholder="Projekte durchsuchen …" />
+            <input type="search" id="projects-search" name="q" autocomplete="off" aria-controls="projects-list" aria-describedby="projects-count projects-empty" placeholder="Projekte durchsuchen …" />
           </div>
           <div class="news-filter-field">
             <label for="projects-status">Status</label>
-            <select id="projects-status" name="status">
+            <select id="projects-status" name="status" aria-describedby="projects-count projects-empty">
               <option value="">Alle Status</option>
               <option value="active">Aktiv</option><option value="paused">Pausiert</option><option value="in-progress">In Arbeit</option>
             </select>
           </div>
           <div class="news-filter-field">
             <label for="projects-sort">Sortierung</label>
-            <select id="projects-sort" name="sort">
+            <select id="projects-sort" name="sort" aria-describedby="projects-count projects-empty">
               <option value="modified-desc">Zuletzt geändert</option><option value="modified-asc">Älteste Änderung zuerst</option><option value="name-asc">Name A–Z</option>
             </select>
           </div>
           <button id="projects-reset" class="outline" type="button">Zurücksetzen</button>
-          <output id="projects-count" for="projects-search projects-status projects-sort">2 Projekte</output>
+          <output id="projects-count" role="status" aria-live="polite" aria-atomic="true" for="projects-search projects-status projects-sort">2 Projekte</output>
         </form>
-        <p id="projects-empty" class="projects-empty" hidden="">Keine Projekte passen zu den gewählten Filtern. Setze die Filter zurück oder ändere die Suche.</p>
+        <p id="projects-empty" class="projects-empty" role="status" aria-live="polite" hidden="">Keine Projekte passen zu den gewählten Filtern. Setze die Filter zurück oder ändere die Suche.</p>
         <div id="projects-list" class="news-grid projects-grid">
         <article class="news-card project-card" data-status="in-progress" data-modified="2027-01-01" data-name="Faltora" data-search="faltora kostenloses cms für kleine unternehmen, selbstständige und vereine auf eigenem php-webhosting. prototyp, noch kein download. faltora ist ein content-management-system (cms) für kleine unternehmen, selbstständige und vereine. du pflegst deine website auf deinem eigenen php-webhosting; domain und hosting wählst und bezahlst du selbst. das projekt ist ein prototyp und noch nicht öffentlich als download verfügbar. in arbeit 60 vorlagen aus 20 branchen mit passenden beispieltexten und symbolen. 20 farbstile und 15 designfamilien, unabhängig von der branche wählbar. 16 module und 2 sprachen (deutsch und englisch) im studio. firmenname, leistungen, preise, öffnungszeiten und kontaktangaben bearbeiten. änderungen vor dem veröffentlichen in der live-vorschau ansehen. terminanfragen im postfach bearbeiten, status ändern und eine interne notiz hinterlegen. bilder mit deutschen und englischen alternativtexten, fokuspunkt und zuschnitt verwalten. eine frühere fassung als entwurf zurückholen, während die veröffentlichte website unverändert bleibt. 1.29.0">
           <a class="news-image project-card-image" href="/projekte/faltora/"><img src="/assets/faltora-studio/1.28.1/de/01-dashboard.webp" srcset="/assets/faltora-studio/1.28.1/de/01-dashboard-640.webp 640w, /assets/faltora-studio/1.28.1/de/01-dashboard-1280.webp 1280w, /assets/faltora-studio/1.28.1/de/01-dashboard.webp 1920w" sizes="(max-width: 640px) calc(100vw - 84px), (max-width: 900px) 44vw, 420px" width="1920" height="1080" decoding="async" alt="Dashboard von Faltora Studio mit Schnellstart, letzter Sicherung, Entwürfen und Telefonnummer von Salon Lotte" /></a>

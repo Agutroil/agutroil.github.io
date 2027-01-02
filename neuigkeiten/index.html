@@ -55,7 +55,7 @@
       "name": "Agutroil",
       "alternateName": "Anton Deister",
       "url": "https://agutroil.github.io/",
-      "version": "1.07.0",
+      "version": "1.08.0",
       "inLanguage": [
         "de"
       ],
@@ -76,7 +76,7 @@
         "@type": "WebSite",
         "name": "Agutroil",
         "url": "https://agutroil.github.io/",
-        "version": "1.07.0"
+        "version": "1.08.0"
       },
       "hasPart": [
         {
@@ -160,7 +160,7 @@
         </nav>
       </div>
     </header>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <section class="wrap news-page" id="neuigkeiten" tabindex="-1">
         <p class="label">Agutroil</p>
         <h1>Neuigkeiten</h1>
@@ -170,28 +170,28 @@
           <a class="outline" href="/changelog/#v1-29-0">Changelog</a>
           <a class="outline" href="/neuigkeiten/feed.xml">RSS-Feed</a>
         </nav>
-        <form class="news-filters" id="news-filters" method="get" action="/neuigkeiten/" hidden="">
+        <form class="news-filters" id="news-filters" method="get" action="/neuigkeiten/" aria-label="Neuigkeiten filtern" hidden="">
           <div class="news-filter-field">
             <label for="news-search">Suche</label>
-            <input type="search" id="news-search" name="q" autocomplete="off" placeholder="Meldungen durchsuchen …" />
+            <input type="search" id="news-search" name="q" autocomplete="off" aria-controls="news-list" aria-describedby="news-count news-empty" placeholder="Meldungen durchsuchen …" />
           </div>
           <div class="news-filter-field">
             <label for="news-category">Kategorie</label>
-            <select id="news-category" name="category">
+            <select id="news-category" name="category" aria-describedby="news-count news-empty">
               <option value="">Alle Kategorien</option>
               <option value="Faltora">Faltora</option><option value="Portfolio">Portfolio</option><option value="Infrastruktur">Infrastruktur</option>
             </select>
           </div>
           <div class="news-filter-field">
             <label for="news-project">Projekt</label>
-            <select id="news-project" name="project">
+            <select id="news-project" name="project" aria-describedby="news-count news-empty">
               <option value="">Alle Projekte</option>
               <option value="Faltora">Faltora</option><option value="Portfolio">Portfolio</option>
             </select>
           </div>
           <div class="news-filter-field">
             <label for="news-year">Jahr</label>
-            <select id="news-year" name="year">
+            <select id="news-year" name="year" aria-describedby="news-count news-empty">
               <option value="">Alle Jahre</option>
               <option value="2027">2027</option>
             </select>
@@ -200,8 +200,8 @@
             <button type="button" class="outline" id="news-reset">Zurücksetzen</button>
           </div>
         </form>
-        <p class="news-count" id="news-count" role="status" aria-live="polite">4 Meldungen</p>
-        <p class="news-empty" id="news-empty" hidden="">Keine Meldungen passen zu den gewählten Filtern. Setze die Filter zurück oder ändere die Suche.</p>
+        <p class="news-count" id="news-count" role="status" aria-live="polite" aria-atomic="true">4 Meldungen</p>
+        <p class="news-empty" id="news-empty" role="status" aria-live="polite" hidden="">Keine Meldungen passen zu den gewählten Filtern. Setze die Filter zurück oder ändere die Suche.</p>
         <div class="news-grid news-archive-grid" id="news-list">
         <article class="news-card" data-category="Faltora" data-project="Faltora" data-year="2027" data-search="faltora 1.28.1 behebt vier darstellungsfehler version 1.28.1 behebt vier darstellungsfehler in verlauf, fußzeile, öffnungszeiten und studio. faltora faltora 1.28.1 2027-01-01 in faltora 1.28.1 sind vier darstellungsfehler behoben: ein doppeltes „utc“ in der verlaufsvorschau, ein fehlender abstand in der klassischen fußzeile, die öffnungszeiten-auswahl in voller breite sowie studio-panels und tabellen auf großen bildschirmen. die version 1.28.1 ist der aktuelle entwicklungsstand des prototyps. es gibt noch keinen öffentlichen download.">
           <p class="news-meta"><time datetime="2027-01-01">2027-01-01</time> · <span class="news-category">Faltora</span> · <span>Faltora</span> · Version 1.28.1</p>

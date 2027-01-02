@@ -56,6 +56,14 @@ search.oninput = category.onchange = () => {
   expanded = false;
   filter();
 };
+search.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && search.value) {
+    event.preventDefault();
+    search.value = "";
+    expanded = false;
+    filter();
+  }
+});
 $("#filters").hidden = false;
 
 all.onclick = () => {

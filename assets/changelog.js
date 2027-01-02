@@ -76,6 +76,14 @@
 
   form.hidden = false;
   form.addEventListener('submit', event => event.preventDefault());
+  search.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && search.value) {
+      event.preventDefault();
+      search.value = '';
+      writeUrl();
+      apply();
+    }
+  });
   Object.values(fields).forEach(field => {
     field.addEventListener('input', () => { writeUrl(); apply(); });
     field.addEventListener('change', () => { writeUrl(); apply(); });
