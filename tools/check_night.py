@@ -163,6 +163,7 @@ with sync_playwright() as pw:
                             modal.wait_for(state='hidden')
                             assert items.nth(i).evaluate('a => document.activeElement === a')
                     toggle.press('Enter')
+                    panel.locator('.project-body').wait_for(state='hidden')
                     assert not panel.locator('.project-body').is_visible(), (path, section)
             page.click('#menu-toggle')
             assert page.is_visible('nav')
