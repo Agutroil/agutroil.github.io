@@ -51,7 +51,7 @@
             "name": "Agutroil",
             "alternateName": "Anton Deister",
             "url": "https://agutroil.github.io/",
-            "version": "1.08.0",
+            "version": "1.09.0",
             "inLanguage": [
               "de",
               "en"
@@ -88,7 +88,7 @@
                 "@id": "https://agutroil.github.io/#person"
               },
               "@id": "https://agutroil.github.io/#faltora",
-              "softwareVersion": "1.29.0",
+              "softwareVersion": "1.30.0",
               "featureList": [
                 "60 templates",
                 "20 industries",
@@ -203,12 +203,12 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="/assets/night.css?v=stack2" />
-    <link rel="stylesheet" href="/assets/projects.css?v=responsive1" />
-    <link rel="stylesheet" href="/assets/breeze.css?v=profile2" />
-    <script defer src="/assets/studio-gallery.js?v=1281"></script>
-    <script defer="" src="/assets/portfolio.js?v=sections1"></script>
-    <script defer="" src="/assets/night.js?v=stack2"></script>
+    <link rel="stylesheet" href="/assets/night.min.css?v=6f7bacfb3d" />
+    <link rel="stylesheet" href="/assets/projects.min.css?v=0a31fcb742" />
+    <link rel="stylesheet" href="/assets/breeze.min.css?v=f1198f65dd" />
+    <script defer src="/assets/studio-gallery.js?v=43de309536"></script>
+    <script defer="" src="/assets/portfolio.js?v=1f51475201"></script>
+    <script defer="" src="/assets/night.js?v=c3212f1191"></script>
     <meta name="robots" content="index, follow" />
     <meta
       name="twitter:title"
@@ -218,8 +218,8 @@
       name="twitter:description"
       content="Anton Deister (Agutroil) has been building websites and games since 2007. His current project is Faltora, a free CMS for self-hosted PHP websites."
     />
-    <link rel="stylesheet" href="/assets/footer-links.css" />
-    <link rel="stylesheet" href="/assets/news.css" />
+    <link rel="stylesheet" href="/assets/footer-links.min.css?v=9d987a062b" />
+    <link rel="stylesheet" href="/assets/news.min.css?v=f7f8a3b4a1" />
   </head>
   <body id="top" class="sky">
     <a class="skip" href="#main">Skip to content</a>
@@ -262,15 +262,23 @@
           </div>
 
           <div class="portrait">
-            <img
-              src="/assets/anton-deister-profile.webp"
-              srcset="/assets/anton-deister-profile-320.webp 320w, /assets/anton-deister-profile.webp 560w"
-              sizes="(max-width: 640px) 180px, 220px"
-              width="560"
-              height="700"
-              alt="Portrait of Anton Deister"
-              fetchpriority="high"
-            />
+            <picture>
+              <source
+                type="image/avif"
+                srcset="/assets/anton-deister-profile-320.avif 320w, /assets/anton-deister-profile.avif 560w"
+                sizes="(max-width: 640px) 180px, 220px"
+              />
+              <img
+                src="/assets/anton-deister-profile.webp"
+                srcset="/assets/anton-deister-profile-320.webp 320w, /assets/anton-deister-profile.webp 560w"
+                sizes="(max-width: 640px) 180px, 220px"
+                width="560"
+                height="700"
+                alt="Portrait of Anton Deister"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
             
           </div>
         </div>
@@ -373,44 +381,44 @@
           </div>
           <div class="studio-stats"><span><b>60</b> templates</span><span><b>20</b> industries</span><span><b>20</b> colour schemes</span><span><b>15</b> design families</span><span><b>16</b> modules</span><span><b>2</b> languages</span></div>
           <details id="faltora-studio">
-            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 3 2 5-6 5 6"/></svg><span>Faltora Studio 1.29.0<small>Explore 9 screenshots from 1.28.1</small></span></summary>
+            <summary><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 3 2 5-6 5 6"/></svg><span>Faltora Studio 1.30.0<small>Explore 9 screenshots from 1.28.1</small></span></summary>
             <div class="project-body">
               <p>Explore Salon Lotte in the English version of Faltora Studio. Select an image to view it at full size.</p>
               <div class="studio-gallery">
                 <a href="/assets/faltora-studio/1.28.1/en/01-dashboard.webp">
-                  <img src="/assets/faltora-studio/1.28.1/en/01-dashboard.webp" srcset="/assets/faltora-studio/1.28.1/en/01-dashboard-640.webp 640w, /assets/faltora-studio/1.28.1/en/01-dashboard-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/01-dashboard.webp 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" width="1920" height="1080" decoding="async" alt="Quick start, last backup, drafts and phone number for Salon Lotte" />
+                  <picture><source type="image/avif" srcset="/assets/faltora-studio/1.28.1/en/01-dashboard-640.avif 640w, /assets/faltora-studio/1.28.1/en/01-dashboard-1280.avif 1280w, /assets/faltora-studio/1.28.1/en/01-dashboard.avif 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" /><img src="/assets/faltora-studio/1.28.1/en/01-dashboard.webp" srcset="/assets/faltora-studio/1.28.1/en/01-dashboard-640.webp 640w, /assets/faltora-studio/1.28.1/en/01-dashboard-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/01-dashboard.webp 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" width="1920" height="1080" loading="lazy" decoding="async" alt="Quick start, last backup, drafts and phone number for Salon Lotte" /></picture>
                   Dashboard
                 </a>
                 <a href="/assets/faltora-studio/1.28.1/en/02-editor.webp">
-                  <img src="/assets/faltora-studio/1.28.1/en/02-editor.webp" srcset="/assets/faltora-studio/1.28.1/en/02-editor-640.webp 640w, /assets/faltora-studio/1.28.1/en/02-editor-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/02-editor.webp 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" width="1920" height="1080" decoding="async" alt="Controls to move, duplicate or hide the hero section" />
+                  <picture><source type="image/avif" srcset="/assets/faltora-studio/1.28.1/en/02-editor-640.avif 640w, /assets/faltora-studio/1.28.1/en/02-editor-1280.avif 1280w, /assets/faltora-studio/1.28.1/en/02-editor.avif 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" /><img src="/assets/faltora-studio/1.28.1/en/02-editor.webp" srcset="/assets/faltora-studio/1.28.1/en/02-editor-640.webp 640w, /assets/faltora-studio/1.28.1/en/02-editor-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/02-editor.webp 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" width="1920" height="1080" loading="lazy" decoding="async" alt="Controls to move, duplicate or hide the hero section" /></picture>
                   Page editor
                 </a>
                 <a href="/assets/faltora-studio/1.28.1/en/03-live-vorschau.webp">
-                  <img src="/assets/faltora-studio/1.28.1/en/03-live-vorschau.webp" srcset="/assets/faltora-studio/1.28.1/en/03-live-vorschau-640.webp 640w, /assets/faltora-studio/1.28.1/en/03-live-vorschau-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/03-live-vorschau.webp 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" width="1920" height="1080" decoding="async" alt="Company name and headline beside the live preview of Salon Lotte" />
+                  <picture><source type="image/avif" srcset="/assets/faltora-studio/1.28.1/en/03-live-vorschau-640.avif 640w, /assets/faltora-studio/1.28.1/en/03-live-vorschau-1280.avif 1280w, /assets/faltora-studio/1.28.1/en/03-live-vorschau.avif 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" /><img src="/assets/faltora-studio/1.28.1/en/03-live-vorschau.webp" srcset="/assets/faltora-studio/1.28.1/en/03-live-vorschau-640.webp 640w, /assets/faltora-studio/1.28.1/en/03-live-vorschau-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/03-live-vorschau.webp 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" width="1920" height="1080" loading="lazy" decoding="async" alt="Company name and headline beside the live preview of Salon Lotte" /></picture>
                   Live preview
                 </a>
                 <a href="/assets/faltora-studio/1.28.1/en/04-medienverwaltung.webp">
-                  <img src="/assets/faltora-studio/1.28.1/en/04-medienverwaltung.webp" srcset="/assets/faltora-studio/1.28.1/en/04-medienverwaltung-640.webp 640w, /assets/faltora-studio/1.28.1/en/04-medienverwaltung-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/04-medienverwaltung.webp 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" width="1920" height="1080" decoding="async" alt="Image with bilingual alt text, focal point and crop settings" />
+                  <picture><source type="image/avif" srcset="/assets/faltora-studio/1.28.1/en/04-medienverwaltung-640.avif 640w, /assets/faltora-studio/1.28.1/en/04-medienverwaltung-1280.avif 1280w, /assets/faltora-studio/1.28.1/en/04-medienverwaltung.avif 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" /><img src="/assets/faltora-studio/1.28.1/en/04-medienverwaltung.webp" srcset="/assets/faltora-studio/1.28.1/en/04-medienverwaltung-640.webp 640w, /assets/faltora-studio/1.28.1/en/04-medienverwaltung-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/04-medienverwaltung.webp 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" width="1920" height="1080" loading="lazy" decoding="async" alt="Image with bilingual alt text, focal point and crop settings" /></picture>
                   Media library
                 </a>
                 <a href="/assets/faltora-studio/1.28.1/en/05-designauswahl.webp">
-                  <img src="/assets/faltora-studio/1.28.1/en/05-designauswahl.webp" srcset="/assets/faltora-studio/1.28.1/en/05-designauswahl-640.webp 640w, /assets/faltora-studio/1.28.1/en/05-designauswahl-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/05-designauswahl.webp 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" width="1920" height="1080" decoding="async" alt="Layout, colour palette and language selection for Salon Lotte" />
+                  <picture><source type="image/avif" srcset="/assets/faltora-studio/1.28.1/en/05-designauswahl-640.avif 640w, /assets/faltora-studio/1.28.1/en/05-designauswahl-1280.avif 1280w, /assets/faltora-studio/1.28.1/en/05-designauswahl.avif 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" /><img src="/assets/faltora-studio/1.28.1/en/05-designauswahl.webp" srcset="/assets/faltora-studio/1.28.1/en/05-designauswahl-640.webp 640w, /assets/faltora-studio/1.28.1/en/05-designauswahl-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/05-designauswahl.webp 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" width="1920" height="1080" loading="lazy" decoding="async" alt="Layout, colour palette and language selection for Salon Lotte" /></picture>
                   Design selection
                 </a>
                 <a href="/assets/faltora-studio/1.28.1/en/06-module.webp">
-                  <img src="/assets/faltora-studio/1.28.1/en/06-module.webp" srcset="/assets/faltora-studio/1.28.1/en/06-module-640.webp 640w, /assets/faltora-studio/1.28.1/en/06-module-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/06-module.webp 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" width="1920" height="1080" decoding="async" alt="16 active modules and settings for services and prices" />
+                  <picture><source type="image/avif" srcset="/assets/faltora-studio/1.28.1/en/06-module-640.avif 640w, /assets/faltora-studio/1.28.1/en/06-module-1280.avif 1280w, /assets/faltora-studio/1.28.1/en/06-module.avif 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" /><img src="/assets/faltora-studio/1.28.1/en/06-module.webp" srcset="/assets/faltora-studio/1.28.1/en/06-module-640.webp 640w, /assets/faltora-studio/1.28.1/en/06-module-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/06-module.webp 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" width="1920" height="1080" loading="lazy" decoding="async" alt="16 active modules and settings for services and prices" /></picture>
                   Modules
                 </a>
                 <a href="/assets/faltora-studio/1.28.1/en/07-startseite.webp">
-                  <img src="/assets/faltora-studio/1.28.1/en/07-startseite.webp" srcset="/assets/faltora-studio/1.28.1/en/07-startseite-640.webp 640w, /assets/faltora-studio/1.28.1/en/07-startseite-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/07-startseite.webp 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" width="1920" height="1080" decoding="async" alt="Salon Lotte homepage with a hero image and a Request an appointment button" />
+                  <picture><source type="image/avif" srcset="/assets/faltora-studio/1.28.1/en/07-startseite-640.avif 640w, /assets/faltora-studio/1.28.1/en/07-startseite-1280.avif 1280w, /assets/faltora-studio/1.28.1/en/07-startseite.avif 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" /><img src="/assets/faltora-studio/1.28.1/en/07-startseite.webp" srcset="/assets/faltora-studio/1.28.1/en/07-startseite-640.webp 640w, /assets/faltora-studio/1.28.1/en/07-startseite-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/07-startseite.webp 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" width="1920" height="1080" loading="lazy" decoding="async" alt="Salon Lotte homepage with a hero image and a Request an appointment button" /></picture>
                   Homepage
                 </a>
                 <a href="/assets/faltora-studio/1.28.1/en/08-anfrage-postfach.webp">
-                  <img src="/assets/faltora-studio/1.28.1/en/08-anfrage-postfach.webp" srcset="/assets/faltora-studio/1.28.1/en/08-anfrage-postfach-640.webp 640w, /assets/faltora-studio/1.28.1/en/08-anfrage-postfach-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/08-anfrage-postfach.webp 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" width="1920" height="1080" decoding="async" alt="Appointment request with status and a field for an internal note" />
+                  <picture><source type="image/avif" srcset="/assets/faltora-studio/1.28.1/en/08-anfrage-postfach-640.avif 640w, /assets/faltora-studio/1.28.1/en/08-anfrage-postfach-1280.avif 1280w, /assets/faltora-studio/1.28.1/en/08-anfrage-postfach.avif 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" /><img src="/assets/faltora-studio/1.28.1/en/08-anfrage-postfach.webp" srcset="/assets/faltora-studio/1.28.1/en/08-anfrage-postfach-640.webp 640w, /assets/faltora-studio/1.28.1/en/08-anfrage-postfach-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/08-anfrage-postfach.webp 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" width="1920" height="1080" loading="lazy" decoding="async" alt="Appointment request with status and a field for an internal note" /></picture>
                   Inquiry inbox
                 </a>
                 <a href="/assets/faltora-studio/1.28.1/en/09-verlauf.webp">
-                  <img src="/assets/faltora-studio/1.28.1/en/09-verlauf.webp" srcset="/assets/faltora-studio/1.28.1/en/09-verlauf-640.webp 640w, /assets/faltora-studio/1.28.1/en/09-verlauf-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/09-verlauf.webp 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" width="1920" height="1080" decoding="async" alt="Published phone number changes in the revision history" />
+                  <picture><source type="image/avif" srcset="/assets/faltora-studio/1.28.1/en/09-verlauf-640.avif 640w, /assets/faltora-studio/1.28.1/en/09-verlauf-1280.avif 1280w, /assets/faltora-studio/1.28.1/en/09-verlauf.avif 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" /><img src="/assets/faltora-studio/1.28.1/en/09-verlauf.webp" srcset="/assets/faltora-studio/1.28.1/en/09-verlauf-640.webp 640w, /assets/faltora-studio/1.28.1/en/09-verlauf-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/09-verlauf.webp 1920w" sizes="(max-width: 640px) calc(100vw - 72px), (max-width: 960px) 44vw, 300px" width="1920" height="1080" loading="lazy" decoding="async" alt="Published phone number changes in the revision history" /></picture>
                   Version history
                 </a>
               </div>
@@ -473,7 +481,7 @@
           <p class="news-meta"><time datetime="2027-01-01">2027-01-01</time> · <span class="news-category">Faltora</span> · <span>Faltora</span> · Version 1.28.1</p>
           <h3><a href="/en/news/faltora-1-28-1-darstellung/">Faltora 1.28.1 fixes four display issues</a></h3>
           <p>Version 1.28.1 fixes four display issues in the revision history, footer, opening hours and studio.</p>
-          <a class="news-image" href="/en/news/faltora-1-28-1-darstellung/"><img src="/assets/faltora-studio/1.28.1/en/01-dashboard.webp" srcset="/assets/faltora-studio/1.28.1/en/01-dashboard-640.webp 640w, /assets/faltora-studio/1.28.1/en/01-dashboard-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/01-dashboard.webp 1920w" sizes="(max-width: 600px) calc(100vw - 64px), (max-width: 900px) 45vw, 300px" width="1920" height="1080" decoding="async" alt="Faltora Studio 1.28.1 dashboard with quick start, last backup, drafts and phone number for Salon Lotte" /></a>
+          <a class="news-image" href="/en/news/faltora-1-28-1-darstellung/"><picture><source type="image/avif" srcset="/assets/faltora-studio/1.28.1/en/01-dashboard-640.avif 640w, /assets/faltora-studio/1.28.1/en/01-dashboard-1280.avif 1280w, /assets/faltora-studio/1.28.1/en/01-dashboard.avif 1920w" sizes="(max-width: 600px) calc(100vw - 64px), (max-width: 900px) 45vw, 300px" /><img src="/assets/faltora-studio/1.28.1/en/01-dashboard.webp" srcset="/assets/faltora-studio/1.28.1/en/01-dashboard-640.webp 640w, /assets/faltora-studio/1.28.1/en/01-dashboard-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/01-dashboard.webp 1920w" sizes="(max-width: 600px) calc(100vw - 64px), (max-width: 900px) 45vw, 300px" width="1920" height="1080" loading="lazy" decoding="async" alt="Faltora Studio 1.28.1 dashboard with quick start, last backup, drafts and phone number for Salon Lotte" /></picture></a>
           <a class="news-more" href="/en/news/faltora-1-28-1-darstellung/">Read more<span class="visually-hidden">: Faltora 1.28.1 fixes four display issues</span> →</a>
         </article>
         <article class="news-card">
@@ -492,7 +500,7 @@
         </article>
         </div>
         <p class="news-archive"><a class="outline" href="/en/news/">All news in the archive →</a>
-          <a class="outline" href="/en/changelog/#v1-29-0">Changelog for Faltora 1.29.0 →</a></p>
+          <a class="outline" href="/en/changelog/#v1-30-0">Changelog for Faltora 1.30.0 →</a></p>
       </section>
       <!-- news-home:end -->
       <section class="wrap" id="technologien" tabindex="-1">
@@ -1017,7 +1025,7 @@
           <a href="/en/">Home</a>
           <a href="/en/news/">News</a>
           <a href="/en/projects/">Projects</a>
-          <a href="/en/changelog/#v1-29-0">Changelog</a>
+          <a href="/en/changelog/#v1-30-0">Changelog</a>
           <a href="https://github.com/Agutroil">GitHub @Agutroil</a>
           <a href="/legal-notice.html">Legal notice</a>
           <a href="/privacy.html">Privacy</a>
@@ -1038,7 +1046,7 @@
     <dialog class="studio-viewer" aria-labelledby="studio-caption">
       <div class="viewer-shell">
         <div class="viewer-stage">
-          <img src="/assets/faltora-studio/1.28.1/en/01-dashboard.webp" srcset="/assets/faltora-studio/1.28.1/en/01-dashboard-640.webp 640w, /assets/faltora-studio/1.28.1/en/01-dashboard-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/01-dashboard.webp 1920w" sizes="90vw" alt="Enlarged view of the selected Faltora Studio screenshot" width="1920" height="1080" draggable="false" />
+          <img src="/assets/faltora-studio/1.28.1/en/01-dashboard.webp" srcset="/assets/faltora-studio/1.28.1/en/01-dashboard-640.webp 640w, /assets/faltora-studio/1.28.1/en/01-dashboard-1280.webp 1280w, /assets/faltora-studio/1.28.1/en/01-dashboard.webp 1920w" sizes="90vw" alt="Enlarged view of the selected Faltora Studio screenshot" width="1920" height="1080" loading="lazy" decoding="async" draggable="false" />
         </div>
         <div class="viewer-head">
           <div aria-live="polite"><small>Faltora 1.28.1</small><strong id="studio-caption"></strong></div>

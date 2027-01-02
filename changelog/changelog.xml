@@ -4,9 +4,18 @@
     <title>Agutroil – Faltora-Changelog</title>
     <link>https://agutroil.github.io/changelog/</link>
     <atom:link href="https://agutroil.github.io/changelog/changelog.xml" rel="self" type="application/rss+xml" />
-    <description>Faltora-Changelog mit 47 belegten Versionen.</description>
+    <description>Faltora-Changelog mit 48 belegten Versionen.</description>
     <language>de-DE</language>
     <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Faltora 1.30.0 – Gemeinsame Quelle für Versionen, Changelog und Neuigkeiten</title>
+      <link>https://agutroil.github.io/changelog/#v1-30-0</link>
+      <guid isPermaLink="true">https://agutroil.github.io/changelog/#v1-30-0</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>Gemeinsame Quelle für Versionen, Changelog und Neuigkeiten Gemeinsame öffentliche Datenquelle für Versionen, Changelog und Neuigkeiten; Faltora erzeugt die Dateien selbst aus zentraler Versionsquelle und Changelog. Öffentliche Kennzahlen zu 60 Vorlagen, 20 Branchen, 20 Farbstilen, 15 Designfamilien, 16 Modulen und 2 Sprachen werden aus dem Code abgeleitet. Adminbereich „Öffentlicher Stand“ zeigt Version, letzte Änderungen, Kennzahlen und Meldungen mit Hinweis für Außenstellen.</description>
+      <category>Faltora</category>
+      <category>Erweiterung</category>
+    </item>
     <item>
       <title>Faltora 1.29.0 – Englische Designnamen und englische Zahlenformate bereinigt.</title>
       <link>https://agutroil.github.io/changelog/#v1-29-0</link>

@@ -1,4 +1,5 @@
 /* Sticky footer: the footer sits at the bottom of short and long pages. */
+picture { display: contents; }
 html { min-height: 100%; }
 body {
   min-height: 100vh;

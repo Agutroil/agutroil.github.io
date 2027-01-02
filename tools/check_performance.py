@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""Measure page performance on the local build with 4x CPU and Slow 4G.
+
+The script starts its own local static server, loads each representative page
+in a fresh browser context and measures LCP, CLS, TBT, transferred bytes,
+request count and image weight. Budgets are checked by default.
+"""
+from __future__ import annotations
+
+import argparse
+import functools
+import http.server
+import json
+import os
+import threading
+import time
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+URLS = [
+    '/', '/en/',
+    '/changelog/', '/en/changelog/',
+    '/projekte/', '/en/projects/',
+    '/projekte/faltora/', '/en/projects/faltora/',
+    '/neuigkeiten/', '/en/news/',
+    '/impressum.html', '/legal-notice.html',
+    '/404.html',
+]
+SLOW_4G = {'latency': 150, 'download': 1.6e6, 'upload': 750e3}
+CPU_RATE = 4
+
+# Budgets: LCP in milliseconds, CLS score (unitless), total transferred bytes per page.
+# Ceilings are set just above the measured local build (4x CPU, Slow 4G, 1366x768).
+BUDGETS: dict[str, dict[str, float]] = {
+    '/': {'lcp_ms': 1400, 'cls': 0.01, 'bytes_total': 250000},
+    '/en/': {'lcp_ms': 1250, 'cls': 0.01, 'bytes_total': 250000},
+    '/changelog/': {'lcp_ms': 1100, 'cls': 0.04, 'bytes_total': 185000},
+    '/en/changelog/': {'lcp_ms': 1100, 'cls': 0.04, 'bytes_total': 180000},
+    '/projekte/': {'lcp_ms': 1200, 'cls': 0.06, 'bytes_total': 135000},
+    '/en/projects/': {'lcp_ms': 1200, 'cls': 0.06, 'bytes_total': 135000},
+    '/projekte/faltora/': {'lcp_ms': 1300, 'cls': 0.17, 'bytes_total': 220000},
+    '/en/projects/faltora/': {'lcp_ms': 1300, 'cls': 0.17, 'bytes_total': 220000},
+    '/neuigkeiten/': {'lcp_ms': 1100, 'cls': 0.05, 'bytes_total': 100000},
+    '/en/news/': {'lcp_ms': 1100, 'cls': 0.05, 'bytes_total': 100000},
+    '/impressum.html': {'lcp_ms': 800, 'cls': 0.01, 'bytes_total': 35000},
+    '/legal-notice.html': {'lcp_ms': 800, 'cls': 0.01, 'bytes_total': 35000},
+    '/404.html': {'lcp_ms': 950, 'cls': 0.01, 'bytes_total': 70000},
+}
+
+INIT_JS = r"""
+(() => {
+  window.__perf = {lcp: 0, cls: 0, tbt: 0, longtasks: []};
+  try {
+    new PerformanceObserver(list => {
+      for (const entry of list.getEntries()) window.__perf.lcp = entry.startTime || 0;
+    }).observe({type: 'largest-contentful-paint', buffered: true});
+  } catch (e) {}
+  try {
+    new PerformanceObserver(list => {
+      for (const entry of list.getEntries()) {
+        if (!entry.hadRecentInput) window.__perf.cls += entry.value || 0;
+      }
+    }).observe({type: 'layout-shift', buffered: true});
+  } catch (e) {}
+  try {
+    new PerformanceObserver(list => {
+      for (const entry of list.getEntries()) {
+        const d = entry.duration || 0;
+        window.__perf.longtasks.push(d);
+        if (d > 50) window.__perf.tbt += d - 50;
+      }
+    }).observe({type: 'longtask', buffered: true});
+  } catch (e) {}
+})();
+"""
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, fmt, *args):
+        pass
+
+
+def start_server() -> tuple[http.server.ThreadingHTTPServer, int]:
+    handler = functools.partial(QuietHandler, directory=str(ROOT))
+    server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    return server, port
+
+
+def browser_path() -> str | None:
+    env = os.getenv('TEST_CHROME')
+    if env:
+        return env
+    candidate = Path('/usr/bin/google-chrome')
+    return str(candidate) if candidate.is_file() else None
+
+
+def measure_page(browser, base: str, path: str) -> dict:
+    context = browser.new_context(viewport={'width': 1366, 'height': 768}, device_scale_factor=1)
+    page = context.new_page()
+    cdp = context.new_cdp_session(page)
+    cdp.send('Network.enable')
+    cdp.send('Network.setCacheDisabled', {'cacheDisabled': True})
+    cdp.send('Network.emulateNetworkConditions', {
+        'offline': False,
+        'latency': SLOW_4G['latency'],
+        'downloadThroughput': SLOW_4G['download'] / 8,
+        'uploadThroughput': SLOW_4G['upload'] / 8,
+    })
+    cdp.send('Emulation.setCPUThrottlingRate', {'rate': CPU_RATE})
+    page.add_init_script(INIT_JS)
+
+    resources: dict[str, dict] = {}
+    finished: dict[str, float] = {}
+
+    def on_response(params):
+        req = params.get('response', {})
+        resources[params['requestId']] = {
+            'url': params.get('response', {}).get('url', ''),
+            'type': params.get('type', ''),
+            'status': req.get('status', 0),
+        }
+
+    def on_finished(params):
+        finished[params['requestId']] = float(params.get('encodedDataLength', 0))
+
+    cdp.on('Network.responseReceived', on_response)
+    cdp.on('Network.loadingFinished', on_finished)
+
+    started = time.perf_counter()
+    response = page.goto(base + path, wait_until='load', timeout=90000)
+    try:
+        page.wait_for_load_state('networkidle', timeout=20000)
+    except Exception:
+        pass
+    page.wait_for_timeout(900)
+    perf = page.evaluate('() => window.__perf')
+    transferred = 0.0
+    image_bytes = 0.0
+    requests = 0
+    image_requests = 0
+    for request_id, info in resources.items():
+        if not info['url'].startswith('http'):
+            continue
+        size = finished.get(request_id, 0.0)
+        requests += 1
+        transferred += size
+        if info['type'] == 'Image':
+            image_bytes += size
+            image_requests += 1
+    result = {
+        'path': path,
+        'status': response.status if response else None,
+        'lcp_ms': round(float(perf.get('lcp', 0.0)), 1),
+        'cls': round(float(perf.get('cls', 0.0)), 4),
+        'tbt_ms': round(float(perf.get('tbt', 0.0)), 1),
+        'bytes_total': int(round(transferred)),
+        'requests': requests,
+        'image_bytes': int(round(image_bytes)),
+        'image_requests': image_requests,
+        'wall_seconds': round(time.perf_counter() - started, 2),
+    }
+    context.close()
+    return result
+
+
+def run(urls: list[str], base_url: str | None = None) -> list[dict]:
+    server = None
+    if base_url:
+        base = base_url.rstrip('/')
+    else:
+        server, port = start_server()
+        base = f'http://127.0.0.1:{port}'
+    try:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(executable_path=browser_path(), args=['--no-sandbox'])
+            results = [measure_page(browser, base, path) for path in urls]
+            browser.close()
+    finally:
+        if server is not None:
+            server.shutdown()
+            server.server_close()
+    return results
+
+
+def check_budgets(results: list[dict], budgets: dict[str, dict[str, float]]) -> list[str]:
+    errors: list[str] = []
+    for row in results:
+        budget = budgets.get(row['path'])
+        if not budget:
+            continue
+        for metric in ('lcp_ms', 'cls', 'bytes_total'):
+            if metric in budget and row[metric] > budget[metric]:
+                errors.append(f"{row['path']}: {metric} {row[metric]} > budget {budget[metric]}")
+    return errors
+
+
+def print_table(results: list[dict]) -> None:
+    headers = ['Seite', 'LCP ms', 'CLS', 'TBT ms', 'Bytes', 'Anfragen', 'Bild-Bytes', 'Bild-Anfr.']
+    rows = [[r['path'], f"{r['lcp_ms']:.1f}", f"{r['cls']:.4f}", f"{r['tbt_ms']:.1f}",
+             str(r['bytes_total']), str(r['requests']), str(r['image_bytes']), str(r['image_requests'])]
+            for r in results]
+    widths = [max(len(headers[i]), *(len(row[i]) for row in rows)) for i in range(len(headers))]
+    def line(items):
+        return '| ' + ' | '.join(str(items[i]).ljust(widths[i]) for i in range(len(items))) + ' |'
+    print(line(headers))
+    print('|' + '|'.join('-' * (w + 2) for w in widths) + '|')
+    for row in rows:
+        print(line(row))
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--json', help='write detailed results to this file')
+    parser.add_argument('--no-gate', action='store_true', help='measure and print only, do not fail on budgets')
+    parser.add_argument('--base-url', help='use an already running local server instead of starting one')
+    parser.add_argument('--paths', nargs='*', help='optional subset of paths for diagnostics')
+    args = parser.parse_args(argv)
+    results = run(args.paths or URLS, base_url=args.base_url)
+    print_table(results)
+    payload = {'method': {'viewport': '1366x768', 'cpu_throttle': CPU_RATE,
+                           'network': 'Slow 4G (1.6 Mbps down / 750 kbps up / 150 ms RTT)',
+                           'server': args.base_url or 'local ThreadingHTTPServer, no compression', 'cache': 'disabled'},
+               'results': results, 'budgets': BUDGETS}
+    if args.json:
+        Path(args.json).write_text(json.dumps(payload, indent=2, ensure_ascii=False) + '\n')
+    if not args.no_gate:
+        errors = check_budgets(results, BUDGETS)
+        if errors:
+            print('\n'.join(errors))
+            print('Leistungs-Budgets überschritten.')
+            return 1
+        missing = [path for path in URLS if path not in {r['path'] for r in results}]
+        if missing:
+            print('Fehlende Messungen: ' + ', '.join(missing))
+            return 1
+        print('Leistungs-Budgets bestanden.')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

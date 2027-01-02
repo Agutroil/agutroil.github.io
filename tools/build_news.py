@@ -8,7 +8,7 @@ from html import escape
 import json
 import xml.etree.ElementTree as ET
 
-from site_assets import ROOT, image_size, responsive_srcset
+from site_assets import ROOT, avif_srcset, image_size, responsive_srcset
 from site_content import (archive_url, changelog_current_url, changelog_latest_version,
                           changelog_url, feed_url, load_all, load_news, news_url, seo_for,
                           portfolio_version, sorted_news, timeline_url)
@@ -49,7 +49,7 @@ def _image_meta(entry: dict, locale: str) -> tuple[str, int, int]:
     return PREVIEW, width, height
 
 
-def _card(entry: dict, locale: str, level: str = 'h2', filterable: bool = False) -> str:
+def _card(entry: dict, locale: str, level: str = 'h2', filterable: bool = False, first: bool = False) -> str:
     german = locale == 'de'
     content = entry[locale]
     link = news_url(entry['id'], locale)
@@ -59,9 +59,14 @@ def _card(entry: dict, locale: str, level: str = 'h2', filterable: bool = False)
         width, height = image_size(ROOT / src.lstrip('/'))
         alt = escape(entry['image']['alt'][locale], quote=True)
         srcset = escape(responsive_srcset(src, (640, 1280)), quote=True)
-        image = (f'<a class="news-image" href="{link}"><img src="{escape(src)}" srcset="{srcset}" '
-                 f'sizes="(max-width: 600px) calc(100vw - 64px), (max-width: 900px) 45vw, 300px" '
-                 f'width="{width}" height="{height}" decoding="async" alt="{alt}" /></a>')
+        avif = avif_srcset(src, (640, 1280))
+        sizes = '(max-width: 600px) calc(100vw - 64px), (max-width: 900px) 45vw, 300px'
+        source = (f'<source type="image/avif" srcset="{escape(avif, quote=True)}" sizes="{sizes}" />'
+                  if avif else '')
+        loading = 'loading="eager" fetchpriority="high"' if first else 'loading="lazy"'
+        image = (f'<a class="news-image" href="{link}"><picture>{source}<img src="{escape(src)}" srcset="{srcset}" '
+                 f'sizes="{sizes}" width="{width}" height="{height}" {loading} decoding="async" alt="{alt}" />'
+                 f'</picture></a>')
     more = 'Weiterlesen' if german else 'Read more'
     attrs = ''
     if filterable:
@@ -142,13 +147,12 @@ def _head(locale: str, title: str, description: str, path: str, counterpart: str
     <script type="application/ld+json">
 {json.dumps(structured_data, ensure_ascii=False, indent=2)}
     </script>
-    <link rel="stylesheet" href="/assets/night.css?v=stack2" />
-    <link rel="stylesheet" href="/assets/projects.css?v=responsive1" />
-    <link rel="stylesheet" href="/assets/breeze.css?v=profile2" />
-    <link rel="stylesheet" href="/assets/footer-links.css" />
-    <link rel="stylesheet" href="/assets/news.css" />
-    <script defer src="/assets/portfolio.js?v=sections1"></script>
-    <script defer src="/assets/news.js"></script>
+    <link rel="stylesheet" href="/assets/night.min.css?v=6f7bacfb3d" />
+    <link rel="stylesheet" href="/assets/breeze.min.css?v=f1198f65dd" />
+    <link rel="stylesheet" href="/assets/footer-links.min.css?v=9d987a062b" />
+    <link rel="stylesheet" href="/assets/news.min.css?v=f7f8a3b4a1" />
+    <script defer src="/assets/portfolio.js?v=1f51475201"></script>
+    <script defer src="/assets/news.js?v=72cb9e9418"></script>
   </head>'''
 
 
@@ -278,7 +282,8 @@ def _archive(locale: str) -> str:
         </form>
         <p class="news-count" id="news-count" role="status" aria-live="polite" aria-atomic="true">{count_text}</p>
         <p class="news-empty" id="news-empty" role="status" aria-live="polite" hidden="">{empty_text}</p>'''
-    cards = [_card(entry, locale, level='h2', filterable=True) for entry in entries]
+    cards = [_card(entry, locale, level='h2', filterable=True, first=index == 0)
+             for index, entry in enumerate(entries)]
     back = '← Zur Startseite' if german else '← Back to home'
     home = '/' if german else '/en/'
     main = f'''      <section class="wrap news-page" id="neuigkeiten" tabindex="-1">
@@ -406,9 +411,13 @@ def _detail(entry: dict, locale: str) -> str:
         img_w, img_h = image_size(ROOT / src.lstrip('/'))
         alt = escape(entry['image']['alt'][locale], quote=True)
         srcset = escape(responsive_srcset(src, (640, 1280)), quote=True)
-        image_markup = (f'      <figure class="news-figure"><img src="{escape(src)}" srcset="{srcset}" '
-                        f'sizes="(max-width: 760px) calc(100vw - 72px), 900px" '
-                        f'width="{img_w}" height="{img_h}" decoding="async" alt="{alt}" /></figure>\n')
+        avif = avif_srcset(src, (640, 1280))
+        sizes = '(max-width: 760px) calc(100vw - 72px), 900px'
+        source = (f'<source type="image/avif" srcset="{escape(avif, quote=True)}" sizes="{sizes}" />'
+                  if avif else '')
+        image_markup = (f'      <figure class="news-figure"><picture>{source}<img src="{escape(src)}" srcset="{srcset}" '
+                        f'sizes="{sizes}" width="{img_w}" height="{img_h}" loading="eager" fetchpriority="high" '
+                        f'decoding="async" alt="{alt}" /></picture></figure>\n')
     paragraphs = '\n'.join(f'        <p>{escape(paragraph)}</p>' for paragraph in content['body'])
     archive = archive_url(locale)
     back = '← Alle Meldungen' if german else '← All news'

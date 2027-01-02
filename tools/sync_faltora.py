@@ -221,6 +221,10 @@ def parse_changelog(text: str) -> list[dict]:
                 section = {'heading': section_match.group(1).strip(), 'bullets': []}
                 current['sections'].append(section)
                 bullet = None
+            elif (section is not None and not section['bullets']
+                  and _section_language(section['heading']) == 'en'
+                  and re.match(r'^\*\*[^*]+\*\*\s*$', line.strip())):
+                section['title_en'] = line.strip().strip('*').strip()
             elif re.match(r'^\s*[-*]\s+', line):
                 if section is None:
                     section = {'heading': '', 'bullets': []}
@@ -311,8 +315,19 @@ def source_references(version: str, sources: dict[str, str], version_data: dict)
     return '; '.join(parts)
 
 
+def _section_language(heading: str) -> str:
+    heading = heading.strip().lower()
+    if 'english' in heading or 'englisch' in heading:
+        return 'en'
+    if 'deutsch' in heading or 'german' in heading:
+        return 'de'
+    return 'both'
+
+
 def _allowed_section(heading: str) -> bool:
     heading = heading.strip().lower()
+    if heading in ('deutsch', 'english'):
+        return True
     if any(word in heading for word in ('geprüft', 'test', 'bestand', 'doku', 'werkzeug',
                                         'unverändert', 'grenzen', 'offen', 'paket', 'sicherheit')):
         return False
@@ -336,21 +351,32 @@ def _build_entry(version_entry: dict, history: list[dict], sources: dict[str, st
     else:
         entry_type = 'feature'
     changes_de = []
+    changes_en = []
+    english_title = ''
     for section in version_entry['sections']:
         if not _allowed_section(section['heading']):
             continue
+        language = _section_language(section['heading'])
+        if language == 'en' and section.get('title_en') and not english_title:
+            english_title = sanitize_text(section['title_en'], 120)
         for raw_bullet in section['bullets']:
             cleaned = sanitize_text(raw_bullet)
-            if cleaned and cleaned not in changes_de:
+            cleaned = re.sub(r'^(?:Neu|New|Werkzeug|Tooling|Geprüft|Verified|Verbessert|Behoben|'
+                             r'Geändert|Improved|Changed|Fixed):\s*', '', cleaned)
+            if not cleaned:
+                continue
+            if language == 'en':
+                if cleaned not in changes_en and len(changes_en) < 3:
+                    changes_en.append(cleaned)
+            elif cleaned not in changes_de and len(changes_de) < 3:
                 changes_de.append(cleaned)
-            if len(changes_de) >= 3:
-                break
-        if len(changes_de) >= 3:
-            break
+        if len(changes_de) >= 3 and (language != 'en' or len(changes_en) >= 3):
+            continue
     if not changes_de:
         return None, [f'Keine verwertbaren Änderungen im Faltora-Changelog für {version}; nicht erzeugt.']
-    changes_en = [english_draft(text, version, entry_type) for text in changes_de]
-    summary_en = english_draft(title, version, entry_type)
+    if not changes_en:
+        changes_en = [english_draft(text, version, entry_type) for text in changes_de]
+    summary_en = english_title or english_draft(title, version, entry_type)
     source_parts = []
     if any(item['version'] == version for item in history) or version_data['version'] == version:
         source_parts.append('Faltora core/version.php')

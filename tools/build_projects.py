@@ -8,7 +8,7 @@ from html import escape
 import json
 import xml.etree.ElementTree as ET
 
-from site_assets import ROOT, image_size, responsive_srcset
+from site_assets import ROOT, avif_srcset, image_size, responsive_srcset
 from site_content import (archive_url, changelog_anchor, changelog_current_url, changelog_url, load_projects,
                           portfolio_version, seo_for)
 from site_layout import footer
@@ -88,12 +88,19 @@ def _project_node(project: dict, locale: str, path: str, description: str) -> di
 
 def _head(locale: str, title: str, description: str, path: str, counterpart: str,
           og_type: str, image: str, image_width: int, image_height: int,
-          structured_data: dict, feed_title: str) -> str:
+          structured_data: dict, feed_title: str, *, catalog_js: bool = False,
+          gallery: bool = False) -> str:
     german = locale == 'de'
     canonical = BASE + path
     de_url = path if german else counterpart
     en_url = counterpart if german else path
     og_locale = 'de_DE' if german else 'en_US'
+    projects_css = ('    <link rel="stylesheet" href="/assets/projects.min.css?v=0a31fcb742" />\n'
+                    if gallery else '')
+    gallery_js = ('    <script defer src="/assets/studio-gallery.js?v=43de309536"></script>\n'
+                  if gallery else '')
+    catalog_js_tag = ('    <script defer src="/assets/projects-catalog.js?v=53cf462691"></script>\n'
+                      if catalog_js else '')
     return f'''<!doctype html>
 <html lang="{locale}">
   <head>
@@ -128,15 +135,13 @@ def _head(locale: str, title: str, description: str, path: str, counterpart: str
     <script type="application/ld+json">
 {json.dumps(structured_data, ensure_ascii=False, indent=2)}
     </script>
-    <link rel="stylesheet" href="/assets/night.css?v=stack2" />
-    <link rel="stylesheet" href="/assets/projects.css?v=responsive1" />
-    <link rel="stylesheet" href="/assets/breeze.css?v=profile2" />
-    <link rel="stylesheet" href="/assets/footer-links.css" />
-    <link rel="stylesheet" href="/assets/news.css" />
-    <link rel="stylesheet" href="/assets/projects-catalog.css" />
-    <script defer src="/assets/studio-gallery.js?v=12814"></script>
-    <script defer src="/assets/portfolio.js?v=sections1"></script>
-    <script defer src="/assets/projects-catalog.js"></script>
+    <link rel="stylesheet" href="/assets/night.min.css?v=6f7bacfb3d" />
+{projects_css}    <link rel="stylesheet" href="/assets/breeze.min.css?v=f1198f65dd" />
+    <link rel="stylesheet" href="/assets/footer-links.min.css?v=9d987a062b" />
+    <link rel="stylesheet" href="/assets/news.min.css?v=f7f8a3b4a1" />
+    <link rel="stylesheet" href="/assets/projects-catalog.min.css?v=bd80e681f7" />
+    <script defer src="/assets/portfolio.js?v=1f51475201"></script>
+{gallery_js}{catalog_js_tag}
   </head>'''
 
 
@@ -172,13 +177,15 @@ def _header(locale: str, de_url: str, en_url: str) -> str:
 
 def _shell(locale: str, title: str, description: str, path: str, counterpart: str,
            og_type: str, image: str, image_width: int, image_height: int,
-           structured_data: dict, main: str) -> str:
+           structured_data: dict, main: str, *, catalog_js: bool = False,
+           gallery: bool = False) -> str:
     german = locale == 'de'
     de_url = path if german else counterpart
     en_url = counterpart if german else path
     feed_title = 'Agutroil – Projekte' if german else 'Agutroil – Projects'
     head = _head(locale, title, description, path, counterpart, og_type, image, image_width,
-                 image_height, structured_data, feed_title)
+                 image_height, structured_data, feed_title, catalog_js=catalog_js,
+                 gallery=gallery)
     foot = footer(locale)
     return _clean(head + '\n' + _header(locale, de_url, en_url) + '\n    <main id="main" tabindex="-1">\n' + main +
                   '\n    </main>\n' + foot.rstrip() + '\n  </body>\n</html>') + '\n'
@@ -219,11 +226,16 @@ def _overview(locale: str) -> str:
     news_label = 'Neuigkeiten' if german else 'News'
 
     cards = []
-    for project in projects:
+    for index, project in enumerate(projects, 1):
         src = project['image'][locale]
         width, height = image_size(ROOT / src.lstrip('/'))
         alt = escape(project['imageAlt'][locale], quote=True)
         image_srcset = escape(responsive_srcset(src, (640, 960, 1280)), quote=True)
+        avif = avif_srcset(src, (640, 960, 1280))
+        sizes = '(max-width: 640px) calc(100vw - 84px), (max-width: 900px) 44vw, 420px'
+        source = (f'<source type="image/avif" srcset="{escape(avif, quote=True)}" sizes="{sizes}" />'
+                  if avif else '')
+        loading = 'loading="eager" fetchpriority="high"' if index == 1 else 'loading="lazy"'
         link = project_url(project['slug'], locale)
         name = escape(project['name'])
         status = escape(_status_label(project, locale))
@@ -235,7 +247,7 @@ def _overview(locale: str) -> str:
         search_text = ' '.join(search_parts).lower()
         version_meta = f' · <span>Version {escape(project["version"])}</span>' if show_version else ''
         cards.append(f'''        <article class="news-card project-card" data-status="{escape(project['status'], quote=True)}" data-modified="{escape(project['lastModified'], quote=True)}" data-name="{escape(project['name'], quote=True)}" data-search="{escape(search_text, quote=True)}">
-          <a class="news-image project-card-image" href="{link}"><img src="{escape(src)}" srcset="{image_srcset}" sizes="(max-width: 640px) calc(100vw - 84px), (max-width: 900px) 44vw, 420px" width="{width}" height="{height}" decoding="async" alt="{alt}" /></a>
+          <a class="news-image project-card-image" href="{link}"><picture>{source}<img src="{escape(src)}" srcset="{image_srcset}" sizes="{sizes}" width="{width}" height="{height}" {loading} decoding="async" alt="{alt}" /></picture></a>
           <p class="news-meta"><span class="news-category project-status status-{escape(project['status'])}">{status}</span>{version_meta} · <time datetime="{escape(project['lastModified'])}">{escape(project['lastModified'])}</time></p>
           <h2><a href="{link}">{name}</a></h2>
           <p>{escape(project['summary'][locale])}</p>
@@ -320,7 +332,7 @@ def _overview(locale: str) -> str:
         ],
     }
     return _shell(locale, title, description, path, counterpart, 'website', image, width, height,
-                  structured, main)
+                  structured, main, catalog_js=True)
 
 
 def _detail(project: dict, locale: str) -> str:
@@ -334,6 +346,10 @@ def _detail(project: dict, locale: str) -> str:
     width, height = image_size(ROOT / image.lstrip('/'))
     hero_alt = escape(project['imageAlt'][locale], quote=True)
     hero_srcset = escape(responsive_srcset(image, (640, 960, 1280)), quote=True)
+    hero_avif = avif_srcset(image, (640, 960, 1280))
+    hero_sizes = '(max-width: 760px) calc(100vw - 64px), 900px'
+    hero_source = (f'<source type="image/avif" srcset="{escape(hero_avif, quote=True)}" sizes="{hero_sizes}" />'
+                   if hero_avif else '')
     status = escape(_status_label(project, locale))
     show_version = project['slug'] != 'agutroil'
     version_meta = f' · <span>Version {escape(project["version"])}</span>' if show_version else ''
@@ -345,9 +361,13 @@ def _detail(project: dict, locale: str) -> str:
             src = shot['src']
             img_w, img_h = image_size(ROOT / src.lstrip('/'))
             srcset = escape(responsive_srcset(src, (640, 1280)), quote=True)
+            avif = avif_srcset(src, (640, 1280))
+            sizes = '(max-width: 640px) calc(100vw - 60px), (max-width: 900px) 42vw, 320px'
+            source = (f'<source type="image/avif" srcset="{escape(avif, quote=True)}" sizes="{sizes}" />'
+                      if avif else '')
             caption = escape(shot['caption'], quote=True)
             shots.append(f'''            <figure class="project-shot">
-              <a href="{escape(src)}" data-caption="{caption}" aria-label="{caption} – {'in voller Größe öffnen' if german else 'open full size'}"><img src="{escape(src)}" srcset="{srcset}" sizes="(max-width: 640px) calc(100vw - 60px), (max-width: 900px) 42vw, 320px" width="{img_w}" height="{img_h}" decoding="async" alt="{escape(shot['alt'], quote=True)}" /></a>
+              <a href="{escape(src)}" data-caption="{caption}" aria-label="{caption} – {'in voller Größe öffnen' if german else 'open full size'}"><picture>{source}<img src="{escape(src)}" srcset="{srcset}" sizes="{sizes}" width="{img_w}" height="{img_h}" loading="lazy" decoding="async" alt="{escape(shot['alt'], quote=True)}" /></picture></a>
               <figcaption>{escape(shot['caption'])}</figcaption>
             </figure>''')
         gallery = f'''        <section class="project-gallery-section" aria-labelledby="screenshots-title">
@@ -389,7 +409,7 @@ def _detail(project: dict, locale: str) -> str:
         <h1 id="project-title">{escape(project['name'])}</h1>
         <p class="lead">{escape(project['summary'][locale])}</p>
         <p class="news-meta project-meta"><span class="news-category project-status status-{escape(project['status'])}">{status}</span>{version_meta} · <time datetime="{escape(project['date'])}">{escape(project['date'])}</time></p>
-        <figure class="news-figure project-hero"><img src="{escape(image)}" srcset="{hero_srcset}" sizes="(max-width: 760px) calc(100vw - 64px), 900px" width="{width}" height="{height}" decoding="async" alt="{hero_alt}" /></figure>
+        <figure class="news-figure project-hero"><picture>{hero_source}<img src="{escape(image)}" srcset="{hero_srcset}" sizes="{hero_sizes}" width="{width}" height="{height}" loading="eager" fetchpriority="high" decoding="async" alt="{hero_alt}" /></picture></figure>
         <div class="project-detail-body">
           <section aria-labelledby="what-title">
             <h2 id="what-title">{'Was es ist' if german else 'What it is'}</h2>
@@ -442,7 +462,7 @@ def _detail(project: dict, locale: str) -> str:
         ],
     }
     return _shell(locale, title, description, path, counterpart, 'article', image, width, height,
-                  structured, main)
+                  structured, main, gallery=bool(project['gallery'][locale]))
 
 
 def _feed(locale: str) -> str:
